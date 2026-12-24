@@ -37,6 +37,13 @@ BasicGameListView::BasicGameListView(Window* window, FolderData* root)
 	populateList(root->getChildrenListToDisplay());
 }
 
+void BasicGameListView::onShow()
+{
+	ISimpleGameListView::onShow();
+	if (auto cursor = getCursor())
+		TextToSpeech::getInstance()->say(cursor->getName());
+}
+
 void BasicGameListView::onThemeChanged(const std::shared_ptr<ThemeData>& theme)
 {
 	ISimpleGameListView::onThemeChanged(theme);
@@ -142,7 +149,6 @@ void BasicGameListView::setCursor(FileData* cursor)
 			mCursorStack = stack;
 			populateList(*childrenToDisplay.get());
 			mList.setCursor(cursor);
-			TextToSpeech::getInstance()->say(cursor->getName());
 		}
 	}
 }

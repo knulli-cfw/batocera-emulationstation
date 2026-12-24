@@ -1,11 +1,9 @@
 #include "components/ComponentList.h"
 #include "LocaleES.h"
 #include "TextToSpeech.h"
+#include "Window.h"
 
 #include "components/TextComponent.h"
-#include "components/SwitchComponent.h"
-#include "components/SliderComponent.h"
-#include "components/OptionListComponent.h"
 #include "InputManager.h"
 
 #define TOTAL_HORIZONTAL_PADDING_PX 20
@@ -236,56 +234,36 @@ void ComponentList::onCursorChanged(const CursorState& state)
 	updateHelpPrompts();
 
 	// tts
-	if (state == CURSOR_STOPPED && mOldCursor != mCursor)
+	if (mShowing && mFocused && state == CURSOR_STOPPED && mOldCursor != mCursor)
 		saySelectedLine();
 }
 
-void ComponentList::saySelectedLine()
+void ComponentList::saySelectedLine(const std::string& context)
 {
-	int n = 0;
-
-	if (!(mCursor >= 0 && mCursor < mEntries.size())) 
+	auto& reader = TextToSpeech::getInstance();
+	if (!reader->isEnabled())
 		return;
 
-	mOldCursor = mCursor;
-	for (auto& element : mEntries.at(mCursor).data.elements)
+	std::vector<std::string> parts;
+	if (!context.empty())
+		parts.push_back(context);
+
+	if (mCursor >= 0 && mCursor < size())
 	{
-		if (element.component->isKindOf<TextComponent>())
+		mOldCursor = mCursor;
+		const auto& row = mEntries.at(mCursor).data;
+		for (size_t i = 0; i < row.elements.size(); ++i)
 		{
-			TextToSpeech::getInstance()->say(element.component->getValue(), n > 0);
-			n++;
+			const size_t index = EsLocale::isRTL() ? row.elements.size() - 1 - i : i;
+			auto text = row.elements[index].component->getAccessibilityText();
+			if (!text.empty())
+				parts.push_back(std::move(text));
 		}
-		if (element.component->isKindOf<SliderComponent>())
-		{
-			SliderComponent* slider = dynamic_cast<SliderComponent*>(element.component.get());
-			if (slider == nullptr)
-				continue;
-
-			float v = slider->getValue();
-			char strval[32];
-			snprintf(strval, 32, "%.0f", v);
-			TextToSpeech::getInstance()->say(std::string(strval) + _(slider->getSuffix().c_str()), n > 0);
-			n++;
-		}
-		if (element.component->isKindOf<SwitchComponent>())
-		{
-			TextToSpeech::getInstance()->say(((SwitchComponent*)element.component.get())->getState() ? _("ENABLED") : _("DISABLED"), n > 0);
-			n++;
-		}
-		if (element.component->isKindOf<OptionListComponent<std::string>>())
-		{
-			OptionListComponent<std::string>* optionList = dynamic_cast<OptionListComponent<std::string>*>(element.component.get());
-			if (optionList == nullptr)
-				continue;
-
-			if (optionList->IsMultiSelect())
-				TextToSpeech::getInstance()->say(Utils::String::join(optionList->getSelectedObjects(), ", "));
-			else
-				TextToSpeech::getInstance()->say(optionList->getSelectedName(), n > 0);
-
-			n++;
-		}
+		if (row.accessibilityState)
+			parts.push_back(row.accessibilityState());
 	}
+
+	reader->say(Utils::String::join(parts, ". "));
 }
 
 void ComponentList::updateCameraOffset()

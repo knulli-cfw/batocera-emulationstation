@@ -1445,15 +1445,28 @@ void GuiMenu::openSystemSettings()
 #if defined(_ENABLE_TTS_) || defined(WIN32)
 	if (TextToSpeech::getInstance()->isAvailable())
 	{
-			// tts
 		auto tts = std::make_shared<SwitchComponent>(mWindow);
 		tts->setState(Settings::getInstance()->getBool("TTS"));
 		s->addWithLabel(_("SCREEN READER (TEXT TO SPEECH)"), tts);
-		s->addSaveFunc([tts] {
-			 if(TextToSpeech::getInstance()->isEnabled() != tts->getState()) {
-			   TextToSpeech::getInstance()->enable(tts->getState());
-			   Settings::getInstance()->setBool("TTS", tts->getState());
-			 }});
+		tts->setOnChangedCallback([readerSwitch = tts.get()]
+		{
+			Settings::getInstance()->setBool("TTS", readerSwitch->getState());
+			TextToSpeech::getInstance()->enable(readerSwitch->getState());
+		});
+
+#if defined(_ENABLE_TTS_) && !defined(WIN32)
+		auto addSpeechSlider = [this, s](const std::string& label, const std::string& key,
+			int minimum, int maximum, int step, const std::string& suffix)
+		{
+			auto slider = std::make_shared<SliderComponent>(mWindow, minimum, maximum, step, suffix);
+			slider->setValue(Settings::getInstance()->getInt(key));
+			slider->setOnValueChanged([key](const float& value) { Settings::getInstance()->setInt(key, static_cast<int>(value)); });
+			s->addWithLabel(label, slider);
+		};
+		addSpeechSlider(_("SPEECH RATE"), "TTSRate", TextToSpeech::MIN_RATE, TextToSpeech::MAX_RATE, 5,
+			" " + _("WPM"));
+		addSpeechSlider(_("SPEECH PITCH"), "TTSPitch", TextToSpeech::MIN_PITCH, TextToSpeech::MAX_PITCH, 5, "%");
+#endif
 	}
 #endif
 

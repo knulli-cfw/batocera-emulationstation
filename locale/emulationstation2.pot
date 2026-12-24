@@ -19578,3 +19578,21 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] ""
 msgstr[1] ""
+
+msgid "SPEECH RATE"
+msgstr ""
+
+msgid "SPEECH PITCH"
+msgstr ""
+
+msgid "WPM"
+msgstr ""
+
+msgid "SELECTED"
+msgstr ""
+
+msgid "NOT SELECTED"
+msgstr ""
+
+msgid "NEW LINE"
+msgstr ""

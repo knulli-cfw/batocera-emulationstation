@@ -37,6 +37,7 @@ struct ComponentListRow
 	bool group;
 	bool selectable;
 	std::vector<ComponentListElement> elements;
+	std::function<std::string()> accessibilityState;
 
 	// The input handler is called when the user enters any input while this row is highlighted (including up/down).
 	// Return false to let the list try to use it or true if the input has been consumed.
@@ -102,7 +103,7 @@ public:
 	inline void setCursorChangedCallback(const std::function<void(CursorState state)>& callback) { mCursorChangedCallback = callback; };
 	inline const std::function<void(CursorState state)>& getCursorChangedCallback() const { return mCursorChangedCallback; };
 
-	void saySelectedLine();
+	void saySelectedLine(const std::string& context = {});
 
 	virtual bool onMouseClick(int button, bool pressed, int x, int y) override;
 	virtual void onMouseMove(int x, int y) override;
@@ -138,7 +139,7 @@ private:
 	float mSelectorBarOffset;
 	float mCameraOffset;
 
-	ComponentListFlags::UpdateType mUpdateType;
+	ComponentListFlags::UpdateType mUpdateType = ComponentListFlags::UPDATE_WHEN_SELECTED;
 
 	std::function<void(CursorState state)> mCursorChangedCallback;
 

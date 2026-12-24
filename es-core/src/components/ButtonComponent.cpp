@@ -90,7 +90,7 @@ void ButtonComponent::onFocusGained()
 	mFocused = true;
 	updateImage();
 
-	TextToSpeech::getInstance()->say(mText, true);
+	TextToSpeech::getInstance()->say(getAccessibilityText());
 }
 
 void ButtonComponent::onFocusLost()

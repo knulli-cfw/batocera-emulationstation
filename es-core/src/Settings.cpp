@@ -9,6 +9,7 @@
 #include <vector>
 #include "utils/StringUtil.h"
 #include "Paths.h"
+#include "TextToSpeech.h"
 
 Settings* Settings::sInstance = NULL;
 static std::string mEmptyString = "";
@@ -140,6 +141,8 @@ void Settings::setDefaults()
 	mBoolMap["FullscreenBorderless"] = false;
 #endif
 	mBoolMap["TTS"] = false;
+	mIntMap["TTSRate"] = TextToSpeech::DEFAULT_RATE;
+	mIntMap["TTSPitch"] = TextToSpeech::DEFAULT_PITCH;
 
 	mIntMap["MonitorID"] = -1;
 

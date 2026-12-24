@@ -15,6 +15,7 @@ public:
 	void onSizeChanged() override;
 	void onFocusGained() override;
 	void onFocusLost() override;
+	std::string getAccessibilityText() const override;
 	
 	std::string getDescription();
 	void setDescription(const std::string& description);

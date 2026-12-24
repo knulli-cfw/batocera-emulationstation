@@ -1,9 +1,23 @@
 #include "guis/GuiTextEditPopupKeyboard.h"
+#include "TextToSpeech.h"
 #include "components/MenuComponent.h"
 #include "utils/StringUtil.h"
 #include "Log.h"
 #include "LocaleES.h"
 #include "SystemConf.h"
+
+static std::string spokenKey(const std::string& key)
+{
+	if (key == _U("\uF177"))
+		return _("DELETE");
+	if (key == _U("\uF058"))
+		return _("OK");
+	if (key == _U("\uF149"))
+		return _("NEW LINE");
+	if (key == " ")
+		return _("SPACE");
+	return key;
+}
 
 #define OSK_WIDTH (Renderer::ScreenSettings::fullScreenMenus() ? Renderer::getScreenWidth() : Renderer::getScreenWidth() * 0.78f)
 #define OSK_HEIGHT (Renderer::ScreenSettings::fullScreenMenus() ? Renderer::getScreenHeight() : Renderer::getScreenHeight() * 0.60f)
@@ -208,11 +222,13 @@ GuiTextEditPopupKeyboard::GuiTextEditPopupKeyboard(Window* window, const std::st
 					// Special case for shift key
 					mShiftButton = std::make_shared<ButtonComponent>(mWindow, _U("\uF176"), _("SHIFTS FOR UPPER,LOWER, AND SPECIAL"), [this] { shiftKeys(); }, false);					
 					button = mShiftButton;
+					button->setAccessibilityLabel(_("SHIFT"));
 				}
 				else if (lower == "ALT")
 				{
 					mAltButton = std::make_shared<ButtonComponent>(mWindow, _U("\uF141"), _("ALT GR"), [this] { altKeys(); }, false);
 					button = mAltButton;
+					button->setAccessibilityLabel(_("ALT GR"));
 				}
 				else
 					button = makeButton(lower, upper, lowerAlted, upperAlted);
@@ -399,8 +415,24 @@ bool GuiTextEditPopupKeyboard::input(InputConfig* config, Input input)
 	return false;
 }
 
+void GuiTextEditPopupKeyboard::onShow()
+{
+	GuiComponent::onShow();
+	auto message = mTitle->getText();
+	if (mGrid.getSelectedComponent() == mKeyboardGrid)
+	{
+		auto key = mKeyboardGrid->getSelectedComponent();
+		if (key)
+			message += ". " + key->getAccessibilityText();
+	}
+	TextToSpeech::getInstance()->say(message);
+}
+
 void GuiTextEditPopupKeyboard::toggleKeyState(bool& state, std::shared_ptr<ButtonComponent>& button)
 {
+	if (!button)
+		return;
+
 	state = !state;
 
 	if (state)
@@ -415,6 +447,7 @@ void GuiTextEditPopupKeyboard::toggleKeyState(bool& state, std::shared_ptr<Butto
 	}
 
 	updateKeyboardButtons();
+	TextToSpeech::getInstance()->say(button->getAccessibilityText() + ". " + (state ? _("ENABLED") : _("DISABLED")));
 }
 
 void GuiTextEditPopupKeyboard::updateKeyboardButtons()
@@ -428,6 +461,7 @@ void GuiTextEditPopupKeyboard::updateKeyboardButtons()
 
 		auto sz = kb.button->getSize();
 		kb.button->setText(text, text, false);
+		kb.button->setAccessibilityLabel(spokenKey(text));
 		kb.button->setSize(sz);
 	}
 }
@@ -526,6 +560,7 @@ std::shared_ptr<ButtonComponent> GuiTextEditPopupKeyboard::makeButton(const std:
 		if (Utils::String::isKorean(text) && mShift)
 			shiftKeys();
 	}, false);
+	button->setAccessibilityLabel(spokenKey(key));
 	
 	KeyboardButton kb(button, key, shiftedKey, altedKey, altedShiftedKey);
 	keyboardButtons.push_back(kb);

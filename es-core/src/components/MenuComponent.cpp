@@ -431,9 +431,25 @@ std::vector<HelpPrompt> MenuComponent::getHelpPrompts()
 
 void MenuComponent::onShow()
 {
-  GuiComponent::onShow();
-  //TextToSpeech::getInstance()->say(mTitle->getText());
-  getList()->saySelectedLine();
+	GuiComponent::onShow();
+	mList->saySelectedLine(mTitle->getText());
+}
+
+void MenuComponent::topWindow(bool isTop)
+{
+	GuiComponent::topWindow(isTop);
+	if (!isTop)
+		return;
+
+	auto selected = mGrid.getSelectedComponent();
+	if (selected == mList)
+		mList->saySelectedLine();
+	else if (selected == mButtonGrid && mButtonGrid)
+	{
+		auto button = mButtonGrid->getSelectedComponent();
+		if (button)
+			TextToSpeech::getInstance()->say(button->getAccessibilityText());
+	}
 }
 
 std::shared_ptr<ComponentGrid> makeButtonGrid(Window* window, const std::vector< std::shared_ptr<ButtonComponent> >& buttons)

@@ -2,6 +2,7 @@
 
 #include "resources/Font.h"
 #include "LocaleES.h"
+#include "TextToSpeech.h"
 
 SwitchComponent::SwitchComponent(Window* window, bool state, bool hasAuto, bool autoState) : GuiComponent(window), mImage(window), mState(state), mInitialState(state), mHasAuto(hasAuto), mAutoState(autoState), mInitialAutoState(autoState)
 {
@@ -53,7 +54,7 @@ bool SwitchComponent::input(InputConfig* config, Input input)
 		} else {
 			mState = !mState;
 		}
-		onStateChanged();
+		onStateChanged(true);
 		return true;
 	}
 
@@ -65,7 +66,7 @@ bool SwitchComponent::input(InputConfig* config, Input input)
 			mAutoState = false;
 			mState = false;
 		}
-		onStateChanged();
+		onStateChanged(true);
 		return true;
 	}
 
@@ -77,7 +78,7 @@ bool SwitchComponent::input(InputConfig* config, Input input)
 			mAutoState = false;
 			mState = true;
 		}
-		onStateChanged();
+		onStateChanged(true);
 		return true;
 	}
 
@@ -127,6 +128,13 @@ void SwitchComponent::setValue(const std::string& statestring)
 	onStateChanged();
 }
 
+std::string SwitchComponent::getAccessibilityText() const
+{
+	if (mHasAuto && mAutoState)
+		return _("AUTO");
+	return mState ? _("ENABLED") : _("DISABLED");
+}
+
 bool SwitchComponent::hasAuto() const {
      return mHasAuto;
 }
@@ -143,10 +151,12 @@ void SwitchComponent::setAutoState(bool bAuto) {
      mAutoState = bAuto;
 }
 
-void SwitchComponent::onStateChanged()
+void SwitchComponent::onStateChanged(bool announce)
 {
 	auto theme = ThemeData::getMenuTheme();
 	mImage.setImage((mHasAuto && mAutoState) ? theme->Icons.onoffauto : (mState ? theme->Icons.on : theme->Icons.off));
+	if (announce)
+		TextToSpeech::getInstance()->say(getAccessibilityText());
 
 	if (mOnChangedCallback != nullptr)
 		mOnChangedCallback();

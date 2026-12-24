@@ -3885,3 +3885,21 @@ msgstr ""
 
 #~ msgid "LISTENING NOW"
 #~ msgstr "TERAZ SŁUCHA"
+
+msgid "SPEECH RATE"
+msgstr "PR?DKO?? MOWY"
+
+msgid "SPEECH PITCH"
+msgstr "WYSOKO?? MOWY"
+
+msgid "WPM"
+msgstr "S??W NA MINUT?"
+
+msgid "SELECTED"
+msgstr "ZAZNACZONE"
+
+msgid "NOT SELECTED"
+msgstr "NIEZAZNACZONE"
+
+msgid "NEW LINE"
+msgstr "NOWY WIERSZ"

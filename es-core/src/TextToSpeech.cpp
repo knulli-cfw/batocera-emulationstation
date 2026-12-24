@@ -52,6 +52,8 @@ void TextToSpeech::SpeakThread()
 }
 #elif defined(_ENABLE_TTS_)
 #include <espeak/speak_lib.h>
+#include "Settings.h"
+#include <algorithm>
 #endif
 
 std::weak_ptr<TextToSpeech> TextToSpeech::sInstance;
@@ -91,7 +93,7 @@ void TextToSpeech::init()
 	mShouldTerminate = false;
 	mSpeakThread = new std::thread(&TextToSpeech::SpeakThread, this);
 #elif defined(_ENABLE_TTS_)	
-	m_isAvailable = espeak_Initialize(AUDIO_OUTPUT_PLAYBACK, 0, NULL, 0) != EE_INTERNAL_ERROR;
+	m_isAvailable = espeak_Initialize(AUDIO_OUTPUT_PLAYBACK, 0, nullptr, espeakINITIALIZE_DONT_EXIT) > 0;
 	if (!m_isAvailable)
 		return;
 	
@@ -242,11 +244,17 @@ void TextToSpeech::say(const std::string text, bool expand, const std::string la
 
 #elif defined(_ENABLE_TTS_)
 
-	if (expand == false && espeak_IsPlaying() == 1)
+	if (!expand)
 		espeak_Cancel();
-	
+
+	auto settings = Settings::getInstance();
+	const int rate = std::max<int>(MIN_RATE, std::min<int>(MAX_RATE, settings->getInt("TTSRate")));
+	const int pitch = std::max<int>(MIN_PITCH, std::min<int>(MAX_PITCH, settings->getInt("TTSPitch")));
+	espeak_SetParameter(espeakRATE, rate, 0);
+	espeak_SetParameter(espeakPITCH, pitch, 0);
+
 	if (espeak_Synth(text.c_str(),
-		text.length() * 4 /* potentially 4 bytes by char */,
+		text.size() + 1,
 		0,
 		POS_CHARACTER,
 		0,

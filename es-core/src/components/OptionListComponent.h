@@ -6,6 +6,7 @@
 #include "Log.h"
 #include "Window.h"
 #include "LocaleES.h"
+#include "TextToSpeech.h"
 #include "ThemeData.h"
 #include "components/MultiLineMenuEntry.h"
 #include "components/MenuComponent.h"
@@ -73,6 +74,9 @@ private:
 				row.elements.clear();
 
 				OptionListData& e = *it;
+				row.accessibilityState = nullptr;
+				if (mParent->mMultiSelect)
+					row.accessibilityState = [&e] { return e.selected ? _("SELECTED") : _("NOT SELECTED"); };
 				
 				if (callback != nullptr)
 				{
@@ -84,6 +88,7 @@ private:
 						{
 							e.selected = !e.selected;														
 							mParent->onSelectedChanged();
+							mMenu.getList()->saySelectedLine();
 						});
 					}
 					else
@@ -125,6 +130,7 @@ private:
 							e.selected = !e.selected;
 							checkbox->setImage(e.selected ? CHECKED_PATH : UNCHECKED_PATH);
 							mParent->onSelectedChanged();
+							mMenu.getList()->saySelectedLine();
 						});
 
 						CheckBoxElement el;
@@ -308,6 +314,7 @@ public:
 					mEntries.at(i).selected = false;
 					mEntries.at(next).selected = true;
 					onSelectedChanged();
+					TextToSpeech::getInstance()->say(getAccessibilityText());
 					return true;
 
 				}else if(config->isMappedLike("right", input))
@@ -321,12 +328,27 @@ public:
 					mEntries.at(i).selected = false;
 					mEntries.at(next).selected = true;
 					onSelectedChanged();
+					TextToSpeech::getInstance()->say(getAccessibilityText());
 					return true;
 
 				}
 			}
 		}
 		return GuiComponent::input(config, input);
+	}
+
+	std::string getAccessibilityText() const override
+	{
+		if (!mMultiSelect)
+		{
+			for (const auto& entry : mEntries)
+				if (entry.selected)
+					return entry.name;
+			return {};
+		}
+
+		const auto names = mText.getValue();
+		return names.empty() ? _("NONE") : names;
 	}
 
 	std::vector<T> getSelectedObjects()

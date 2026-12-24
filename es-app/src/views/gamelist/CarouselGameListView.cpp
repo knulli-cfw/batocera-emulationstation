@@ -41,6 +41,12 @@ void CarouselGameListView::onThemeChanged(const std::shared_ptr<ThemeData>& them
 	updateInfoPanel();
 }
 
+void CarouselGameListView::onShow()
+{
+	ISimpleGameListView::onShow();
+	updateInfoPanel();
+}
+
 void CarouselGameListView::updateInfoPanel()
 {
 	if (mRoot->getSystem()->isCollection())

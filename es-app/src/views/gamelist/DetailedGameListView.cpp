@@ -55,7 +55,7 @@ void DetailedGameListView::launch(FileData* game)
 
 void DetailedGameListView::onShow()
 {
-	BasicGameListView::onShow();
+	ISimpleGameListView::onShow();
 	updateInfoPanel();
 }
 

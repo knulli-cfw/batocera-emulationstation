@@ -18,6 +18,12 @@ Singleton pattern. Call getInstance() to get an object.
 class TextToSpeech
 {
 public:
+	enum SpeechParameter : int
+	{
+		MIN_RATE = 80, DEFAULT_RATE = 175, MAX_RATE = 450,
+		MIN_PITCH = 0, DEFAULT_PITCH = 50, MAX_PITCH = 100
+	};
+
 	~TextToSpeech();
 	static std::shared_ptr<TextToSpeech>& getInstance();
 
