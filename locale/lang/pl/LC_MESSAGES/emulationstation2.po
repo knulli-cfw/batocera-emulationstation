@@ -3887,13 +3887,13 @@ msgstr ""
 #~ msgstr "TERAZ SŁUCHA"
 
 msgid "SPEECH RATE"
-msgstr "PR?DKO?? MOWY"
+msgstr "PRĘDKOŚĆ MOWY"
 
 msgid "SPEECH PITCH"
-msgstr "WYSOKO?? MOWY"
+msgstr "WYSOKOŚĆ MOWY"
 
 msgid "WPM"
-msgstr "S??W NA MINUT?"
+msgstr "SŁÓW NA MINUTĘ"
 
 msgid "SELECTED"
 msgstr "ZAZNACZONE"
