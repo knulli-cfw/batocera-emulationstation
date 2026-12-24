@@ -1858,10 +1858,10 @@ msgid "SHOW WHEEL ICON"
 msgstr "POKAŻ IKONĘ KIEROWNICY"
 
 msgid "SHOW TRACKBALL ICON"
-msgstr ""
+msgstr "POKAŻ IKONĘ TRACKBALLA"
 
 msgid "SHOW SPINNER ICON"
-msgstr ""
+msgstr "POKAŻ IKONĘ POKRĘTŁA"
 
 msgid "SHOW FILENAMES INSTEAD"
 msgstr "POKAŻ NAZWY PLIKÓW"
@@ -3052,10 +3052,10 @@ msgid "STEERING WHEEL"
 msgstr "KIEROWNICA"
 
 msgid "TRACKBALL"
-msgstr ""
+msgstr "TRACKBALL"
 
 msgid "SPINNER"
-msgstr ""
+msgstr "POKRĘTŁO"
 
 msgid "HAVING MEDIAS"
 msgstr "POSIADA MEDIA"
@@ -3139,10 +3139,10 @@ msgid "wheel games"
 msgstr "gry na kierownicę"
 
 msgid "trackball games"
-msgstr ""
+msgstr "gry obsługiwane trackballem"
 
 msgid "spinner games"
-msgstr ""
+msgstr "gry obsługiwane pokrętłem"
 
 msgid "collections"
 msgstr "kolekcje"
@@ -3903,3 +3903,508 @@ msgstr "NIEZAZNACZONE"
 
 msgid "NEW LINE"
 msgstr "NOWY WIERSZ"
+
+msgid "CONTROLLER ASSIGNMENT"
+msgstr "PRZYPISANIE KONTROLERÓW"
+
+msgid "HANDHELD AS PLAYER 1"
+msgstr "KONSOLA PRZENOŚNA JAKO GRACZ 1"
+
+msgid ""
+"Always use the built-in handheld controls for player 1, even if additional "
+"controllers are connected."
+msgstr ""
+"Gracz 1 zawsze korzysta z wbudowanych elementów sterujących, nawet gdy "
+"podłączono dodatkowe kontrolery."
+
+msgid "GAME DETECTION OPTIONS"
+msgstr "OPCJE WYKRYWANIA GIER"
+
+msgid "UNLIMITED RECURSION DEPTH"
+msgstr "NIEOGRANICZONA GŁĘBOKOŚĆ WYSZUKIWANIA"
+
+msgid "Might slow down gamelist updates significantly!"
+msgstr "Może znacznie spowolnić aktualizację list gier!"
+
+msgid "SHOW DATE TIME"
+msgstr "POKAŻ DATĘ I GODZINĘ"
+
+msgid "DATE FORMAT"
+msgstr "FORMAT DATY"
+
+msgid "TIME FORMAT"
+msgstr "FORMAT GODZINY"
+
+msgid "DEVICE SETTINGS"
+msgstr "USTAWIENIA URZĄDZENIA"
+
+msgid "DISK CHECK"
+msgstr "SPRAWDZANIE DYSKÓW"
+
+msgid "Verify the integrity of your SD cards."
+msgstr "Sprawdź integralność kart SD."
+
+msgid "DISK CHECK IS ALREADY RUNNING."
+msgstr "SPRAWDZANIE DYSKÓW JUŻ TRWA."
+
+msgid "RUN DISK CHECK NOW?"
+msgstr "SPRAWDZIĆ DYSKI TERAZ?"
+
+msgid "MAX CPU FREQUENCY"
+msgstr "MAKSYMALNA CZĘSTOTLIWOŚĆ PROCESORA"
+
+msgid "CPU CLOCK RATE"
+msgstr "CZĘSTOTLIWOŚĆ PROCESORA"
+
+msgid "DUMP SRM SAVES WHILE IN GAME"
+msgstr "ZAPISUJ PLIKI SRM PODCZAS GRY"
+
+msgid ""
+"Dumps your ingame saves every 10 seconds while in game. Might wear out your "
+"SD card faster if enabled. Works only on libretro cores."
+msgstr ""
+"Zapisuje stan pamięci gry co 10 sekund. Może przyspieszyć zużycie karty SD. "
+"Działa tylko z rdzeniami libretro."
+
+msgid "MAX INCREMENTAL SAVESTATES"
+msgstr "MAKSYMALNA LICZBA PRZYROSTOWYCH ZAPISÓW STANU"
+
+msgid "10"
+msgstr "10"
+
+msgid "20"
+msgstr "20"
+
+msgid "30"
+msgstr "30"
+
+msgid "40"
+msgstr "40"
+
+msgid "50"
+msgstr "50"
+
+msgid "Sets the maximum number of incremental savestates used."
+msgstr "Ustawia maksymalną liczbę przyrostowych zapisów stanu."
+
+msgid "QUICK RESUME MODE"
+msgstr "TRYB SZYBKIEGO WZNAWIANIA"
+
+msgid ""
+"If shutdown during gameplay, boots directly into game on next startup. Works"
+" with Auto Save/Load on supported emulators."
+msgstr ""
+"Jeśli wyłączysz urządzenie w trakcie gry, przy następnym uruchomieniu wznowi"
+" ją automatycznie. W obsługiwanych emulatorach współpracuje z automatycznym "
+"zapisem i wczytywaniem stanu."
+
+msgid "SEARCHING FOR HOTSPOTS"
+msgstr "WYSZUKIWANIE HOTSPOTÓW"
+
+msgid "LAN GAMES"
+msgstr "GRY W SIECI LOKALNEJ"
+
+msgid "ONLINE GAMES"
+msgstr "GRY ONLINE"
+
+msgid "PARIS"
+msgstr "PARYŻ"
+
+msgid "OSAKA"
+msgstr "OSAKA"
+
+msgid "SEOUL"
+msgstr "SEUL"
+
+msgid "AUTOMATICALLY USE HOTSPOT FOR LOCAL NETPLAY"
+msgstr "AUTOMATYCZNIE UŻYWAJ HOTSPOTU DO LOKALNEJ GRY SIECIOWEJ"
+
+msgid "Creates a hotspot when hosting, or connects when joining."
+msgstr ""
+"Tworzy hotspot podczas udostępniania gry lub łączy się z nim podczas "
+"dołączania."
+
+msgid "CAUTION: This may drain battery faster."
+msgstr "Może to przyspieszyć rozładowanie baterii."
+
+msgid "Connects when a hotspot is available."
+msgstr "Łączy się z hotspotem, gdy jest dostępny."
+
+msgid "CAUTION: Hosting not supported on this device."
+msgstr "To urządzenie nie obsługuje udostępniania gry."
+
+msgid "AUTOMATICALLY CREATE LOBBY"
+msgstr "AUTOMATYCZNIE TWÓRZ POKÓJ GRY"
+
+msgid "Automatically creates a Netplay lobby when starting a game."
+msgstr "Automatycznie tworzy pokój gry sieciowej po uruchomieniu gry."
+
+msgid "SHOW RELAY SERVER GAMES ONLY"
+msgstr "POKAŻ TYLKO GRY Z SERWEREM POŚREDNICZĄCYM"
+
+msgid "Relay server games have a higher chance of successful entry."
+msgstr "Do gier z serwerem pośredniczącym łatwiej dołączyć."
+
+msgid "API KEY"
+msgstr "KLUCZ API"
+
+#, c-format
+msgid ""
+"YOUR SYSTEM HAS BEEN PATCHED OR MODIFIED.\n"
+"UPGRADING WILL REMOVE ANY PATCHES AND MODIFICATIONS.\n"
+"DO YOU WANT TO UPDATE TO VERSION %s?"
+msgstr ""
+"SYSTEM ZAWIERA POPRAWKI LUB MODYFIKACJE.\n"
+"AKTUALIZACJA JE USUNIE.\n"
+"CZY CHCESZ ZAKTUALIZOWAĆ SYSTEM DO WERSJI %s?"
+
+msgid "POWER SAVING AND BATTERY LIFE"
+msgstr "OSZCZĘDZANIE ENERGII I CZAS PRACY NA BATERII"
+
+msgid "POWER MANAGEMENT"
+msgstr "ZARZĄDZANIE ENERGIĄ"
+
+msgid "DEVICE CUSTOMIZATION"
+msgstr "PERSONALIZACJA URZĄDZENIA"
+
+msgid "RGB LED SETTINGS"
+msgstr "USTAWIENIA PODŚWIETLENIA RGB"
+
+msgid "SYNCTHING"
+msgstr "SYNCTHING"
+
+msgid "Synchronize now"
+msgstr "Synchronizuj teraz"
+
+msgid "Attempt to synchronize your devices with Syncthing."
+msgstr "Uruchom próbę synchronizacji urządzeń przez Syncthing."
+
+msgid "SYNCHRONIZATION IS ALREADY RUNNING."
+msgstr "SYNCHRONIZACJA JUŻ TRWA."
+
+msgid "SYNCHRONIZE NOW?"
+msgstr "SYNCHRONIZOWAĆ TERAZ?"
+
+msgid "Reload configuration"
+msgstr "Wczytaj ponownie konfigurację"
+
+msgid ""
+"If you changed your Syncthing configuration recently, you can reload it "
+"here."
+msgstr "Po zmianie konfiguracji Syncthing możesz ją tutaj ponownie wczytać."
+
+msgid "SYNCTHING CONFIGURATION RELOADED SUCCESSFULLY."
+msgstr "PONOWNIE WCZYTANO KONFIGURACJĘ SYNCTHING."
+
+msgid "FAILED TO RELOAD SYNCTHING CONFIGURATION."
+msgstr "NIE UDAŁO SIĘ WCZYTAĆ KONFIGURACJI SYNCTHING."
+
+msgid "AUTO-SCAN ON GAME EXIT"
+msgstr "SPRAWDZAJ PLIKI PO WYJŚCIU Z GRY"
+
+msgid "Scan for changed files after exiting a game."
+msgstr "Wyszukuje zmienione pliki po wyjściu z gry."
+
+msgid "NOTIFICATIONS"
+msgstr "POWIADOMIENIA"
+
+msgid "Show notifications when Syncthing is syncing."
+msgstr "Wyświetla powiadomienia podczas synchronizacji przez Syncthing."
+
+msgid "ADDITIONAL SOFTWARE"
+msgstr "DODATKOWE OPROGRAMOWANIE"
+
+msgid "INSTALL NATIVE PICO-8"
+msgstr "ZAINSTALUJ NATYWNE PICO-8"
+
+msgid "REINSTALL PORTMASTER"
+msgstr "ZAINSTALUJ PONOWNIE PORTMASTER"
+
+msgid "INSTALL PORTMASTER"
+msgstr "ZAINSTALUJ PORTMASTER"
+
+msgid "USB MODE"
+msgstr "TRYB USB"
+
+msgid "TELEMETRY"
+msgstr "TELEMETRIA"
+
+msgid "ENABLE STATISTICS"
+msgstr "WŁĄCZ STATYSTYKI"
+
+msgid ""
+"Help the Knulli project keep track of which devices and Knulli versions are "
+"currently in use. Enable telemetry and report your device model and your "
+"current Knulli version to our statistics server after boot. No other data "
+"will be transmitted!"
+msgstr ""
+"Pomóż projektowi KNULLI ustalić, jakie urządzenia i wersje systemu są w "
+"użyciu. Po włączeniu telemetrii system wysyła podczas uruchamiania wyłącznie"
+" model urządzenia i wersję KNULLI."
+
+msgid "FACTORY SETTINGS"
+msgstr "USTAWIENIA FABRYCZNE"
+
+msgid "FACTORY RESET"
+msgstr "PRZYWRÓĆ USTAWIENIA FABRYCZNE"
+
+msgid ""
+"This will reset all your Knulli settings to factory defaults. Other user "
+"data (e.g., games, BIOS files, saves, etc.) will be left untouched."
+msgstr ""
+"Przywraca domyślne ustawienia KNULLI. Zachowuje pozostałe dane użytkownika, "
+"w tym gry, pliki BIOS i zapisy."
+
+msgid ""
+"ARE YOU SURE YOU WANT TO RESET TO FACTORY SETTINGS? ALL YOUR SETTINGS WILL BE UNDONE!\n"
+"\n"
+"DO NOT PANIC: THE SCREEN WILL TURN OFF AND THE DEVICE WILL REBOOT AUTOMATICALLY AFTER A COUPLE OF SECONDS."
+msgstr ""
+"CZY NA PEWNO CHCESZ PRZYWRÓCIĆ USTAWIENIA FABRYCZNE? WSZYSTKIE TWOJE USTAWIENIA ZOSTANĄ ZRESETOWANE!\n"
+"\n"
+"EKRAN ZGAŚNIE, A URZĄDZENIE URUCHOMI SIĘ PONOWNIE PO KILKU SEKUNDACH."
+
+msgid "ADB"
+msgstr "ADB"
+
+msgid "MTP"
+msgstr "MTP"
+
+msgid "Set the USB mode to access your device."
+msgstr "Wybierz tryb dostępu do urządzenia przez USB."
+
+msgid "TOGGLE SWITCH MODE"
+msgstr "FUNKCJA PRZEŁĄCZNIKA"
+
+msgid "MUTE/UNMUTE"
+msgstr "WYCISZ LUB WŁĄCZ DŹWIĘK"
+
+msgid "RGB ON/OFF"
+msgstr "WŁĄCZ LUB WYŁĄCZ RGB"
+
+msgid "AIRPLANE MODE ON/OFF"
+msgstr "WŁĄCZ LUB WYŁĄCZ TRYB SAMOLOTOWY"
+
+msgid "Decide what to use the switch of your device for."
+msgstr "Wybierz, do czego służy przełącznik urządzenia."
+
+msgid "BATTERY SAVING"
+msgstr "OSZCZĘDZANIE BATERII"
+
+msgid "DIM"
+msgstr "PRZYCIEMNIJ EKRAN"
+
+msgid "DISPLAY OFF"
+msgstr "WYŁĄCZ EKRAN"
+
+msgid "SUSPEND"
+msgstr "UŚPIJ"
+
+msgid "SHUTDOWN"
+msgstr "WYŁĄCZ URZĄDZENIE"
+
+msgid "IDLE TIME"
+msgstr "CZAS BEZCZYNNOŚCI"
+
+msgid ""
+"Battery save mode is activated after idle time has passed without any input."
+msgstr ""
+"Tryb oszczędzania baterii włącza się po upływie ustawionego czasu bez "
+"aktywności."
+
+msgid "EXTENDED MODE"
+msgstr "TRYB ROZSZERZONY"
+
+msgid "EXTENDED IDLE TIME"
+msgstr "DODATKOWY CZAS BEZCZYNNOŚCI"
+
+msgid ""
+"Secondary timer which starts after initial idle time has passed without any "
+"input."
+msgstr ""
+"Drugi licznik uruchamia się po upływie początkowego czasu bezczynności."
+
+msgid "DISABLE BATTERY SAVING WHEN CHARGING"
+msgstr "WYŁĄCZ OSZCZĘDZANIE BATERII PODCZAS ŁADOWANIA"
+
+msgid ""
+"While the device is plugged to a power source, battery saving measures are "
+"disabled."
+msgstr ""
+"Oszczędzanie energii pozostaje wyłączone, gdy urządzenie jest podłączone do "
+"zasilania."
+
+msgid "AGGRESSIVE BATTERY SAVER"
+msgstr "INTENSYWNE OSZCZĘDZANIE BATERII"
+
+msgid ""
+"Optimizes battery life with extra power-saving measures during system idle."
+msgstr ""
+"Stosuje dodatkowe metody oszczędzania energii podczas bezczynności systemu."
+
+msgid "MUTE AUDIO WHEN IDLE"
+msgstr "WYCISZ DŹWIĘK PODCZAS BEZCZYNNOŚCI"
+
+msgid "Mutes all audio output in battery save mode."
+msgstr "Wycisza wszystkie dźwięki w trybie oszczędzania baterii."
+
+msgid "POWER LED"
+msgstr "DIODA ZASILANIA"
+
+msgid "Enable/disable the power LED."
+msgstr "Włącza lub wyłącza diodę zasilania."
+
+msgid "LID CLOSE MODE"
+msgstr "DZIAŁANIE PO ZAMKNIĘCIU POKRYWY"
+
+msgid "FAN MODE"
+msgstr "TRYB WENTYLATORA"
+
+msgid "FAN CONTROL"
+msgstr "STEROWANIE WENTYLATOREM"
+
+msgid "QUIET"
+msgstr "CICHY"
+
+msgid "PERFORMANCE"
+msgstr "WYDAJNOŚĆ"
+
+msgid "INSTALLING PICO-8"
+msgstr "INSTALOWANIE PICO-8"
+
+msgid "Installing Pico-8..."
+msgstr "Trwa instalowanie PICO-8…"
+
+msgid "INSTALLING PORTMASTER"
+msgstr "INSTALOWANIE PORTMASTER"
+
+msgid "Installing PortMaster..."
+msgstr "Trwa instalowanie PortMaster…"
+
+msgid "LED MODE AND COLOR"
+msgstr "TRYB I KOLOR PODŚWIETLENIA"
+
+msgid "INVERT COLORS (SECONDARY ZONE)"
+msgstr "ODWRÓĆ KOLORY DRUGIEJ STREFY"
+
+msgid "Inverts color for secondary RGB LED zone."
+msgstr "Odwraca kolory drugiej strefy podświetlenia RGB."
+
+msgid "ADAPTIVE BRIGHTNESS"
+msgstr "ADAPTACYJNA JASNOŚĆ"
+
+msgid ""
+"Automatically adapts LED brightness to screen brightness. (Overrides the "
+"setting above.)"
+msgstr ""
+"Automatycznie dopasowuje jasność podświetlenia LED do jasności ekranu. Ma "
+"pierwszeństwo przed ustawieniem powyżej."
+
+msgid "BATTERY CHARGE INDICATION"
+msgstr "WSKAŹNIK NAŁADOWANIA BATERII"
+
+msgid "LOW BATTERY THRESHOLD"
+msgstr "PRÓG NISKIEGO POZIOMU BATERII"
+
+msgid "Threshold for low battery indication."
+msgstr ""
+"Poziom naładowania, przy którym włącza się wskaźnik niskiego poziomu "
+"baterii."
+
+msgid "RETRO ACHIEVEMENT INDICATION"
+msgstr "SYGNALIZACJA RETROACHIEVEMENTS"
+
+msgid "ACHIEVEMENT EFFECT"
+msgstr "EFEKT PO ZDOBYCIU OSIĄGNIĘCIA"
+
+msgid "Honor your retro achievements with a LED effect."
+msgstr "Uruchamia efekt świetlny po zdobyciu osiągnięcia."
+
+msgid "ENABLE RGB LED"
+msgstr "WŁĄCZ PODŚWIETLENIE RGB"
+
+msgid "Enable or disable the RGB LED."
+msgstr "Włącza lub wyłącza podświetlenie RGB."
+
+msgid "Set the default LED animation"
+msgstr "Ustaw domyślną animację podświetlenia"
+
+msgid "Notification"
+msgstr "Powiadomienie"
+
+msgid "Continuous"
+msgstr "Ciągły"
+
+msgid "PALETTE MODIFICATION"
+msgstr "MODYFIKACJA PALETY"
+
+msgid "Twilight"
+msgstr "Zmierzch"
+
+msgid "Sparkle"
+msgstr "Iskrzenie"
+
+msgid "Haze"
+msgstr "Mgiełka"
+
+msgid "PALETTE MOD"
+msgstr "EFEKT PALETY"
+
+msgid "Select a modification effect for the color palette."
+msgstr "Wybierz efekt modyfikujący paletę kolorów."
+
+msgid "WORK IN PROGRESS"
+msgstr "OPERACJA W TOKU"
+
+msgid "Please wait..."
+msgstr "Czekaj…"
+
+msgid "Operation completed."
+msgstr "Operacja zakończona."
+
+msgid "Operation failed."
+msgstr "Operacja nie powiodła się."
+
+msgid "PLEASE WAIT. ANOTHER PROCESS IS ALREADY RUNNING."
+msgstr "CZEKAJ. INNA OPERACJA JEST JUŻ W TOKU."
+
+msgid "CHECKING YOUR DISK(S)"
+msgstr "SPRAWDZANIE DYSKÓW"
+
+msgid "Searching for any issues with your storage..."
+msgstr "Wyszukiwanie problemów z pamięcią masową…"
+
+msgid "SYNCHRONIZATION ALREADY RUNNING."
+msgstr "SYNCHRONIZACJA JUŻ TRWA."
+
+msgid "Synchronization is paused."
+msgstr "Synchronizacja jest wstrzymana."
+
+msgid "Scan completed in "
+msgstr "Czas skanowania "
+
+msgid "No connected devices available."
+msgstr "Brak połączonych urządzeń."
+
+msgid "All devices disconnected."
+msgstr "Rozłączono wszystkie urządzenia."
+
+msgid "Synchronization complete."
+msgstr "Synchronizacja zakończona."
+
+msgid "Transferring file"
+msgstr "Przesyłanie pliku"
+
+msgid "Transfer in progress..."
+msgstr "Trwa przesyłanie…"
+
+msgid "All devices are disconnected."
+msgstr "Wszystkie urządzenia są rozłączone."
+
+#, c-format
+msgid "Synced with %s."
+msgstr "Zsynchronizowano z %s."
+
+#, c-format
+msgid "Syncing with %s."
+msgstr "Trwa synchronizacja z %s."
