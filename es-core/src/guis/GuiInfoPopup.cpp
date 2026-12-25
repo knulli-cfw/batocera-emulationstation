@@ -6,12 +6,13 @@
 #include <SDL_timer.h>
 #include "TextToSpeech.h"
 
-GuiInfoPopup::GuiInfoPopup(Window* window, std::string message, int duration) :
+GuiInfoPopup::GuiInfoPopup(Window* window, std::string message, int duration, bool announce) :
 	GuiComponent(window), mMessage(message), mDuration(duration), mRunning(true), mFadeOut(0)
 {
 	auto theme = ThemeData::getMenuTheme();
 
-	TextToSpeech::getInstance()->say(message, true);
+	if (announce)
+		TextToSpeech::getInstance()->say(message, true);
 
 	mFrame = new NinePatchComponent(window);
 	float maxWidth = Renderer::getScreenWidth() * 0.9f;

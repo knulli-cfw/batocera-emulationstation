@@ -508,6 +508,9 @@ void GuiTextEditPopupKeyboard::altKeys()
 std::vector<HelpPrompt> GuiTextEditPopupKeyboard::getHelpPrompts()
 {
 	std::vector<HelpPrompt> prompts = mGrid.getHelpPrompts();
+	for (auto& prompt : prompts)
+		if (prompt.first == BUTTON_OK)
+			prompt.pressAction = _("activate the selected key");
 
 	if (mOkCallback != nullptr)
 		prompts.push_back(HelpPrompt("x", _("RESET")));

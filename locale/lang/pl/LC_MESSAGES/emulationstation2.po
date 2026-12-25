@@ -4543,9 +4543,6 @@ msgstr ""
 "W interfejsie konsoli przytrzymaj F i naciśnij R1, aby usłyszeć poziom "
 "baterii."
 
-msgid "LOW BATTERY ANNOUNCEMENT"
-msgstr "OSTRZEŻENIE O NISKIM POZIOMIE BATERII"
-
 #, c-format
 msgid "Battery %d percent"
 msgstr "Poziom baterii %d procent"
@@ -4592,14 +4589,8 @@ msgstr "Głośność %d procent"
 msgid "Brightness %d percent"
 msgstr "Jasność ekranu %d procent"
 
-msgid "HIGH BATTERY ANNOUNCEMENT"
-msgstr "POWIADOMIENIE O POZIOMIE NAŁADOWANIA"
-
 msgid "Battery charge target reached"
 msgstr "Osiągnięto wybrany poziom naładowania"
-
-msgid "BATTERY ALERT STYLE"
-msgstr "FORMA OSTRZEŻENIA O POZIOMIE BATERII"
 
 msgid "SPOKEN MESSAGE"
 msgstr "KOMUNIKAT GŁOSOWY"
@@ -4607,5 +4598,72 @@ msgstr "KOMUNIKAT GŁOSOWY"
 msgid "AUDIBLE SIGNAL"
 msgstr "SYGNAŁ DŹWIĘKOWY"
 
-msgid "SIGNAL AND SPOKEN MESSAGE"
-msgstr "SYGNAŁ I KOMUNIKAT GŁOSOWY"
+msgid "BATTERY ALERTS"
+msgstr "ALARMY BATERII"
+
+msgid "LOW BATTERY ALERT"
+msgstr "ALARM NISKIEGO POZIOMU BATERII"
+
+msgid "CHARGE LEVEL ALERT"
+msgstr "ALARM POZIOMU NAŁADOWANIA"
+
+msgid "ON-SCREEN MESSAGE"
+msgstr "KOMUNIKAT NA EKRANIE"
+
+msgid "VIBRATION"
+msgstr "WIBRACJA"
+
+msgid "VIBRATION LENGTH"
+msgstr "DŁUGOŚĆ WIBRACJI"
+
+msgid "WRAP LISTS"
+msgstr "ZAWIJAJ LISTY"
+
+msgid "READ USAGE HINTS"
+msgstr "CZYTAJ WSKAZÓWKI UŻYTKOWANIA"
+
+#, c-format
+msgid "Press %s to %s"
+msgstr "Naciśnij przycisk %s, aby %s"
+
+#, c-format
+msgid "Press %s to activate"
+msgstr "Naciśnij przycisk %s, aby aktywować"
+
+#, c-format
+msgid "Press %s. %s"
+msgstr "Naciśnij przycisk %s. %s"
+
+#, c-format
+msgid "Hold %s to %s"
+msgstr "Przytrzymaj przycisk %s, aby %s"
+
+msgid "open the selection"
+msgstr "otworzyć wybraną pozycję"
+
+msgid "launch the game"
+msgstr "uruchomić grę"
+
+msgid "open save states"
+msgstr "otworzyć zapisane stany"
+
+msgid "open game options"
+msgstr "otworzyć opcje gry"
+
+msgid "change this setting"
+msgstr "zmienić to ustawienie"
+
+msgid "activate the selected key"
+msgstr "nacisnąć wybrany klawisz"
+
+msgid "Use Left and Right to change the value"
+msgstr "Użyj strzałek w lewo i w prawo, aby zmienić wartość"
+
+msgid "SHORT VIBRATION"
+msgstr "KRÓTKA"
+
+msgid "MEDIUM VIBRATION"
+msgstr "ŚREDNIA"
+
+msgid "LONG VIBRATION"
+msgstr "DŁUGA"

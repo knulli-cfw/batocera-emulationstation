@@ -1474,7 +1474,7 @@ void GuiMenu::openSystemSettings()
 			class ReaderSettings : public GuiSettings
 			{
 			public:
-				explicit ReaderSettings(Window* window) : GuiSettings(window, _("SCREEN READER (TEXT TO SPEECH)")) {}
+				ReaderSettings(Window* window, const std::string& title) : GuiSettings(window, title) {}
 
 				bool input(InputConfig* config, Input input) override
 				{
@@ -1485,7 +1485,7 @@ void GuiMenu::openSystemSettings()
 				}
 			};
 
-			auto speech = new ReaderSettings(mWindow);
+			auto speech = new ReaderSettings(mWindow, _("SCREEN READER (TEXT TO SPEECH)"));
 			speech->setUpdateType(ComponentListFlags::UpdateType::UPDATE_ALWAYS);
 			speech->addWithLabel(_("SCREEN READER"), std::make_shared<ReaderSwitch>(mWindow));
 
@@ -1502,7 +1502,7 @@ void GuiMenu::openSystemSettings()
 				" " + _("WPM"));
 			addSpeechSlider(_("SPEECH PITCH"), "TTSPitch", TextToSpeech::MIN_PITCH, TextToSpeech::MAX_PITCH, 5, "%");
 
-			auto addSpeechOptions = [this, speech](const std::string& label, const std::string& key,
+			auto addSpeechOptions = [this](GuiSettings* menu, const std::string& label, const std::string& key,
 				const std::vector<std::pair<std::string, int>>& options, int defaultValue)
 			{
 				auto list = std::make_shared<OptionListComponent<int>>(mWindow, label, false);
@@ -1512,18 +1512,18 @@ void GuiMenu::openSystemSettings()
 				for (const auto& option : options)
 					list->add(option.first, option.second, value == option.second);
 				list->setSelectedChangedCallback([key](const int& selected) { Settings::getInstance()->setInt(key, selected); });
-				speech->addWithLabel(label, list);
+				menu->addWithLabel(label, list);
 			};
-			addSpeechOptions(_("PUNCTUATION"), "TTSPunctuation",
+			addSpeechOptions(speech, _("PUNCTUATION"), "TTSPunctuation",
 				{{_("NONE"), TextToSpeech::PUNCT_NONE}, {_("SOME"), TextToSpeech::PUNCT_SOME},
 				 {_("MOST"), TextToSpeech::PUNCT_MOST}, {_("ALL"), TextToSpeech::PUNCT_ALL}}, TextToSpeech::PUNCT_NONE);
-			addSpeechOptions(_("TYPING ECHO"), "TTSTypingEcho",
+			addSpeechOptions(speech, _("TYPING ECHO"), "TTSTypingEcho",
 				{{_("NONE"), TextToSpeech::ECHO_NONE}, {_("CHARACTERS"), TextToSpeech::ECHO_CHARACTERS},
 				 {_("WORDS"), TextToSpeech::ECHO_WORDS}, {_("CHARACTERS AND WORDS"), TextToSpeech::ECHO_BOTH}},
 				TextToSpeech::ECHO_CHARACTERS);
 			speech->addSwitch(_("PASSWORD ECHO"), _("Speak typed passwords and keys according to the typing echo setting."),
 				"TTSEchoPasswords", true, nullptr);
-			addSpeechOptions(_("CAPITAL LETTERS"), "TTSCapitals",
+			addSpeechOptions(speech, _("CAPITAL LETTERS"), "TTSCapitals",
 				{{_("NONE"), TextToSpeech::CAPS_NONE}, {_("SAY CAPITAL"), TextToSpeech::CAPS_SAY},
 				 {_("RAISE PITCH"), TextToSpeech::CAPS_PITCH}}, TextToSpeech::CAPS_NONE);
 #if defined(KNULLI) && defined(__linux__)
@@ -1531,25 +1531,35 @@ void GuiMenu::openSystemSettings()
 				{_("NONE"), ScreenReaderStatus::Silent}, {_("SCREEN STATE"), ScreenReaderStatus::State},
 				{_("BATTERY LEVEL"), ScreenReaderStatus::Battery}, {_("TIME"), ScreenReaderStatus::Time},
 				{_("TIME AND BATTERY"), ScreenReaderStatus::TimeAndBattery}, {_("ALL"), ScreenReaderStatus::All}};
-			addSpeechOptions(_("WHEN SCREEN LOCKS"), "TTSScreenLock", screenOptions, ScreenReaderStatus::State);
-			addSpeechOptions(_("WHEN SCREEN UNLOCKS"), "TTSScreenUnlock", screenOptions, ScreenReaderStatus::State);
+			addSpeechOptions(speech, _("WHEN SCREEN LOCKS"), "TTSScreenLock", screenOptions, ScreenReaderStatus::State);
+			addSpeechOptions(speech, _("WHEN SCREEN UNLOCKS"), "TTSScreenUnlock", screenOptions, ScreenReaderStatus::State);
+			speech->addSwitch(_("READ USAGE HINTS"), "TTSUsageHints", true, nullptr);
 			speech->addSwitch(_("SPEAK VOLUME CHANGES"), "TTSVolumeAnnouncements", true, nullptr);
 			speech->addSwitch(_("SPEAK BRIGHTNESS CHANGES"), "TTSBrightnessAnnouncements", true, nullptr);
 			speech->addSwitch(_("CHARGING ANNOUNCEMENTS"), _("Announce when charging starts, stops or completes."),
 				"TTSChargeAnnouncements", true, nullptr);
 			speech->addSwitch(_("BATTERY STATUS SHORTCUT"), _("Press F and R1 in the main interface to hear the battery level."),
 				"TTSBatteryShortcut", true, nullptr);
-			std::vector<std::pair<std::string, int>> lowBattery = {{_("OFF"), 0}};
-			for (int threshold = 5; threshold <= 30; threshold += 5)
-				lowBattery.emplace_back(std::to_string(threshold) + "%", threshold);
-			addSpeechOptions(_("LOW BATTERY ANNOUNCEMENT"), "TTSLowBattery", lowBattery, 0);
-			std::vector<std::pair<std::string, int>> highBattery = {{_("OFF"), 0}};
-			for (int threshold = 70; threshold <= 95; threshold += 5)
-				highBattery.emplace_back(std::to_string(threshold) + "%", threshold);
-			addSpeechOptions(_("HIGH BATTERY ANNOUNCEMENT"), "TTSHighBattery", highBattery, 80);
-			addSpeechOptions(_("BATTERY ALERT STYLE"), "TTSBatteryAlertStyle",
-				{{_("SPOKEN MESSAGE"), ScreenReaderStatus::Voice}, {_("AUDIBLE SIGNAL"), ScreenReaderStatus::Signal},
-				 {_("SIGNAL AND SPOKEN MESSAGE"), ScreenReaderStatus::SignalAndVoice}}, ScreenReaderStatus::Voice);
+			speech->addSubMenu(_("BATTERY ALERTS"), [this, addSpeechOptions]
+			{
+				auto alerts = new ReaderSettings(mWindow, _("BATTERY ALERTS"));
+				std::vector<std::pair<std::string, int>> lowBattery = {{_("OFF"), 0}};
+				for (int threshold = 5; threshold <= 30; threshold += 5)
+					lowBattery.emplace_back(std::to_string(threshold) + "%", threshold);
+				addSpeechOptions(alerts, _("LOW BATTERY ALERT"), "TTSLowBattery", lowBattery, 0);
+				std::vector<std::pair<std::string, int>> highBattery = {{_("OFF"), 0}};
+				for (int threshold = 70; threshold <= 95; threshold += 5)
+					highBattery.emplace_back(std::to_string(threshold) + "%", threshold);
+				addSpeechOptions(alerts, _("CHARGE LEVEL ALERT"), "TTSHighBattery", highBattery, 80);
+				alerts->addSwitch(_("ON-SCREEN MESSAGE"), "TTSBatteryAlertVisual", true, nullptr);
+				alerts->addSwitch(_("SPOKEN MESSAGE"), "TTSBatteryAlertVoice", true, nullptr);
+				alerts->addSwitch(_("AUDIBLE SIGNAL"), "TTSBatteryAlertSound", true, nullptr);
+				alerts->addSwitch(_("VIBRATION"), "TTSBatteryAlertRumble", true, nullptr);
+				addSpeechOptions(alerts, _("VIBRATION LENGTH"), "TTSBatteryRumbleDuration",
+					{{_("SHORT VIBRATION"), ScreenReaderStatus::Short}, {_("MEDIUM VIBRATION"), ScreenReaderStatus::Medium},
+					 {_("LONG VIBRATION"), ScreenReaderStatus::Long}}, ScreenReaderStatus::Medium);
+				mWindow->pushGui(alerts);
+			});
 #endif
 #endif
 			auto listPosition = std::make_shared<SwitchComponent>(mWindow);
@@ -4057,6 +4067,7 @@ void GuiMenu::openUISettings()
 	s->addOptionList(_("GAME LAUNCH TRANSITION"), { { _("auto"), "auto" },{ _("fade"), "fade" },{ _("fast fade"), "fast fade" },{ _("slide"), "slide" },{ _("fast slide"), "fast slide" },{ _("instant"), "instant" } }, "GameTransitionStyle", true);
 
 	s->addSwitch(_("GAME MEDIAS DURING FAST SCROLLING"), "ScrollLoadMedias", false);
+	s->addSwitch(_("WRAP LISTS"), "WrapLists", true);
 
 	s->addSwitch(_("SHOW CLOCK"), "DrawClock", true);
 	s->addSwitch(_("ON-SCREEN HELP"), "ShowHelpPrompts", true, [s] { s->setVariable("reloadAll", true); });

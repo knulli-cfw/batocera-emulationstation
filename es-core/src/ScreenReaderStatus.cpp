@@ -2,10 +2,13 @@
 
 #if defined(KNULLI) && defined(_ENABLE_TTS_) && defined(__linux__)
 #include "AudioManager.h"
+#include "HelpPrompt.h"
+#include "InputConfig.h"
 #include "LocaleES.h"
 #include "Log.h"
 #include "Settings.h"
 #include "TextToSpeech.h"
+#include "Window.h"
 #include "utils/StringUtil.h"
 #include "utils/TimeUtil.h"
 #include "watchers/BatteryLevelWatcher.h"
@@ -168,7 +171,7 @@ static Utils::Platform::BatteryInformation currentBattery()
 	return watcher ? watcher->getBatteryInfo() : Utils::Platform::BatteryInformation{};
 }
 
-ScreenReaderStatus::ScreenReaderStatus() : mPowerListener(new PowerListener) {}
+ScreenReaderStatus::ScreenReaderStatus(Window& window) : mWindow(window), mPowerListener(new PowerListener) {}
 ScreenReaderStatus::~ScreenReaderStatus() = default;
 
 bool ScreenReaderStatus::handleEvent(unsigned int type)
@@ -194,6 +197,7 @@ bool ScreenReaderStatus::handleEvent(unsigned int type)
 	if (!event)
 		return true;
 	mControlsDeadline = 0;
+	mHintDeadline = 0;
 	mPendingVolume = mPendingBrightness = -1;
 	auto reader = TextToSpeech::getInstance();
 	const auto description = reader->isEnabled() && AudioManager::isInitialized() ? describeScreen(event == 'L') : "";
@@ -215,7 +219,10 @@ void ScreenReaderStatus::update()
 		speakControls();
 
 	if (!mSuspendPending)
+	{
+		speakUsageHint(now);
 		return;
+	}
 
 	if (!TextToSpeech::getInstance()->isIdle())
 		mAudioTail = 0;
@@ -231,7 +238,85 @@ void ScreenReaderStatus::update()
 
 bool ScreenReaderStatus::waitingForSpeech() const
 {
-	return mSuspendPending || mControlsDeadline;
+	return mSuspendPending || mControlsDeadline || mHintDeadline;
+}
+
+static std::string spokenButton(const std::string& button)
+{
+	const auto name = InputConfig::buttonDisplayName(button);
+	if (name == "EAST")
+		return "A";
+	if (name == "SOUTH")
+		return "B";
+	return Utils::String::toUpper(name);
+}
+
+void ScreenReaderStatus::setUsageHints(const std::vector<HelpPrompt>& prompts)
+{
+	const HelpPrompt* primary = nullptr;
+	const HelpPrompt* back = nullptr;
+	const HelpPrompt* hold = nullptr;
+	bool canAdjust = false;
+	for (const auto& prompt : prompts)
+	{
+		if (!primary && prompt.first == BUTTON_OK)
+			primary = &prompt;
+		if (!back && prompt.first == BUTTON_BACK)
+			back = &prompt;
+		if (!hold && !prompt.holdAction.empty())
+			hold = &prompt;
+		if (prompt.first == "left/right" && prompt.second == _("CHANGE"))
+			canAdjust = true;
+	}
+
+	std::string hint;
+	if (primary)
+	{
+		const auto button = spokenButton(primary->first);
+		if (!primary->pressAction.empty())
+			hint = Utils::String::format(_("Press %s to %s").c_str(), button.c_str(), primary->pressAction.c_str());
+		else if (primary->second == _("SELECT") || primary->second == _("OK"))
+			hint = Utils::String::format(_("Press %s to activate").c_str(), button.c_str());
+		else
+			hint = Utils::String::format(_("Press %s. %s").c_str(), button.c_str(), primary->second.c_str());
+	}
+	else if (canAdjust)
+		hint = _("Use Left and Right to change the value");
+	else if (back)
+		hint = Utils::String::format(_("Press %s. %s").c_str(), spokenButton(back->first).c_str(), back->second.c_str());
+
+	if (hold)
+	{
+		if (!hint.empty())
+			hint += ". ";
+		hint += Utils::String::format(_("Hold %s to %s").c_str(), spokenButton(hold->first).c_str(), hold->holdAction.c_str());
+	}
+
+	if (hint == mUsageHint)
+		return;
+	mUsageHint = std::move(hint);
+	mHintDeadline = !mUsageHint.empty() && Settings::getInstance()->getBool("TTSUsageHints") &&
+		TextToSpeech::getInstance()->isEnabled() ? SDL_GetTicks() + 850 : 0;
+}
+
+void ScreenReaderStatus::deferUsageHint()
+{
+	if (mHintDeadline)
+		mHintDeadline = SDL_GetTicks() + 850;
+}
+
+void ScreenReaderStatus::speakUsageHint(unsigned int now)
+{
+	if (!mHintDeadline)
+		return;
+	const auto reader = TextToSpeech::getInstance();
+	if (!Settings::getInstance()->getBool("TTSUsageHints") || !reader->isEnabled() || !AudioManager::isInitialized())
+		mHintDeadline = 0;
+	else if (SDL_TICKS_PASSED(now, mHintDeadline) && reader->isIdle())
+	{
+		mHintDeadline = 0;
+		reader->say(mUsageHint, true);
+	}
 }
 
 void ScreenReaderStatus::speakControls()
@@ -324,37 +409,42 @@ void ScreenReaderStatus::updateBattery()
 	const bool newlyLow = low && !mLowAnnounced;
 	mPreviousBattery = battery;
 
-	auto reader = TextToSpeech::getInstance();
-	const bool canSpeak = reader->isEnabled() && AudioManager::isInitialized();
-	if (canSpeak)
+	const bool alert = newlyLow || newlyHigh;
+	const auto level = describeBattery(battery);
+	const auto alertReason = newlyLow ? _("Low battery") : _("Battery charge target reached");
+	if (alert && settings->getBool("TTSBatteryAlertVisual"))
+		mWindow.displayNotificationMessage(alertReason + ". " + level, 4200, false);
+
+	if (alert && settings->getBool("TTSBatteryAlertRumble"))
 	{
+		const int duration = settings->getInt("TTSBatteryRumbleDuration");
+		const char* command = duration == Short ? "knulli-rumble 0.15" :
+			duration == Long ? "knulli-rumble 0.65" : "knulli-rumble 0.35";
+		Utils::Platform::ProcessStartInfo rumble(command);
+		rumble.waitForExit = false;
+		rumble.run();
+	}
+
+	if (AudioManager::isInitialized())
+	{
+		auto reader = TextToSpeech::getInstance();
 		std::vector<std::string> parts;
-		const bool chargeAnnouncements = settings->getBool("TTSChargeAnnouncements");
-		const bool announceFull = newlyFull && chargeAnnouncements;
-		const bool highAlert = newlyHigh && !announceFull;
-		const int style = settings->getInt("TTSBatteryAlertStyle");
-		const bool spokenAlert = style != Signal;
+		const bool chargeAnnouncements = reader->isEnabled() && settings->getBool("TTSChargeAnnouncements");
 		if (chargeChanged && chargeAnnouncements)
 		{
 			parts.push_back(battery.powerConnected ? _("Charging started") : _("Charging stopped"));
-			parts.push_back(describeBattery(battery));
+			parts.push_back(level);
 		}
-		if (announceFull)
+		if (newlyFull && chargeAnnouncements)
 			parts.push_back(_("Battery fully charged"));
-		else if (highAlert && spokenAlert)
+		else if (alert && reader->isEnabled() && settings->getBool("TTSBatteryAlertVoice"))
 		{
 			if (parts.empty())
-				parts.push_back(describeBattery(battery));
-			parts.push_back(_("Battery charge target reached"));
+				parts.push_back(level);
+			parts.push_back(alertReason);
 		}
-		if (newlyLow && spokenAlert)
-		{
-			if (parts.empty())
-				parts.push_back(describeBattery(battery));
-			parts.push_back(_("Low battery"));
-		}
-		if ((newlyLow || highAlert) && (style == Signal || style == SignalAndVoice))
-			reader->signalBatteryAlert(highAlert, Utils::String::join(parts, ". "), mSuspendPending);
+		if (alert && settings->getBool("TTSBatteryAlertSound"))
+			reader->signalBatteryAlert(newlyHigh, Utils::String::join(parts, ". "), mSuspendPending);
 		else if (!parts.empty())
 			reader->say(Utils::String::join(parts, ". "), mSuspendPending);
 	}
@@ -365,7 +455,7 @@ void ScreenReaderStatus::updateBattery()
 		mFullAnnounced = false;
 	if (high)
 		mHighAnnounced = true;
-	if (newlyLow && canSpeak)
+	if (newlyLow)
 		mLowAnnounced = true;
 	else if (battery.powerConnected || battery.level > threshold + 3 || threshold == 0)
 		mLowAnnounced = false;

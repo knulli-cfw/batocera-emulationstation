@@ -425,11 +425,12 @@ bool TextToSpeech::wasJustAnnounced(const std::string& text) const
 void TextToSpeech::signalBatteryAlert(bool high, const std::string& text, bool expand)
 {
 #ifdef KNULLI_SPEECH_PLAYER
-	if (m_isAvailable && m_enabled)
+	if (m_isAvailable)
 	{
-		if (!expand && !text.empty())
-			mLastText = text;
-		mSpeechPlayer->speak(text, expand, 0, 0, high ? 820 : 440);
+		const std::string spokenText = m_enabled ? text : "";
+		if (!expand && !spokenText.empty())
+			mLastText = spokenText;
+		mSpeechPlayer->speak(spokenText, expand, 0, 0, high ? 820 : 440);
 	}
 #else
 	say(text, expand);

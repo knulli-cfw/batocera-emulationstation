@@ -135,7 +135,7 @@ bool Window::init(bool initRenderer, bool initInputManager)
 
 #if defined(KNULLI) && defined(_ENABLE_TTS_) && defined(__linux__)
 	if (!mReaderStatus)
-		mReaderStatus.reset(new ScreenReaderStatus);
+		mReaderStatus.reset(new ScreenReaderStatus(*this));
 #endif
 
 	ResourceManager::getInstance()->reloadAll();
@@ -273,8 +273,11 @@ bool Window::handleScreenReaderShortcut(InputConfig* config, const Input& input,
 	if (mReaderStatus && reader->isEnabled() && settings->getBool("TTSBatteryShortcut"))
 	{
 		const bool keyboard = config->getDeviceId() == DEVICE_KEYBOARD && input.type == TYPE_KEY && input.id == SDLK_F6;
+		// Stock handheld profiles can name the right shoulder "pagedown".
+		Input rightShoulder;
 		const bool internal = mReaderShortcutPressed && input.device == mReaderShortcutDevice &&
-			input.type == TYPE_BUTTON && config->isMappedTo("r", input);
+			input.type == TYPE_BUTTON &&
+			config->isMappedTo(config->getInputByName("r", &rightShoulder) ? "r" : "pagedown", input);
 		if (input.value && (keyboard || internal))
 		{
 			mReaderShortcutTaps = 0;
@@ -392,6 +395,11 @@ void Window::input(InputConfig* config, Input input, unsigned int eventTime)
 	if (cancelScreenSaver())
 		return;
 
+#if defined(KNULLI) && defined(_ENABLE_TTS_) && defined(__linux__)
+	if (mReaderStatus && input.value)
+		mReaderStatus->deferUsageHint();
+#endif
+
 	if (handleScreenReaderShortcut(config, input, eventTime))
 		return;
 
@@ -428,7 +436,7 @@ void Window::input(InputConfig* config, Input input, unsigned int eventTime)
 // Notification messages
 static std::mutex mNotificationMessagesLock;
 
-void Window::displayNotificationMessage(std::string message, int duration)
+void Window::displayNotificationMessage(std::string message, int duration, bool announce)
 {
 	std::unique_lock<std::mutex> lock(mNotificationMessagesLock);
 
@@ -441,10 +449,7 @@ void Window::displayNotificationMessage(std::string message, int duration)
 		duration *= 1000;
 	}
 
-	NotificationMessage msg;
-	msg.first = message;
-	msg.second = duration;
-	mNotificationMessages.push_back(msg);
+	mNotificationMessages.push_back({std::move(message), duration, announce});
 }
 
 
@@ -458,12 +463,12 @@ void Window::processNotificationMessages()
 	NotificationMessage msg = mNotificationMessages.back();
 	mNotificationMessages.pop_back();
 
-	LOG(LogDebug) << "Notification message :" << msg.first.c_str();
+	LOG(LogDebug) << "Notification message :" << msg.text;
 	
 	if (mNotificationPopups.size() == 0)
 		PowerSaver::pause();
 
-	auto infoPopup = new GuiInfoPopup(this, msg.first, msg.second);
+	auto infoPopup = new GuiInfoPopup(this, msg.text, msg.duration, msg.announce);
 	mNotificationPopups.push_back(infoPopup);
 
 	layoutNotificationPopups();
@@ -1113,6 +1118,11 @@ void Window::renderHelpPromptsEarly(const Transform4x4f& transform)
 
 void Window::setHelpPrompts(const std::vector<HelpPrompt>& prompts, const HelpStyle& style)
 {
+#if defined(KNULLI) && defined(_ENABLE_TTS_) && defined(__linux__)
+	if (mReaderStatus)
+		mReaderStatus->setUsageHints(prompts);
+#endif
+
 	// Keep a temporary reference to the previous grid.
 	// It avoids unloading/reloading images if they are the same, and avoids flickerings
 	auto oldGrid = mHelp->getGrid();

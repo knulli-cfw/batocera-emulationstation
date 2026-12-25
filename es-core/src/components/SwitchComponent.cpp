@@ -165,7 +165,7 @@ void SwitchComponent::onStateChanged(bool announce)
 std::vector<HelpPrompt> SwitchComponent::getHelpPrompts()
 {
 	std::vector<HelpPrompt> prompts;
-	prompts.push_back(HelpPrompt(BUTTON_OK, _("CHANGE")));
+	prompts.emplace_back(BUTTON_OK, _("CHANGE"), nullptr, _("change this setting"));
 	return prompts;
 }
 

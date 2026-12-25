@@ -76,7 +76,11 @@ int CarouselComponent::moveCursorFast(bool forward)
 	int count = forward ? 10 : -10;
 	int sz = mEntries.size();
 
-	if (count >= sz)
+	if (sz == 0)
+		return value;
+	if (!Settings::getInstance()->getBool("WrapLists"))
+		return std::max(0, std::min(sz - 1, value + count));
+	if (std::abs(count) >= sz)
 		return value;
 
 	value += count;

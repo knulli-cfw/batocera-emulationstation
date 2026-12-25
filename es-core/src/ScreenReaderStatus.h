@@ -2,6 +2,10 @@
 
 #include "utils/Platform.h"
 #include <memory>
+#include <vector>
+
+class Window;
+struct HelpPrompt;
 
 class ScreenReaderStatus
 {
@@ -10,26 +14,30 @@ public:
 	{
 		Silent, State, Battery, Time, TimeAndBattery, All
 	};
-	enum AlertStyle
+	enum RumbleDuration
 	{
-		Voice, Signal, SignalAndVoice
+		Short, Medium, Long
 	};
 
-	ScreenReaderStatus();
+	explicit ScreenReaderStatus(Window& window);
 	~ScreenReaderStatus();
 
 	bool handleEvent(unsigned int type);
 	void update();
 	bool waitingForSpeech() const;
 	void speakBattery() const;
+	void setUsageHints(const std::vector<HelpPrompt>& prompts);
+	void deferUsageHint();
 
 private:
 	void updateBattery();
 	void speakControls();
+	void speakUsageHint(unsigned int now);
 	std::string describeBattery(const Utils::Platform::BatteryInformation& battery) const;
 	std::string describeScreen(bool locked) const;
 
 	class PowerListener;
+	Window& mWindow;
 	std::unique_ptr<PowerListener> mPowerListener;
 	Utils::Platform::BatteryInformation mPreviousBattery;
 	bool mFullAnnounced = false;
@@ -45,4 +53,6 @@ private:
 	int mLastSpokenVolume = -1;
 	int mLastSpokenBrightness = -1;
 	unsigned int mLastControlSpeech = 0;
+	std::string mUsageHint;
+	unsigned int mHintDeadline = 0;
 };
