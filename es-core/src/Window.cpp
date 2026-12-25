@@ -268,12 +268,12 @@ void Window::announceReaderStartup()
 void Window::finishReaderSession(bool shutdown, bool restart)
 {
 #if defined(KNULLI) && defined(_ENABLE_TTS_) && defined(__linux__)
+	auto reader = TextToSpeech::getInstance();
 	if (shutdown)
 	{
 		const auto message = ScreenReaderStatus::shutdownMessage(restart);
 		if (!message.empty())
 		{
-			auto reader = TextToSpeech::getInstance();
 			reader->say(message);
 			const auto timeout = SDL_GetTicks() + 4000;
 			while (!reader->isIdle() && !SDL_TICKS_PASSED(SDL_GetTicks(), timeout))
@@ -281,6 +281,7 @@ void Window::finishReaderSession(bool shutdown, bool restart)
 			SDL_Delay(85);
 		}
 	}
+	reader->enable(false, false);
 	mReaderStatus.reset();
 	mReaderBatteryDeadline = 0;
 #endif
