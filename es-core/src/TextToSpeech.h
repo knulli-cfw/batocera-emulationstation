@@ -50,6 +50,7 @@ public:
 	void sayListItem(const std::string& text, int index, int count);
 	std::string getListPosition(int index, int count) const;
 	void sayCharacter(unsigned int character, bool expand = false);
+	void signalBatteryAlert(bool high, const std::string& text, bool expand);
 
 private:
 	TextToSpeech();

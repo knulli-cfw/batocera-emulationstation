@@ -148,9 +148,13 @@ void Settings::setDefaults()
 #ifdef KNULLI
 	mBoolMap["TTSChargeAnnouncements"] = true;
 	mBoolMap["TTSBatteryShortcut"] = true;
+	mBoolMap["TTSVolumeAnnouncements"] = true;
+	mBoolMap["TTSBrightnessAnnouncements"] = true;
 	mIntMap["TTSScreenLock"] = ScreenReaderStatus::State;
 	mIntMap["TTSScreenUnlock"] = ScreenReaderStatus::State;
 	mIntMap["TTSLowBattery"] = 0;
+	mIntMap["TTSHighBattery"] = 80;
+	mIntMap["TTSBatteryAlertStyle"] = ScreenReaderStatus::Voice;
 #endif
 	mIntMap["TTSRate"] = TextToSpeech::DEFAULT_RATE;
 	mIntMap["TTSPitch"] = TextToSpeech::DEFAULT_PITCH;

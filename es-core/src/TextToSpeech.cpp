@@ -9,11 +9,13 @@
 #include <espeak/speak_lib.h>
 #include <SDL_mixer.h>
 #include <algorithm>
+#include <cmath>
 #include <condition_variable>
 #include <cwctype>
 #include <deque>
 #include <mutex>
 #include <thread>
+#include <vector>
 #elif WIN32
 #include "SystemConf.h"
 #include <sapi.h>
@@ -138,7 +140,7 @@ public:
 			mVoice = voice;
 	}
 
-	void speak(std::string text, bool expand, int extraPitch = 0, unsigned int character = 0)
+	void speak(std::string text, bool expand, int extraPitch = 0, unsigned int character = 0, int frequency = 0)
 	{
 		const auto settings = Settings::getInstance();
 		const int rate = std::max<int>(MIN_RATE, std::min<int>(MAX_RATE, settings->getInt("TTSRate")));
@@ -149,7 +151,7 @@ public:
 			if (!expand)
 				cancelLocked();
 			mQueue.push_back({std::move(text), mVoice, rate, std::min<int>(MAX_PITCH, pitch + extraPitch),
-				punctuation, character});
+				punctuation, character, frequency});
 		}
 		mChanged.notify_one();
 	}
@@ -163,6 +165,7 @@ private:
 		int pitch;
 		int punctuation;
 		unsigned int character;
+		int frequency;
 	};
 
 	void cancelLocked()
@@ -218,6 +221,21 @@ private:
 
 	void synthesize(const Utterance& speech)
 	{
+		if (speech.frequency)
+		{
+			const int toneLength = mSampleRate * 120 / 1000;
+			const int ramp = std::max(1, mSampleRate / 100);
+			std::vector<short> pcm(toneLength + mSampleRate * 35 / 1000, 0);
+			const double phase = 6.283185307179586 * speech.frequency / mSampleRate;
+			for (int i = 0; i < toneLength; ++i)
+			{
+				const auto envelope = std::min({i, toneLength - i, ramp}) / static_cast<double>(ramp);
+				pcm[i] = static_cast<short>(5600 * envelope * std::sin(i * phase));
+			}
+			if (writeSamples(pcm.data(), static_cast<int>(pcm.size())) || speech.text.empty())
+				return;
+		}
+
 		if (speech.voice != mCurrentVoice && espeak_SetVoiceByName(speech.voice.c_str()) == EE_OK)
 			mCurrentVoice = speech.voice;
 		espeak_SetParameter(espeakRATE, speech.rate, 0);
@@ -402,6 +420,20 @@ bool TextToSpeech::isIdle() const
 bool TextToSpeech::wasJustAnnounced(const std::string& text) const
 {
 	return !text.empty() && (mLastText == text || mLastText.compare(0, text.size() + 2, text + ". ") == 0);
+}
+
+void TextToSpeech::signalBatteryAlert(bool high, const std::string& text, bool expand)
+{
+#ifdef KNULLI_SPEECH_PLAYER
+	if (m_isAvailable && m_enabled)
+	{
+		if (!expand && !text.empty())
+			mLastText = text;
+		mSpeechPlayer->speak(text, expand, 0, 0, high ? 820 : 440);
+	}
+#else
+	say(text, expand);
+#endif
 }
 
 void TextToSpeech::enable(bool v, bool playSay) 

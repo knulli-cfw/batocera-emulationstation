@@ -24,6 +24,13 @@
 class ScreenReaderStatus::PowerListener
 {
 public:
+	struct Events
+	{
+		char power = 0;
+		int volume = -1;
+		int brightness = -1;
+	};
+
 	PowerListener()
 	{
 		mEventType = SDL_RegisterEvents(1);
@@ -66,12 +73,12 @@ public:
 
 	bool matches(unsigned int type) const { return mBound && mEventType == type; }
 
-	char takeEvent()
+	Events takeEvents()
 	{
 		std::lock_guard<std::mutex> lock(mMutex);
-		const char event = mPending;
-		mPending = 0;
-		return event;
+		const auto events = mPending;
+		mPending = {};
+		return events;
 	}
 
 	void readyToSuspend()
@@ -104,16 +111,39 @@ private:
 
 			sockaddr_un sender{};
 			socklen_t length = sizeof(sender);
-			char command = 0;
-			if (recvfrom(mSocket, &command, sizeof(command), 0, reinterpret_cast<sockaddr*>(&sender), &length) != 1)
+			char message[4];
+			const auto size = recvfrom(mSocket, message, sizeof(message), MSG_TRUNC,
+				reinterpret_cast<sockaddr*>(&sender), &length);
+			if (size < 1 || size > static_cast<ssize_t>(sizeof(message)))
 				continue;
-			if (command != 'L' && command != 'U')
-				continue;
+			const auto command = message[0];
 			{
 				std::lock_guard<std::mutex> lock(mMutex);
-				mPending = command;
-				mClient = sender;
-				mClientLength = command == 'L' ? length : 0;
+				if (size == 1 && (command == 'L' || command == 'U'))
+				{
+					mPending.power = command;
+					mClient = sender;
+					mClientLength = command == 'L' ? length : 0;
+				}
+				else if (size >= 2 && (command == 'V' || command == 'B'))
+				{
+					int percent = 0;
+					bool valid = true;
+					for (ssize_t i = 1; i < size; ++i)
+					{
+						if (message[i] < '0' || message[i] > '9')
+						{
+							valid = false;
+							break;
+						}
+						percent = percent * 10 + message[i] - '0';
+					}
+					if (!valid || percent > (command == 'V' ? 200 : 100))
+						continue;
+					(command == 'V' ? mPending.volume : mPending.brightness) = percent;
+				}
+				else
+					continue;
 			}
 			SDL_Event event{};
 			event.type = mEventType;
@@ -127,7 +157,7 @@ private:
 	unsigned int mEventType = 0;
 	std::thread mThread;
 	std::mutex mMutex;
-	char mPending = 0;
+	Events mPending;
 	sockaddr_un mClient{};
 	socklen_t mClientLength = 0;
 };
@@ -151,9 +181,20 @@ bool ScreenReaderStatus::handleEvent(unsigned int type)
 	if (!mPowerListener->matches(type))
 		return false;
 
-	const auto event = mPowerListener->takeEvent();
+	const auto events = mPowerListener->takeEvents();
+	const auto event = events.power;
+	if (!event && !mSuspendPending && (events.volume >= 0 || events.brightness >= 0))
+	{
+		if (events.volume >= 0)
+			mPendingVolume = events.volume;
+		if (events.brightness >= 0)
+			mPendingBrightness = events.brightness;
+		mControlsDeadline = SDL_GetTicks() + 85;
+	}
 	if (!event)
 		return true;
+	mControlsDeadline = 0;
+	mPendingVolume = mPendingBrightness = -1;
 	auto reader = TextToSpeech::getInstance();
 	const auto description = reader->isEnabled() && AudioManager::isInitialized() ? describeScreen(event == 'L') : "";
 	if (!description.empty())
@@ -169,10 +210,13 @@ bool ScreenReaderStatus::handleEvent(unsigned int type)
 
 void ScreenReaderStatus::update()
 {
+	const auto now = SDL_GetTicks();
+	if (mControlsDeadline && SDL_TICKS_PASSED(now, mControlsDeadline))
+		speakControls();
+
 	if (!mSuspendPending)
 		return;
 
-	const auto now = SDL_GetTicks();
 	if (!TextToSpeech::getInstance()->isIdle())
 		mAudioTail = 0;
 	else if (!mAudioTail)
@@ -187,7 +231,38 @@ void ScreenReaderStatus::update()
 
 bool ScreenReaderStatus::waitingForSpeech() const
 {
-	return mSuspendPending;
+	return mSuspendPending || mControlsDeadline;
+}
+
+void ScreenReaderStatus::speakControls()
+{
+	const auto settings = Settings::getInstance();
+	const auto now = SDL_GetTicks();
+	const bool recent = now - mLastControlSpeech < 250;
+	std::vector<std::string> parts;
+	const auto reader = TextToSpeech::getInstance();
+	if (reader->isEnabled() && AudioManager::isInitialized())
+	{
+		if (mPendingVolume >= 0 && (!recent || mPendingVolume != mLastSpokenVolume) &&
+			settings->getBool("TTSVolumeAnnouncements"))
+		{
+			parts.push_back(Utils::String::format(_("Volume %d percent").c_str(), mPendingVolume));
+			mLastSpokenVolume = mPendingVolume;
+		}
+		if (mPendingBrightness >= 0 && (!recent || mPendingBrightness != mLastSpokenBrightness) &&
+			settings->getBool("TTSBrightnessAnnouncements"))
+		{
+			parts.push_back(Utils::String::format(_("Brightness %d percent").c_str(), mPendingBrightness));
+			mLastSpokenBrightness = mPendingBrightness;
+		}
+		if (!parts.empty())
+		{
+			mLastControlSpeech = now;
+			reader->say(Utils::String::join(parts, ". "));
+		}
+	}
+	mControlsDeadline = 0;
+	mPendingVolume = mPendingBrightness = -1;
 }
 
 std::string ScreenReaderStatus::describeBattery(const Utils::Platform::BatteryInformation& battery) const
@@ -238,6 +313,13 @@ void ScreenReaderStatus::updateBattery()
 	const int threshold = settings->getInt("TTSLowBattery");
 	const bool low = threshold > 0 && battery.levelKnown && !battery.isCharging &&
 		!battery.powerConnected && battery.level <= threshold;
+	const auto highThreshold = settings->getInt("TTSHighBattery");
+	if (mHighThreshold != highThreshold || (battery.powerKnown && !battery.powerConnected))
+		mHighAnnounced = false;
+	mHighThreshold = highThreshold;
+	const bool high = highThreshold > 0 && battery.powerConnected && battery.levelKnown && battery.level >= highThreshold;
+	const bool newlyHigh = high && !mHighAnnounced &&
+		mPreviousBattery.levelKnown && mPreviousBattery.level < highThreshold;
 	const bool newlyFull = full && !mFullAnnounced && (chargeChanged || mPreviousBattery.hasBattery);
 	const bool newlyLow = low && !mLowAnnounced;
 	mPreviousBattery = battery;
@@ -247,23 +329,33 @@ void ScreenReaderStatus::updateBattery()
 	if (canSpeak)
 	{
 		std::vector<std::string> parts;
-		if (settings->getBool("TTSChargeAnnouncements"))
+		const bool chargeAnnouncements = settings->getBool("TTSChargeAnnouncements");
+		const bool announceFull = newlyFull && chargeAnnouncements;
+		const bool highAlert = newlyHigh && !announceFull;
+		const int style = settings->getInt("TTSBatteryAlertStyle");
+		const bool spokenAlert = style != Signal;
+		if (chargeChanged && chargeAnnouncements)
 		{
-			if (chargeChanged)
-			{
-				parts.push_back(battery.powerConnected ? _("Charging started") : _("Charging stopped"));
-				parts.push_back(describeBattery(battery));
-			}
-			if (newlyFull)
-				parts.push_back(_("Battery fully charged"));
+			parts.push_back(battery.powerConnected ? _("Charging started") : _("Charging stopped"));
+			parts.push_back(describeBattery(battery));
 		}
-		if (newlyLow)
+		if (announceFull)
+			parts.push_back(_("Battery fully charged"));
+		else if (highAlert && spokenAlert)
+		{
+			if (parts.empty())
+				parts.push_back(describeBattery(battery));
+			parts.push_back(_("Battery charge target reached"));
+		}
+		if (newlyLow && spokenAlert)
 		{
 			if (parts.empty())
 				parts.push_back(describeBattery(battery));
 			parts.push_back(_("Low battery"));
 		}
-		if (!parts.empty())
+		if ((newlyLow || highAlert) && (style == Signal || style == SignalAndVoice))
+			reader->signalBatteryAlert(highAlert, Utils::String::join(parts, ". "), mSuspendPending);
+		else if (!parts.empty())
 			reader->say(Utils::String::join(parts, ". "), mSuspendPending);
 	}
 
@@ -271,6 +363,8 @@ void ScreenReaderStatus::updateBattery()
 		mFullAnnounced = true;
 	else if (battery.powerKnown && !battery.powerConnected)
 		mFullAnnounced = false;
+	if (high)
+		mHighAnnounced = true;
 	if (newlyLow && canSpeak)
 		mLowAnnounced = true;
 	else if (battery.powerConnected || battery.level > threshold + 3 || threshold == 0)

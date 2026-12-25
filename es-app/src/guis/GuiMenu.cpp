@@ -1533,6 +1533,8 @@ void GuiMenu::openSystemSettings()
 				{_("TIME AND BATTERY"), ScreenReaderStatus::TimeAndBattery}, {_("ALL"), ScreenReaderStatus::All}};
 			addSpeechOptions(_("WHEN SCREEN LOCKS"), "TTSScreenLock", screenOptions, ScreenReaderStatus::State);
 			addSpeechOptions(_("WHEN SCREEN UNLOCKS"), "TTSScreenUnlock", screenOptions, ScreenReaderStatus::State);
+			speech->addSwitch(_("SPEAK VOLUME CHANGES"), "TTSVolumeAnnouncements", true, nullptr);
+			speech->addSwitch(_("SPEAK BRIGHTNESS CHANGES"), "TTSBrightnessAnnouncements", true, nullptr);
 			speech->addSwitch(_("CHARGING ANNOUNCEMENTS"), _("Announce when charging starts, stops or completes."),
 				"TTSChargeAnnouncements", true, nullptr);
 			speech->addSwitch(_("BATTERY STATUS SHORTCUT"), _("Press F and R1 in the main interface to hear the battery level."),
@@ -1541,6 +1543,13 @@ void GuiMenu::openSystemSettings()
 			for (int threshold = 5; threshold <= 30; threshold += 5)
 				lowBattery.emplace_back(std::to_string(threshold) + "%", threshold);
 			addSpeechOptions(_("LOW BATTERY ANNOUNCEMENT"), "TTSLowBattery", lowBattery, 0);
+			std::vector<std::pair<std::string, int>> highBattery = {{_("OFF"), 0}};
+			for (int threshold = 70; threshold <= 95; threshold += 5)
+				highBattery.emplace_back(std::to_string(threshold) + "%", threshold);
+			addSpeechOptions(_("HIGH BATTERY ANNOUNCEMENT"), "TTSHighBattery", highBattery, 80);
+			addSpeechOptions(_("BATTERY ALERT STYLE"), "TTSBatteryAlertStyle",
+				{{_("SPOKEN MESSAGE"), ScreenReaderStatus::Voice}, {_("AUDIBLE SIGNAL"), ScreenReaderStatus::Signal},
+				 {_("SIGNAL AND SPOKEN MESSAGE"), ScreenReaderStatus::SignalAndVoice}}, ScreenReaderStatus::Voice);
 #endif
 #endif
 			auto listPosition = std::make_shared<SwitchComponent>(mWindow);

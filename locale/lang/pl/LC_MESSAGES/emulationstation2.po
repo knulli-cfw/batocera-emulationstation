@@ -4577,3 +4577,35 @@ msgstr "Bateria naładowana"
 
 msgid "Low battery"
 msgstr "Niski poziom baterii"
+
+msgid "SPEAK VOLUME CHANGES"
+msgstr "ODCZYTUJ ZMIANY GŁOŚNOŚCI"
+
+msgid "SPEAK BRIGHTNESS CHANGES"
+msgstr "ODCZYTUJ ZMIANY JASNOŚCI"
+
+#, c-format
+msgid "Volume %d percent"
+msgstr "Głośność %d procent"
+
+#, c-format
+msgid "Brightness %d percent"
+msgstr "Jasność ekranu %d procent"
+
+msgid "HIGH BATTERY ANNOUNCEMENT"
+msgstr "POWIADOMIENIE O POZIOMIE NAŁADOWANIA"
+
+msgid "Battery charge target reached"
+msgstr "Osiągnięto wybrany poziom naładowania"
+
+msgid "BATTERY ALERT STYLE"
+msgstr "FORMA OSTRZEŻENIA O POZIOMIE BATERII"
+
+msgid "SPOKEN MESSAGE"
+msgstr "KOMUNIKAT GŁOSOWY"
+
+msgid "AUDIBLE SIGNAL"
+msgstr "SYGNAŁ DŹWIĘKOWY"
+
+msgid "SIGNAL AND SPOKEN MESSAGE"
+msgstr "SYGNAŁ I KOMUNIKAT GŁOSOWY"
