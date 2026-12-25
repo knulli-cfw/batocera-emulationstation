@@ -123,6 +123,7 @@ private:
 	MultiStateInput mYButton;
 
 	int				mLastCursor;
+	int				mLastSpokenCursor = -1;
 
 	// Mouse support
 	int				mPressedCursor;

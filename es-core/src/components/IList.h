@@ -8,6 +8,7 @@
 #include "PowerSaver.h"
 #include "ThemeData.h"
 #include "Settings.h"
+#include "TextToSpeech.h"
 #include <vector>
 
 enum CursorState
@@ -408,7 +409,12 @@ protected:
 			cursor = onBeforeScroll(cursor, amt > 0 ? 1 : -1);
 
 		if(cursor != mCursor)
+		{
+			// Some views wait for release before announcing their final selection.
+			if (mShowing && mScrollTier > 0 && TextToSpeech::getInstance()->isEnabled())
+				TextToSpeech::getInstance()->stop();
 			onScroll(absAmt);
+		}
 
 		mCursor = cursor;
 
