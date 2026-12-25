@@ -402,7 +402,8 @@ void InputManager::rebuildAllJoysticks(bool deinit)
 		if (ver.major >= 2 && ver.minor >= 24)
 			devicePath = Win32RawInput.getInputDeviceParent(Win32RawInput.SDL_JoystickPathForIndex(idx));
 #elif SDL_VERSION_ATLEAST(2, 24, 0)
-		devicePath = SDL_JoystickPathForIndex(idx);
+		if (const auto* path = SDL_JoystickPathForIndex(idx))
+			devicePath = path;
 #endif
 
 		mInputConfigs[joyId] = new InputConfig(joyId, idx, SDL_JoystickName(joy), guid, SDL_JoystickNumButtons(joy), SDL_JoystickNumHats(joy), SDL_JoystickNumAxes(joy), devicePath);

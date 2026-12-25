@@ -8,6 +8,8 @@
 
 static std::string spokenKey(const std::string& key)
 {
+	if (key.empty())
+		return _("NO CHARACTER");
 	if (key == _U("\uF177"))
 		return _("DELETE");
 	if (key == _U("\uF058"))
@@ -111,7 +113,7 @@ std::vector<std::vector<const char*>> kbKr{
 };
 
 GuiTextEditPopupKeyboard::GuiTextEditPopupKeyboard(Window* window, const std::string& title, const std::string& initValue,
-	const std::function<void(const std::string&)>& okCallback, bool multiLine, const std::string acceptBtnText)
+	const std::function<void(const std::string&)>& okCallback, bool multiLine, const std::string acceptBtnText, bool privateText)
 	: GuiComponent(window), mBackground(window, ":/frame.png"), mGrid(window, Vector2i(1, 6)), mMultiLine(multiLine)
 {
 	setTag("popup");
@@ -132,7 +134,7 @@ GuiTextEditPopupKeyboard::GuiTextEditPopupKeyboard(Window* window, const std::st
 	
 	mKeyboardGrid = std::make_shared<ComponentGrid>(mWindow, Vector2i(kbUs[0].size(), kbUs.size() / BUTTON_LAYER_SIZE));
 
-	mText = std::make_shared<TextEditComponent>(mWindow);
+	mText = std::make_shared<TextEditComponent>(mWindow, privateText);
 	mText->setValue(initValue);
 
 	if (!multiLine)
@@ -418,14 +420,16 @@ bool GuiTextEditPopupKeyboard::input(InputConfig* config, Input input)
 void GuiTextEditPopupKeyboard::onShow()
 {
 	GuiComponent::onShow();
-	auto message = mTitle->getText();
+	auto reader = TextToSpeech::getInstance();
+	reader->say(mTitle->getText());
 	if (mGrid.getSelectedComponent() == mKeyboardGrid)
 	{
-		auto key = mKeyboardGrid->getSelectedComponent();
+		auto key = std::dynamic_pointer_cast<ButtonComponent>(mKeyboardGrid->getSelectedComponent());
 		if (key)
-			message += ". " + key->getAccessibilityText();
+			key->announceAccessibility(true);
 	}
-	TextToSpeech::getInstance()->say(message);
+	else if (mGrid.getSelectedComponent() == mText)
+		reader->say(mText->getAccessibilityText(), true);
 }
 
 void GuiTextEditPopupKeyboard::toggleKeyState(bool& state, std::shared_ptr<ButtonComponent>& button)
@@ -461,7 +465,7 @@ void GuiTextEditPopupKeyboard::updateKeyboardButtons()
 
 		auto sz = kb.button->getSize();
 		kb.button->setText(text, text, false);
-		kb.button->setAccessibilityLabel(spokenKey(text));
+		kb.button->setAccessibilityLabel(spokenKey(text), true);
 		kb.button->setSize(sz);
 	}
 }
@@ -560,7 +564,7 @@ std::shared_ptr<ButtonComponent> GuiTextEditPopupKeyboard::makeButton(const std:
 		if (Utils::String::isKorean(text) && mShift)
 			shiftKeys();
 	}, false);
-	button->setAccessibilityLabel(spokenKey(key));
+	button->setAccessibilityLabel(spokenKey(key), true);
 	
 	KeyboardButton kb(button, key, shiftedKey, altedKey, altedShiftedKey);
 	keyboardButtons.push_back(kb);

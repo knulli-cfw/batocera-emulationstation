@@ -215,16 +215,16 @@ void GuiSettings::addInputTextRow(const std::string& title, const std::string& s
 	}; // ok callback (apply new value to ed)
 
 	bool localStoreInSettings = storeInSettings;
-	row.makeAcceptInputHandler([this, title, updateVal, localSettingsID, localStoreInSettings, customEditor]
+	row.makeAcceptInputHandler([this, title, updateVal, localSettingsID, localStoreInSettings, customEditor, password]
 	{
 		std::string data = localStoreInSettings ? Settings::getInstance()->getString(localSettingsID) : SystemConf::getInstance()->get(localSettingsID);
 
 		if (customEditor != nullptr)
 			customEditor(mWindow, title, data, updateVal);
 		else if (Settings::getInstance()->getBool("UseOSK"))
-			mWindow->pushGui(new GuiTextEditPopupKeyboard(mWindow, title, data, updateVal, false));
+			mWindow->pushGui(new GuiTextEditPopupKeyboard(mWindow, title, data, updateVal, false, _("OK"), password));
 		else
-			mWindow->pushGui(new GuiTextEditPopup(mWindow, title, data, updateVal, false));
+			mWindow->pushGui(new GuiTextEditPopup(mWindow, title, data, updateVal, false, _("OK"), password));
 	});
 
 	addRow(row);

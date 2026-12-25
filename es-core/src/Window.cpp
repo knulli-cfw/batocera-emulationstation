@@ -1,4 +1,5 @@
 #include "Window.h"
+#include "TextToSpeech.h"
 
 #include "components/HelpComponent.h"
 #include "components/ImageComponent.h"
@@ -15,6 +16,7 @@
 #include "LocaleES.h"
 #include "AudioManager.h"
 #include <SDL_events.h>
+#include <SDL_timer.h>
 #include "ThemeData.h"
 #include <mutex>
 #include "components/AsyncNotificationComponent.h"
@@ -208,6 +210,74 @@ void Window::textInput(const char* text)
 		peekGui()->textInput(text);
 }
 
+bool Window::handleScreenReaderShortcut(InputConfig* config, const Input& input)
+{
+#if defined(_ENABLE_TTS_) || defined(WIN32)
+	auto reader = TextToSpeech::getInstance();
+	if (!reader->isAvailable())
+		return false;
+
+	if (config->getDeviceId() == DEVICE_KEYBOARD && input.type == TYPE_KEY && input.id == SDLK_F3 && input.value)
+	{
+		reader->setEnabledPreference(!reader->isEnabled());
+		return true;
+	}
+
+#ifdef KNULLI
+	// Only the internal controller's dedicated hotkey. Some mappings use SELECT instead.
+	const auto mappings = config->isInternal() && input.type == TYPE_BUTTON
+		? config->getMappedTo(input) : std::vector<std::string>{};
+	const bool dedicatedHotkey = mappings.size() == 1 && mappings.front() == "hotkey";
+	const bool enabled = Settings::getInstance()->getBool("TTSShortcut");
+	if (!enabled || (input.value && !dedicatedHotkey))
+	{
+		mReaderShortcutTaps = 0;
+		mReaderShortcutPressed = false;
+	}
+	if (!enabled || !dedicatedHotkey)
+		return false;
+
+	const auto now = SDL_GetTicks();
+	const unsigned int tapTimeout = 450;
+	if (input.device != mReaderShortcutDevice || now - mReaderShortcutTime > tapTimeout)
+	{
+		mReaderShortcutTaps = 0;
+		mReaderShortcutPressed = false;
+	}
+	mReaderShortcutDevice = input.device;
+	mReaderShortcutTime = now;
+
+	if (input.value)
+	{
+		auto joystick = SDL_JoystickFromInstanceID(input.device);
+		if (!joystick)
+			return false;
+		for (int button = 0; button < SDL_JoystickNumButtons(joystick); ++button)
+		{
+			if (button != input.id && SDL_JoystickGetButton(joystick, button))
+			{
+				mReaderShortcutTaps = 0;
+				mReaderShortcutPressed = false;
+				return false;
+			}
+		}
+		mReaderShortcutPressed = true;
+	}
+	else if (mReaderShortcutPressed)
+	{
+		mReaderShortcutPressed = false;
+		if (++mReaderShortcutTaps == 3)
+		{
+			mReaderShortcutTaps = 0;
+			reader->setEnabledPreference(!reader->isEnabled());
+			return true;
+		}
+	}
+#endif
+#endif
+	return false;
+}
+
 void Window::input(InputConfig* config, Input input)
 {
 	if (config == nullptr)
@@ -253,6 +323,9 @@ void Window::input(InputConfig* config, Input input)
 	}
 
 	if (cancelScreenSaver())
+		return;
+
+	if (handleScreenReaderShortcut(config, input))
 		return;
 
 	if (config->getDeviceId() == DEVICE_KEYBOARD && input.value && input.id == SDLK_g && SDL_GetModState() & KMOD_LCTRL) // && Settings::getInstance()->getBool("Debug"))

@@ -12,7 +12,8 @@ class TextCache;
 class TextEditComponent : public GuiComponent
 {
 public:
-	TextEditComponent(Window* window);
+	TextEditComponent(Window* window, bool privateText = false);
+	~TextEditComponent() override;
 	
 	void textInput(const char* text) override;
 	bool input(InputConfig* config, Input input) override;
@@ -26,6 +27,7 @@ public:
 
 	void setValue(const std::string& val) override;
 	std::string getValue() const override;
+	std::string getAccessibilityText() const override;
 
 	inline bool isEditing() const { return mEditing; };
 	inline const std::shared_ptr<Font>& getFont() const { return mFont; }
@@ -45,6 +47,8 @@ private:
 
 	void updateCursorRepeat(int deltaTime);
 	void moveCursor(int amt);
+	void echoInsertion(const std::string& inserted, size_t start, size_t end);
+	bool canEchoText() const;
 
 	bool isMultiline();
 	Vector2f getTextAreaPos() const;
@@ -53,7 +57,7 @@ private:
 	std::string mText;
 	bool mFocused;
 	bool mEditing;
-	unsigned int mCursor; // cursor position in characters
+	unsigned int mCursor; // byte offset in the UTF-8 text
 
 	int mCursorRepeatTimer;
 	int mCursorRepeatDir;
@@ -67,6 +71,7 @@ private:
 
 	int mBlinkTime;
 	bool mDeferTextInputStart;
+	const bool mPrivateText;
 };
 
 #endif // ES_CORE_COMPONENTS_TEXT_EDIT_COMPONENT_H

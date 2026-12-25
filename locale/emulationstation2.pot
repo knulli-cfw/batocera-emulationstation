@@ -19596,3 +19596,72 @@ msgstr ""
 
 msgid "NEW LINE"
 msgstr ""
+
+msgid "SCREEN READER"
+msgstr ""
+
+msgid "PUNCTUATION"
+msgstr ""
+
+msgid "SOME"
+msgstr ""
+
+msgid "MOST"
+msgstr ""
+
+msgid "TYPING ECHO"
+msgstr ""
+
+msgid "CHARACTERS"
+msgstr ""
+
+msgid "WORDS"
+msgstr ""
+
+msgid "CHARACTERS AND WORDS"
+msgstr ""
+
+msgid "CAPITAL LETTERS"
+msgstr ""
+
+msgid "SAY CAPITAL"
+msgstr ""
+
+msgid "RAISE PITCH"
+msgstr ""
+
+msgid "CAPITAL"
+msgstr ""
+
+msgid "TAB"
+msgstr ""
+
+msgid "TEXT FIELD"
+msgstr ""
+
+msgid "EMPTY TEXT FIELD"
+msgstr ""
+
+msgid "PROTECTED TEXT FIELD"
+msgstr ""
+
+msgid "NO CHARACTER"
+msgstr ""
+
+msgid "F BUTTON SHORTCUT"
+msgstr ""
+
+msgid "Press F three times to toggle the screen reader."
+msgstr ""
+
+msgid "PASSWORD ECHO"
+msgstr ""
+
+msgid "Speak typed passwords and keys according to the typing echo setting."
+msgstr ""
+
+msgid "READ RETROARCH MENUS"
+msgstr ""
+
+msgid "Enable the RetroArch narrator the next time a Libretro game starts."
+msgstr ""

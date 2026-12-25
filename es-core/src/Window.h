@@ -110,6 +110,15 @@ public:
 	bool hasMouseCapture(GuiComponent* mouseCapture) { return mMouseCapture == mouseCapture; }
 
 private:
+	bool handleScreenReaderShortcut(InputConfig* config, const Input& input);
+
+#ifdef KNULLI
+	int mReaderShortcutDevice = -1;
+	unsigned int mReaderShortcutTaps = 0;
+	unsigned int mReaderShortcutTime = 0;
+	bool mReaderShortcutPressed = false;
+#endif
+
 	std::vector<GuiComponent*> hitTest(int x, int y);
 
 	void processPostedFunctions();

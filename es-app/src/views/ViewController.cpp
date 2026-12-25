@@ -883,12 +883,6 @@ bool ViewController::input(InputConfig* config, Input input)
 		return true;
 	}
 
-	if (config->getDeviceId() == DEVICE_KEYBOARD && input.value && input.id == SDLK_F3)
-	  {
-	    Settings::getInstance()->setBool("TTS", TextToSpeech::getInstance()->toogle());
-	    Settings::getInstance()->saveFile();
-	  }
-
 	// open menu
 	if(config->isMappedTo("start", input) && input.value != 0)
 	{

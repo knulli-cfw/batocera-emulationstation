@@ -1445,28 +1445,115 @@ void GuiMenu::openSystemSettings()
 #if defined(_ENABLE_TTS_) || defined(WIN32)
 	if (TextToSpeech::getInstance()->isAvailable())
 	{
-		auto tts = std::make_shared<SwitchComponent>(mWindow);
-		tts->setState(Settings::getInstance()->getBool("TTS"));
-		s->addWithLabel(_("SCREEN READER (TEXT TO SPEECH)"), tts);
-		tts->setOnChangedCallback([readerSwitch = tts.get()]
+		s->addSubMenu(_("SCREEN READER (TEXT TO SPEECH)"), [this]
 		{
-			Settings::getInstance()->setBool("TTS", readerSwitch->getState());
-			TextToSpeech::getInstance()->enable(readerSwitch->getState());
-		});
+			class ReaderSwitch : public SwitchComponent
+			{
+			public:
+				explicit ReaderSwitch(Window* window) : SwitchComponent(window)
+				{
+					setState(TextToSpeech::getInstance()->isEnabled());
+					setOnChangedCallback([this]
+					{
+						auto reader = TextToSpeech::getInstance();
+						if (getState() != reader->isEnabled())
+							reader->setEnabledPreference(getState());
+					});
+				}
+
+				void update(int deltaTime) override
+				{
+					const bool enabled = TextToSpeech::getInstance()->isEnabled();
+					if (enabled != getState())
+						setState(enabled);
+					SwitchComponent::update(deltaTime);
+				}
+			};
+
+			class ReaderSettings : public GuiSettings
+			{
+			public:
+				explicit ReaderSettings(Window* window) : GuiSettings(window, _("SCREEN READER (TEXT TO SPEECH)")) {}
+
+				bool input(InputConfig* config, Input input) override
+				{
+					// START dismisses the entire menu stack instead of calling close().
+					if (input.value && config->isMappedTo("start", input))
+						save();
+					return GuiSettings::input(config, input);
+				}
+			};
+
+			auto speech = new ReaderSettings(mWindow);
+			speech->setUpdateType(ComponentListFlags::UpdateType::UPDATE_ALWAYS);
+			speech->addWithLabel(_("SCREEN READER"), std::make_shared<ReaderSwitch>(mWindow));
 
 #if defined(_ENABLE_TTS_) && !defined(WIN32)
-		auto addSpeechSlider = [this, s](const std::string& label, const std::string& key,
-			int minimum, int maximum, int step, const std::string& suffix)
-		{
-			auto slider = std::make_shared<SliderComponent>(mWindow, minimum, maximum, step, suffix);
-			slider->setValue(Settings::getInstance()->getInt(key));
-			slider->setOnValueChanged([key](const float& value) { Settings::getInstance()->setInt(key, static_cast<int>(value)); });
-			s->addWithLabel(label, slider);
-		};
-		addSpeechSlider(_("SPEECH RATE"), "TTSRate", TextToSpeech::MIN_RATE, TextToSpeech::MAX_RATE, 5,
-			" " + _("WPM"));
-		addSpeechSlider(_("SPEECH PITCH"), "TTSPitch", TextToSpeech::MIN_PITCH, TextToSpeech::MAX_PITCH, 5, "%");
+			auto addSpeechSlider = [this, speech](const std::string& label, const std::string& key,
+				int minimum, int maximum, int step, const std::string& suffix)
+			{
+				auto slider = std::make_shared<SliderComponent>(mWindow, minimum, maximum, step, suffix);
+				slider->setValue(Settings::getInstance()->getInt(key));
+				slider->setOnValueChanged([key](const float& value) { Settings::getInstance()->setInt(key, static_cast<int>(value)); });
+				speech->addWithLabel(label, slider);
+			};
+			addSpeechSlider(_("SPEECH RATE"), "TTSRate", TextToSpeech::MIN_RATE, TextToSpeech::MAX_RATE, 5,
+				" " + _("WPM"));
+			addSpeechSlider(_("SPEECH PITCH"), "TTSPitch", TextToSpeech::MIN_PITCH, TextToSpeech::MAX_PITCH, 5, "%");
+
+			auto addSpeechOptions = [this, speech](const std::string& label, const std::string& key,
+				const std::vector<std::pair<std::string, int>>& options, int defaultValue)
+			{
+				auto list = std::make_shared<OptionListComponent<int>>(mWindow, label, false);
+				int value = Settings::getInstance()->getInt(key);
+				if (std::none_of(options.cbegin(), options.cend(), [value](const auto& entry) { return entry.second == value; }))
+					value = defaultValue;
+				for (const auto& option : options)
+					list->add(option.first, option.second, value == option.second);
+				list->setSelectedChangedCallback([key](const int& selected) { Settings::getInstance()->setInt(key, selected); });
+				speech->addWithLabel(label, list);
+			};
+			addSpeechOptions(_("PUNCTUATION"), "TTSPunctuation",
+				{{_("NONE"), TextToSpeech::PUNCT_NONE}, {_("SOME"), TextToSpeech::PUNCT_SOME},
+				 {_("MOST"), TextToSpeech::PUNCT_MOST}, {_("ALL"), TextToSpeech::PUNCT_ALL}}, TextToSpeech::PUNCT_NONE);
+			addSpeechOptions(_("TYPING ECHO"), "TTSTypingEcho",
+				{{_("NONE"), TextToSpeech::ECHO_NONE}, {_("CHARACTERS"), TextToSpeech::ECHO_CHARACTERS},
+				 {_("WORDS"), TextToSpeech::ECHO_WORDS}, {_("CHARACTERS AND WORDS"), TextToSpeech::ECHO_BOTH}},
+				TextToSpeech::ECHO_CHARACTERS);
+			speech->addSwitch(_("PASSWORD ECHO"), _("Speak typed passwords and keys according to the typing echo setting."),
+				"TTSEchoPasswords", true, nullptr);
+			addSpeechOptions(_("CAPITAL LETTERS"), "TTSCapitals",
+				{{_("NONE"), TextToSpeech::CAPS_NONE}, {_("SAY CAPITAL"), TextToSpeech::CAPS_SAY},
+				 {_("RAISE PITCH"), TextToSpeech::CAPS_PITCH}}, TextToSpeech::CAPS_NONE);
 #endif
+#ifdef KNULLI
+			auto shortcut = std::make_shared<SwitchComponent>(mWindow);
+			shortcut->setState(Settings::getInstance()->getBool("TTSShortcut"));
+			shortcut->setOnChangedCallback([control = shortcut.get()]
+			{
+				Settings::getInstance()->setBool("TTSShortcut", control->getState());
+			});
+			speech->addWithDescription(_("F BUTTON SHORTCUT"), _("Press F three times to toggle the screen reader."), shortcut);
+
+#if defined(_ENABLE_TTS_) && !defined(WIN32)
+			if (Utils::FileSystem::exists("/usr/bin/espeak") && Utils::FileSystem::exists("/usr/bin/retroarch"))
+			{
+				const std::string option = "global.retroarch.accessibility_enable";
+				auto narrator = std::make_shared<SwitchComponent>(mWindow);
+				const auto current = SystemConf::getInstance()->get(option);
+				narrator->setState(current == "1" || current == "true");
+				speech->addWithDescription(_("READ RETROARCH MENUS"),
+					_("Enable the RetroArch narrator the next time a Libretro game starts."), narrator);
+				speech->addSaveFunc([narrator, option]
+				{
+					if (narrator->changed())
+						SystemConf::getInstance()->setBool(option, narrator->getState());
+				});
+			}
+#endif
+#endif
+			mWindow->pushGui(speech);
+		});
 	}
 #endif
 

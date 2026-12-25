@@ -1,6 +1,8 @@
 #include "TextToSpeech.h"
 #include "Log.h"
 #include "LocaleES.h"
+#include "Settings.h"
+#include "utils/StringUtil.h"
 
 #if WIN32
 #include "SystemConf.h"
@@ -52,8 +54,8 @@ void TextToSpeech::SpeakThread()
 }
 #elif defined(_ENABLE_TTS_)
 #include <espeak/speak_lib.h>
-#include "Settings.h"
 #include <algorithm>
+#include <cwctype>
 #endif
 
 std::weak_ptr<TextToSpeech> TextToSpeech::sInstance;
@@ -160,10 +162,15 @@ void TextToSpeech::enable(bool v, bool playSay)
 	m_enabled = v;
 }
 
-bool TextToSpeech::toogle() 
+void TextToSpeech::setEnabledPreference(bool enabled)
 {
-	enable(!m_enabled);
-	return m_enabled;
+	if (!isAvailable())
+		return;
+
+	enable(enabled);
+	auto settings = Settings::getInstance();
+	settings->setBool("TTS", enabled);
+	settings->saveFile();
 }
 
 void TextToSpeech::setLanguage(const std::string language) 
@@ -244,14 +251,7 @@ void TextToSpeech::say(const std::string text, bool expand, const std::string la
 
 #elif defined(_ENABLE_TTS_)
 
-	if (!expand)
-		espeak_Cancel();
-
-	auto settings = Settings::getInstance();
-	const int rate = std::max<int>(MIN_RATE, std::min<int>(MAX_RATE, settings->getInt("TTSRate")));
-	const int pitch = std::max<int>(MIN_PITCH, std::min<int>(MAX_PITCH, settings->getInt("TTSPitch")));
-	espeak_SetParameter(espeakRATE, rate, 0);
-	espeak_SetParameter(espeakPITCH, pitch, 0);
+	prepareSpeech(expand);
 
 	if (espeak_Synth(text.c_str(),
 		text.size() + 1,
@@ -263,5 +263,71 @@ void TextToSpeech::say(const std::string text, bool expand, const std::string la
 		NULL) != EE_OK) {
 		LOG(LogError) << "TTS::say() - Failed";
 	}	
+#endif
+}
+
+#if defined(_ENABLE_TTS_) && !defined(WIN32)
+void TextToSpeech::prepareSpeech(bool expand, int extraPitch)
+{
+	if (!expand)
+		espeak_Cancel();
+
+	auto settings = Settings::getInstance();
+	const int rate = std::max<int>(MIN_RATE, std::min<int>(MAX_RATE, settings->getInt("TTSRate")));
+	const int pitch = std::max<int>(MIN_PITCH, std::min<int>(MAX_PITCH, settings->getInt("TTSPitch")));
+
+	// Scarab's eSpeak uses Sonic internally above 450, before sending samples to ALSA.
+	espeak_SetParameter(espeakRATE, rate, 0);
+	espeak_SetParameter(espeakPITCH, std::min<int>(MAX_PITCH, pitch + extraPitch), 0);
+	espeak_SetParameter(espeakCAPITALS, 0, 0);
+
+	const auto punctuation = settings->getInt("TTSPunctuation");
+	switch (punctuation)
+	{
+	case PUNCT_SOME:
+	case PUNCT_MOST:
+		espeak_SetPunctuationList(punctuation == PUNCT_SOME ? L"@#%&*/\\_+=<>"
+			: L"@#%&*/\\_+=<>!?.,:;()[]{}\"'-$^~`|\u2026\u2013\u2014\u2018\u2019\u201c\u201d");
+		espeak_SetParameter(espeakPUNCTUATION, espeakPUNCT_SOME, 0);
+		break;
+	case PUNCT_ALL:
+		espeak_SetParameter(espeakPUNCTUATION, espeakPUNCT_ALL, 0);
+		break;
+	default:
+		espeak_SetParameter(espeakPUNCTUATION, espeakPUNCT_NONE, 0);
+		break;
+	}
+}
+#endif
+
+void TextToSpeech::sayCharacter(unsigned int character, bool expand)
+{
+	if (!m_isAvailable || !m_enabled)
+		return;
+
+	switch (character)
+	{
+	case ' ': say(_("SPACE"), expand); return;
+	case '\t': say(_("TAB"), expand); return;
+	case '\n':
+	case '\r': say(_("NEW LINE"), expand); return;
+	}
+
+#if defined(_ENABLE_TTS_) && !defined(WIN32)
+	const auto lower = std::towlower(character);
+	const auto capitals = Settings::getInstance()->getInt("TTSCapitals");
+	const bool uppercase = lower != character;
+
+	if (uppercase && capitals == CAPS_SAY)
+	{
+		say(_("CAPITAL"), expand);
+		expand = true;
+	}
+
+	prepareSpeech(expand, uppercase && capitals == CAPS_PITCH ? 20 : 0);
+	if (espeak_Char(static_cast<wchar_t>(lower)) != EE_OK)
+		LOG(LogError) << "TTS::sayCharacter() - Failed";
+#else
+	say(Utils::String::unicode2Chars(character), expand);
 #endif
 }

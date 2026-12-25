@@ -4408,3 +4408,72 @@ msgstr "Zsynchronizowano z %s."
 #, c-format
 msgid "Syncing with %s."
 msgstr "Trwa synchronizacja z %s."
+
+msgid "SCREEN READER"
+msgstr "CZYTNIK EKRANU"
+
+msgid "PUNCTUATION"
+msgstr "INTERPUNKCJA"
+
+msgid "SOME"
+msgstr "NIEKTÓRE"
+
+msgid "MOST"
+msgstr "WIĘKSZOŚĆ"
+
+msgid "TYPING ECHO"
+msgstr "ECHO PISANIA"
+
+msgid "CHARACTERS"
+msgstr "ZNAKI"
+
+msgid "WORDS"
+msgstr "SŁOWA"
+
+msgid "CHARACTERS AND WORDS"
+msgstr "ZNAKI I SŁOWA"
+
+msgid "CAPITAL LETTERS"
+msgstr "WIELKIE LITERY"
+
+msgid "SAY CAPITAL"
+msgstr "MÓW WIELKA"
+
+msgid "RAISE PITCH"
+msgstr "PODWYŻSZ GŁOS"
+
+msgid "CAPITAL"
+msgstr "WIELKA"
+
+msgid "TAB"
+msgstr "TABULATOR"
+
+msgid "TEXT FIELD"
+msgstr "POLE TEKSTOWE"
+
+msgid "EMPTY TEXT FIELD"
+msgstr "PUSTE POLE TEKSTOWE"
+
+msgid "PROTECTED TEXT FIELD"
+msgstr "CHRONIONE POLE TEKSTOWE"
+
+msgid "NO CHARACTER"
+msgstr "BRAK ZNAKU"
+
+msgid "F BUTTON SHORTCUT"
+msgstr "SKRÓT PRZYCISKIEM F"
+
+msgid "Press F three times to toggle the screen reader."
+msgstr "Naciśnij szybko F trzy razy, aby przełączyć czytnik ekranu."
+
+msgid "PASSWORD ECHO"
+msgstr "ECHO HASEŁ"
+
+msgid "Speak typed passwords and keys according to the typing echo setting."
+msgstr "Czytaj wpisywane hasła i klucze zgodnie z ustawieniem echa pisania."
+
+msgid "READ RETROARCH MENUS"
+msgstr "CZYTAJ MENU RETROARCH"
+
+msgid "Enable the RetroArch narrator the next time a Libretro game starts."
+msgstr "Włącz narratora RetroArch przy następnym uruchomieniu gry w Libretro."

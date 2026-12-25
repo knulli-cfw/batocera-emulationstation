@@ -20,9 +20,18 @@ class TextToSpeech
 public:
 	enum SpeechParameter : int
 	{
-		MIN_RATE = 80, DEFAULT_RATE = 175, MAX_RATE = 450,
+		MIN_RATE = 80, DEFAULT_RATE = 175,
+#if defined(KNULLI)
+		MAX_RATE = 900,
+#else
+		MAX_RATE = 450,
+#endif
 		MIN_PITCH = 0, DEFAULT_PITCH = 50, MAX_PITCH = 100
 	};
+
+	enum Punctuation { PUNCT_NONE, PUNCT_SOME, PUNCT_MOST, PUNCT_ALL };
+	enum TypingEcho { ECHO_NONE, ECHO_CHARACTERS, ECHO_WORDS, ECHO_BOTH };
+	enum Capitals { CAPS_NONE, CAPS_SAY, CAPS_PITCH };
 
 	~TextToSpeech();
 	static std::shared_ptr<TextToSpeech>& getInstance();
@@ -30,10 +39,11 @@ public:
 	bool isAvailable();
 	bool isEnabled();
 	void enable(bool v, bool playSay = true);
-	bool toogle();
+	void setEnabledPreference(bool enabled);
 
 	void setLanguage(const std::string language);
 	void say(const std::string text, bool expand = false, const std::string lang = "");
+	void sayCharacter(unsigned int character, bool expand = false);
 
 private:
 	TextToSpeech();
@@ -45,6 +55,9 @@ private:
 
 	void init();
 	void deinit();
+#if defined(_ENABLE_TTS_) && !defined(WIN32)
+	void prepareSpeech(bool expand, int extraPitch = 0);
+#endif
 
 #if WIN32
 	void SpeakThread();
