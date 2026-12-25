@@ -28,7 +28,8 @@ bool BatteryLevelWatcher::check()
 		std::lock_guard<std::mutex> lock(mBatteryMutex);
 		changed = batteryInfo.hasBattery != mBatteryInfo.hasBattery || batteryInfo.isCharging != mBatteryInfo.isCharging ||
 			batteryInfo.level != mBatteryInfo.level || batteryInfo.powerKnown != mBatteryInfo.powerKnown ||
-			batteryInfo.powerConnected != mBatteryInfo.powerConnected || batteryInfo.isFull != mBatteryInfo.isFull;
+			batteryInfo.powerConnected != mBatteryInfo.powerConnected || batteryInfo.isFull != mBatteryInfo.isFull ||
+			batteryInfo.levelKnown != mBatteryInfo.levelKnown;
 		mBatteryInfo = batteryInfo;
 	}
 #if defined(KNULLI) && defined(_ENABLE_TTS_)

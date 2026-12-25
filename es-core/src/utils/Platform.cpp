@@ -418,6 +418,7 @@ namespace Utils
 		if (s_lastPercent >= 0) {
 			ret.hasBattery = true;
 			ret.level = s_lastPercent;
+			ret.levelKnown = true;
 			percentSetFromFile = true;
 		}
 	}
@@ -429,6 +430,7 @@ namespace Utils
 			ret.hasBattery = true;
 			ret.isCharging = true;
 			ret.level = 33;
+			ret.levelKnown = true;
 
 			time_t     clockNow = time(0);
 			struct tm  clockTstruct = *localtime(&clockNow);
@@ -448,6 +450,7 @@ namespace Utils
 					ret.hasBattery = true;
 					ret.isCharging = (systemPowerStatus.BatteryFlag & 8) == 8;
 					ret.level = systemPowerStatus.BatteryLifePercent;
+					ret.levelKnown = ret.level <= 100;
 				}
 			}
 			else
@@ -528,9 +531,7 @@ namespace Utils
 
 			if ((batteryStatusPath.length() <= 1) && (batteryCurrChargePath.length() <= 1))
 			{
-				ret.hasBattery = false;
-				ret.isCharging = false;
-				ret.level = 0;
+				ret.hasBattery = percentSetFromFile;
 			}
 			else
 			{
@@ -562,7 +563,10 @@ namespace Utils
 							const auto now = std::strtod(Utils::FileSystem::readAllText(batteryCurrChargePath).c_str(), nullptr);
 							const auto full = std::strtod(Utils::FileSystem::readAllText(batteryMaxChargePath).c_str(), nullptr);
 							if (now >= 0 && full > 0)
+							{
 								ret.level = int(round(std::min(1.0, now / full) * 100));
+								ret.levelKnown = true;
+							}
 						}
 					}
 				}
@@ -576,9 +580,13 @@ namespace Utils
 							std::string buffer;
 							std::getline(file, buffer);
 							file.close();
-							if (!buffer.empty())
+							const auto capacity = Utils::String::trim(buffer);
+							char* end = nullptr;
+							const auto level = std::strtol(capacity.c_str(), &end, 10);
+							if (!capacity.empty() && *end == '\0' && level >= 0 && level <= 100)
 							{
-								ret.level = Utils::String::toInteger(buffer);
+								ret.level = static_cast<int>(level);
+								ret.levelKnown = true;
 							}
 							else
 							{

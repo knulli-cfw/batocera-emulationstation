@@ -61,6 +61,7 @@ namespace Utils
 			bool hasBattery;
 			int  level;
 			bool isCharging;
+			bool levelKnown = false;
 			bool powerKnown = false;
 			bool powerConnected = false;
 			bool isFull = false;

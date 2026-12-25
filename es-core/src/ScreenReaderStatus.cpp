@@ -192,7 +192,7 @@ bool ScreenReaderStatus::waitingForSpeech() const
 
 std::string ScreenReaderStatus::describeBattery(const Utils::Platform::BatteryInformation& battery) const
 {
-	if (!battery.hasBattery)
+	if (!battery.hasBattery || !battery.levelKnown)
 		return _("Battery level unavailable");
 	return Utils::String::format(_("Battery %d percent").c_str(), battery.level);
 }
@@ -234,9 +234,10 @@ void ScreenReaderStatus::updateBattery()
 	const auto settings = Settings::getInstance();
 	const bool chargeChanged = mPreviousBattery.hasBattery && battery.powerKnown && mPreviousBattery.powerKnown &&
 		battery.powerConnected != mPreviousBattery.powerConnected;
-	const bool full = battery.powerConnected && (battery.isFull || battery.level == 100);
+	const bool full = battery.powerConnected && (battery.isFull || (battery.levelKnown && battery.level == 100));
 	const int threshold = settings->getInt("TTSLowBattery");
-	const bool low = threshold > 0 && !battery.powerConnected && battery.level <= threshold;
+	const bool low = threshold > 0 && battery.levelKnown && !battery.isCharging &&
+		!battery.powerConnected && battery.level <= threshold;
 	const bool newlyFull = full && !mFullAnnounced && (chargeChanged || mPreviousBattery.hasBattery);
 	const bool newlyLow = low && !mLowAnnounced;
 	mPreviousBattery = battery;
@@ -266,9 +267,9 @@ void ScreenReaderStatus::updateBattery()
 			reader->say(Utils::String::join(parts, ". "), mSuspendPending);
 	}
 
-	if (full || (battery.powerConnected && battery.level >= 97 && mFullAnnounced))
+	if (full)
 		mFullAnnounced = true;
-	else if (battery.powerKnown)
+	else if (battery.powerKnown && !battery.powerConnected)
 		mFullAnnounced = false;
 	if (newlyLow && canSpeak)
 		mLowAnnounced = true;
