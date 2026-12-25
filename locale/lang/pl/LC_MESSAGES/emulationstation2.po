@@ -4686,8 +4686,12 @@ msgstr "Wyłączanie KNULLI"
 msgid "PRESS F TWICE"
 msgstr "NACIŚNIJ F DWA RAZY"
 
-msgid "Nine asterisks"
-msgstr "9 gwiazdek"
+#, c-format
+msgid "%d asterisk"
+msgid_plural "%d asterisks"
+msgstr[0] "%d gwiazdka"
+msgstr[1] "%d gwiazdki"
+msgstr[2] "%d gwiazdek"
 
 msgid "Read saved passwords and keys. Typing follows the typing echo setting."
 msgstr ""

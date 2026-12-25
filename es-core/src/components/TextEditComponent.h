@@ -30,6 +30,7 @@ public:
 	std::string getAccessibilityText() const override;
 	void announceText(const std::string& context = {}, bool expand = false) const;
 	static void announceProtectedValue(const std::string& value, bool expand);
+	static std::string maskProtectedValue(const std::string& value, size_t end = std::string::npos);
 
 	inline bool isEditing() const { return mEditing; };
 	inline const std::shared_ptr<Font>& getFont() const { return mFont; }

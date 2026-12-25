@@ -12,6 +12,7 @@
 #include "components/SwitchComponent.h"
 #include "components/OptionListComponent.h"
 #include "components/TextEditComponent.h"
+#include <algorithm>
 
 GuiSettings::GuiSettings(Window* window, 
 	const std::string title,
@@ -167,14 +168,20 @@ void GuiSettings::addInputTextRow(const std::string& title, const std::string& s
 
 	std::string value = storeInSettings ? Settings::getInstance()->getString(settingsID) : SystemConf::getInstance()->get(settingsID);
 
-	std::string text = ((password && value != "") ? "*********" : value);
+	const auto text = password ? TextEditComponent::maskProtectedValue(value) : value;
+	const auto fieldWidth = [font, password](const std::string& text)
+	{
+		const auto width = font->sizeText(text + "  ").x();
+		// Keep long saved keys from taking space away from the row label.
+		return password ? std::min(width, font->sizeText("*********  ").x()) : width;
+	};
 	std::shared_ptr<TextComponent> ed = std::make_shared<TextComponent>(window, text, font, color, ALIGN_RIGHT);
 	if (EsLocale::isRTL())
 		ed->setHorizontalAlignment(Alignment::ALIGN_LEFT);
 		
 	// ed->setRenderBackground(true); ed->setBackgroundColor(0xFFFF00FF); // Debug only
 	
-	ed->setSize(font->sizeText(text+"  ").x(), 0);
+	ed->setSize(fieldWidth(text), 0);
 	row.addElement(ed, false, !password);
 	if (password)
 	{
@@ -201,11 +208,11 @@ void GuiSettings::addInputTextRow(const std::string& title, const std::string& s
 	// it needs a local copy for the lambdas
 	std::string localSettingsID = settingsID;
 
-	auto updateVal = [this, font, ed, localSettingsID, password, storeInSettings](const std::string &newVal)
+	auto updateVal = [this, fieldWidth, ed, localSettingsID, password, storeInSettings](const std::string &newVal)
 	{
-		const auto text = password && !newVal.empty() ? "*********" : newVal;
+		const auto text = password ? TextEditComponent::maskProtectedValue(newVal) : newVal;
 		ed->setValue(text);
-		ed->setSize(font->sizeText(text + "  ").x(), 0);
+		ed->setSize(fieldWidth(text), 0);
 		mMenu.updateSize();
 
 		if (storeInSettings)

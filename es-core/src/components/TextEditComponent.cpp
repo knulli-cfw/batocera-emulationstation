@@ -86,7 +86,7 @@ std::string TextEditComponent::getAccessibilityText() const
 	return std::string(_("TEXT FIELD")) + ". " + mText;
 }
 
-static int characterCount(const std::string& text, size_t end)
+static int characterCount(const std::string& text, size_t end = std::string::npos)
 {
 	return std::count_if(text.begin(), text.begin() + std::min(end, text.size()),
 		[](unsigned char value) { return (value & 0xC0) != 0x80; });
@@ -100,7 +100,10 @@ void TextEditComponent::announceProtectedValue(const std::string& value, bool ex
 	if (value.empty())
 		reader->say(_("EMPTY TEXT FIELD"), expand);
 	else if (!Settings::getInstance()->getBool("TTSEchoPasswords"))
-		reader->say(_("Nine asterisks"), expand);
+	{
+		const int count = characterCount(value);
+		reader->say(Utils::String::format(ngettext("%d asterisk", "%d asterisks", count), count), expand);
+	}
 	else
 	{
 		for (size_t cursor = 0; cursor < value.size();)
@@ -111,9 +114,14 @@ void TextEditComponent::announceProtectedValue(const std::string& value, bool ex
 	}
 }
 
+std::string TextEditComponent::maskProtectedValue(const std::string& value, size_t end)
+{
+	return std::string(characterCount(value, end), '*');
+}
+
 std::string TextEditComponent::displayText(size_t end) const
 {
-	return mPrivateText ? std::string(characterCount(mText, end), '*') : mText.substr(0, end);
+	return mPrivateText ? maskProtectedValue(mText, end) : mText.substr(0, end);
 }
 
 void TextEditComponent::announceText(const std::string& context, bool expand) const
@@ -201,7 +209,9 @@ void TextEditComponent::echoInsertion(const std::string& inserted, size_t start,
 void TextEditComponent::textInput(const char* text)
 {
 #if defined(_ENABLE_TTS_) && !defined(WIN32)
-	const bool wasEmpty = mText.empty();
+	const bool announceMaskChange = mEditing && text[0] && !canEchoText() &&
+		TextToSpeech::getInstance()->isEnabled() && Settings::getInstance()->getInt("TTSTypingEcho") != TextToSpeech::ECHO_NONE;
+	const int previousCount = announceMaskChange ? characterCount(mText) : 0;
 #endif
 	if (mEditing && text[0])
 	{
@@ -243,7 +253,7 @@ void TextEditComponent::textInput(const char* text)
 	}
 
 #if defined(_ENABLE_TTS_) && !defined(WIN32)
-	if (mText.empty() != wasEmpty && !canEchoText() && Settings::getInstance()->getInt("TTSTypingEcho") != TextToSpeech::ECHO_NONE)
+	if (announceMaskChange && characterCount(mText) != previousCount)
 		announceProtectedValue(mText, false);
 #endif
 	onTextChanged();
