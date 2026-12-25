@@ -58,7 +58,7 @@ private:
 	void init();
 	void deinit();
 #if defined(_ENABLE_TTS_) && !defined(WIN32)
-	void prepareSpeech(bool expand, int extraPitch = 0);
+	void prepareSpeech(bool expand, int extraPitch = 0, bool spellCharacter = false);
 #endif
 
 #if WIN32

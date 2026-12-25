@@ -132,6 +132,8 @@ void TextToSpeech::deinit()
 		mSpeakThread = nullptr;
 	}
 #elif defined(_ENABLE_TTS_)
+	if (espeak_IsPlaying())
+		espeak_Cancel();
 	if (espeak_Terminate() != EE_OK) {
 		LOG(LogError) << "TTS::deinit() - Failed to terminate";
 	}
@@ -158,6 +160,10 @@ void TextToSpeech::enable(bool v, bool playSay)
 		m_enabled = true; // Force
 		say(v ? _("SCREEN READER ENABLED") : _("SCREEN READER DISABLED"));
 	}
+#if defined(_ENABLE_TTS_) && !defined(WIN32)
+	else if (m_isAvailable && !v && espeak_IsPlaying())
+		espeak_Cancel();
+#endif
 
 	m_enabled = v;
 }
@@ -213,6 +219,9 @@ void TextToSpeech::setLanguage(const std::string language)
 	if (language_part1 == "zh_CN") voice = "Mandarin"; // or cantonese ?
 	if (language_part1 == "zh_TW") voice = "Mandarin"; // or cantonese ?
 
+	// Legacy eSpeak changes the voice immediately, outside of the synthesis queue.
+	if (espeak_IsPlaying())
+		espeak_Cancel();
 	if (espeak_SetVoiceByName(voice.c_str()) == EE_OK) {
 		LOG(LogInfo) << "TTS::setLanguage() - set to " << language_part1 << " (" << voice << ")";
 	}
@@ -284,9 +293,9 @@ void TextToSpeech::say(const std::string text, bool expand, const std::string la
 }
 
 #if defined(_ENABLE_TTS_) && !defined(WIN32)
-void TextToSpeech::prepareSpeech(bool expand, int extraPitch)
+void TextToSpeech::prepareSpeech(bool expand, int extraPitch, bool spellCharacter)
 {
-	if (!expand)
+	if (!expand && espeak_IsPlaying())
 		espeak_Cancel();
 
 	auto settings = Settings::getInstance();
@@ -298,7 +307,9 @@ void TextToSpeech::prepareSpeech(bool expand, int extraPitch)
 	espeak_SetParameter(espeakPITCH, std::min<int>(MAX_PITCH, pitch + extraPitch), 0);
 	espeak_SetParameter(espeakCAPITALS, 0, 0);
 
-	const auto punctuation = settings->getInt("TTSPunctuation");
+	// An isolated key or character under the caret must be identifiable even
+	// when punctuation is suppressed in the surrounding text.
+	const auto punctuation = spellCharacter ? PUNCT_ALL : settings->getInt("TTSPunctuation");
 	switch (punctuation)
 	{
 	case PUNCT_SOME:
@@ -341,7 +352,7 @@ void TextToSpeech::sayCharacter(unsigned int character, bool expand)
 		expand = true;
 	}
 
-	prepareSpeech(expand, uppercase && capitals == CAPS_PITCH ? 20 : 0);
+	prepareSpeech(expand, uppercase && capitals == CAPS_PITCH ? 20 : 0, true);
 	if (espeak_Char(static_cast<wchar_t>(lower)) != EE_OK)
 		LOG(LogError) << "TTS::sayCharacter() - Failed";
 #else

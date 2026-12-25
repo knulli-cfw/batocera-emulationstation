@@ -49,6 +49,9 @@ void CarouselGameListView::onShow()
 
 void CarouselGameListView::updateInfoPanel()
 {
+	if (!mShowing)
+		return;
+
 	if (mRoot->getSystem()->isCollection())
 		updateHelpPrompts();
 	

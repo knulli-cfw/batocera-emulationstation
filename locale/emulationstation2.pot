@@ -19678,3 +19678,21 @@ msgstr ""
 
 msgid "NONE SELECTED"
 msgstr ""
+
+msgid "LOWERCASE LETTERS"
+msgstr ""
+
+msgid "UPPERCASE LETTERS"
+msgstr ""
+
+msgid "SPECIAL CHARACTERS"
+msgstr ""
+
+msgid "SPECIAL CHARACTERS. SHIFT ENABLED"
+msgstr ""
+
+msgid "KOREAN KEYBOARD"
+msgstr ""
+
+msgid "KOREAN KEYBOARD. SHIFT ENABLED"
+msgstr ""

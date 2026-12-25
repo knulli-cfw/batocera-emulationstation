@@ -38,9 +38,12 @@ private:
 	std::shared_ptr<ButtonComponent> mShiftButton;	
 	std::shared_ptr<ButtonComponent> mAltButton;
 
-	void toggleKeyState(bool& state, std::shared_ptr<ButtonComponent>& button);
+	std::string spokenKey(const std::string& key) const;
+	std::string keyboardMode() const;
+	void announceKeyboardMode(bool expand = false);
+	void setModifierStyle(const std::shared_ptr<ButtonComponent>& button, bool active);
 	void updateKeyboardButtons();
-	void shiftKeys();
+	void shiftKeys(bool expand = false);
 	void altKeys();
 
 	NinePatchComponent mBackground;
@@ -51,8 +54,10 @@ private:
 	std::shared_ptr<ComponentGrid> mKeyboardGrid;
 	
 	std::function<void(const std::string&)> mOkCallback;
+	const std::string mAcceptBtnText;
 
 	bool mMultiLine;
+	bool mKoreanLayout = false;
 	bool mShift = false;	
 	bool mAlt = false;
 };
