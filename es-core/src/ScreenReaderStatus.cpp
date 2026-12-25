@@ -15,6 +15,7 @@
 #include <SDL.h>
 #include <cerrno>
 #include <cstring>
+#include <fcntl.h>
 #include <mutex>
 #include <poll.h>
 #include <sys/eventfd.h>
@@ -84,7 +85,7 @@ public:
 		return events;
 	}
 
-	void readyToSuspend()
+	void readyForPowerAction()
 	{
 		std::lock_guard<std::mutex> lock(mMutex);
 		if (mClientLength)
@@ -122,11 +123,11 @@ private:
 			const auto command = message[0];
 			{
 				std::lock_guard<std::mutex> lock(mMutex);
-				if (size == 1 && (command == 'L' || command == 'U'))
+				if (size == 1 && (command == 'L' || command == 'U' || command == 'Q' || command == 'R'))
 				{
 					mPending.power = command;
 					mClient = sender;
-					mClientLength = command == 'L' ? length : 0;
+					mClientLength = command == 'U' ? 0 : length;
 				}
 				else if (size >= 2 && (command == 'V' || command == 'B'))
 				{
@@ -174,11 +175,43 @@ static Utils::Platform::BatteryInformation currentBattery()
 ScreenReaderStatus::ScreenReaderStatus(Window& window) : mWindow(window), mPowerListener(new PowerListener) {}
 ScreenReaderStatus::~ScreenReaderStatus() = default;
 
+ScreenReaderStatus::BatteryGesture ScreenReaderStatus::batteryGesture()
+{
+	const auto settings = Settings::getInstance();
+	const int gesture = settings->getInt("TTSBatteryGesture");
+	if (gesture >= Disabled && gesture <= RightStick)
+		return static_cast<BatteryGesture>(gesture);
+	return settings->getBool("TTSBatteryShortcut") ? RightShoulder : Disabled;
+}
+
+void ScreenReaderStatus::announceStartup()
+{
+	// /var/run is cleared at boot. An EmulationStation restart is not a new boot.
+	const int marker = open("/var/run/knulli-reader-started", O_CREAT | O_EXCL | O_CLOEXEC | O_WRONLY, 0600);
+	if (marker >= 0)
+		close(marker);
+	else if (errno == EEXIST)
+		return;
+
+	auto reader = TextToSpeech::getInstance();
+	if (reader->isEnabled() && AudioManager::isInitialized() && Settings::getInstance()->getBool("TTSStartupAnnouncement"))
+		reader->say(_("KNULLI is ready"), true);
+}
+
+std::string ScreenReaderStatus::shutdownMessage(bool restart)
+{
+	if (!TextToSpeech::getInstance()->isEnabled() || !AudioManager::isInitialized() ||
+		!Settings::getInstance()->getBool("TTSShutdownAnnouncement"))
+		return {};
+	return restart ? _("Restarting KNULLI") : _("Shutting down KNULLI");
+}
+
 bool ScreenReaderStatus::handleEvent(unsigned int type)
 {
 	if (type == BatteryLevelWatcher::readerEventType())
 	{
-		updateBattery();
+		if (!shuttingDown())
+			updateBattery();
 		return true;
 	}
 	if (!mPowerListener->matches(type))
@@ -186,7 +219,7 @@ bool ScreenReaderStatus::handleEvent(unsigned int type)
 
 	const auto events = mPowerListener->takeEvents();
 	const auto event = events.power;
-	if (!event && !mSuspendPending && (events.volume >= 0 || events.brightness >= 0))
+	if (!event && !mPowerSpeechPending && (events.volume >= 0 || events.brightness >= 0))
 	{
 		if (events.volume >= 0)
 			mPendingVolume = events.volume;
@@ -200,15 +233,18 @@ bool ScreenReaderStatus::handleEvent(unsigned int type)
 	mHintDeadline = 0;
 	mPendingVolume = mPendingBrightness = -1;
 	auto reader = TextToSpeech::getInstance();
-	const auto description = reader->isEnabled() && AudioManager::isInitialized() ? describeScreen(event == 'L') : "";
+	mShutdownSpeech = event == 'Q' || event == 'R';
+	const auto description = mShutdownSpeech ? shutdownMessage(event == 'R') :
+		reader->isEnabled() && AudioManager::isInitialized() ? describeScreen(event == 'L') : "";
 	if (!description.empty())
 		reader->say(description);
 
-	mSuspendPending = event == 'L' && !description.empty();
+	const bool waitForAudio = event != 'U';
+	mPowerSpeechPending = waitForAudio && !description.empty();
 	mAudioTail = 0;
-	mSuspendDeadline = SDL_GetTicks() + 9300;
-	if (event == 'L' && !mSuspendPending)
-		mPowerListener->readyToSuspend();
+	mPowerSpeechDeadline = SDL_GetTicks() + (mShutdownSpeech ? 4000 : 9300);
+	if (waitForAudio && !mPowerSpeechPending)
+		mPowerListener->readyForPowerAction();
 	return true;
 }
 
@@ -218,7 +254,7 @@ void ScreenReaderStatus::update()
 	if (mControlsDeadline && SDL_TICKS_PASSED(now, mControlsDeadline))
 		speakControls();
 
-	if (!mSuspendPending)
+	if (!mPowerSpeechPending)
 	{
 		speakUsageHint(now);
 		return;
@@ -229,16 +265,16 @@ void ScreenReaderStatus::update()
 	else if (!mAudioTail)
 		mAudioTail = now + 85;
 
-	if ((mAudioTail && SDL_TICKS_PASSED(now, mAudioTail)) || SDL_TICKS_PASSED(now, mSuspendDeadline))
+	if ((mAudioTail && SDL_TICKS_PASSED(now, mAudioTail)) || SDL_TICKS_PASSED(now, mPowerSpeechDeadline))
 	{
-		mSuspendPending = false;
-		mPowerListener->readyToSuspend();
+		mPowerSpeechPending = false;
+		mPowerListener->readyForPowerAction();
 	}
 }
 
 bool ScreenReaderStatus::waitingForSpeech() const
 {
-	return mSuspendPending || mControlsDeadline || mHintDeadline;
+	return mPowerSpeechPending || mControlsDeadline || mHintDeadline;
 }
 
 static std::string spokenButton(const std::string& button)
@@ -453,9 +489,9 @@ void ScreenReaderStatus::updateBattery()
 			parts.push_back(alertReason);
 		}
 		if (alert && settings->getBool("TTSBatteryAlertSound"))
-			reader->signalBatteryAlert(newlyHigh, Utils::String::join(parts, ". "), mSuspendPending);
+			reader->signalBatteryAlert(newlyHigh, Utils::String::join(parts, ". "), mPowerSpeechPending);
 		else if (!parts.empty())
-			reader->say(Utils::String::join(parts, ". "), mSuspendPending);
+			reader->say(Utils::String::join(parts, ". "), mPowerSpeechPending);
 	}
 
 	if (full)

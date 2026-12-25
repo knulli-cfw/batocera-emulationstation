@@ -6,6 +6,7 @@
 #include "Window.h"
 #include "TextToSpeech.h"
 #include "Settings.h"
+#include <algorithm>
 #include <cwctype>
 
 #define TEXT_PADDING_HORIZ 10
@@ -45,7 +46,7 @@ void TextEditComponent::onFocusGained()
 	mBox.setImagePath(ThemeData::getMenuTheme()->Icons.textinput_ninepatch_active);	
 
 	if (isShowing())
-		TextToSpeech::getInstance()->say(getAccessibilityText());
+		announceText();
 
 	mWindow->postToUiThread([this]() { startEditing(); }, this);
 }
@@ -85,6 +86,48 @@ std::string TextEditComponent::getAccessibilityText() const
 	return std::string(_("TEXT FIELD")) + ". " + mText;
 }
 
+static int characterCount(const std::string& text, size_t end)
+{
+	return std::count_if(text.begin(), text.begin() + std::min(end, text.size()),
+		[](unsigned char value) { return (value & 0xC0) != 0x80; });
+}
+
+void TextEditComponent::announceProtectedValue(const std::string& value, bool expand)
+{
+	const auto reader = TextToSpeech::getInstance();
+	if (!reader->isEnabled())
+		return;
+	if (value.empty())
+		reader->say(_("EMPTY TEXT FIELD"), expand);
+	else if (!Settings::getInstance()->getBool("TTSEchoPasswords"))
+		reader->say(_("Nine asterisks"), expand);
+	else
+	{
+		for (size_t cursor = 0; cursor < value.size();)
+		{
+			reader->sayCharacter(Utils::String::chars2Unicode(value, cursor), expand, true);
+			expand = true;
+		}
+	}
+}
+
+std::string TextEditComponent::displayText(size_t end) const
+{
+	return mPrivateText ? std::string(characterCount(mText, end), '*') : mText.substr(0, end);
+}
+
+void TextEditComponent::announceText(const std::string& context, bool expand) const
+{
+	const auto reader = TextToSpeech::getInstance();
+	if (!reader->isEnabled())
+		return;
+
+	const auto field = getAccessibilityText();
+	reader->say(context.empty() ? field : context + ". " + field, expand);
+	if (mPrivateText)
+		announceProtectedValue(mText, true);
+}
+
 bool TextEditComponent::canEchoText() const
 {
 	return !mPrivateText || Settings::getInstance()->getBool("TTSEchoPasswords");
@@ -115,13 +158,16 @@ void TextEditComponent::echoInsertion(const std::string& inserted, size_t start,
 		const auto character = Utils::String::chars2Unicode(inserted, next);
 		if (next == inserted.size() || inserted == "\r\n")
 		{
-			reader->sayCharacter(character);
+			reader->sayCharacter(character, false, mPrivateText);
 			queuedCharacter = true;
 		}
 		else
 		{
 			// Paste and IME can commit several characters at once.
-			reader->say(inserted);
+			if (mPrivateText)
+				announceProtectedValue(inserted, false);
+			else
+				reader->say(inserted);
 			return;
 		}
 	}
@@ -154,6 +200,9 @@ void TextEditComponent::echoInsertion(const std::string& inserted, size_t start,
 
 void TextEditComponent::textInput(const char* text)
 {
+#if defined(_ENABLE_TTS_) && !defined(WIN32)
+	const bool wasEmpty = mText.empty();
+#endif
 	if (mEditing && text[0])
 	{
 		mCursorRepeatDir = 0;
@@ -167,7 +216,7 @@ void TextEditComponent::textInput(const char* text)
 				if (canEchoText() && (echo == TextToSpeech::ECHO_CHARACTERS || echo == TextToSpeech::ECHO_BOTH))
 				{
 					auto next = newCursor;
-					TextToSpeech::getInstance()->sayCharacter(Utils::String::chars2Unicode(mText, next));
+					TextToSpeech::getInstance()->sayCharacter(Utils::String::chars2Unicode(mText, next), false, mPrivateText);
 				}
 #endif
 				mText.erase(mText.begin() + newCursor, mText.begin() + mCursor);
@@ -193,6 +242,10 @@ void TextEditComponent::textInput(const char* text)
 		}
 	}
 
+#if defined(_ENABLE_TTS_) && !defined(WIN32)
+	if (mText.empty() != wasEmpty && !canEchoText() && Settings::getInstance()->getInt("TTSTypingEcho") != TextToSpeech::ECHO_NONE)
+		announceProtectedValue(mText, false);
+#endif
 	onTextChanged();
 	onCursorChanged();
 }
@@ -374,7 +427,7 @@ void TextEditComponent::moveCursor(int amt)
 	if (canEchoText() && previous != mCursor)
 	{
 		size_t next = std::min(previous, mCursor);
-		TextToSpeech::getInstance()->sayCharacter(Utils::String::chars2Unicode(mText, next));
+		TextToSpeech::getInstance()->sayCharacter(Utils::String::chars2Unicode(mText, next), false, mPrivateText);
 	}
 	onCursorChanged();
 }
@@ -391,7 +444,8 @@ void TextEditComponent::setCursor(size_t pos)
 
 void TextEditComponent::onTextChanged()
 {
-	std::string wrappedText = (isMultiline() ? mFont->wrapText(mText, getTextAreaSize().x()) : mText);
+	const auto text = displayText();
+	std::string wrappedText = isMultiline() ? mFont->wrapText(text, getTextAreaSize().x()) : text;
 	mTextCache = std::unique_ptr<TextCache>(mFont->buildTextCache(wrappedText, 0, 0, (ThemeData::getMenuTheme()->Text.color & 0xFFFFFF00) | getOpacity()));
 	
 	if(mCursor > (int)mText.length())
@@ -402,7 +456,8 @@ void TextEditComponent::onCursorChanged()
 {
 	if(isMultiline())
 	{
-		Vector2f textSize = mFont->getWrappedTextCursorOffset(mText, getTextAreaSize().x(), mCursor); 
+		const auto cursor = mPrivateText ? characterCount(mText, mCursor) : mCursor;
+		Vector2f textSize = mFont->getWrappedTextCursorOffset(displayText(), getTextAreaSize().x(), cursor);
 
 		if(mScrollOffset.y() + getTextAreaSize().y() < textSize.y() + mFont->getHeight()) //need to scroll down?
 		{
@@ -412,7 +467,7 @@ void TextEditComponent::onCursorChanged()
 			mScrollOffset[1] = textSize.y();
 		}
 	}else{
-		Vector2f cursorPos = mFont->sizeText(mText.substr(0, mCursor));
+		Vector2f cursorPos = mFont->sizeText(displayText(mCursor));
 
 		if(mScrollOffset.x() + getTextAreaSize().x() < cursorPos.x())
 		{
@@ -460,11 +515,12 @@ void TextEditComponent::render(const Transform4x4f& parentTrans)
 		Vector2f cursorPos;
 		if(isMultiline())
 		{
-			cursorPos = mFont->getWrappedTextCursorOffset(mText, getTextAreaSize().x(), mCursor);
+			const auto cursor = mPrivateText ? characterCount(mText, mCursor) : mCursor;
+			cursorPos = mFont->getWrappedTextCursorOffset(displayText(), getTextAreaSize().x(), cursor);
 		}
 		else
 		{
-			cursorPos = mFont->sizeText(mText.substr(0, mCursor));
+			cursorPos = mFont->sizeText(displayText(mCursor));
 			cursorPos[1] = 0;
 		}
 

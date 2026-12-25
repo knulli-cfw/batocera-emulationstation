@@ -632,6 +632,7 @@ int main(int argc, char* argv[])
 
 	// Play music
 	AudioManager::getInstance()->init();
+	window.announceReaderStartup();
 
 	if (ViewController::get()->getState().viewing == ViewController::GAME_LIST || ViewController::get()->getState().viewing == ViewController::SYSTEM_SELECT)
 		AudioManager::getInstance()->changePlaylist(ViewController::get()->getState().getSystem()->getTheme());
@@ -744,6 +745,11 @@ int main(int argc, char* argv[])
 
 		Log::flush();
 	}
+
+	const auto quitMode = Utils::Platform::getQuitMode();
+	const bool rebooting = quitMode == Utils::Platform::REBOOT || quitMode == Utils::Platform::FAST_REBOOT;
+	const bool poweringOff = quitMode == Utils::Platform::SHUTDOWN || quitMode == Utils::Platform::FAST_SHUTDOWN;
+	window.finishReaderSession(poweringOff || rebooting, rebooting);
 
 	if (Utils::Platform::isFastShutdown())
 		Settings::getInstance()->setBool("IgnoreGamelist", true);

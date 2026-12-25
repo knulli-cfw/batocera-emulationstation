@@ -18,6 +18,10 @@ public:
 	{
 		Short, Medium, Long
 	};
+	enum BatteryGesture
+	{
+		Disabled, RightShoulder, DoubleTap, LeftStick, RightStick
+	};
 
 	explicit ScreenReaderStatus(Window& window);
 	~ScreenReaderStatus();
@@ -25,7 +29,11 @@ public:
 	bool handleEvent(unsigned int type);
 	void update();
 	bool waitingForSpeech() const;
+	bool shuttingDown() const { return mPowerSpeechPending && mShutdownSpeech; }
 	void speakBattery() const;
+	static BatteryGesture batteryGesture();
+	static void announceStartup();
+	static std::string shutdownMessage(bool restart);
 	void setUsageHints(const std::vector<HelpPrompt>& prompts);
 	void deferUsageHint();
 
@@ -44,9 +52,10 @@ private:
 	bool mLowAnnounced = false;
 	bool mHighAnnounced = false;
 	int mHighThreshold = -1;
-	bool mSuspendPending = false;
+	bool mPowerSpeechPending = false;
+	bool mShutdownSpeech = false;
 	unsigned int mAudioTail = 0;
-	unsigned int mSuspendDeadline = 0;
+	unsigned int mPowerSpeechDeadline = 0;
 	unsigned int mControlsDeadline = 0;
 	int mPendingVolume = -1;
 	int mPendingBrightness = -1;

@@ -63,6 +63,8 @@ public:
 	void render();
 	bool processReaderStatusEvent(unsigned int type);
 	void updateReaderStatus();
+	void announceReaderStartup();
+	void finishReaderSession(bool shutdown, bool restart);
 	bool readerStatusWaiting() const;
 
 	bool init(bool initRenderer = true, bool initInputManager = true);
@@ -123,6 +125,8 @@ private:
 	bool mReaderShortcutPressed = false;
 #if defined(_ENABLE_TTS_) && defined(__linux__)
 	std::unique_ptr<ScreenReaderStatus> mReaderStatus;
+	void updateBatteryTap(unsigned int now);
+	unsigned int mReaderBatteryDeadline = 0;
 	int mReaderBatteryDevice = -1;
 	int mReaderBatteryButton = -1;
 #endif

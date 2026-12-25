@@ -433,7 +433,7 @@ void GuiTextEditPopupKeyboard::onShow()
 			key->announceAccessibility(true);
 	}
 	else if (mGrid.getSelectedComponent() == mText)
-		reader->say(mText->getAccessibilityText(), true);
+		mText->announceText({}, true);
 }
 
 std::string GuiTextEditPopupKeyboard::keyboardMode() const

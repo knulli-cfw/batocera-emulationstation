@@ -253,13 +253,17 @@ void ComponentList::saySelectedLine(const std::string& context)
 	if (!context.empty())
 		parts.push_back(context);
 
+	const ComponentListRow* selected = nullptr;
 	if (mCursor >= 0 && mCursor < size())
 	{
 		mOldCursor = mCursor;
 		const auto& row = mEntries.at(mCursor).data;
+		selected = &row;
 		for (size_t i = 0; i < row.elements.size(); ++i)
 		{
 			const size_t index = EsLocale::isRTL() ? row.elements.size() - 1 - i : i;
+			if (!row.elements[index].announce)
+				continue;
 			auto text = row.elements[index].component->getAccessibilityText();
 			if (!text.empty())
 				parts.push_back(std::move(text));
@@ -285,6 +289,8 @@ void ComponentList::saySelectedLine(const std::string& context)
 	}
 
 	reader->say(Utils::String::join(parts, ". "));
+	if (selected && selected->accessibilitySpeech)
+		selected->accessibilitySpeech();
 }
 
 void ComponentList::updateCameraOffset()

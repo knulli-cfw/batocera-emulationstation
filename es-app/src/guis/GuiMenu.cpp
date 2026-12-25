@@ -1521,7 +1521,7 @@ void GuiMenu::openSystemSettings()
 				{{_("NONE"), TextToSpeech::ECHO_NONE}, {_("CHARACTERS"), TextToSpeech::ECHO_CHARACTERS},
 				 {_("WORDS"), TextToSpeech::ECHO_WORDS}, {_("CHARACTERS AND WORDS"), TextToSpeech::ECHO_BOTH}},
 				TextToSpeech::ECHO_CHARACTERS);
-			speech->addSwitch(_("PASSWORD ECHO"), _("Speak typed passwords and keys according to the typing echo setting."),
+			speech->addSwitch(_("PASSWORD ECHO"), _("Read saved passwords and keys. Typing follows the typing echo setting."),
 				"TTSEchoPasswords", true, nullptr);
 			addSpeechOptions(speech, _("CAPITAL LETTERS"), "TTSCapitals",
 				{{_("NONE"), TextToSpeech::CAPS_NONE}, {_("SAY CAPITAL"), TextToSpeech::CAPS_SAY},
@@ -1533,13 +1533,17 @@ void GuiMenu::openSystemSettings()
 				{_("TIME AND BATTERY"), ScreenReaderStatus::TimeAndBattery}, {_("ALL"), ScreenReaderStatus::All}};
 			addSpeechOptions(speech, _("WHEN SCREEN LOCKS"), "TTSScreenLock", screenOptions, ScreenReaderStatus::State);
 			addSpeechOptions(speech, _("WHEN SCREEN UNLOCKS"), "TTSScreenUnlock", screenOptions, ScreenReaderStatus::State);
+			speech->addSwitch(_("SPEAK AT STARTUP"), "TTSStartupAnnouncement", true);
+			speech->addSwitch(_("SPEAK AT SHUTDOWN"), "TTSShutdownAnnouncement", true);
 			speech->addSwitch(_("READ USAGE HINTS"), "TTSUsageHints", true, nullptr);
 			speech->addSwitch(_("SPEAK VOLUME CHANGES"), "TTSVolumeAnnouncements", true, nullptr);
 			speech->addSwitch(_("SPEAK BRIGHTNESS CHANGES"), "TTSBrightnessAnnouncements", true, nullptr);
 			speech->addSwitch(_("CHARGING ANNOUNCEMENTS"), _("Announce when charging starts, stops or completes."),
 				"TTSChargeAnnouncements", true, nullptr);
-			speech->addSwitch(_("BATTERY STATUS SHORTCUT"), _("Press F and R1 in the main interface to hear the battery level."),
-				"TTSBatteryShortcut", true, nullptr);
+			addSpeechOptions(speech, _("BATTERY STATUS SHORTCUT"), "TTSBatteryGesture",
+				{{_("OFF"), ScreenReaderStatus::Disabled}, {"F + R1", ScreenReaderStatus::RightShoulder},
+				 {_("PRESS F TWICE"), ScreenReaderStatus::DoubleTap}, {"F + L3", ScreenReaderStatus::LeftStick},
+				 {"F + R3", ScreenReaderStatus::RightStick}}, ScreenReaderStatus::batteryGesture());
 			speech->addSubMenu(_("BATTERY ALERTS"), [this, addSpeechOptions]
 			{
 				auto alerts = new ReaderSettings(mWindow, _("BATTERY ALERTS"));

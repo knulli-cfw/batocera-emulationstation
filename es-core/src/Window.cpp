@@ -215,6 +215,10 @@ void Window::deinit(bool deinitRenderer)
 
 void Window::textInput(const char* text)
 {
+#if defined(KNULLI) && defined(_ENABLE_TTS_) && defined(__linux__)
+	if (mReaderStatus && mReaderStatus->shuttingDown())
+		return;
+#endif
 	if(peekGui())
 		peekGui()->textInput(text);
 }
@@ -222,7 +226,15 @@ void Window::textInput(const char* text)
 bool Window::processReaderStatusEvent(unsigned int type)
 {
 #if defined(KNULLI) && defined(_ENABLE_TTS_) && defined(__linux__)
-	return mReaderStatus && mReaderStatus->handleEvent(type);
+	if (!mReaderStatus || !mReaderStatus->handleEvent(type))
+		return false;
+	if (mReaderStatus->shuttingDown())
+	{
+		mReaderBatteryDeadline = 0;
+		mReaderShortcutTaps = 0;
+		mReaderShortcutPressed = false;
+	}
+	return true;
 #else
 	return false;
 #endif
@@ -233,17 +245,75 @@ void Window::updateReaderStatus()
 #if defined(KNULLI) && defined(_ENABLE_TTS_) && defined(__linux__)
 	if (mReaderStatus)
 		mReaderStatus->update();
+	updateBatteryTap(SDL_GetTicks());
 #endif
 }
 
 bool Window::readerStatusWaiting() const
 {
 #if defined(KNULLI) && defined(_ENABLE_TTS_) && defined(__linux__)
-	return mReaderStatus && mReaderStatus->waitingForSpeech();
+	return (mReaderStatus && mReaderStatus->waitingForSpeech()) || mReaderBatteryDeadline;
 #else
 	return false;
 #endif
 }
+
+void Window::announceReaderStartup()
+{
+#if defined(KNULLI) && defined(_ENABLE_TTS_) && defined(__linux__)
+	ScreenReaderStatus::announceStartup();
+#endif
+}
+
+void Window::finishReaderSession(bool shutdown, bool restart)
+{
+#if defined(KNULLI) && defined(_ENABLE_TTS_) && defined(__linux__)
+	if (shutdown)
+	{
+		const auto message = ScreenReaderStatus::shutdownMessage(restart);
+		if (!message.empty())
+		{
+			auto reader = TextToSpeech::getInstance();
+			reader->say(message);
+			const auto timeout = SDL_GetTicks() + 4000;
+			while (!reader->isIdle() && !SDL_TICKS_PASSED(SDL_GetTicks(), timeout))
+				SDL_Delay(10);
+			SDL_Delay(85);
+		}
+	}
+	mReaderStatus.reset();
+	mReaderBatteryDeadline = 0;
+#endif
+}
+
+#if defined(KNULLI) && defined(_ENABLE_TTS_) && defined(__linux__)
+void Window::updateBatteryTap(unsigned int now)
+{
+	if (!mReaderBatteryDeadline || !SDL_TICKS_PASSED(now, mReaderBatteryDeadline))
+		return;
+	mReaderBatteryDeadline = 0;
+	mReaderShortcutTaps = 0;
+	if (mReaderStatus && !mReaderStatus->shuttingDown() && TextToSpeech::getInstance()->isEnabled() &&
+		ScreenReaderStatus::batteryGesture() == ScreenReaderStatus::DoubleTap)
+		mReaderStatus->speakBattery();
+}
+
+static bool isBatteryChord(InputConfig* config, const Input& input, ScreenReaderStatus::BatteryGesture gesture)
+{
+	switch (gesture)
+	{
+	case ScreenReaderStatus::RightShoulder:
+	{
+		// Stock handheld profiles can name the right shoulder "pagedown".
+		Input rightShoulder;
+		return config->isMappedTo(config->getInputByName("r", &rightShoulder) ? "r" : "pagedown", input);
+	}
+	case ScreenReaderStatus::LeftStick: return config->isMappedTo("l3", input);
+	case ScreenReaderStatus::RightStick: return config->isMappedTo("r3", input);
+	default: return false;
+	}
+}
+#endif
 
 bool Window::handleScreenReaderShortcut(InputConfig* config, const Input& input, unsigned int eventTime)
 {
@@ -257,6 +327,9 @@ bool Window::handleScreenReaderShortcut(InputConfig* config, const Input& input,
 #ifdef KNULLI
 		mReaderShortcutTaps = 0;
 		mReaderShortcutPressed = false;
+#if defined(_ENABLE_TTS_) && defined(__linux__)
+		mReaderBatteryDeadline = 0;
+#endif
 #endif
 		reader->setEnabledPreference(!reader->isEnabled());
 		return true;
@@ -264,24 +337,25 @@ bool Window::handleScreenReaderShortcut(InputConfig* config, const Input& input,
 
 #ifdef KNULLI
 	const auto settings = Settings::getInstance();
+	bool batteryShortcut = false;
 #if defined(_ENABLE_TTS_) && defined(__linux__)
+	const auto gesture = ScreenReaderStatus::batteryGesture();
+	batteryShortcut = mReaderStatus && reader->isEnabled() && gesture != ScreenReaderStatus::Disabled;
 	if (input.type == TYPE_BUTTON && input.id == mReaderBatteryButton && input.device == mReaderBatteryDevice && !input.value)
 	{
 		mReaderBatteryDevice = mReaderBatteryButton = -1;
 		return true;
 	}
-	if (mReaderStatus && reader->isEnabled() && settings->getBool("TTSBatteryShortcut"))
+	if (batteryShortcut)
 	{
 		const bool keyboard = config->getDeviceId() == DEVICE_KEYBOARD && input.type == TYPE_KEY && input.id == SDLK_F6;
-		// Stock handheld profiles can name the right shoulder "pagedown".
-		Input rightShoulder;
 		const bool internal = mReaderShortcutPressed && input.device == mReaderShortcutDevice &&
-			input.type == TYPE_BUTTON &&
-			config->isMappedTo(config->getInputByName("r", &rightShoulder) ? "r" : "pagedown", input);
+			input.type == TYPE_BUTTON && isBatteryChord(config, input, gesture);
 		if (input.value && (keyboard || internal))
 		{
 			mReaderShortcutTaps = 0;
 			mReaderShortcutPressed = false;
+			mReaderBatteryDeadline = 0;
 			if (internal)
 			{
 				mReaderBatteryDevice = input.device;
@@ -297,11 +371,13 @@ bool Window::handleScreenReaderShortcut(InputConfig* config, const Input& input,
 		? config->getMappedTo(input) : std::vector<std::string>{};
 	const bool dedicatedHotkey = mappings.size() == 1 && mappings.front() == "hotkey";
 	const bool enabled = settings->getBool("TTSShortcut");
-	const bool batteryShortcut = reader->isEnabled() && settings->getBool("TTSBatteryShortcut");
 	if ((!enabled && !batteryShortcut) || (input.value && !dedicatedHotkey))
 	{
 		mReaderShortcutTaps = 0;
 		mReaderShortcutPressed = false;
+#if defined(_ENABLE_TTS_) && defined(__linux__)
+		mReaderBatteryDeadline = 0;
+#endif
 	}
 	if ((!enabled && !batteryShortcut) || !dedicatedHotkey)
 		return false;
@@ -309,6 +385,13 @@ bool Window::handleScreenReaderShortcut(InputConfig* config, const Input& input,
 	// A stalled UI can process two events much farther apart than they were generated.
 	const auto now = eventTime == 0 ? SDL_GetTicks() : eventTime;
 	const unsigned int tapTimeout = 450;
+#if defined(_ENABLE_TTS_) && defined(__linux__)
+	if (input.value && mReaderBatteryDeadline)
+	{
+		updateBatteryTap(now);
+		mReaderBatteryDeadline = 0;
+	}
+#endif
 	if (input.device != mReaderShortcutDevice || now - mReaderShortcutTime > tapTimeout)
 	{
 		mReaderShortcutTaps = 0;
@@ -336,12 +419,26 @@ bool Window::handleScreenReaderShortcut(InputConfig* config, const Input& input,
 	else if (mReaderShortcutPressed)
 	{
 		mReaderShortcutPressed = false;
-		if (enabled && ++mReaderShortcutTaps == 3)
+		++mReaderShortcutTaps;
+		if (enabled && mReaderShortcutTaps == 3)
 		{
 			mReaderShortcutTaps = 0;
 			reader->setEnabledPreference(!reader->isEnabled());
 			return true;
 		}
+#if defined(_ENABLE_TTS_) && defined(__linux__)
+		if (batteryShortcut && gesture == ScreenReaderStatus::DoubleTap && mReaderShortcutTaps == 2)
+		{
+			if (enabled)
+				mReaderBatteryDeadline = now + tapTimeout;
+			else
+			{
+				mReaderShortcutTaps = 0;
+				mReaderStatus->speakBattery();
+			}
+			return true;
+		}
+#endif
 	}
 #endif
 #endif
@@ -352,6 +449,10 @@ void Window::input(InputConfig* config, Input input, unsigned int eventTime)
 {
 	if (config == nullptr)
 		return;
+#if defined(KNULLI) && defined(_ENABLE_TTS_) && defined(__linux__)
+	if (mReaderStatus && mReaderStatus->shuttingDown())
+		return;
+#endif
 	
 	if (config->getDeviceIndex() >= 0 && Settings::getInstance()->getBool("FirstJoystickOnly"))
 	{

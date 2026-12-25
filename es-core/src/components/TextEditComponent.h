@@ -28,6 +28,8 @@ public:
 	void setValue(const std::string& val) override;
 	std::string getValue() const override;
 	std::string getAccessibilityText() const override;
+	void announceText(const std::string& context = {}, bool expand = false) const;
+	static void announceProtectedValue(const std::string& value, bool expand);
 
 	inline bool isEditing() const { return mEditing; };
 	inline const std::shared_ptr<Font>& getFont() const { return mFont; }
@@ -49,6 +51,7 @@ private:
 	void moveCursor(int amt);
 	void echoInsertion(const std::string& inserted, size_t start, size_t end);
 	bool canEchoText() const;
+	std::string displayText(size_t end = std::string::npos) const;
 
 	bool isMultiline();
 	Vector2f getTextAreaPos() const;

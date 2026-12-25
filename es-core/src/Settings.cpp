@@ -150,6 +150,9 @@ void Settings::setDefaults()
 	mBoolMap["TTSUsageHints"] = true;
 	mBoolMap["TTSChargeAnnouncements"] = true;
 	mBoolMap["TTSBatteryShortcut"] = true;
+	mIntMap["TTSBatteryGesture"] = -1;
+	mBoolMap["TTSStartupAnnouncement"] = true;
+	mBoolMap["TTSShutdownAnnouncement"] = true;
 	mBoolMap["TTSVolumeAnnouncements"] = true;
 	mBoolMap["TTSBrightnessAnnouncements"] = true;
 	mIntMap["TTSScreenLock"] = ScreenReaderStatus::State;

@@ -4667,3 +4667,29 @@ msgstr "ŚREDNIA"
 
 msgid "LONG VIBRATION"
 msgstr "DŁUGA"
+
+msgid "SPEAK AT STARTUP"
+msgstr "OGŁASZAJ URUCHOMIENIE"
+
+msgid "SPEAK AT SHUTDOWN"
+msgstr "OGŁASZAJ WYŁĄCZANIE"
+
+msgid "KNULLI is ready"
+msgstr "KNULLI jest gotowe"
+
+msgid "Restarting KNULLI"
+msgstr "Ponowne uruchamianie KNULLI"
+
+msgid "Shutting down KNULLI"
+msgstr "Wyłączanie KNULLI"
+
+msgid "PRESS F TWICE"
+msgstr "NACIŚNIJ F DWA RAZY"
+
+msgid "Nine asterisks"
+msgstr "9 gwiazdek"
+
+msgid "Read saved passwords and keys. Typing follows the typing echo setting."
+msgstr ""
+"Czytaj zapisane hasła i klucze. Odczyt podczas wpisywania zależy od "
+"ustawienia echa pisania."

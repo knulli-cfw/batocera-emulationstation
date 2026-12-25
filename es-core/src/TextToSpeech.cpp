@@ -636,7 +636,7 @@ void TextToSpeech::prepareSpeech(bool expand, int extraPitch, bool spellCharacte
 }
 #endif
 
-void TextToSpeech::sayCharacter(unsigned int character, bool expand)
+void TextToSpeech::sayCharacter(unsigned int character, bool expand, bool spellCapital)
 {
 	if (!m_isAvailable || !m_enabled)
 		return;
@@ -651,7 +651,7 @@ void TextToSpeech::sayCharacter(unsigned int character, bool expand)
 
 #if defined(_ENABLE_TTS_) && !defined(WIN32)
 	const auto lower = std::towlower(character);
-	const auto capitals = Settings::getInstance()->getInt("TTSCapitals");
+	const auto capitals = spellCapital ? CAPS_SAY : Settings::getInstance()->getInt("TTSCapitals");
 	const bool uppercase = lower != character;
 
 	if (uppercase && capitals == CAPS_SAY)

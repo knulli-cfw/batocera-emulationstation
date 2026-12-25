@@ -53,10 +53,10 @@ GuiTextEditPopup::GuiTextEditPopup(Window* window, const std::string& title, con
 void GuiTextEditPopup::onShow()
 {
 	GuiComponent::onShow();
-	auto message = mTitle->getText();
 	if (mGrid.getSelectedComponent() == mText)
-		message += ". " + mText->getAccessibilityText();
-	TextToSpeech::getInstance()->say(message);
+		mText->announceText(mTitle->getText());
+	else
+		TextToSpeech::getInstance()->say(mTitle->getText());
 }
 
 void GuiTextEditPopup::onSizeChanged()

@@ -46,6 +46,7 @@ namespace Utils
 		};
 
 		int quitES(QuitMode mode = QuitMode::QUIT);
+		QuitMode getQuitMode();
 		bool isFastShutdown();
 		void processQuitMode();
 

@@ -207,6 +207,8 @@ namespace Utils
 
 		static QuitMode quitMode = QuitMode::QUIT;
 
+		QuitMode getQuitMode() { return quitMode; }
+
 		int quitES(QuitMode mode)
 		{
 			quitMode = mode;
@@ -226,9 +228,9 @@ namespace Utils
 				break;
 			}
 
-			SDL_Event* quit = new SDL_Event();
-			quit->type = SDL_QUIT;
-			SDL_PushEvent(quit);
+			SDL_Event quit{};
+			quit.type = SDL_QUIT;
+			SDL_PushEvent(&quit);
 			return 0;
 		}
 

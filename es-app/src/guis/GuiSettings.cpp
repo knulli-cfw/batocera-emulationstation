@@ -11,6 +11,7 @@
 #include "guis/GuiMsgBox.h"
 #include "components/SwitchComponent.h"
 #include "components/OptionListComponent.h"
+#include "components/TextEditComponent.h"
 
 GuiSettings::GuiSettings(Window* window, 
 	const std::string title,
@@ -174,7 +175,15 @@ void GuiSettings::addInputTextRow(const std::string& title, const std::string& s
 	// ed->setRenderBackground(true); ed->setBackgroundColor(0xFFFF00FF); // Debug only
 	
 	ed->setSize(font->sizeText(text+"  ").x(), 0);
-	row.addElement(ed, false);
+	row.addElement(ed, false, !password);
+	if (password)
+	{
+		row.accessibilitySpeech = [settingsID, storeInSettings]
+		{
+			const auto value = storeInSettings ? Settings::getInstance()->getString(settingsID) : SystemConf::getInstance()->get(settingsID);
+			TextEditComponent::announceProtectedValue(value, true);
+		};
+	}
 
 	auto spacer = std::make_shared<GuiComponent>(mWindow);
 	spacer->setSize(Renderer::getScreenWidth() * 0.005f, 0);
@@ -194,19 +203,10 @@ void GuiSettings::addInputTextRow(const std::string& title, const std::string& s
 
 	auto updateVal = [this, font, ed, localSettingsID, password, storeInSettings](const std::string &newVal)
 	{
-		if (!password)
-		{
-			ed->setValue(newVal);
-			ed->setSize(font->sizeText(newVal + "  ").x(), 0);
-
-			mMenu.updateSize();
-		}
-		else
-		{
-			ed->setValue("*********");
-			ed->setSize(font->sizeText("*********  ").x(), 0);
-			mMenu.updateSize();
-		}
+		const auto text = password && !newVal.empty() ? "*********" : newVal;
+		ed->setValue(text);
+		ed->setSize(font->sizeText(text + "  ").x(), 0);
+		mMenu.updateSize();
 
 		if (storeInSettings)
 			Settings::getInstance()->setString(localSettingsID, newVal);
