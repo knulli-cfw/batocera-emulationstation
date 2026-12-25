@@ -51,7 +51,9 @@ public:
 		if (mThread.joinable())
 		{
 			const uint64_t stop = 1;
-			write(mWake, &stop, sizeof(stop));
+			while (write(mWake, &stop, sizeof(stop)) < 0 && errno == EINTR)
+			{
+			}
 			mThread.join();
 		}
 		if (mBound)

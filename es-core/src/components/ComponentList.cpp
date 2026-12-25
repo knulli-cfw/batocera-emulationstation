@@ -113,6 +113,7 @@ void ComponentList::onSizeChanged()
 void ComponentList::onFocusLost()
 {
 	mFocused = false;
+	mOldCursor = -1;
 
 	if (size())
 	{
@@ -134,6 +135,9 @@ void ComponentList::onFocusGained()
 
 		for (auto elt : mEntries.at(mCursor).data.elements)
 			elt.component->onFocusGained();
+
+		if (mShowing && mOldCursor != mCursor)
+			saySelectedLine();
 	}
 }
 

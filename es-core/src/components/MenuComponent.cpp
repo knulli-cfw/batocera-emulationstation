@@ -432,9 +432,17 @@ std::vector<HelpPrompt> MenuComponent::getHelpPrompts()
 void MenuComponent::onShow()
 {
 	const auto title = mTitle->getText();
-	const bool announced = TextToSpeech::getInstance()->wasJustAnnounced(title);
+	auto reader = TextToSpeech::getInstance();
+	const auto context = reader->wasJustAnnounced(title) ? std::string{} : title;
 	GuiComponent::onShow();
-	mList->saySelectedLine(announced ? std::string{} : title);
+	if (mGrid.getSelectedComponent() == mButtonGrid && mButtonGrid)
+	{
+		const auto button = mButtonGrid->getSelectedComponent();
+		const auto focus = button ? button->getAccessibilityText() : std::string{};
+		reader->say(context.empty() || focus.empty() ? context + focus : context + ". " + focus);
+	}
+	else
+		mList->saySelectedLine(context);
 }
 
 void MenuComponent::topWindow(bool isTop)

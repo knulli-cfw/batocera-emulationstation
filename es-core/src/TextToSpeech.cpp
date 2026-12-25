@@ -148,9 +148,8 @@ public:
 			std::lock_guard<std::mutex> lock(mMutex);
 			if (!expand)
 				cancelLocked();
-			if (mAudio)
-				mQueue.push_back({std::move(text), mVoice, rate, std::min<int>(MAX_PITCH, pitch + extraPitch),
-					punctuation, character});
+			mQueue.push_back({std::move(text), mVoice, rate, std::min<int>(MAX_PITCH, pitch + extraPitch),
+				punctuation, character});
 		}
 		mChanged.notify_one();
 	}
@@ -246,7 +245,7 @@ private:
 		std::unique_lock<std::mutex> lock(mMutex);
 		for (;;)
 		{
-			mChanged.wait(lock, [this] { return mQuit || !mQueue.empty(); });
+			mChanged.wait(lock, [this] { return mQuit || (mAudio && !mQueue.empty()); });
 			if (mQuit)
 				break;
 			auto speech = std::move(mQueue.front());
