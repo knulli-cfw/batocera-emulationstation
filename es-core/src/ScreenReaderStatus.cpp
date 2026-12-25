@@ -253,6 +253,13 @@ static std::string spokenButton(const std::string& button)
 
 void ScreenReaderStatus::setUsageHints(const std::vector<HelpPrompt>& prompts)
 {
+	if (!Settings::getInstance()->getBool("TTSUsageHints") || !TextToSpeech::getInstance()->isEnabled())
+	{
+		mUsageHint.clear();
+		mHintDeadline = 0;
+		return;
+	}
+
 	const HelpPrompt* primary = nullptr;
 	const HelpPrompt* back = nullptr;
 	const HelpPrompt* hold = nullptr;
@@ -295,8 +302,7 @@ void ScreenReaderStatus::setUsageHints(const std::vector<HelpPrompt>& prompts)
 	if (hint == mUsageHint)
 		return;
 	mUsageHint = std::move(hint);
-	mHintDeadline = !mUsageHint.empty() && Settings::getInstance()->getBool("TTSUsageHints") &&
-		TextToSpeech::getInstance()->isEnabled() ? SDL_GetTicks() + 850 : 0;
+	mHintDeadline = mUsageHint.empty() ? 0 : SDL_GetTicks() + 850;
 }
 
 void ScreenReaderStatus::deferUsageHint()
@@ -307,12 +313,15 @@ void ScreenReaderStatus::deferUsageHint()
 
 void ScreenReaderStatus::speakUsageHint(unsigned int now)
 {
-	if (!mHintDeadline)
+	if (mUsageHint.empty())
 		return;
 	const auto reader = TextToSpeech::getInstance();
-	if (!Settings::getInstance()->getBool("TTSUsageHints") || !reader->isEnabled() || !AudioManager::isInitialized())
+	if (!reader->isEnabled() || !Settings::getInstance()->getBool("TTSUsageHints"))
+	{
+		mUsageHint.clear();
 		mHintDeadline = 0;
-	else if (SDL_TICKS_PASSED(now, mHintDeadline) && reader->isIdle())
+	}
+	else if (mHintDeadline && AudioManager::isInitialized() && SDL_TICKS_PASSED(now, mHintDeadline) && reader->isIdle())
 	{
 		mHintDeadline = 0;
 		reader->say(mUsageHint, true);
