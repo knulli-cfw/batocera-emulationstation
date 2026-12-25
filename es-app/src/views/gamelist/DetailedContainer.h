@@ -169,7 +169,7 @@ public:
 	void onThemeChanged(const std::shared_ptr<ThemeData>& theme);
 	Vector3f getLaunchTarget();
 
-	void updateControls(FileData* file, bool isClearing, int moveBy = 0);
+	void updateControls(FileData* file, bool isClearing, int moveBy, int count);
 	void update(int deltaTime);
 
 private:

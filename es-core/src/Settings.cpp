@@ -142,6 +142,7 @@ void Settings::setDefaults()
 #endif
 	mBoolMap["TTS"] = false;
 	mBoolMap["TTSShortcut"] = true;
+	mBoolMap["TTSListPosition"] = false;
 	mBoolMap["TTSEchoPasswords"] = false;
 	mIntMap["TTSRate"] = TextToSpeech::DEFAULT_RATE;
 	mIntMap["TTSPitch"] = TextToSpeech::DEFAULT_PITCH;

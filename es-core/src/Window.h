@@ -57,7 +57,7 @@ public:
 	inline int getGuiStackSize() { return (int)mGuiStack.size(); }
 
 	void textInput(const char* text);
-	void input(InputConfig* config, Input input);
+	void input(InputConfig* config, Input input, unsigned int eventTime = 0);
 	void update(int deltaTime);
 	void render();
 
@@ -110,7 +110,7 @@ public:
 	bool hasMouseCapture(GuiComponent* mouseCapture) { return mMouseCapture == mouseCapture; }
 
 private:
-	bool handleScreenReaderShortcut(InputConfig* config, const Input& input);
+	bool handleScreenReaderShortcut(InputConfig* config, const Input& input, unsigned int eventTime);
 
 #ifdef KNULLI
 	int mReaderShortcutDevice = -1;

@@ -43,6 +43,8 @@ public:
 
 	void setLanguage(const std::string language);
 	void say(const std::string text, bool expand = false, const std::string lang = "");
+	void sayListItem(const std::string& text, int index, int count);
+	std::string getListPosition(int index, int count) const;
 	void sayCharacter(unsigned int character, bool expand = false);
 
 private:

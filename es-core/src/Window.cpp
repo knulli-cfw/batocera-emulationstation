@@ -210,7 +210,7 @@ void Window::textInput(const char* text)
 		peekGui()->textInput(text);
 }
 
-bool Window::handleScreenReaderShortcut(InputConfig* config, const Input& input)
+bool Window::handleScreenReaderShortcut(InputConfig* config, const Input& input, unsigned int eventTime)
 {
 #if defined(_ENABLE_TTS_) || defined(WIN32)
 	auto reader = TextToSpeech::getInstance();
@@ -219,6 +219,10 @@ bool Window::handleScreenReaderShortcut(InputConfig* config, const Input& input)
 
 	if (config->getDeviceId() == DEVICE_KEYBOARD && input.type == TYPE_KEY && input.id == SDLK_F3 && input.value)
 	{
+#ifdef KNULLI
+		mReaderShortcutTaps = 0;
+		mReaderShortcutPressed = false;
+#endif
 		reader->setEnabledPreference(!reader->isEnabled());
 		return true;
 	}
@@ -237,7 +241,8 @@ bool Window::handleScreenReaderShortcut(InputConfig* config, const Input& input)
 	if (!enabled || !dedicatedHotkey)
 		return false;
 
-	const auto now = SDL_GetTicks();
+	// A stalled UI can process two events much farther apart than they were generated.
+	const auto now = eventTime == 0 ? SDL_GetTicks() : eventTime;
 	const unsigned int tapTimeout = 450;
 	if (input.device != mReaderShortcutDevice || now - mReaderShortcutTime > tapTimeout)
 	{
@@ -278,7 +283,7 @@ bool Window::handleScreenReaderShortcut(InputConfig* config, const Input& input)
 	return false;
 }
 
-void Window::input(InputConfig* config, Input input)
+void Window::input(InputConfig* config, Input input, unsigned int eventTime)
 {
 	if (config == nullptr)
 		return;
@@ -325,7 +330,7 @@ void Window::input(InputConfig* config, Input input)
 	if (cancelScreenSaver())
 		return;
 
-	if (handleScreenReaderShortcut(config, input))
+	if (handleScreenReaderShortcut(config, input, eventTime))
 		return;
 
 	if (config->getDeviceId() == DEVICE_KEYBOARD && input.value && input.id == SDLK_g && SDL_GetModState() & KMOD_LCTRL) // && Settings::getInstance()->getBool("Debug"))

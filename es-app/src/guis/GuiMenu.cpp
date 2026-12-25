@@ -1526,12 +1526,23 @@ void GuiMenu::openSystemSettings()
 				{{_("NONE"), TextToSpeech::CAPS_NONE}, {_("SAY CAPITAL"), TextToSpeech::CAPS_SAY},
 				 {_("RAISE PITCH"), TextToSpeech::CAPS_PITCH}}, TextToSpeech::CAPS_NONE);
 #endif
+			auto listPosition = std::make_shared<SwitchComponent>(mWindow);
+			listPosition->setState(Settings::getInstance()->getBool("TTSListPosition"));
+			listPosition->setOnChangedCallback([control = listPosition.get()]
+			{
+				auto settings = Settings::getInstance();
+				if (settings->setBool("TTSListPosition", control->getState()))
+					settings->saveFile();
+			});
+			speech->addWithLabel(_("ANNOUNCE LIST POSITION"), listPosition);
 #ifdef KNULLI
 			auto shortcut = std::make_shared<SwitchComponent>(mWindow);
 			shortcut->setState(Settings::getInstance()->getBool("TTSShortcut"));
 			shortcut->setOnChangedCallback([control = shortcut.get()]
 			{
-				Settings::getInstance()->setBool("TTSShortcut", control->getState());
+				auto settings = Settings::getInstance();
+				if (settings->setBool("TTSShortcut", control->getState()))
+					settings->saveFile();
 			});
 			speech->addWithDescription(_("F BUTTON SHORTCUT"), _("Press F three times to toggle the screen reader."), shortcut);
 

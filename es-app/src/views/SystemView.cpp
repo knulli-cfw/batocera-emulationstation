@@ -770,7 +770,7 @@ void SystemView::onCursorChanged(const CursorState& state)
 	// tts
 	if (state == CURSOR_STOPPED)
 	{
-		TextToSpeech::getInstance()->say(getSelected()->getFullName());
+		TextToSpeech::getInstance()->sayListItem(getSelected()->getFullName(), mCursor, static_cast<int>(mEntries.size()));
 		Scripting::fireEvent("system-selected", getSelected()->getName());
 	}
 
@@ -1469,7 +1469,7 @@ void SystemView::onShow()
 		sb->onShow();
 
 	if (getSelected() != nullptr)
-		TextToSpeech::getInstance()->say(getSelected()->getFullName());
+		TextToSpeech::getInstance()->sayListItem(getSelected()->getFullName(), mCarousel.getCursorIndex(), static_cast<int>(mEntries.size()));
 }
 
 void SystemView::onHide()

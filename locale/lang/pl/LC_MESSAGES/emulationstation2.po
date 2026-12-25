@@ -4477,3 +4477,16 @@ msgstr "CZYTAJ MENU RETROARCH"
 
 msgid "Enable the RetroArch narrator the next time a Libretro game starts."
 msgstr "Włącz narratora RetroArch przy następnym uruchomieniu gry w Libretro."
+
+msgid "ANNOUNCE LIST POSITION"
+msgstr "OGŁASZAJ POZYCJĘ NA LIŚCIE"
+
+#, c-format
+msgid "%d of %d"
+msgstr "%d z %d"
+
+msgid "ALL SELECTED"
+msgstr "ZAZNACZONO WSZYSTKO"
+
+msgid "NONE SELECTED"
+msgstr "NIC NIE ZAZNACZONO"

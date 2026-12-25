@@ -5,6 +5,7 @@
 
 #include "components/TextComponent.h"
 #include "InputManager.h"
+#include "Settings.h"
 
 #define TOTAL_HORIZONTAL_PADDING_PX 20
 
@@ -261,6 +262,22 @@ void ComponentList::saySelectedLine(const std::string& context)
 		}
 		if (row.accessibilityState)
 			parts.push_back(row.accessibilityState());
+
+		if (row.selectable && Settings::getInstance()->getBool("TTSListPosition"))
+		{
+			int index = 0;
+			int count = 0;
+			for (int i = 0; i < size(); ++i)
+			{
+				if (mEntries[i].data.selectable)
+				{
+					++count;
+					if (i < mCursor)
+						++index;
+				}
+			}
+			parts.push_back(reader->getListPosition(index, count));
+		}
 	}
 
 	reader->say(Utils::String::join(parts, ". "));

@@ -552,7 +552,9 @@ bool InputManager::parseEvent(const SDL_Event& ev, Window* window)
 	}
 	case SDL_JOYBUTTONDOWN:
 	case SDL_JOYBUTTONUP:
-		window->input(getInputConfigByDevice(ev.jbutton.which), Input(ev.jbutton.which, TYPE_BUTTON, ev.jbutton.button, ev.jbutton.state == SDL_PRESSED, false));
+		window->input(getInputConfigByDevice(ev.jbutton.which),
+			Input(ev.jbutton.which, TYPE_BUTTON, ev.jbutton.button, ev.jbutton.state == SDL_PRESSED, false),
+			ev.jbutton.timestamp);
 		return true;
 
 	case SDL_MOUSEBUTTONDOWN:

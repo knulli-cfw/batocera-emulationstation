@@ -19665,3 +19665,16 @@ msgstr ""
 
 msgid "Enable the RetroArch narrator the next time a Libretro game starts."
 msgstr ""
+
+msgid "ANNOUNCE LIST POSITION"
+msgstr ""
+
+#, c-format
+msgid "%d of %d"
+msgstr ""
+
+msgid "ALL SELECTED"
+msgstr ""
+
+msgid "NONE SELECTED"
+msgstr ""

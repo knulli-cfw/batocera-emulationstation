@@ -56,7 +56,7 @@ void CarouselGameListView::updateInfoPanel()
 
 	FileData* file = (mList.size() == 0 || mList.isScrolling()) ? NULL : getCursor();
 	bool isClearing = mList.getObjects().size() == 0 && mList.getCursorIndex() == 0 && mList.getScrollingVelocity() == 0;
-	mDetails.updateControls(file, isClearing, mList.getCursorIndex() - mList.getLastCursor());
+	mDetails.updateControls(file, isClearing, mList.getCursorIndex() - mList.getLastCursor(), mList.size());
 }
 
 void CarouselGameListView::onFileChanged(FileData* file, FileChangeType change)

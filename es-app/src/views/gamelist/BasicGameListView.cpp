@@ -26,7 +26,7 @@ BasicGameListView::BasicGameListView(Window* window, FolderData* root)
 		updateThemeExtrasBindings();
 		  FileData* file = (mList.size() == 0 || mList.isScrolling()) ? NULL : mList.getSelected();
 		  if (file != nullptr)
-		    file->setSelectedGame();
+		    file->setSelectedGame(mList.getCursorIndex(), mList.size());
 		  
 			if (mRoot->getSystem()->isCollection())
 				updateHelpPrompts();
@@ -41,7 +41,7 @@ void BasicGameListView::onShow()
 {
 	ISimpleGameListView::onShow();
 	if (auto cursor = getCursor())
-		TextToSpeech::getInstance()->say(cursor->getName());
+		TextToSpeech::getInstance()->sayListItem(cursor->getName(), mList.getCursorIndex(), mList.size());
 }
 
 void BasicGameListView::onThemeChanged(const std::shared_ptr<ThemeData>& theme)

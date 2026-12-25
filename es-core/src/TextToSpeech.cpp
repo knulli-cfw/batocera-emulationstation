@@ -222,6 +222,23 @@ void TextToSpeech::setLanguage(const std::string language)
 #endif
 }
 
+std::string TextToSpeech::getListPosition(int index, int count) const
+{
+	if (!m_enabled || index < 0 || index >= count || !Settings::getInstance()->getBool("TTSListPosition"))
+		return {};
+
+	return Utils::String::format(_("%d of %d").c_str(), index + 1, count);
+}
+
+void TextToSpeech::sayListItem(const std::string& text, int index, int count)
+{
+	if (!m_enabled || text.empty())
+		return;
+
+	const auto position = getListPosition(index, count);
+	say(position.empty() ? text : text + ". " + position);
+}
+
 void TextToSpeech::say(const std::string text, bool expand, const std::string lang)
 {
 	if (!m_isAvailable || !m_enabled || text.empty())

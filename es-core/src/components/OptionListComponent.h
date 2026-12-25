@@ -46,15 +46,33 @@ private:
 	private:
 		MenuComponent mMenu;
 		OptionListComponent<T>* mParent;
-		// for select all/none
+		std::vector<ImageComponent*> mCheckBoxes;
 
-		struct CheckBoxElement
+		static std::string selectionState(bool selected)
 		{
-			ImageComponent* checkbox;
-			OptionListData* item;
-		};
+			return selected ? _("SELECTED") : _("NOT SELECTED");
+		}
 
-		std::vector<CheckBoxElement> mCheckBoxes;
+		void toggleOption(OptionListData& entry, ImageComponent* checkbox = nullptr)
+		{
+			entry.selected = !entry.selected;
+			if (checkbox)
+				checkbox->setImage(entry.selected ? CHECKED_PATH : UNCHECKED_PATH);
+			const auto state = selectionState(entry.selected);
+			mParent->onSelectedChanged();
+			TextToSpeech::getInstance()->say(state);
+		}
+
+		void setAllSelected(bool selected)
+		{
+			for (auto& entry : mParent->mEntries)
+				entry.selected = selected;
+			for (auto* checkbox : mCheckBoxes)
+				checkbox->setImage(selected ? CHECKED_PATH : UNCHECKED_PATH);
+			const auto state = selected && !mParent->mEntries.empty() ? _("ALL SELECTED") : _("NONE SELECTED");
+			mParent->onSelectedChanged();
+			TextToSpeech::getInstance()->say(state);
+		}
 
 	public:
 		OptionListPopup(Window* window, OptionListComponent<T>* parent, const std::string& title, const std::function<void(T& data, ComponentListRow& row)> callback = nullptr) : GuiComponent(window),
@@ -67,16 +85,12 @@ private:
 		//	if (parent->mMultiSelect && parent->mMultiSelectShowNames)
 		//		font = menuTheme->TextSmall.font;
 
-			ComponentListRow row;
-					
 			for(auto it = mParent->mEntries.begin(); it != mParent->mEntries.end(); it++)
 			{
-				row.elements.clear();
-
+				ComponentListRow row;
 				OptionListData& e = *it;
-				row.accessibilityState = nullptr;
 				if (mParent->mMultiSelect)
-					row.accessibilityState = [&e] { return e.selected ? _("SELECTED") : _("NOT SELECTED"); };
+					row.accessibilityState = [&e] { return selectionState(e.selected); };
 				
 				if (callback != nullptr)
 				{
@@ -84,12 +98,7 @@ private:
 
 					if (mParent->mMultiSelect)
 					{
-						row.makeAcceptInputHandler([this, &e]
-						{
-							e.selected = !e.selected;														
-							mParent->onSelectedChanged();
-							mMenu.getList()->saySelectedLine();
-						});
+						row.makeAcceptInputHandler([this, &e] { toggleOption(e); });
 					}
 					else
 					{
@@ -123,22 +132,8 @@ private:
 						checkbox->setResize(0, font->getLetterHeight());
 						row.addElement(checkbox, false);
 
-						// input handler
-						// update checkbox state & selected value
-						row.makeAcceptInputHandler([this, &e, checkbox]
-						{
-							e.selected = !e.selected;
-							checkbox->setImage(e.selected ? CHECKED_PATH : UNCHECKED_PATH);
-							mParent->onSelectedChanged();
-							mMenu.getList()->saySelectedLine();
-						});
-
-						CheckBoxElement el;
-						el.checkbox = checkbox.get();
-						el.item = &e;
-
-						// for select all/none
-						mCheckBoxes.push_back(el);
+						row.makeAcceptInputHandler([this, &e, checkbox] { toggleOption(e, checkbox.get()); });
+						mCheckBoxes.push_back(checkbox.get());
 					}
 					else {
 						// input handler for non-multiselect
@@ -165,25 +160,8 @@ private:
 
 			if (mParent->mMultiSelect)
 			{
-				mMenu.addButton(_("SELECT ALL"), _("select all"), [this]
-				{
-					for (unsigned int i = 0; i < mParent->mEntries.size(); i++)
-					{
-						mParent->mEntries.at(i).selected = true;
-						mCheckBoxes.at(i).checkbox->setImage(CHECKED_PATH);
-					}
-					mParent->onSelectedChanged();
-				});
-
-				mMenu.addButton(_("SELECT NONE"), _("select none"), [this]
-				{
-					for (unsigned int i = 0; i < mParent->mEntries.size(); i++)
-					{
-						mParent->mEntries.at(i).selected = false;
-						mCheckBoxes.at(i).checkbox->setImage(UNCHECKED_PATH);
-					}
-					mParent->onSelectedChanged();
-				});
+				mMenu.addButton(_("SELECT ALL"), _("select all"), [this] { setAllSelected(true); });
+				mMenu.addButton(_("SELECT NONE"), _("select none"), [this] { setAllSelected(false); });
 			}
 
 			if (Renderer::ScreenSettings::fullScreenMenus())
