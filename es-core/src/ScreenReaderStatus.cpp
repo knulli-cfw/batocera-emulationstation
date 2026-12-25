@@ -166,10 +166,11 @@ private:
 	socklen_t mClientLength = 0;
 };
 
-static Utils::Platform::BatteryInformation currentBattery()
+static Utils::Platform::BatteryInformation currentBattery(bool readIfUnknown = false)
 {
 	auto watcher = WatchersManager::GetComponent<BatteryLevelWatcher>();
-	return watcher ? watcher->getBatteryInfo() : Utils::Platform::BatteryInformation{};
+	const auto battery = watcher ? watcher->getBatteryInfo() : Utils::Platform::BatteryInformation{};
+	return readIfUnknown && !battery.levelKnown ? Utils::Platform::queryBatteryInformation() : battery;
 }
 
 ScreenReaderStatus::ScreenReaderStatus(Window& window) : mWindow(window), mPowerListener(new PowerListener) {}
@@ -404,7 +405,7 @@ std::string ScreenReaderStatus::describeBattery(const Utils::Platform::BatteryIn
 
 void ScreenReaderStatus::speakBattery() const
 {
-	TextToSpeech::getInstance()->say(describeBattery(currentBattery()));
+	TextToSpeech::getInstance()->say(describeBattery(currentBattery(true)));
 }
 
 std::string ScreenReaderStatus::describeScreen(bool locked) const
@@ -426,7 +427,7 @@ std::string ScreenReaderStatus::describeScreen(bool locked) const
 			parts.push_back(_("Time unavailable"));
 	}
 	if (mode == Battery || mode == TimeAndBattery || mode == All)
-		parts.push_back(describeBattery(currentBattery()));
+		parts.push_back(describeBattery(currentBattery(true)));
 	return Utils::String::join(parts, ". ");
 }
 
