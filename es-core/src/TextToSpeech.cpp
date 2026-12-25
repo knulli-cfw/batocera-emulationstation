@@ -4,7 +4,23 @@
 #include "Settings.h"
 #include "utils/StringUtil.h"
 
-#if WIN32
+#if defined(_ENABLE_TTS_) && defined(KNULLI) && defined(__linux__)
+#define KNULLI_SPEECH_PLAYER
+#include <algorithm>
+#include <cerrno>
+#include <chrono>
+#include <condition_variable>
+#include <cwctype>
+#include <deque>
+#include <fcntl.h>
+#include <mutex>
+#include <signal.h>
+#include <spawn.h>
+#include <sys/mman.h>
+#include <sys/wait.h>
+#include <thread>
+#include <unistd.h>
+#elif WIN32
 #include "SystemConf.h"
 #include <sapi.h>
 #include <sphelper.h>
@@ -60,6 +76,180 @@ void TextToSpeech::SpeakThread()
 
 std::weak_ptr<TextToSpeech> TextToSpeech::sInstance;
 
+#ifdef KNULLI_SPEECH_PLAYER
+class TextToSpeech::SpeechPlayer
+{
+public:
+	static constexpr const char* program = "/usr/bin/espeak";
+
+	SpeechPlayer() : mWorker(&SpeechPlayer::run, this) {}
+
+	~SpeechPlayer()
+	{
+		{
+			std::lock_guard<std::mutex> lock(mMutex);
+			mQuit = true;
+		}
+		mChanged.notify_one();
+		mWorker.join();
+	}
+
+	void cancel()
+	{
+		{
+			std::lock_guard<std::mutex> lock(mMutex);
+			mQueue.clear();
+			mCancel = true;
+		}
+		mChanged.notify_one();
+	}
+
+	void setVoice(const std::string& voice)
+	{
+		if (!voice.empty())
+			mVoice = voice;
+	}
+
+	void speak(std::string text, bool expand, int extraPitch = 0, bool spellCharacter = false)
+	{
+		const auto settings = Settings::getInstance();
+		const int rate = std::max<int>(MIN_RATE, std::min<int>(MAX_RATE, settings->getInt("TTSRate")));
+		const int pitch = std::max<int>(MIN_PITCH, std::min<int>(MAX_PITCH, settings->getInt("TTSPitch")));
+		const int punctuation = spellCharacter ? PUNCT_ALL : settings->getInt("TTSPunctuation");
+		std::string punctuationOption;
+		switch (punctuation)
+		{
+		case PUNCT_SOME: punctuationOption = "--punct=@#%&*/\\_+=<>"; break;
+		case PUNCT_MOST:
+			punctuationOption = "--punct=@#%&*/\\_+=<>!?.,:;()[]{}\"'-$^~\x60|\u2026\u2013\u2014\u2018\u2019\u201c\u201d";
+			break;
+		case PUNCT_ALL: punctuationOption = "--punct"; break;
+		}
+
+		{
+			std::lock_guard<std::mutex> lock(mMutex);
+			if (!expand)
+			{
+				mQueue.clear();
+				mCancel = true;
+			}
+			mQueue.push_back({std::move(text), mVoice, std::to_string(rate), std::to_string(std::min<int>(MAX_PITCH, pitch + extraPitch)),
+				std::move(punctuationOption), spellCharacter});
+		}
+		mChanged.notify_one();
+	}
+
+private:
+	struct Utterance
+	{
+		std::string text, voice, rate, pitch, punctuation;
+		bool spellCharacter;
+	};
+
+	static pid_t start(Utterance& speech)
+	{
+		// Pass the text through stdin so typed text does not appear in the argument list.
+		const int input = memfd_create("espeak-input", MFD_CLOEXEC);
+		if (input < 0)
+			return -1;
+
+		size_t offset = 0;
+		while (offset < speech.text.size())
+		{
+			const auto written = write(input, speech.text.data() + offset, speech.text.size() - offset);
+			if (written < 0 && errno == EINTR)
+				continue;
+			if (written <= 0)
+				break;
+			offset += written;
+		}
+
+		pid_t child = -1;
+		posix_spawn_file_actions_t actions;
+		if (offset == speech.text.size() && lseek(input, 0, SEEK_SET) == 0 &&
+			posix_spawn_file_actions_init(&actions) == 0)
+		{
+			const char* args[13] = {program, "--stdin", "-b1", "-v", speech.voice.c_str(),
+				"-s", speech.rate.c_str(), "-p", speech.pitch.c_str()};
+			size_t count = 9;
+			if (!speech.punctuation.empty())
+				args[count++] = speech.punctuation.c_str();
+			if (speech.spellCharacter)
+				args[count++] = "-m";
+			if (posix_spawn_file_actions_adddup2(&actions, input, STDIN_FILENO) == 0 &&
+				posix_spawn(&child, program, &actions, nullptr, const_cast<char* const*>(args), environ) != 0)
+				child = -1;
+			posix_spawn_file_actions_destroy(&actions);
+		}
+		close(input);
+		return child;
+	}
+
+	static pid_t reap(pid_t child, int options)
+	{
+		pid_t result;
+		do
+		{
+			result = waitpid(child, nullptr, options);
+		} while (result == -1 && errno == EINTR);
+		return result;
+	}
+
+	void run()
+	{
+		pid_t child = -1;
+		std::unique_lock<std::mutex> lock(mMutex);
+		for (;;)
+		{
+			if (mCancel || mQuit)
+			{
+				mCancel = false;
+				lock.unlock();
+				// Stop the active playback regardless of eSpeak's reported busy state.
+				if (child > 0 && reap(child, WNOHANG) == 0)
+				{
+					kill(child, SIGKILL);
+					reap(child, 0);
+				}
+				child = -1;
+				lock.lock();
+				if (mQuit)
+					return;
+				continue;
+			}
+
+			if (child > 0)
+			{
+				if (reap(child, WNOHANG) == 0)
+					mChanged.wait_for(lock, std::chrono::milliseconds(15), [this] { return mCancel || mQuit; });
+				else
+					child = -1;
+			}
+			else if (mQueue.empty())
+				mChanged.wait(lock, [this] { return mCancel || mQuit || !mQueue.empty(); });
+			else
+			{
+				auto speech = std::move(mQueue.front());
+				mQueue.pop_front();
+				lock.unlock();
+				child = start(speech);
+				if (child < 0)
+					LOG(LogError) << "TTS: could not start eSpeak";
+				lock.lock();
+			}
+		}
+	}
+
+	std::string mVoice = "default";
+	std::deque<Utterance> mQueue;
+	std::mutex mMutex;
+	std::condition_variable mChanged;
+	bool mCancel = false;
+	bool mQuit = false;
+	std::thread mWorker;
+};
+#endif
+
 TextToSpeech::TextToSpeech()
 {
 	m_isAvailable = false;
@@ -94,8 +284,14 @@ void TextToSpeech::init()
 	m_isAvailable = false;
 	mShouldTerminate = false;
 	mSpeakThread = new std::thread(&TextToSpeech::SpeakThread, this);
-#elif defined(_ENABLE_TTS_)	
+#elif defined(KNULLI_SPEECH_PLAYER)
+	m_isAvailable = access(SpeechPlayer::program, X_OK) == 0;
+	if (m_isAvailable)
+		mSpeechPlayer.reset(new SpeechPlayer);
+#elif defined(_ENABLE_TTS_)
 	m_isAvailable = espeak_Initialize(AUDIO_OUTPUT_PLAYBACK, 0, nullptr, espeakINITIALIZE_DONT_EXIT) > 0;
+#endif
+#if defined(_ENABLE_TTS_) && !defined(WIN32)
 	if (!m_isAvailable)
 		return;
 	
@@ -131,9 +327,10 @@ void TextToSpeech::deinit()
 		delete mSpeakThread;
 		mSpeakThread = nullptr;
 	}
+#elif defined(KNULLI_SPEECH_PLAYER)
+	mSpeechPlayer.reset();
 #elif defined(_ENABLE_TTS_)
-	if (espeak_IsPlaying())
-		espeak_Cancel();
+	espeak_Cancel();
 	if (espeak_Terminate() != EE_OK) {
 		LOG(LogError) << "TTS::deinit() - Failed to terminate";
 	}
@@ -160,12 +357,24 @@ void TextToSpeech::enable(bool v, bool playSay)
 		m_enabled = true; // Force
 		say(v ? _("SCREEN READER ENABLED") : _("SCREEN READER DISABLED"));
 	}
-#if defined(_ENABLE_TTS_) && !defined(WIN32)
-	else if (m_isAvailable && !v && espeak_IsPlaying())
-		espeak_Cancel();
-#endif
+	else if (!v)
+		stop();
 
 	m_enabled = v;
+}
+
+void TextToSpeech::stop()
+{
+	if (!m_isAvailable)
+		return;
+
+#if WIN32
+	say(" ");
+#elif defined(KNULLI_SPEECH_PLAYER)
+	mSpeechPlayer->cancel();
+#elif defined(_ENABLE_TTS_)
+	espeak_Cancel();
+#endif
 }
 
 void TextToSpeech::setEnabledPreference(bool enabled)
@@ -219,15 +428,19 @@ void TextToSpeech::setLanguage(const std::string language)
 	if (language_part1 == "zh_CN") voice = "Mandarin"; // or cantonese ?
 	if (language_part1 == "zh_TW") voice = "Mandarin"; // or cantonese ?
 
+#ifdef KNULLI_SPEECH_PLAYER
+	stop();
+	mSpeechPlayer->setVoice(voice);
+#else
 	// Legacy eSpeak changes the voice immediately, outside of the synthesis queue.
-	if (espeak_IsPlaying())
-		espeak_Cancel();
+	stop();
 	if (espeak_SetVoiceByName(voice.c_str()) == EE_OK) {
 		LOG(LogInfo) << "TTS::setLanguage() - set to " << language_part1 << " (" << voice << ")";
 	}
 	else {
 		LOG(LogError) << "TTS::setLanguage() - Failed with " << language_part1 << " (" << voice << ")";
 	}
+#endif
 #endif
 }
 
@@ -275,6 +488,8 @@ void TextToSpeech::say(const std::string text, bool expand, const std::string la
 
 	mEvent.notify_one();
 
+#elif defined(KNULLI_SPEECH_PLAYER)
+	mSpeechPlayer->speak(text, expand);
 #elif defined(_ENABLE_TTS_)
 
 	prepareSpeech(expand);
@@ -292,11 +507,11 @@ void TextToSpeech::say(const std::string text, bool expand, const std::string la
 #endif
 }
 
-#if defined(_ENABLE_TTS_) && !defined(WIN32)
+#if defined(_ENABLE_TTS_) && !defined(WIN32) && !defined(KNULLI_SPEECH_PLAYER)
 void TextToSpeech::prepareSpeech(bool expand, int extraPitch, bool spellCharacter)
 {
-	if (!expand && espeak_IsPlaying())
-		espeak_Cancel();
+	if (!expand)
+		stop();
 
 	auto settings = Settings::getInstance();
 	const int rate = std::max<int>(MIN_RATE, std::min<int>(MAX_RATE, settings->getInt("TTSRate")));
@@ -352,9 +567,15 @@ void TextToSpeech::sayCharacter(unsigned int character, bool expand)
 		expand = true;
 	}
 
-	prepareSpeech(expand, uppercase && capitals == CAPS_PITCH ? 20 : 0, true);
+	const int extraPitch = uppercase && capitals == CAPS_PITCH ? 20 : 0;
+#ifdef KNULLI_SPEECH_PLAYER
+	mSpeechPlayer->speak("<say-as interpret-as=\"tts:char\">&#" + std::to_string(lower) + ";</say-as>",
+		expand, extraPitch, true);
+#else
+	prepareSpeech(expand, extraPitch, true);
 	if (espeak_Char(static_cast<wchar_t>(lower)) != EE_OK)
 		LOG(LogError) << "TTS::sayCharacter() - Failed";
+#endif
 #else
 	say(Utils::String::unicode2Chars(character), expand);
 #endif

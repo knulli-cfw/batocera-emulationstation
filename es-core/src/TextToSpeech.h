@@ -43,6 +43,7 @@ public:
 
 	void setLanguage(const std::string language);
 	void say(const std::string text, bool expand = false, const std::string lang = "");
+	void stop();
 	void sayListItem(const std::string& text, int index, int count);
 	std::string getListPosition(int index, int count) const;
 	void sayCharacter(unsigned int character, bool expand = false);
@@ -57,7 +58,10 @@ private:
 
 	void init();
 	void deinit();
-#if defined(_ENABLE_TTS_) && !defined(WIN32)
+#if defined(_ENABLE_TTS_) && defined(KNULLI) && defined(__linux__)
+	class SpeechPlayer;
+	std::unique_ptr<SpeechPlayer> mSpeechPlayer;
+#elif defined(_ENABLE_TTS_) && !defined(WIN32)
 	void prepareSpeech(bool expand, int extraPitch = 0, bool spellCharacter = false);
 #endif
 
