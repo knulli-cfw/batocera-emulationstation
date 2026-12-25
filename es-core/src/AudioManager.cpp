@@ -2,6 +2,7 @@
 
 #include "Log.h"
 #include "Settings.h"
+#include "TextToSpeech.h"
 #include "Sound.h"
 #include <SDL.h>
 #include "utils/FileSystemUtil.h"
@@ -68,7 +69,12 @@ void AudioManager::init()
 	}
 
 	// Open the audio device and pause
-	if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 4096) < 0)
+#if defined(KNULLI) && defined(_ENABLE_TTS_) && defined(__linux__)
+	constexpr int audioBuffer = 1024;
+#else
+	constexpr int audioBuffer = 4096;
+#endif
+	if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, audioBuffer) < 0)
 	{
 		mMusicVolume = 0;
 		LOG(LogError) << "MUSIC Error - Unable to open SDLMixer audio: " << SDL_GetError() << std::endl;
@@ -77,6 +83,9 @@ void AudioManager::init()
 	{
 		LOG(LogInfo) << "SDL AUDIO Initialized";
 		mInitialized = true;
+#if defined(KNULLI) && defined(_ENABLE_TTS_) && defined(__linux__)
+		TextToSpeech::getInstance()->setAudioOutput(true);
+#endif
 
 		// Reload known sounds
 		for (unsigned int i = 0; i < sSoundVector.size(); i++)
@@ -96,6 +105,10 @@ void AudioManager::deinit()
 	LOG(LogDebug) << "AudioManager::deinit";
 
 	mInitialized = false;
+
+#if defined(KNULLI) && defined(_ENABLE_TTS_) && defined(__linux__)
+	TextToSpeech::getInstance()->setAudioOutput(false);
+#endif
 
 	//stop all playback
 	stop();

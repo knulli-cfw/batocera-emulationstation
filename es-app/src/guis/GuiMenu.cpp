@@ -61,6 +61,7 @@
 #include "guis/GuiKeyMappingEditor.h"
 #include "Gamelist.h"
 #include "TextToSpeech.h"
+#include "ScreenReaderStatus.h"
 #include "Paths.h"
 
 #if WIN32
@@ -1525,6 +1526,22 @@ void GuiMenu::openSystemSettings()
 			addSpeechOptions(_("CAPITAL LETTERS"), "TTSCapitals",
 				{{_("NONE"), TextToSpeech::CAPS_NONE}, {_("SAY CAPITAL"), TextToSpeech::CAPS_SAY},
 				 {_("RAISE PITCH"), TextToSpeech::CAPS_PITCH}}, TextToSpeech::CAPS_NONE);
+#if defined(KNULLI) && defined(__linux__)
+			const std::vector<std::pair<std::string, int>> screenOptions = {
+				{_("NONE"), ScreenReaderStatus::Silent}, {_("SCREEN STATE"), ScreenReaderStatus::State},
+				{_("BATTERY LEVEL"), ScreenReaderStatus::Battery}, {_("TIME"), ScreenReaderStatus::Time},
+				{_("TIME AND BATTERY"), ScreenReaderStatus::TimeAndBattery}, {_("ALL"), ScreenReaderStatus::All}};
+			addSpeechOptions(_("WHEN SCREEN LOCKS"), "TTSScreenLock", screenOptions, ScreenReaderStatus::State);
+			addSpeechOptions(_("WHEN SCREEN UNLOCKS"), "TTSScreenUnlock", screenOptions, ScreenReaderStatus::State);
+			speech->addSwitch(_("CHARGING ANNOUNCEMENTS"), _("Announce when charging starts, stops or completes."),
+				"TTSChargeAnnouncements", true, nullptr);
+			speech->addSwitch(_("BATTERY STATUS SHORTCUT"), _("Press F and R1 in the main interface to hear the battery level."),
+				"TTSBatteryShortcut", true, nullptr);
+			std::vector<std::pair<std::string, int>> lowBattery = {{_("OFF"), 0}};
+			for (int threshold = 5; threshold <= 30; threshold += 5)
+				lowBattery.emplace_back(std::to_string(threshold) + "%", threshold);
+			addSpeechOptions(_("LOW BATTERY ANNOUNCEMENT"), "TTSLowBattery", lowBattery, 0);
+#endif
 #endif
 			auto listPosition = std::make_shared<SwitchComponent>(mWindow);
 			listPosition->setState(Settings::getInstance()->getBool("TTSListPosition"));

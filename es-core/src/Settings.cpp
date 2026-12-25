@@ -10,6 +10,7 @@
 #include "utils/StringUtil.h"
 #include "Paths.h"
 #include "TextToSpeech.h"
+#include "ScreenReaderStatus.h"
 
 Settings* Settings::sInstance = NULL;
 static std::string mEmptyString = "";
@@ -144,6 +145,13 @@ void Settings::setDefaults()
 	mBoolMap["TTSShortcut"] = true;
 	mBoolMap["TTSListPosition"] = false;
 	mBoolMap["TTSEchoPasswords"] = false;
+#ifdef KNULLI
+	mBoolMap["TTSChargeAnnouncements"] = true;
+	mBoolMap["TTSBatteryShortcut"] = true;
+	mIntMap["TTSScreenLock"] = ScreenReaderStatus::State;
+	mIntMap["TTSScreenUnlock"] = ScreenReaderStatus::State;
+	mIntMap["TTSLowBattery"] = 0;
+#endif
 	mIntMap["TTSRate"] = TextToSpeech::DEFAULT_RATE;
 	mIntMap["TTSPitch"] = TextToSpeech::DEFAULT_PITCH;
 	mIntMap["TTSPunctuation"] = TextToSpeech::PUNCT_NONE;

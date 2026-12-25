@@ -61,6 +61,9 @@ namespace Utils
 			bool hasBattery;
 			int  level;
 			bool isCharging;
+			bool powerKnown = false;
+			bool powerConnected = false;
+			bool isFull = false;
 		};
 
 		BatteryInformation queryBatteryInformation();

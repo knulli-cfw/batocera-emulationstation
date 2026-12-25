@@ -1,5 +1,6 @@
 #include "Window.h"
 #include "TextToSpeech.h"
+#include "ScreenReaderStatus.h"
 
 #include "components/HelpComponent.h"
 #include "components/ImageComponent.h"
@@ -47,6 +48,9 @@ Window::Window() : mNormalizeNextUpdate(false), mFrameTimeElapsed(0), mFrameCoun
 
 Window::~Window()
 {
+#if defined(KNULLI) && defined(_ENABLE_TTS_) && defined(__linux__)
+	mReaderStatus.reset();
+#endif
 	resetMenuBackgroundShader();
 
 	for (auto extra : mScreenExtras)
@@ -129,6 +133,11 @@ bool Window::init(bool initRenderer, bool initInputManager)
 	if (initInputManager)
 		InputManager::getInstance()->init();
 
+#if defined(KNULLI) && defined(_ENABLE_TTS_) && defined(__linux__)
+	if (!mReaderStatus)
+		mReaderStatus.reset(new ScreenReaderStatus);
+#endif
+
 	ResourceManager::getInstance()->reloadAll();
 
 	//keep a reference to the default fonts, so they don't keep getting destroyed/recreated
@@ -210,6 +219,32 @@ void Window::textInput(const char* text)
 		peekGui()->textInput(text);
 }
 
+bool Window::processReaderStatusEvent(unsigned int type)
+{
+#if defined(KNULLI) && defined(_ENABLE_TTS_) && defined(__linux__)
+	return mReaderStatus && mReaderStatus->handleEvent(type);
+#else
+	return false;
+#endif
+}
+
+void Window::updateReaderStatus()
+{
+#if defined(KNULLI) && defined(_ENABLE_TTS_) && defined(__linux__)
+	if (mReaderStatus)
+		mReaderStatus->update();
+#endif
+}
+
+bool Window::readerStatusWaiting() const
+{
+#if defined(KNULLI) && defined(_ENABLE_TTS_) && defined(__linux__)
+	return mReaderStatus && mReaderStatus->waitingForSpeech();
+#else
+	return false;
+#endif
+}
+
 bool Window::handleScreenReaderShortcut(InputConfig* config, const Input& input, unsigned int eventTime)
 {
 #if defined(_ENABLE_TTS_) || defined(WIN32)
@@ -228,17 +263,44 @@ bool Window::handleScreenReaderShortcut(InputConfig* config, const Input& input,
 	}
 
 #ifdef KNULLI
+	const auto settings = Settings::getInstance();
+#if defined(_ENABLE_TTS_) && defined(__linux__)
+	if (input.type == TYPE_BUTTON && input.id == mReaderBatteryButton && input.device == mReaderBatteryDevice && !input.value)
+	{
+		mReaderBatteryDevice = mReaderBatteryButton = -1;
+		return true;
+	}
+	if (mReaderStatus && reader->isEnabled() && settings->getBool("TTSBatteryShortcut"))
+	{
+		const bool keyboard = config->getDeviceId() == DEVICE_KEYBOARD && input.type == TYPE_KEY && input.id == SDLK_F6;
+		const bool internal = mReaderShortcutPressed && input.device == mReaderShortcutDevice &&
+			input.type == TYPE_BUTTON && config->isMappedTo("r", input);
+		if (input.value && (keyboard || internal))
+		{
+			mReaderShortcutTaps = 0;
+			mReaderShortcutPressed = false;
+			if (internal)
+			{
+				mReaderBatteryDevice = input.device;
+				mReaderBatteryButton = input.id;
+			}
+			mReaderStatus->speakBattery();
+			return true;
+		}
+	}
+#endif
 	// Only the internal controller's dedicated hotkey. Some mappings use SELECT instead.
 	const auto mappings = config->isInternal() && input.type == TYPE_BUTTON
 		? config->getMappedTo(input) : std::vector<std::string>{};
 	const bool dedicatedHotkey = mappings.size() == 1 && mappings.front() == "hotkey";
-	const bool enabled = Settings::getInstance()->getBool("TTSShortcut");
-	if (!enabled || (input.value && !dedicatedHotkey))
+	const bool enabled = settings->getBool("TTSShortcut");
+	const bool batteryShortcut = reader->isEnabled() && settings->getBool("TTSBatteryShortcut");
+	if ((!enabled && !batteryShortcut) || (input.value && !dedicatedHotkey))
 	{
 		mReaderShortcutTaps = 0;
 		mReaderShortcutPressed = false;
 	}
-	if (!enabled || !dedicatedHotkey)
+	if ((!enabled && !batteryShortcut) || !dedicatedHotkey)
 		return false;
 
 	// A stalled UI can process two events much farther apart than they were generated.
@@ -271,7 +333,7 @@ bool Window::handleScreenReaderShortcut(InputConfig* config, const Input& input,
 	else if (mReaderShortcutPressed)
 	{
 		mReaderShortcutPressed = false;
-		if (++mReaderShortcutTaps == 3)
+		if (enabled && ++mReaderShortcutTaps == 3)
 		{
 			mReaderShortcutTaps = 0;
 			reader->setEnabledPreference(!reader->isEnabled());

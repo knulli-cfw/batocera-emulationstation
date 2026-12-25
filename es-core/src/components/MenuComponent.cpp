@@ -431,8 +431,10 @@ std::vector<HelpPrompt> MenuComponent::getHelpPrompts()
 
 void MenuComponent::onShow()
 {
+	const auto title = mTitle->getText();
+	const bool announced = TextToSpeech::getInstance()->wasJustAnnounced(title);
 	GuiComponent::onShow();
-	mList->saySelectedLine(mTitle->getText());
+	mList->saySelectedLine(announced ? std::string{} : title);
 }
 
 void MenuComponent::topWindow(bool isTop)

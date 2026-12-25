@@ -29,6 +29,7 @@ class VolumeInfoComponent;
 class BatteryIndicatorComponent;
 class Splash;
 class IBindable;
+class ScreenReaderStatus;
 
 class Window
 {
@@ -60,6 +61,9 @@ public:
 	void input(InputConfig* config, Input input, unsigned int eventTime = 0);
 	void update(int deltaTime);
 	void render();
+	bool processReaderStatusEvent(unsigned int type);
+	void updateReaderStatus();
+	bool readerStatusWaiting() const;
 
 	bool init(bool initRenderer = true, bool initInputManager = true);
 	void deinit(bool deinitRenderer = true);
@@ -117,6 +121,11 @@ private:
 	unsigned int mReaderShortcutTaps = 0;
 	unsigned int mReaderShortcutTime = 0;
 	bool mReaderShortcutPressed = false;
+#if defined(_ENABLE_TTS_) && defined(__linux__)
+	std::unique_ptr<ScreenReaderStatus> mReaderStatus;
+	int mReaderBatteryDevice = -1;
+	int mReaderBatteryButton = -1;
+#endif
 #endif
 
 	std::vector<GuiComponent*> hitTest(int x, int y);

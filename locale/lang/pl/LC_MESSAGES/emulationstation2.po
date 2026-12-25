@@ -4508,3 +4508,72 @@ msgstr "KLAWIATURA KOREAŃSKA"
 
 msgid "KOREAN KEYBOARD. SHIFT ENABLED"
 msgstr "KLAWIATURA KOREAŃSKA. SHIFT WŁĄCZONY"
+
+msgid "SCREEN STATE"
+msgstr "STAN EKRANU"
+
+msgid "BATTERY LEVEL"
+msgstr "POZIOM BATERII"
+
+msgid "TIME"
+msgstr "GODZINA"
+
+msgid "TIME AND BATTERY"
+msgstr "GODZINA I POZIOM BATERII"
+
+msgid "WHEN SCREEN LOCKS"
+msgstr "PO ZABLOKOWANIU EKRANU"
+
+msgid "WHEN SCREEN UNLOCKS"
+msgstr "PO ODBLOKOWANIU EKRANU"
+
+msgid "CHARGING ANNOUNCEMENTS"
+msgstr "KOMUNIKATY O ŁADOWANIU"
+
+msgid "Announce when charging starts, stops or completes."
+msgstr ""
+"Czytaj komunikaty o podłączeniu i odłączeniu zasilania oraz pełnym "
+"naładowaniu."
+
+msgid "BATTERY STATUS SHORTCUT"
+msgstr "SKRÓT ODCZYTU BATERII"
+
+msgid "Press F and R1 in the main interface to hear the battery level."
+msgstr ""
+"W interfejsie konsoli przytrzymaj F i naciśnij R1, aby usłyszeć poziom "
+"baterii."
+
+msgid "LOW BATTERY ANNOUNCEMENT"
+msgstr "OSTRZEŻENIE O NISKIM POZIOMIE BATERII"
+
+#, c-format
+msgid "Battery %d percent"
+msgstr "Poziom baterii %d procent"
+
+msgid "Battery level unavailable"
+msgstr "Poziom baterii niedostępny"
+
+msgid "Screen locked"
+msgstr "Ekran zablokowany"
+
+msgid "Screen unlocked"
+msgstr "Ekran odblokowany"
+
+#, c-format
+msgid "Time %s"
+msgstr "Godzina %s"
+
+msgid "Time unavailable"
+msgstr "Godzina niedostępna"
+
+msgid "Charging started"
+msgstr "Rozpoczęto ładowanie"
+
+msgid "Charging stopped"
+msgstr "Zatrzymano ładowanie"
+
+msgid "Battery fully charged"
+msgstr "Bateria naładowana"
+
+msgid "Low battery"
+msgstr "Niski poziom baterii"

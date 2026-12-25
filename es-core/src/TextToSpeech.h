@@ -38,6 +38,9 @@ public:
 
 	bool isAvailable();
 	bool isEnabled();
+	void setAudioOutput(bool enabled);
+	bool isIdle() const;
+	bool wasJustAnnounced(const std::string& text) const;
 	void enable(bool v, bool playSay = true);
 	void setEnabledPreference(bool enabled);
 
@@ -55,6 +58,7 @@ private:
 
 	bool m_isAvailable;
 	bool m_enabled;
+	std::string mLastText;
 
 	void init();
 	void deinit();

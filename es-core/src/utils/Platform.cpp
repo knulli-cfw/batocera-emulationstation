@@ -25,6 +25,7 @@
 #include <string>
 #include <cctype>
 #include <algorithm>
+#include <vector>
 
 // #define DEVTEST
 
@@ -460,6 +461,9 @@ namespace Utils
 			static std::string batteryCapacityPath;
 			static std::string batteryCurrChargePath;
 			static std::string batteryMaxChargePath;
+#ifdef KNULLI
+			static std::vector<std::string> powerOnlinePaths;
+#endif
 
 			// Find battery path - only at the first call
 			if (batteryStatusPath.empty())
@@ -471,6 +475,12 @@ namespace Utils
 				auto files = Utils::FileSystem::getDirContent("/sys/class/power_supply");
 				for (auto file : files)
 				{
+#ifdef KNULLI
+					const auto type = Utils::String::trim(Utils::FileSystem::readAllText(file + "/type"));
+					if ((type == "Mains" || type.compare(0, 3, "USB") == 0) &&
+						Utils::FileSystem::exists(file + "/online"))
+						powerOnlinePaths.push_back(file + "/online");
+#endif
 					if ((Utils::String::toLower(file).find("/bat") != std::string::npos) && (batteryRootPath.empty()))
 						batteryRootPath = file;
 
@@ -526,18 +536,33 @@ namespace Utils
 			{
 				ret.hasBattery = true;
 				std::string chargerStatus;
-				chargerStatus = Utils::String::replace(Utils::FileSystem::readAllText(batteryStatusPath), "\n", "");
-				ret.isCharging = ((chargerStatus != "Not charging") && (chargerStatus != "Discharging"));
+				chargerStatus = Utils::String::trim(Utils::FileSystem::readAllText(batteryStatusPath));
+				ret.isCharging = chargerStatus == "Charging" || chargerStatus == "Full";
+				ret.isFull = chargerStatus == "Full";
+#ifdef KNULLI
+				for (const auto& path : powerOnlinePaths)
+				{
+					const auto online = Utils::String::trim(Utils::FileSystem::readAllText(path));
+					ret.powerKnown |= online == "0" || online == "1";
+					ret.powerConnected |= online == "1";
+				}
+#endif
+				if (!ret.powerKnown && (ret.isCharging || chargerStatus == "Discharging"))
+				{
+					ret.powerKnown = true;
+					ret.powerConnected = ret.isCharging;
+				}
 				// If reading from fuel gauge, we have to calculate remaining charge
 				if (batteryCapacityPath.length() <= 1)
 				{
-					if ((!batteryCurrChargePath.empty()) && (!batteryMaxChargePath.empty()))
+					if (batteryCurrChargePath.size() > 1 && batteryMaxChargePath.size() > 1)
 					{
 						if (!percentSetFromFile)
 						{
-							float now = std::stof(Utils::FileSystem::readAllText(batteryCurrChargePath).c_str());
-							float full = std::stof(Utils::FileSystem::readAllText(batteryMaxChargePath).c_str());
-							ret.level = int(round((now / full) * 100));
+							const auto now = std::strtod(Utils::FileSystem::readAllText(batteryCurrChargePath).c_str(), nullptr);
+							const auto full = std::strtod(Utils::FileSystem::readAllText(batteryMaxChargePath).c_str(), nullptr);
+							if (now >= 0 && full > 0)
+								ret.level = int(round(std::min(1.0, now / full) * 100));
 						}
 					}
 				}
