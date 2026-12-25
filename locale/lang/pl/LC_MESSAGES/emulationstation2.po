@@ -4693,6 +4693,9 @@ msgstr[0] "%d gwiazdka"
 msgstr[1] "%d gwiazdki"
 msgstr[2] "%d gwiazdek"
 
+msgid "SPEECH VOLUME"
+msgstr "GŁOŚNOŚĆ MOWY"
+
 msgid "Read saved passwords and keys. Typing follows the typing echo setting."
 msgstr ""
 "Czytaj zapisane hasła i klucze. Odczyt podczas wpisywania zależy od "

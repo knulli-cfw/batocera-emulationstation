@@ -145,13 +145,14 @@ public:
 		const auto settings = Settings::getInstance();
 		const int rate = std::max<int>(MIN_RATE, std::min<int>(MAX_RATE, settings->getInt("TTSRate")));
 		const int pitch = std::max<int>(MIN_PITCH, std::min<int>(MAX_PITCH, settings->getInt("TTSPitch")));
+		const int volume = std::max<int>(MIN_VOLUME, std::min<int>(MAX_VOLUME, settings->getInt("TTSVolume")));
 		const int punctuation = character ? PUNCT_ALL : settings->getInt("TTSPunctuation");
 		{
 			std::lock_guard<std::mutex> lock(mMutex);
 			if (!expand)
 				cancelLocked();
 			mQueue.push_back({std::move(text), mVoice, rate, std::min<int>(MAX_PITCH, pitch + extraPitch),
-				punctuation, character, frequency});
+				volume, punctuation, character, frequency});
 		}
 		mChanged.notify_one();
 	}
@@ -163,6 +164,7 @@ private:
 		std::string voice;
 		int rate;
 		int pitch;
+		int volume;
 		int punctuation;
 		unsigned int character;
 		int frequency;
@@ -240,6 +242,7 @@ private:
 			mCurrentVoice = speech.voice;
 		espeak_SetParameter(espeakRATE, speech.rate, 0);
 		espeak_SetParameter(espeakPITCH, speech.pitch, 0);
+		espeak_SetParameter(espeakVOLUME, speech.volume, 0);
 		espeak_SetParameter(espeakCAPITALS, 0, 0);
 		if (speech.punctuation == PUNCT_SOME || speech.punctuation == PUNCT_MOST)
 		{
@@ -609,10 +612,12 @@ void TextToSpeech::prepareSpeech(bool expand, int extraPitch, bool spellCharacte
 	auto settings = Settings::getInstance();
 	const int rate = std::max<int>(MIN_RATE, std::min<int>(MAX_RATE, settings->getInt("TTSRate")));
 	const int pitch = std::max<int>(MIN_PITCH, std::min<int>(MAX_PITCH, settings->getInt("TTSPitch")));
+	const int volume = std::max<int>(MIN_VOLUME, std::min<int>(MAX_VOLUME, settings->getInt("TTSVolume")));
 
 	// Scarab's eSpeak uses Sonic internally above 450, before sending samples to ALSA.
 	espeak_SetParameter(espeakRATE, rate, 0);
 	espeak_SetParameter(espeakPITCH, std::min<int>(MAX_PITCH, pitch + extraPitch), 0);
+	espeak_SetParameter(espeakVOLUME, volume, 0);
 	espeak_SetParameter(espeakCAPITALS, 0, 0);
 
 	// An isolated key or character under the caret must be identifiable even

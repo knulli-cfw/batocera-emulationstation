@@ -167,6 +167,7 @@ void Settings::setDefaults()
 #endif
 	mIntMap["TTSRate"] = TextToSpeech::DEFAULT_RATE;
 	mIntMap["TTSPitch"] = TextToSpeech::DEFAULT_PITCH;
+	mIntMap["TTSVolume"] = TextToSpeech::DEFAULT_VOLUME;
 	mIntMap["TTSPunctuation"] = TextToSpeech::PUNCT_NONE;
 	mIntMap["TTSTypingEcho"] = TextToSpeech::ECHO_CHARACTERS;
 	mIntMap["TTSCapitals"] = TextToSpeech::CAPS_NONE;

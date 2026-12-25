@@ -1501,6 +1501,7 @@ void GuiMenu::openSystemSettings()
 			addSpeechSlider(_("SPEECH RATE"), "TTSRate", TextToSpeech::MIN_RATE, TextToSpeech::MAX_RATE, 5,
 				" " + _("WPM"));
 			addSpeechSlider(_("SPEECH PITCH"), "TTSPitch", TextToSpeech::MIN_PITCH, TextToSpeech::MAX_PITCH, 5, "%");
+			addSpeechSlider(_("SPEECH VOLUME"), "TTSVolume", TextToSpeech::MIN_VOLUME, TextToSpeech::MAX_VOLUME, 5, "%");
 
 			auto addSpeechOptions = [this](GuiSettings* menu, const std::string& label, const std::string& key,
 				const std::vector<std::pair<std::string, int>>& options, int defaultValue)
