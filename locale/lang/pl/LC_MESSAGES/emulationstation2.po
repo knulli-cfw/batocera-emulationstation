@@ -3551,6 +3551,12 @@ msgstr "CZYTNIK EKRANU WŁĄCZONY"
 msgid "SCREEN READER DISABLED"
 msgstr "CZYTNIK EKRANU WYŁĄCZONY"
 
+msgid "SCREEN CURTAIN"
+msgstr "KURTYNA EKRANU"
+
+msgid "Hide the menu image while the screen reader is on. Brightness stays at its current setting."
+msgstr "Zasłoń obraz menu, gdy czytnik ekranu jest włączony. Jasność pozostaje na obecnym poziomie."
+
 msgid ""
 "CALIBRATING GUN\n"
 "Fire on targets to calibrate"

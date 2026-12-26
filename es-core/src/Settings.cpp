@@ -144,6 +144,7 @@ void Settings::setDefaults()
 #endif
 	mBoolMap["TTS"] = false;
 	mBoolMap["TTSShortcut"] = true;
+	mBoolMap["TTSScreenCurtain"] = false;
 	mBoolMap["TTSListPosition"] = false;
 	mBoolMap["WrapLists"] = true;
 	mBoolMap["TTSEchoPasswords"] = false;

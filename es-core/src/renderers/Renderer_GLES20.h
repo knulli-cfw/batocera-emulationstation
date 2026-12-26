@@ -48,7 +48,7 @@ namespace Renderer
 		void		 disableStencil() override;
 
 		void         setSwapInterval() override;
-		void         swapBuffers() override;
+		void         swapBuffers(bool screenCurtain) override;
 		
 		void		 postProcessShader(const std::string& path, const float _x, const float _y, const float _w, const float _h, const std::map<std::string, std::string>& parameters, unsigned int* data = nullptr);
 

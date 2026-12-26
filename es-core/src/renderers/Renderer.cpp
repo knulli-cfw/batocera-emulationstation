@@ -10,6 +10,7 @@
 #include "ImageIO.h"
 #include "Log.h"
 #include "Settings.h"
+#include "TextToSpeech.h"
 #include "utils/StringUtil.h"
 
 #include <SDL.h>
@@ -963,7 +964,13 @@ namespace Renderer
 	void swapBuffers() 
 	{
 		currentFrame++;
-		Instance()->swapBuffers();
+		bool screenCurtain = false;
+		if (Settings::getInstance()->getBool("TTSScreenCurtain"))
+		{
+			auto reader = TextToSpeech::getInstance();
+			screenCurtain = reader->isAvailable() && reader->isEnabled();
+		}
+		Instance()->swapBuffers(screenCurtain);
 	}
 
 	size_t getTotalMemUsage()

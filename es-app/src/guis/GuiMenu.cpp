@@ -1474,6 +1474,9 @@ void GuiMenu::openSystemSettings()
 			auto speech = new GuiSettings(mWindow, _("SCREEN READER (TEXT TO SPEECH)"));
 			speech->setUpdateType(ComponentListFlags::UpdateType::UPDATE_ALWAYS);
 			speech->addWithLabel(_("SCREEN READER"), std::make_shared<ReaderSwitch>(mWindow));
+			speech->addSwitch(_("SCREEN CURTAIN"),
+				_("Hide the menu image while the screen reader is on. Brightness stays at its current setting."),
+				"TTSScreenCurtain", true, nullptr);
 
 #if defined(_ENABLE_TTS_) && !defined(WIN32)
 			auto addSpeechSlider = [this, speech](const std::string& label, const std::string& key,

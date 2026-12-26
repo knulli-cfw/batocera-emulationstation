@@ -131,7 +131,7 @@ namespace Renderer
 		virtual void		 disableStencil() = 0;
 
 		virtual void         setSwapInterval() = 0;
-		virtual void         swapBuffers() = 0;
+		virtual void         swapBuffers(bool screenCurtain) = 0;
 		
 		virtual void		 postProcessShader(const std::string& path, const float _x, const float _y, const float _w, const float _h, const std::map<std::string, std::string>& parameters, unsigned int* data = nullptr) { };
 

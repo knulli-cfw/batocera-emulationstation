@@ -44,7 +44,7 @@ namespace Renderer
 		void		 disableStencil() override;
 
 		void         setSwapInterval() override;
-		void         swapBuffers() override;
+		void         swapBuffers(bool screenCurtain) override;
 	};
 }
 
