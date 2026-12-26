@@ -551,7 +551,14 @@ void TextToSpeech::sayListItem(const std::string& text, int index, int count)
 		return;
 
 	const auto position = getListPosition(index, count);
-	say(position.empty() ? text : text + ". " + position);
+	sayFocus(position.empty() ? text : text + ". " + position);
+}
+
+void TextToSpeech::sayFocus(const std::string& text)
+{
+	if (m_enabled)
+		++mFocusRevision;
+	say(text);
 }
 
 void TextToSpeech::say(const std::string text, bool expand, const std::string lang)

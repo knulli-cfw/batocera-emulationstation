@@ -4699,6 +4699,91 @@ msgstr "GŁOŚNOŚĆ MOWY"
 msgid "COLOR TEMPERATURE"
 msgstr "TEMPERATURA BARWOWA"
 
+msgid "DEVICE STATUS SHORTCUTS"
+msgstr "SKRÓTY ODCZYTU STANU URZĄDZENIA"
+
+msgid "DATE"
+msgstr "DATA"
+
+msgid "CPU LOAD"
+msgstr "OBCIĄŻENIE PROCESORA"
+
+msgid "GPU LOAD"
+msgstr "OBCIĄŻENIE UKŁADU GRAFICZNEGO"
+
+msgid "RAM USAGE"
+msgstr "UŻYCIE PAMIĘCI RAM"
+
+msgid "LOCAL STORAGE USAGE"
+msgstr "ZAJĘTOŚĆ DYSKÓW LOKALNYCH"
+
+msgid "CPU TEMPERATURE"
+msgstr "TEMPERATURA PROCESORA"
+
+msgid "Up"
+msgstr "Góra"
+
+msgid "Down"
+msgstr "Dół"
+
+msgid "Left"
+msgstr "Lewo"
+
+msgid "Right"
+msgstr "Prawo"
+
+#, c-format
+msgid "Date %s"
+msgstr "Data %s"
+
+msgid "Date unavailable"
+msgstr "Data niedostępna"
+
+#. strftime format for the spoken date
+msgid "%A, %d %B %Y"
+msgstr "%A, %d %B %Y"
+
+#, c-format
+msgid "CPU load %d percent"
+msgstr "Obciążenie procesora %d procent"
+
+msgid "CPU load unavailable"
+msgstr "Obciążenie procesora niedostępne"
+
+#, c-format
+msgid "GPU load %d percent"
+msgstr "Obciążenie układu graficznego %d procent"
+
+msgid "GPU load unavailable"
+msgstr "Obciążenie układu graficznego niedostępne"
+
+#, c-format
+msgid "RAM usage %d percent"
+msgstr "Użycie pamięci RAM %d procent"
+
+msgid "RAM usage unavailable"
+msgstr "Użycie pamięci RAM niedostępne"
+
+#, c-format
+msgid "CPU temperature %d degrees Celsius"
+msgstr "Temperatura procesora %d stopni Celsjusza"
+
+msgid "CPU temperature unavailable"
+msgstr "Temperatura procesora niedostępna"
+
+msgid "Games and user data"
+msgstr "Gry i dane użytkownika"
+
+msgid "Boot partition"
+msgstr "Partycja rozruchowa"
+
+#, c-format
+msgid "%s, %d percent used"
+msgstr "%s, zajęte %d procent"
+
+msgid "Local storage usage unavailable"
+msgstr "Zajętość dysków lokalnych niedostępna"
+
 msgid "Read saved passwords and keys. Typing follows the typing echo setting."
 msgstr ""
 "Czytaj zapisane hasła i klucze. Odczyt podczas wpisywania zależy od "

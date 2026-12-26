@@ -229,11 +229,7 @@ bool Window::processReaderStatusEvent(unsigned int type)
 	if (!mReaderStatus || !mReaderStatus->handleEvent(type))
 		return false;
 	if (mReaderStatus->shuttingDown())
-	{
-		mReaderBatteryDeadline = 0;
-		mReaderShortcutTaps = 0;
-		mReaderShortcutPressed = false;
-	}
+		resetReaderShortcutTaps();
 	return true;
 #else
 	return false;
@@ -283,14 +279,30 @@ void Window::finishReaderSession(bool shutdown, bool restart)
 	}
 	reader->enable(false, false);
 	mReaderStatus.reset();
+	resetReaderShortcutTaps();
+#endif
+}
+
+#ifdef KNULLI
+static constexpr unsigned int readerTapGap = 650;
+static constexpr unsigned int readerMaxTapHold = 450;
+
+void Window::resetReaderShortcutTaps()
+{
+	mReaderShortcutTaps = 0;
+	mReaderShortcutPressed = false;
+#if defined(_ENABLE_TTS_) && defined(__linux__)
 	mReaderBatteryDeadline = 0;
 #endif
 }
+#endif
 
 #if defined(KNULLI) && defined(_ENABLE_TTS_) && defined(__linux__)
 void Window::updateBatteryTap(unsigned int now)
 {
 	if (!mReaderBatteryDeadline || !SDL_TICKS_PASSED(now, mReaderBatteryDeadline))
+		return;
+	if (mReaderShortcutPressed && now - mReaderShortcutPressTime < readerMaxTapHold)
 		return;
 	mReaderBatteryDeadline = 0;
 	mReaderShortcutTaps = 0;
@@ -326,83 +338,97 @@ bool Window::handleScreenReaderShortcut(InputConfig* config, const Input& input,
 	if (config->getDeviceId() == DEVICE_KEYBOARD && input.type == TYPE_KEY && input.id == SDLK_F3 && input.value)
 	{
 #ifdef KNULLI
-		mReaderShortcutTaps = 0;
-		mReaderShortcutPressed = false;
-#if defined(_ENABLE_TTS_) && defined(__linux__)
-		mReaderBatteryDeadline = 0;
-#endif
+		resetReaderShortcutTaps();
 #endif
 		reader->setEnabledPreference(!reader->isEnabled());
 		return true;
 	}
 
 #ifdef KNULLI
-	const auto settings = Settings::getInstance();
-	bool batteryShortcut = false;
 #if defined(_ENABLE_TTS_) && defined(__linux__)
-	const auto gesture = ScreenReaderStatus::batteryGesture();
-	batteryShortcut = mReaderStatus && reader->isEnabled() && gesture != ScreenReaderStatus::Disabled;
-	if (input.type == TYPE_BUTTON && input.id == mReaderBatteryButton && input.device == mReaderBatteryDevice && !input.value)
+	if (config->getDeviceId() == DEVICE_KEYBOARD && input.type == TYPE_KEY && input.id == SDLK_F6 && input.value &&
+		mReaderStatus && reader->isEnabled() && ScreenReaderStatus::batteryGesture() != ScreenReaderStatus::Disabled)
 	{
-		mReaderBatteryDevice = mReaderBatteryButton = -1;
+		resetReaderShortcutTaps();
+		mReaderStatus->speakBattery();
 		return true;
 	}
-	if (batteryShortcut)
+#endif
+	const bool toggleEnabled = Settings::getInstance()->getBool("TTSShortcut");
+	const bool builtInRG35XXH = config->getDeviceName() == "Anbernic RG35XX-H Controller";
+	if (!config->isInternal() && !builtInRG35XXH)
+		return false;
+
+#if defined(_ENABLE_TTS_) && defined(__linux__)
+	const auto gesture = ScreenReaderStatus::batteryGesture();
+	const bool readStatus = mReaderStatus && reader->isEnabled();
+	if (input.device == mReaderConsumedDevice && input.type == mReaderConsumedType && input.id == mReaderConsumedId)
 	{
-		const bool keyboard = config->getDeviceId() == DEVICE_KEYBOARD && input.type == TYPE_KEY && input.id == SDLK_F6;
-		const bool internal = mReaderShortcutPressed && input.device == mReaderShortcutDevice &&
-			input.type == TYPE_BUTTON && isBatteryChord(config, input, gesture);
-		if (input.value && (keyboard || internal))
+		if (!input.value)
+			mReaderConsumedDevice = -1;
+		return true;
+	}
+	if (readStatus && input.value && mReaderShortcutPressed && input.device == mReaderShortcutDevice)
+	{
+		const bool batteryChord = input.type == TYPE_BUTTON && isBatteryChord(config, input, gesture);
+		auto reading = ScreenReaderStatus::DeviceReading::None;
+		for (const auto& shortcut : ScreenReaderStatus::statusShortcuts())
 		{
-			mReaderShortcutTaps = 0;
-			mReaderShortcutPressed = false;
-			mReaderBatteryDeadline = 0;
-			if (internal)
-			{
-				mReaderBatteryDevice = input.device;
-				mReaderBatteryButton = input.id;
-			}
-			mReaderStatus->speakBattery();
+			if (!config->isMappedTo(shortcut.button, input) &&
+				!(shortcut.alternateButton && config->isMappedTo(shortcut.alternateButton, input)))
+				continue;
+			reading = ScreenReaderStatus::deviceReading(shortcut);
+			if (reading != ScreenReaderStatus::DeviceReading::None)
+				break;
+		}
+		if (batteryChord || reading != ScreenReaderStatus::DeviceReading::None)
+		{
+			resetReaderShortcutTaps();
+			mReaderConsumedDevice = input.device;
+			mReaderConsumedType = input.type;
+			mReaderConsumedId = input.id;
+			if (batteryChord)
+				mReaderStatus->speakBattery();
+			else
+				mReaderStatus->speakDeviceReading(reading);
 			return true;
 		}
 	}
+#else
+	const bool readStatus = false;
 #endif
-	// Only the internal controller's dedicated hotkey. Some mappings use SELECT instead.
-	const auto mappings = config->isInternal() && input.type == TYPE_BUTTON
-		? config->getMappedTo(input) : std::vector<std::string>{};
-	const bool dedicatedHotkey = mappings.size() == 1 && mappings.front() == "hotkey";
-	const bool enabled = settings->getBool("TTSShortcut");
-	if ((!enabled && !batteryShortcut) || (input.value && !dedicatedHotkey))
+	if (!toggleEnabled && !readStatus)
 	{
-		mReaderShortcutTaps = 0;
-		mReaderShortcutPressed = false;
-#if defined(_ENABLE_TTS_) && defined(__linux__)
-		mReaderBatteryDeadline = 0;
-#endif
-	}
-	if ((!enabled && !batteryShortcut) || !dedicatedHotkey)
+		resetReaderShortcutTaps();
 		return false;
+	}
 
-	// A stalled UI can process two events much farther apart than they were generated.
+	// An older custom RG35XX H profile can omit the dedicated F binding.
+	const auto mappings = input.type == TYPE_BUTTON ? config->getMappedTo(input) : std::vector<std::string>{};
+	const bool dedicatedHotkey = input.type == TYPE_BUTTON &&
+		((mappings.size() == 1 && mappings.front() == "hotkey") ||
+		 (mappings.empty() && builtInRG35XXH && input.id == 11));
+	if (!dedicatedHotkey)
+	{
+		// Axis noise or an unrelated device must not interrupt a sequence of F taps.
+		if (input.device == mReaderShortcutDevice && input.value && (input.type == TYPE_BUTTON || input.type == TYPE_HAT))
+			resetReaderShortcutTaps();
+		return false;
+	}
+
+	// Use event timestamps so a stalled renderer cannot change the measured tap intervals.
 	const auto now = eventTime == 0 ? SDL_GetTicks() : eventTime;
-	const unsigned int tapTimeout = 450;
-#if defined(_ENABLE_TTS_) && defined(__linux__)
-	if (input.value && mReaderBatteryDeadline)
-	{
-		updateBatteryTap(now);
-		mReaderBatteryDeadline = 0;
-	}
-#endif
-	if (input.device != mReaderShortcutDevice || now - mReaderShortcutTime > tapTimeout)
-	{
-		mReaderShortcutTaps = 0;
-		mReaderShortcutPressed = false;
-	}
-	mReaderShortcutDevice = input.device;
-	mReaderShortcutTime = now;
-
 	if (input.value)
 	{
+		if (input.device != mReaderShortcutDevice)
+			resetReaderShortcutTaps();
+		else if (mReaderShortcutPressed)
+			return false;
+#if defined(_ENABLE_TTS_) && defined(__linux__)
+		updateBatteryTap(now);
+#endif
+		if (now - mReaderShortcutReleaseTime >= readerTapGap)
+			mReaderShortcutTaps = 0;
 		auto joystick = SDL_JoystickFromInstanceID(input.device);
 		if (!joystick)
 			return false;
@@ -410,28 +436,35 @@ bool Window::handleScreenReaderShortcut(InputConfig* config, const Input& input,
 		{
 			if (button != input.id && SDL_JoystickGetButton(joystick, button))
 			{
-				mReaderShortcutTaps = 0;
-				mReaderShortcutPressed = false;
+				resetReaderShortcutTaps();
 				return false;
 			}
 		}
+		mReaderShortcutDevice = input.device;
+		mReaderShortcutPressTime = now;
 		mReaderShortcutPressed = true;
 	}
-	else if (mReaderShortcutPressed)
+	else if (mReaderShortcutPressed && input.device == mReaderShortcutDevice)
 	{
 		mReaderShortcutPressed = false;
-		++mReaderShortcutTaps;
-		if (enabled && mReaderShortcutTaps == 3)
+		if (now - mReaderShortcutPressTime >= readerMaxTapHold)
 		{
 			mReaderShortcutTaps = 0;
+			return false;
+		}
+		mReaderShortcutReleaseTime = now;
+		++mReaderShortcutTaps;
+		if (toggleEnabled && mReaderShortcutTaps == 3)
+		{
+			resetReaderShortcutTaps();
 			reader->setEnabledPreference(!reader->isEnabled());
 			return true;
 		}
 #if defined(_ENABLE_TTS_) && defined(__linux__)
-		if (batteryShortcut && gesture == ScreenReaderStatus::DoubleTap && mReaderShortcutTaps == 2)
+		if (readStatus && gesture == ScreenReaderStatus::DoubleTap && mReaderShortcutTaps == 2)
 		{
-			if (enabled)
-				mReaderBatteryDeadline = now + tapTimeout;
+			if (toggleEnabled)
+				mReaderBatteryDeadline = now + readerTapGap;
 			else
 			{
 				mReaderShortcutTaps = 0;
@@ -463,10 +496,16 @@ void Window::input(InputConfig* config, Input input, unsigned int eventTime)
 		if (playerDevice != playerDevices.cend())
 		{
 			if (config->getDeviceIndex() != playerDevice->second.index)
+			{
+				handleScreenReaderShortcut(config, input, eventTime);
 				return;
+			}
 		}
 		else if (config->getDeviceIndex() > 0) // Not found ? Use SDL device index
+		{
+			handleScreenReaderShortcut(config, input, eventTime);
 			return;
+		}
 	}
 
 	if (mScreenSaver) 

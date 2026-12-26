@@ -9,6 +9,7 @@
 #include "Settings.h"
 #include "TextToSpeech.h"
 #include "Window.h"
+#include "utils/FileSystemUtil.h"
 #include "utils/StringUtil.h"
 #include "utils/TimeUtil.h"
 #include "watchers/BatteryLevelWatcher.h"
@@ -16,11 +17,17 @@
 #include <cerrno>
 #include <cstring>
 #include <fcntl.h>
+#include <fstream>
+#include <limits>
+#include <mntent.h>
 #include <mutex>
+#include <numeric>
 #include <poll.h>
+#include <sstream>
 #include <sys/eventfd.h>
 #include <sys/socket.h>
 #include <sys/stat.h>
+#include <sys/statvfs.h>
 #include <sys/un.h>
 #include <thread>
 #include <unistd.h>
@@ -176,6 +183,28 @@ static Utils::Platform::BatteryInformation currentBattery(bool readIfUnknown = f
 ScreenReaderStatus::ScreenReaderStatus(Window& window) : mWindow(window), mPowerListener(new PowerListener) {}
 ScreenReaderStatus::~ScreenReaderStatus() = default;
 
+const std::array<ScreenReaderStatus::StatusShortcut, 7>& ScreenReaderStatus::statusShortcuts()
+{
+	static const std::array<StatusShortcut, 7> shortcuts = {{
+		{"TTSStatusFLeftShoulder", "pageup", [] { return std::string("L1"); }, "l"},
+		{"TTSStatusFLeftTrigger", "l2", [] { return std::string("L2"); }},
+		{"TTSStatusFRightTrigger", "r2", [] { return std::string("R2"); }},
+		{"TTSStatusFUp", "up", [] { return _("Up"); }},
+		{"TTSStatusFDown", "down", [] { return _("Down"); }},
+		{"TTSStatusFLeft", "left", [] { return _("Left"); }},
+		{"TTSStatusFRight", "right", [] { return _("Right"); }}
+	}};
+	return shortcuts;
+}
+
+ScreenReaderStatus::DeviceReading ScreenReaderStatus::deviceReading(const StatusShortcut& shortcut)
+{
+	const int reading = Settings::getInstance()->getInt(shortcut.setting);
+	if (reading >= static_cast<int>(DeviceReading::None) && reading <= static_cast<int>(DeviceReading::CpuTemperature))
+		return static_cast<DeviceReading>(reading);
+	return DeviceReading::None;
+}
+
 ScreenReaderStatus::BatteryGesture ScreenReaderStatus::batteryGesture()
 {
 	const auto settings = Settings::getInstance();
@@ -252,6 +281,8 @@ bool ScreenReaderStatus::handleEvent(unsigned int type)
 void ScreenReaderStatus::update()
 {
 	const auto now = SDL_GetTicks();
+	if (TextToSpeech::getInstance()->isEnabled() && SDL_TICKS_PASSED(now, mNextDeviceSample))
+		sampleDeviceReadings(now);
 	if (mControlsDeadline && SDL_TICKS_PASSED(now, mControlsDeadline))
 		speakControls();
 
@@ -290,13 +321,6 @@ static std::string spokenButton(const std::string& button)
 
 void ScreenReaderStatus::setUsageHints(const std::vector<HelpPrompt>& prompts)
 {
-	if (!Settings::getInstance()->getBool("TTSUsageHints") || !TextToSpeech::getInstance()->isEnabled())
-	{
-		mUsageHint.clear();
-		mHintDeadline = 0;
-		return;
-	}
-
 	const HelpPrompt* primary = nullptr;
 	const HelpPrompt* back = nullptr;
 	const HelpPrompt* hold = nullptr;
@@ -350,15 +374,20 @@ void ScreenReaderStatus::deferUsageHint()
 
 void ScreenReaderStatus::speakUsageHint(unsigned int now)
 {
-	if (mUsageHint.empty())
-		return;
 	const auto reader = TextToSpeech::getInstance();
+	const auto focus = reader->focusRevision();
+	const bool changedFocus = mHintFocus != focus;
+	mHintFocus = focus;
 	if (!reader->isEnabled() || !Settings::getInstance()->getBool("TTSUsageHints"))
 	{
-		mUsageHint.clear();
 		mHintDeadline = 0;
+		return;
 	}
-	else if (mHintDeadline && AudioManager::isInitialized() && SDL_TICKS_PASSED(now, mHintDeadline) && reader->isIdle())
+	if (mUsageHint.empty())
+		return;
+	if (changedFocus)
+		mHintDeadline = now + 850;
+	if (mHintDeadline && AudioManager::isInitialized() && SDL_TICKS_PASSED(now, mHintDeadline) && reader->isIdle())
 	{
 		mHintDeadline = 0;
 		reader->say(mUsageHint, true);
@@ -408,6 +437,196 @@ void ScreenReaderStatus::speakBattery() const
 	TextToSpeech::getInstance()->say(describeBattery(currentBattery(true)));
 }
 
+void ScreenReaderStatus::sampleCpuLoad()
+{
+	std::ifstream stats("/proc/stat");
+	std::string name;
+	std::array<uint64_t, 8> ticks{};
+	if (!(stats >> name) || name != "cpu")
+	{
+		mCpuPercent = -1;
+		return;
+	}
+	for (auto& value : ticks)
+	{
+		if (!(stats >> value))
+		{
+			mCpuPercent = -1;
+			return;
+		}
+	}
+	const auto total = std::accumulate(ticks.begin(), ticks.end(), uint64_t{0});
+	const auto idle = ticks[3] + ticks[4];
+	if (mCpuTotal && total > mCpuTotal && idle >= mCpuIdle && idle - mCpuIdle <= total - mCpuTotal)
+		mCpuPercent = 100 - static_cast<int>((idle - mCpuIdle) * 100 / (total - mCpuTotal));
+	mCpuTotal = total;
+	mCpuIdle = idle;
+}
+
+static int readMemoryLoad()
+{
+	std::ifstream memory("/proc/meminfo");
+	uint64_t total = 0;
+	std::string key;
+	while (memory >> key)
+	{
+		if (key == "MemTotal:")
+			memory >> total;
+		else if (key == "MemAvailable:")
+		{
+			uint64_t available;
+			if (memory >> available && total && available <= total)
+				return static_cast<int>((total - available) * 100 / total);
+			return -1;
+		}
+		memory.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+	}
+	return -1;
+}
+
+static int readPercent(const std::string& path)
+{
+	int value;
+	std::ifstream source(path);
+	return source >> value && value >= 0 && value <= 100 ? value : -1;
+}
+
+static int readGpuLoad()
+{
+	for (const auto& device : Utils::FileSystem::getDirContent("/sys/class/drm"))
+	{
+		const int value = readPercent(device + "/device/gpu_busy_percent");
+		if (value >= 0)
+			return value;
+	}
+	for (const auto& device : Utils::FileSystem::getDirContent("/sys/class/devfreq"))
+	{
+		if (device.find("gpu") == std::string::npos && device.find("mali") == std::string::npos)
+			continue;
+		const int value = readPercent(device + "/load");
+		if (value >= 0)
+			return value;
+	}
+	const int utilization = readPercent("/sys/class/misc/mali0/device/utilization");
+	if (utilization >= 0)
+		return utilization;
+
+	// Scarab's legacy H700 Mali driver reports busy time since the previous read here.
+	std::ifstream sunxi("/sys/kernel/debug/sunxi_gpu/dump");
+	std::string line;
+	const std::string prefix = "Utilisation from last show:";
+	while (std::getline(sunxi, line))
+	{
+		if (line.compare(0, prefix.size(), prefix) != 0)
+			continue;
+		int value;
+		char suffix;
+		std::istringstream reading(line.substr(prefix.size()));
+		if (reading >> value >> suffix && suffix == '%' && value >= 0 && value <= 100)
+			return value;
+	}
+	return -1;
+}
+
+void ScreenReaderStatus::sampleDeviceReadings(unsigned int now)
+{
+	mNextDeviceSample = now + 1000;
+	bool cpu = false;
+	bool gpu = false;
+	for (const auto& shortcut : statusShortcuts())
+	{
+		const auto binding = deviceReading(shortcut);
+		cpu |= binding == DeviceReading::CpuLoad;
+		gpu |= binding == DeviceReading::GpuLoad;
+	}
+	if (cpu)
+		sampleCpuLoad();
+	else
+	{
+		mCpuTotal = mCpuIdle = 0;
+		mCpuPercent = -1;
+	}
+	mGpuPercent = gpu ? readGpuLoad() : -1;
+}
+
+static std::string cpuTemperature()
+{
+	for (const auto& zone : Utils::FileSystem::getDirContent("/sys/class/thermal"))
+	{
+		std::ifstream type(zone + "/type");
+		std::string name;
+		if (!(type >> name) || (name.find("cpu") == std::string::npos && name != "x86_pkg_temp"))
+			continue;
+		std::ifstream temperature(zone + "/temp");
+		int milliCelsius;
+		if (temperature >> milliCelsius && milliCelsius >= -50000 && milliCelsius <= 150000)
+			return Utils::String::format(_("CPU temperature %d degrees Celsius").c_str(), milliCelsius / 1000);
+	}
+	return _("CPU temperature unavailable");
+}
+
+static std::string storageUsage()
+{
+	std::vector<std::string> parts;
+	auto mounts = setmntent("/proc/self/mounts", "r");
+	if (mounts)
+	{
+		mntent entry{};
+		char buffer[4096];
+		while (const auto* mount = getmntent_r(mounts, &entry, buffer, sizeof(buffer)))
+		{
+			const std::string path(mount->mnt_dir);
+			if (path != "/userdata" && path != "/boot" && path.compare(0, 7, "/media/") != 0)
+				continue;
+			// Network and virtual file systems can block or report unrelated capacity.
+			if (std::strncmp(mount->mnt_fsname, "/dev/", 5) != 0)
+				continue;
+			struct statvfs space{};
+			if (statvfs(path.c_str(), &space) != 0 || !space.f_blocks || space.f_bfree > space.f_blocks)
+				continue;
+			const auto used = static_cast<int>((space.f_blocks - space.f_bfree) * 100.0 / space.f_blocks + 0.5);
+			const auto label = path == "/userdata" ? _("Games and user data") :
+				path == "/boot" ? _("Boot partition") : path.substr(7);
+			parts.push_back(Utils::String::format(_("%s, %d percent used").c_str(), label.c_str(), used));
+		}
+		endmntent(mounts);
+	}
+	return parts.empty() ? _("Local storage usage unavailable") : Utils::String::join(parts, ". ");
+}
+
+static std::string describeClock(bool date)
+{
+	const auto now = time(nullptr);
+	const auto local = localtime(&now);
+	if (!local || local->tm_year < 100)
+		return date ? _("Date unavailable") : _("Time unavailable");
+	// TRANSLATION: strftime format for the spoken date. Keep the percent codes.
+	const auto pattern = date ? _("%A, %d %B %Y") : Settings::ClockMode12() ? "%I:%M %p" : "%H:%M";
+	const auto formatted = Utils::Time::timeToString(now, pattern);
+	return Utils::String::format((date ? _("Date %s") : _("Time %s")).c_str(), formatted.c_str());
+}
+
+void ScreenReaderStatus::speakDeviceReading(DeviceReading reading) const
+{
+	const auto percent = [](int value, const std::string& format, const std::string& unavailable)
+	{
+		return value < 0 ? unavailable : Utils::String::format(format.c_str(), value);
+	};
+	std::string text;
+	switch (reading)
+	{
+	case DeviceReading::None: return;
+	case DeviceReading::Time: text = describeClock(false); break;
+	case DeviceReading::Date: text = describeClock(true); break;
+	case DeviceReading::CpuLoad: text = percent(mCpuPercent, _("CPU load %d percent"), _("CPU load unavailable")); break;
+	case DeviceReading::GpuLoad: text = percent(mGpuPercent, _("GPU load %d percent"), _("GPU load unavailable")); break;
+	case DeviceReading::Memory: text = percent(readMemoryLoad(), _("RAM usage %d percent"), _("RAM usage unavailable")); break;
+	case DeviceReading::Storage: text = storageUsage(); break;
+	case DeviceReading::CpuTemperature: text = cpuTemperature(); break;
+	}
+	TextToSpeech::getInstance()->say(text);
+}
+
 std::string ScreenReaderStatus::describeScreen(bool locked) const
 {
 	const int mode = Settings::getInstance()->getInt(locked ? "TTSScreenLock" : "TTSScreenUnlock");
@@ -416,15 +635,7 @@ std::string ScreenReaderStatus::describeScreen(bool locked) const
 		parts.push_back(locked ? _("Screen locked") : _("Screen unlocked"));
 	if (mode == Time || mode == TimeAndBattery || mode == All)
 	{
-		const auto now = time(nullptr);
-		const auto local = localtime(&now);
-		if (local && local->tm_year >= 100)
-		{
-			const auto time = Utils::Time::timeToString(now, Settings::ClockMode12() ? "%I:%M %p" : "%H:%M");
-			parts.push_back(Utils::String::format(_("Time %s").c_str(), time.c_str()));
-		}
-		else
-			parts.push_back(_("Time unavailable"));
+		parts.push_back(describeClock(false));
 	}
 	if (mode == Battery || mode == TimeAndBattery || mode == All)
 		parts.push_back(describeBattery(currentBattery(true)));

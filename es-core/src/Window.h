@@ -119,16 +119,19 @@ private:
 	bool handleScreenReaderShortcut(InputConfig* config, const Input& input, unsigned int eventTime);
 
 #ifdef KNULLI
+	void resetReaderShortcutTaps();
 	int mReaderShortcutDevice = -1;
 	unsigned int mReaderShortcutTaps = 0;
-	unsigned int mReaderShortcutTime = 0;
+	unsigned int mReaderShortcutPressTime = 0;
+	unsigned int mReaderShortcutReleaseTime = 0;
 	bool mReaderShortcutPressed = false;
 #if defined(_ENABLE_TTS_) && defined(__linux__)
 	std::unique_ptr<ScreenReaderStatus> mReaderStatus;
 	void updateBatteryTap(unsigned int now);
 	unsigned int mReaderBatteryDeadline = 0;
-	int mReaderBatteryDevice = -1;
-	int mReaderBatteryButton = -1;
+	int mReaderConsumedDevice = -1;
+	int mReaderConsumedId = -1;
+	int mReaderConsumedType = -1;
 #endif
 #endif
 

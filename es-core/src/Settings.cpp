@@ -152,6 +152,10 @@ void Settings::setDefaults()
 	mBoolMap["TTSChargeAnnouncements"] = true;
 	mBoolMap["TTSBatteryShortcut"] = true;
 	mIntMap["TTSBatteryGesture"] = -1;
+#if defined(_ENABLE_TTS_) && defined(__linux__)
+	for (const auto& shortcut : ScreenReaderStatus::statusShortcuts())
+		mIntMap[shortcut.setting] = static_cast<int>(ScreenReaderStatus::DeviceReading::None);
+#endif
 	mBoolMap["TTSStartupAnnouncement"] = true;
 	mBoolMap["TTSShutdownAnnouncement"] = true;
 	mBoolMap["TTSVolumeAnnouncements"] = true;

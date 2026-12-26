@@ -1,6 +1,8 @@
 #pragma once
 
 #include "utils/Platform.h"
+#include <array>
+#include <cstdint>
 #include <memory>
 #include <vector>
 
@@ -22,6 +24,19 @@ public:
 	{
 		Disabled, RightShoulder, DoubleTap, LeftStick, RightStick
 	};
+	enum class DeviceReading
+	{
+		None, Time, Date, CpuLoad, GpuLoad, Memory, Storage, CpuTemperature
+	};
+	struct StatusShortcut
+	{
+		const char* setting;
+		const char* button;
+		std::string (*label)();
+		const char* alternateButton = nullptr;
+	};
+	static const std::array<StatusShortcut, 7>& statusShortcuts();
+	static DeviceReading deviceReading(const StatusShortcut& shortcut);
 
 	explicit ScreenReaderStatus(Window& window);
 	~ScreenReaderStatus();
@@ -31,6 +46,7 @@ public:
 	bool waitingForSpeech() const;
 	bool shuttingDown() const { return mPowerSpeechPending && mShutdownSpeech; }
 	void speakBattery() const;
+	void speakDeviceReading(DeviceReading reading) const;
 	static BatteryGesture batteryGesture();
 	static void announceStartup();
 	static std::string shutdownMessage(bool restart);
@@ -41,6 +57,8 @@ private:
 	void updateBattery();
 	void speakControls();
 	void speakUsageHint(unsigned int now);
+	void sampleCpuLoad();
+	void sampleDeviceReadings(unsigned int now);
 	std::string describeBattery(const Utils::Platform::BatteryInformation& battery) const;
 	std::string describeScreen(bool locked) const;
 
@@ -64,4 +82,10 @@ private:
 	unsigned int mLastControlSpeech = 0;
 	std::string mUsageHint;
 	unsigned int mHintDeadline = 0;
+	unsigned int mHintFocus = 0;
+	unsigned int mNextDeviceSample = 0;
+	uint64_t mCpuTotal = 0;
+	uint64_t mCpuIdle = 0;
+	int mCpuPercent = -1;
+	int mGpuPercent = -1;
 };

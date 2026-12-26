@@ -49,6 +49,8 @@ public:
 	void say(const std::string text, bool expand = false, const std::string lang = "");
 	void stop();
 	void sayListItem(const std::string& text, int index, int count);
+	void sayFocus(const std::string& text);
+	unsigned int focusRevision() const { return mFocusRevision; }
 	std::string getListPosition(int index, int count) const;
 	void sayCharacter(unsigned int character, bool expand = false, bool spellCapital = false);
 	void signalBatteryAlert(bool high, const std::string& text, bool expand);
@@ -61,6 +63,7 @@ private:
 	bool m_isAvailable;
 	bool m_enabled;
 	std::string mLastText;
+	unsigned int mFocusRevision = 0;
 
 	void init();
 	void deinit();

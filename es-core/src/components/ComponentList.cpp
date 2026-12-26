@@ -288,7 +288,7 @@ void ComponentList::saySelectedLine(const std::string& context)
 		}
 	}
 
-	reader->say(Utils::String::join(parts, ". "));
+	reader->sayFocus(Utils::String::join(parts, ". "));
 	if (selected && selected->accessibilitySpeech)
 		selected->accessibilitySpeech();
 }

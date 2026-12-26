@@ -1531,6 +1531,24 @@ void GuiMenu::openSystemSettings()
 				{{_("OFF"), ScreenReaderStatus::Disabled}, {"F + R1", ScreenReaderStatus::RightShoulder},
 				 {_("PRESS F TWICE"), ScreenReaderStatus::DoubleTap}, {"F + L3", ScreenReaderStatus::LeftStick},
 				 {"F + R3", ScreenReaderStatus::RightStick}}, ScreenReaderStatus::batteryGesture());
+			speech->addSubMenu(_("DEVICE STATUS SHORTCUTS"), [this, addSpeechOptions]
+			{
+				using Reading = ScreenReaderStatus::DeviceReading;
+				const std::vector<std::pair<std::string, int>> readings = {
+					{_("OFF"), static_cast<int>(Reading::None)},
+					{_("TIME"), static_cast<int>(Reading::Time)},
+					{_("DATE"), static_cast<int>(Reading::Date)},
+					{_("CPU LOAD"), static_cast<int>(Reading::CpuLoad)},
+					{_("GPU LOAD"), static_cast<int>(Reading::GpuLoad)},
+					{_("RAM USAGE"), static_cast<int>(Reading::Memory)},
+					{_("LOCAL STORAGE USAGE"), static_cast<int>(Reading::Storage)},
+					{_("CPU TEMPERATURE"), static_cast<int>(Reading::CpuTemperature)}};
+				auto shortcuts = new GuiSettings(mWindow, _("DEVICE STATUS SHORTCUTS"));
+				for (const auto& shortcut : ScreenReaderStatus::statusShortcuts())
+					addSpeechOptions(shortcuts, "F + " + shortcut.label(), shortcut.setting, readings,
+						static_cast<int>(ScreenReaderStatus::deviceReading(shortcut)));
+				mWindow->pushGui(shortcuts);
+			});
 			speech->addSubMenu(_("BATTERY ALERTS"), [this, addSpeechOptions]
 			{
 				auto alerts = new GuiSettings(mWindow, _("BATTERY ALERTS"));
