@@ -36,8 +36,8 @@ void PowerSaver::resetRefreshEvent()
 
 void PowerSaver::init()
 {
-	setState(true);
 	updateMode();
+	setState(mPauseCounter == 0);
 }
 
 int PowerSaver::getTimeout()

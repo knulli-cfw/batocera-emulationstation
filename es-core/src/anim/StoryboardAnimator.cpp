@@ -5,6 +5,7 @@ StoryboardAnimator::StoryboardAnimator(GuiComponent* comp, ThemeStoryboard* stor
 {
 	mHasInitialProperties = false;
 	mPaused = true;
+	mPowerSaverPaused = false;
 	mComponent = comp;
 
 	mStoryBoard = new ThemeStoryboard(*storyboard);
@@ -14,14 +15,30 @@ StoryboardAnimator::StoryboardAnimator(GuiComponent* comp, ThemeStoryboard* stor
 
 StoryboardAnimator::~StoryboardAnimator()
 {
-	delete mStoryBoard;
-
 	pause();
+
+	delete mStoryBoard;
+	mStoryBoard = nullptr;
 
 	for (auto story : _currentStories)
 		delete story;
 
 	_currentStories.clear();
+}
+
+bool StoryboardAnimator::isInfinite() const
+{
+	if (mStoryBoard == nullptr)
+		return false;
+
+	if (mStoryBoard->repeat == 0)
+		return true;
+
+	for (auto anim : mStoryBoard->animations)
+		if (anim->enabled && anim->repeat == 0)
+			return true;
+
+	return false;
 }
 
 void StoryboardAnimator::clearStories()
@@ -40,7 +57,11 @@ void StoryboardAnimator::reset(int atTime, bool resetInitialProperties)
 {
 	if (mPaused)
 	{
-		PowerSaver::pause();
+		if (!isInfinite() && !mPowerSaverPaused)
+		{
+			PowerSaver::pause();
+			mPowerSaverPaused = true;
+		}
 		mPaused = false;
 	}
 
@@ -107,7 +128,11 @@ void StoryboardAnimator::pause()
 { 
 	if (!mPaused)
 	{
-		PowerSaver::resume();
+		if (mPowerSaverPaused)
+		{
+			PowerSaver::resume();
+			mPowerSaverPaused = false;
+		}
 		mPaused = true;
 	}
 }
@@ -194,7 +219,12 @@ bool StoryboardAnimator::update(int elapsed)
 		}
 	}
 
-	if (_finishedStories.size() == mStoryBoard->animations.size())
+	size_t enabledCount = 0;
+	for (auto anim : mStoryBoard->animations)
+		if (anim->enabled)
+			enabledCount++;
+
+	if (_finishedStories.size() >= enabledCount)
 	{
 		if (mStoryBoard->repeat == 1)
 		{

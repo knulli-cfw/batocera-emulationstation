@@ -19,6 +19,7 @@ public:
 
 private:
 	int mClockElapsed;
+	bool mLastClockMode12;
 };
 
 #endif // ES_CORE_COMPONENTS_CLOCK_COMPONENT_H
