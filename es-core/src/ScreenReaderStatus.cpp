@@ -11,11 +11,11 @@
 #include "Window.h"
 #include "utils/FileSystemUtil.h"
 #include "utils/StringUtil.h"
-#include "utils/TimeUtil.h"
 #include "watchers/BatteryLevelWatcher.h"
 #include <SDL.h>
 #include <cerrno>
 #include <cstring>
+#include <ctime>
 #include <fcntl.h>
 #include <fstream>
 #include <limits>
@@ -597,13 +597,13 @@ static std::string storageUsage()
 static std::string describeClock(bool date)
 {
 	const auto now = time(nullptr);
-	const auto local = localtime(&now);
-	if (!local || local->tm_year < 100)
-		return date ? _("Date unavailable") : _("Time unavailable");
+	tm local{};
 	// TRANSLATION: strftime format for the spoken date. Keep the percent codes.
 	const auto pattern = date ? _("%A, %d %B %Y") : Settings::ClockMode12() ? "%I:%M %p" : "%H:%M";
-	const auto formatted = Utils::Time::timeToString(now, pattern);
-	return Utils::String::format((date ? _("Date %s") : _("Time %s")).c_str(), formatted.c_str());
+	char formatted[128];
+	if (!localtime_r(&now, &local) || local.tm_year < 100 || !strftime(formatted, sizeof(formatted), pattern.c_str(), &local))
+		return date ? _("Date unavailable") : _("Time unavailable");
+	return Utils::String::format((date ? _("Date %s") : _("Time %s")).c_str(), formatted);
 }
 
 void ScreenReaderStatus::speakDeviceReading(DeviceReading reading) const
