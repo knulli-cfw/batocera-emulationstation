@@ -41,8 +41,17 @@ void CarouselGameListView::onThemeChanged(const std::shared_ptr<ThemeData>& them
 	updateInfoPanel();
 }
 
+void CarouselGameListView::onShow()
+{
+	ISimpleGameListView::onShow();
+	updateInfoPanel();
+}
+
 void CarouselGameListView::updateInfoPanel()
 {
+	if (!mShowing)
+		return;
+
 	if (mRoot->getSystem()->isCollection())
 		updateHelpPrompts();
 	
@@ -50,7 +59,7 @@ void CarouselGameListView::updateInfoPanel()
 
 	FileData* file = (mList.size() == 0 || mList.isScrolling()) ? NULL : getCursor();
 	bool isClearing = mList.getObjects().size() == 0 && mList.getCursorIndex() == 0 && mList.getScrollingVelocity() == 0;
-	mDetails.updateControls(file, isClearing, mList.getCursorIndex() - mList.getLastCursor());
+	mDetails.updateControls(file, isClearing, mList.getCursorIndex() - mList.getLastCursor(), mList.size());
 }
 
 void CarouselGameListView::onFileChanged(FileData* file, FileChangeType change)

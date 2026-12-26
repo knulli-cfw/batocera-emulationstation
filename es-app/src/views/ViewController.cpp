@@ -462,7 +462,7 @@ bool ViewController::doLaunchGame(FileData* game, LaunchGameOptions options)
 	if (mCurrentView) mCurrentView->onHide();
 
 	// Silence TTS when launching a game
-	TextToSpeech::getInstance()->say(" ");
+	TextToSpeech::getInstance()->stop();
 
 	if (game->launchGame(mWindow, options))
 		if (game->getSourceFileData()->getSystemName() == "windows_installers")
@@ -882,12 +882,6 @@ bool ViewController::input(InputConfig* config, Input input)
 		mWindow->closeSplashScreen();
 		return true;
 	}
-
-	if (config->getDeviceId() == DEVICE_KEYBOARD && input.value && input.id == SDLK_F3)
-	  {
-	    Settings::getInstance()->setBool("TTS", TextToSpeech::getInstance()->toogle());
-	    Settings::getInstance()->saveFile();
-	  }
 
 	// open menu
 	if(config->isMappedTo("start", input) && input.value != 0)

@@ -8,6 +8,7 @@
 #include "PowerSaver.h"
 #include "ThemeData.h"
 #include "Settings.h"
+#include "TextToSpeech.h"
 #include <vector>
 
 enum CursorState
@@ -384,7 +385,7 @@ protected:
 		// we're scrolling faster than one item at a time (e.g. page up/down)
 		// otherwise, loop around
 		if((mLoopType == LIST_PAUSE_AT_END && (mScrollTier > 0 || absAmt > 1)) ||
-			mLoopType == LIST_NEVER_LOOP)
+			mLoopType == LIST_NEVER_LOOP || !Settings::getInstance()->getBool("WrapLists"))
 		{
 			if(cursor < 0)
 			{
@@ -408,7 +409,12 @@ protected:
 			cursor = onBeforeScroll(cursor, amt > 0 ? 1 : -1);
 
 		if(cursor != mCursor)
+		{
+			// Some views wait for release before announcing their final selection.
+			if (mShowing && mScrollTier > 0 && TextToSpeech::getInstance()->isEnabled())
+				TextToSpeech::getInstance()->stop();
 			onScroll(absAmt);
+		}
 
 		mCursor = cursor;
 

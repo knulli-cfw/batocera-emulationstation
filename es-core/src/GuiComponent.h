@@ -108,6 +108,7 @@ public:
 	virtual void	setOpacity(unsigned char opacity);
 
 	virtual std::string getValue() const;
+	virtual std::string getAccessibilityText() const { return {}; }
 	virtual void	setValue(const std::string& value);
 
 	virtual Vector4f getPadding() { return mPadding; }

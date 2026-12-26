@@ -20,6 +20,7 @@ public:
 	bool getState() const;
 	void setState(bool state);
 	std::string getValue() const;
+	std::string getAccessibilityText() const override;
 	void setValue(const std::string& statestring) override;
 	bool changed();
 
@@ -37,7 +38,7 @@ public:
 	}
 
 private:
-	void onStateChanged();
+	void onStateChanged(bool announce = false);
 
 	ImageComponent mImage;
 	bool mState;

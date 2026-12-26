@@ -4,9 +4,10 @@
 #include "components/MenuComponent.h"
 #include "LocaleES.h"
 #include "components/TextEditComponent.h"
+#include "TextToSpeech.h"
 
 GuiTextEditPopup::GuiTextEditPopup(Window* window, const std::string& title, const std::string& initValue, 
-	const std::function<void(const std::string&)>& okCallback, bool multiLine, const char* acceptBtnText)
+	const std::function<void(const std::string&)>& okCallback, bool multiLine, const std::string& acceptBtnText, bool privateText)
 	: GuiComponent(window), mBackground(window, ":/frame.png"), mGrid(window, Vector2i(1, 3)), mMultiLine(multiLine)
 {
 	setTag("popup");
@@ -23,7 +24,7 @@ GuiTextEditPopup::GuiTextEditPopup(Window* window, const std::string& title, con
 
 	mTitle = std::make_shared<TextComponent>(mWindow, Utils::String::toUpper(title), theme->Title.font, theme->Title.color, ALIGN_CENTER);
 
-	mText = std::make_shared<TextEditComponent>(mWindow);
+	mText = std::make_shared<TextEditComponent>(mWindow, privateText);
 	mText->setValue(initValue);
 
 	if(!multiLine)
@@ -47,6 +48,15 @@ GuiTextEditPopup::GuiTextEditPopup(Window* window, const std::string& title, con
 
 	setSize(Renderer::getScreenWidth() * 0.5f, mTitle->getFont()->getHeight() + textHeight + mButtonGrid->getSize().y() + 40);
 	setPosition((Renderer::getScreenWidth() - mSize.x()) / 2, (Renderer::getScreenHeight() - mSize.y()) / 2);
+}
+
+void GuiTextEditPopup::onShow()
+{
+	GuiComponent::onShow();
+	if (mGrid.getSelectedComponent() == mText)
+		mText->announceText(mTitle->getText());
+	else
+		TextToSpeech::getInstance()->say(mTitle->getText());
 }
 
 void GuiTextEditPopup::onSizeChanged()

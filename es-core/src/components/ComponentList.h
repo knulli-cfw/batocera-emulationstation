@@ -19,11 +19,12 @@ namespace ComponentListFlags
 
 struct ComponentListElement
 {
-	ComponentListElement(const std::shared_ptr<GuiComponent>& cmp = nullptr, bool resize_w = true)
-		: component(cmp), resize_width(resize_w) { };
+	ComponentListElement(const std::shared_ptr<GuiComponent>& cmp = nullptr, bool resize_w = true, bool announce = true)
+		: component(cmp), resize_width(resize_w), announce(announce) { };
 
 	std::shared_ptr<GuiComponent> component;
 	bool resize_width;	
+	bool announce;
 };
 
 struct ComponentListRow
@@ -37,6 +38,8 @@ struct ComponentListRow
 	bool group;
 	bool selectable;
 	std::vector<ComponentListElement> elements;
+	std::function<std::string()> accessibilityState;
+	std::function<void()> accessibilitySpeech;
 
 	// The input handler is called when the user enters any input while this row is highlighted (including up/down).
 	// Return false to let the list try to use it or true if the input has been consumed.
@@ -44,12 +47,12 @@ struct ComponentListRow
 	// the rightmost element in the currently selected row.
 	std::function<bool(InputConfig*, Input)> input_handler;
 	
-	inline void addElement(const std::shared_ptr<GuiComponent>& component, bool resize_width)
+	inline void addElement(const std::shared_ptr<GuiComponent>& component, bool resize_width, bool announce = true)
 	{
 		if (EsLocale::isRTL())
-			elements.insert(elements.begin(), ComponentListElement(component, resize_width));
+			elements.insert(elements.begin(), ComponentListElement(component, resize_width, announce));
 		else
-			elements.push_back(ComponentListElement(component, resize_width));
+			elements.push_back(ComponentListElement(component, resize_width, announce));
 	}
 
 	// Utility method for making an input handler for "when the users presses A on this, do func."
@@ -102,7 +105,7 @@ public:
 	inline void setCursorChangedCallback(const std::function<void(CursorState state)>& callback) { mCursorChangedCallback = callback; };
 	inline const std::function<void(CursorState state)>& getCursorChangedCallback() const { return mCursorChangedCallback; };
 
-	void saySelectedLine();
+	void saySelectedLine(const std::string& context = {});
 
 	virtual bool onMouseClick(int button, bool pressed, int x, int y) override;
 	virtual void onMouseMove(int x, int y) override;
@@ -138,7 +141,7 @@ private:
 	float mSelectorBarOffset;
 	float mCameraOffset;
 
-	ComponentListFlags::UpdateType mUpdateType;
+	ComponentListFlags::UpdateType mUpdateType = ComponentListFlags::UPDATE_WHEN_SELECTED;
 
 	std::function<void(CursorState state)> mCursorChangedCallback;
 

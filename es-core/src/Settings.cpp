@@ -6,9 +6,12 @@
 #include "utils/Platform.h"
 #include <pugixml/src/pugixml.hpp>
 #include <algorithm>
+#include <sstream>
 #include <vector>
 #include "utils/StringUtil.h"
 #include "Paths.h"
+#include "TextToSpeech.h"
+#include "ScreenReaderStatus.h"
 
 Settings* Settings::sInstance = NULL;
 static std::string mEmptyString = "";
@@ -140,6 +143,39 @@ void Settings::setDefaults()
 	mBoolMap["FullscreenBorderless"] = false;
 #endif
 	mBoolMap["TTS"] = false;
+	mBoolMap["TTSShortcut"] = true;
+	mBoolMap["TTSListPosition"] = false;
+	mBoolMap["WrapLists"] = true;
+	mBoolMap["TTSEchoPasswords"] = false;
+#ifdef KNULLI
+	mBoolMap["TTSUsageHints"] = true;
+	mBoolMap["TTSChargeAnnouncements"] = true;
+	mBoolMap["TTSBatteryShortcut"] = true;
+	mIntMap["TTSBatteryGesture"] = -1;
+#if defined(_ENABLE_TTS_) && defined(__linux__)
+	for (const auto& shortcut : ScreenReaderStatus::statusShortcuts())
+		mIntMap[shortcut.setting] = static_cast<int>(ScreenReaderStatus::DeviceReading::None);
+#endif
+	mBoolMap["TTSStartupAnnouncement"] = true;
+	mBoolMap["TTSShutdownAnnouncement"] = true;
+	mBoolMap["TTSVolumeAnnouncements"] = true;
+	mBoolMap["TTSBrightnessAnnouncements"] = true;
+	mIntMap["TTSScreenLock"] = ScreenReaderStatus::State;
+	mIntMap["TTSScreenUnlock"] = ScreenReaderStatus::State;
+	mIntMap["TTSLowBattery"] = 0;
+	mIntMap["TTSHighBattery"] = 80;
+	mBoolMap["TTSBatteryAlertVisual"] = false;
+	mBoolMap["TTSBatteryAlertVoice"] = true;
+	mBoolMap["TTSBatteryAlertSound"] = false;
+	mBoolMap["TTSBatteryAlertRumble"] = false;
+	mIntMap["TTSBatteryRumbleDuration"] = ScreenReaderStatus::Medium;
+#endif
+	mIntMap["TTSRate"] = TextToSpeech::DEFAULT_RATE;
+	mIntMap["TTSPitch"] = TextToSpeech::DEFAULT_PITCH;
+	mIntMap["TTSVolume"] = TextToSpeech::DEFAULT_VOLUME;
+	mIntMap["TTSPunctuation"] = TextToSpeech::PUNCT_NONE;
+	mIntMap["TTSTypingEcho"] = TextToSpeech::ECHO_CHARACTERS;
+	mIntMap["TTSCapitals"] = TextToSpeech::CAPS_NONE;
 
 	mIntMap["MonitorID"] = -1;
 
@@ -416,8 +452,6 @@ bool Settings::saveFile()
 	if (!mWasChanged)
 		return false;
 
-	mWasChanged = false;
-
 	LOG(LogDebug) << "Settings::saveFile() : Saving Settings to file.";
 
 	const std::string path = Paths::getUserEmulationStationPath() + "/es_settings.cfg";
@@ -451,7 +485,14 @@ bool Settings::saveFile()
 		node.append_attribute("value").set_value(iter->second.c_str());
 	}
 
-	doc.save_file(WINSTRINGW(path).c_str());
+	std::ostringstream contents;
+	doc.save(contents);
+	if (!Utils::FileSystem::writeAllTextAtomically(path, contents.str()))
+	{
+		LOG(LogError) << "Could not save settings to " << path;
+		return false;
+	}
+	mWasChanged = false;
 
 	Scripting::fireEvent("config-changed");
 	Scripting::fireEvent("settings-changed");

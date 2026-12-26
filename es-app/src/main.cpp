@@ -632,6 +632,7 @@ int main(int argc, char* argv[])
 
 	// Play music
 	AudioManager::getInstance()->init();
+	window.announceReaderStartup();
 
 	if (ViewController::get()->getState().viewing == ViewController::GAME_LIST || ViewController::get()->getState().viewing == ViewController::SYSTEM_SELECT)
 		AudioManager::getInstance()->changePlaylist(ViewController::get()->getState().getSystem()->getTheme());
@@ -671,7 +672,8 @@ int main(int argc, char* argv[])
 		SDL_Event event;
 
 		bool ps_standby = PowerSaver::getState() && (int) SDL_GetTicks() - ps_time > PowerSaver::getMode();
-		if(ps_standby ? SDL_WaitEventTimeout(&event, PowerSaver::getTimeout()) : SDL_PollEvent(&event))
+		const int standbyTimeout = window.readerStatusWaiting() ? 30 : PowerSaver::getTimeout();
+		if(ps_standby ? SDL_WaitEventTimeout(&event, standbyTimeout) : SDL_PollEvent(&event))
 		{
 			// PowerSaver can push events to exit SDL_WaitEventTimeout immediatly
 			// Reset this event's state
@@ -679,7 +681,8 @@ int main(int argc, char* argv[])
 
 			do
 			{
-				TRYCATCH("InputManager::parseEvent", InputManager::getInstance()->parseEvent(event, &window));
+				if (!window.processReaderStatusEvent(event.type))
+					TRYCATCH("InputManager::parseEvent", InputManager::getInstance()->parseEvent(event, &window));
 
 				if (event.type == SDL_QUIT)
 					running = false;
@@ -707,6 +710,7 @@ int main(int argc, char* argv[])
 		  //	ps_time = SDL_GetTicks();
 		}
 
+		window.updateReaderStatus();
 		if (window.isSleeping())
 		{
 			lastTime = SDL_GetTicks();
@@ -742,6 +746,11 @@ int main(int argc, char* argv[])
 		Log::flush();
 	}
 
+	const auto quitMode = Utils::Platform::getQuitMode();
+	const bool rebooting = quitMode == Utils::Platform::REBOOT || quitMode == Utils::Platform::FAST_REBOOT;
+	const bool poweringOff = quitMode == Utils::Platform::SHUTDOWN || quitMode == Utils::Platform::FAST_SHUTDOWN;
+	window.finishReaderSession(poweringOff || rebooting, rebooting);
+
 	if (Utils::Platform::isFastShutdown())
 		Settings::getInstance()->setBool("IgnoreGamelist", true);
 
@@ -773,6 +782,9 @@ int main(int argc, char* argv[])
 	while (window.peekGui() != nullptr)
 		delete window.peekGui();
 
+#if defined(KNULLI) && defined(_ENABLE_TTS_) && defined(__linux__)
+	AudioManager::getInstance()->deinit();
+#endif
 	window.deinit();
 
 	Utils::Platform::processQuitMode();

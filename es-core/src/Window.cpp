@@ -1,4 +1,6 @@
 #include "Window.h"
+#include "TextToSpeech.h"
+#include "ScreenReaderStatus.h"
 
 #include "components/HelpComponent.h"
 #include "components/ImageComponent.h"
@@ -15,6 +17,7 @@
 #include "LocaleES.h"
 #include "AudioManager.h"
 #include <SDL_events.h>
+#include <SDL_timer.h>
 #include "ThemeData.h"
 #include <mutex>
 #include "components/AsyncNotificationComponent.h"
@@ -45,6 +48,9 @@ Window::Window() : mNormalizeNextUpdate(false), mFrameTimeElapsed(0), mFrameCoun
 
 Window::~Window()
 {
+#if defined(KNULLI) && defined(_ENABLE_TTS_) && defined(__linux__)
+	mReaderStatus.reset();
+#endif
 	resetMenuBackgroundShader();
 
 	for (auto extra : mScreenExtras)
@@ -127,6 +133,11 @@ bool Window::init(bool initRenderer, bool initInputManager)
 	if (initInputManager)
 		InputManager::getInstance()->init();
 
+#if defined(KNULLI) && defined(_ENABLE_TTS_) && defined(__linux__)
+	if (!mReaderStatus)
+		mReaderStatus.reset(new ScreenReaderStatus(*this));
+#endif
+
 	ResourceManager::getInstance()->reloadAll();
 
 	//keep a reference to the default fonts, so they don't keep getting destroyed/recreated
@@ -204,14 +215,278 @@ void Window::deinit(bool deinitRenderer)
 
 void Window::textInput(const char* text)
 {
+#if defined(KNULLI) && defined(_ENABLE_TTS_) && defined(__linux__)
+	if (mReaderStatus && mReaderStatus->shuttingDown())
+		return;
+#endif
 	if(peekGui())
 		peekGui()->textInput(text);
 }
 
-void Window::input(InputConfig* config, Input input)
+bool Window::processReaderStatusEvent(unsigned int type)
+{
+#if defined(KNULLI) && defined(_ENABLE_TTS_) && defined(__linux__)
+	if (!mReaderStatus || !mReaderStatus->handleEvent(type))
+		return false;
+	if (mReaderStatus->shuttingDown())
+		resetReaderShortcutTaps();
+	return true;
+#else
+	return false;
+#endif
+}
+
+void Window::updateReaderStatus()
+{
+#if defined(KNULLI) && defined(_ENABLE_TTS_) && defined(__linux__)
+	if (mReaderStatus)
+		mReaderStatus->update();
+	updateBatteryTap(SDL_GetTicks());
+#endif
+}
+
+bool Window::readerStatusWaiting() const
+{
+#if defined(KNULLI) && defined(_ENABLE_TTS_) && defined(__linux__)
+	return (mReaderStatus && mReaderStatus->waitingForSpeech()) || mReaderBatteryDeadline;
+#else
+	return false;
+#endif
+}
+
+void Window::announceReaderStartup()
+{
+#if defined(KNULLI) && defined(_ENABLE_TTS_) && defined(__linux__)
+	ScreenReaderStatus::announceStartup();
+#endif
+}
+
+void Window::finishReaderSession(bool shutdown, bool restart)
+{
+#if defined(KNULLI) && defined(_ENABLE_TTS_) && defined(__linux__)
+	auto reader = TextToSpeech::getInstance();
+	if (shutdown)
+	{
+		const auto message = ScreenReaderStatus::shutdownMessage(restart);
+		if (!message.empty())
+		{
+			reader->say(message);
+			const auto timeout = SDL_GetTicks() + 4000;
+			while (!reader->isIdle() && !SDL_TICKS_PASSED(SDL_GetTicks(), timeout))
+				SDL_Delay(10);
+			SDL_Delay(85);
+		}
+	}
+	reader->enable(false, false);
+	mReaderStatus.reset();
+	resetReaderShortcutTaps();
+#endif
+}
+
+#ifdef KNULLI
+static constexpr unsigned int readerTapGap = 650;
+static constexpr unsigned int readerMaxTapHold = 450;
+
+void Window::resetReaderShortcutTaps()
+{
+	mReaderShortcutTaps = 0;
+	mReaderShortcutPressed = false;
+#if defined(_ENABLE_TTS_) && defined(__linux__)
+	mReaderBatteryDeadline = 0;
+#endif
+}
+#endif
+
+#if defined(KNULLI) && defined(_ENABLE_TTS_) && defined(__linux__)
+void Window::updateBatteryTap(unsigned int now)
+{
+	if (!mReaderBatteryDeadline || !SDL_TICKS_PASSED(now, mReaderBatteryDeadline))
+		return;
+	if (mReaderShortcutPressed && now - mReaderShortcutPressTime < readerMaxTapHold)
+		return;
+	mReaderBatteryDeadline = 0;
+	mReaderShortcutTaps = 0;
+	if (mReaderStatus && !mReaderStatus->shuttingDown() && TextToSpeech::getInstance()->isEnabled() &&
+		ScreenReaderStatus::batteryGesture() == ScreenReaderStatus::DoubleTap)
+		mReaderStatus->speakBattery();
+}
+
+static bool isBatteryChord(InputConfig* config, const Input& input, ScreenReaderStatus::BatteryGesture gesture)
+{
+	switch (gesture)
+	{
+	case ScreenReaderStatus::RightShoulder:
+	{
+		// Stock handheld profiles can name the right shoulder "pagedown".
+		Input rightShoulder;
+		return config->isMappedTo(config->getInputByName("r", &rightShoulder) ? "r" : "pagedown", input);
+	}
+	case ScreenReaderStatus::LeftStick: return config->isMappedTo("l3", input);
+	case ScreenReaderStatus::RightStick: return config->isMappedTo("r3", input);
+	default: return false;
+	}
+}
+#endif
+
+bool Window::handleScreenReaderShortcut(InputConfig* config, const Input& input, unsigned int eventTime)
+{
+#if defined(_ENABLE_TTS_) || defined(WIN32)
+	auto reader = TextToSpeech::getInstance();
+	if (!reader->isAvailable())
+		return false;
+
+	if (config->getDeviceId() == DEVICE_KEYBOARD && input.type == TYPE_KEY && input.id == SDLK_F3 && input.value)
+	{
+#ifdef KNULLI
+		resetReaderShortcutTaps();
+#endif
+		reader->setEnabledPreference(!reader->isEnabled());
+		return true;
+	}
+
+#ifdef KNULLI
+#if defined(_ENABLE_TTS_) && defined(__linux__)
+	if (config->getDeviceId() == DEVICE_KEYBOARD && input.type == TYPE_KEY && input.id == SDLK_F6 && input.value &&
+		mReaderStatus && reader->isEnabled() && ScreenReaderStatus::batteryGesture() != ScreenReaderStatus::Disabled)
+	{
+		resetReaderShortcutTaps();
+		mReaderStatus->speakBattery();
+		return true;
+	}
+#endif
+	const bool toggleEnabled = Settings::getInstance()->getBool("TTSShortcut");
+	const bool builtInRG35XXH = config->getDeviceName() == "Anbernic RG35XX-H Controller";
+	if (!config->isInternal() && !builtInRG35XXH)
+		return false;
+
+#if defined(_ENABLE_TTS_) && defined(__linux__)
+	const auto gesture = ScreenReaderStatus::batteryGesture();
+	const bool readStatus = mReaderStatus && reader->isEnabled();
+	if (input.device == mReaderConsumedDevice && input.type == mReaderConsumedType && input.id == mReaderConsumedId)
+	{
+		if (!input.value)
+			mReaderConsumedDevice = -1;
+		return true;
+	}
+	if (readStatus && input.value && mReaderShortcutPressed && input.device == mReaderShortcutDevice)
+	{
+		const bool batteryChord = input.type == TYPE_BUTTON && isBatteryChord(config, input, gesture);
+		auto reading = ScreenReaderStatus::DeviceReading::None;
+		for (const auto& shortcut : ScreenReaderStatus::statusShortcuts())
+		{
+			if (!config->isMappedTo(shortcut.button, input) &&
+				!(shortcut.alternateButton && config->isMappedTo(shortcut.alternateButton, input)))
+				continue;
+			reading = ScreenReaderStatus::deviceReading(shortcut);
+			if (reading != ScreenReaderStatus::DeviceReading::None)
+				break;
+		}
+		if (batteryChord || reading != ScreenReaderStatus::DeviceReading::None)
+		{
+			resetReaderShortcutTaps();
+			mReaderConsumedDevice = input.device;
+			mReaderConsumedType = input.type;
+			mReaderConsumedId = input.id;
+			if (batteryChord)
+				mReaderStatus->speakBattery();
+			else
+				mReaderStatus->speakDeviceReading(reading);
+			return true;
+		}
+	}
+#else
+	const bool readStatus = false;
+#endif
+	if (!toggleEnabled && !readStatus)
+	{
+		resetReaderShortcutTaps();
+		return false;
+	}
+
+	// An older custom RG35XX H profile can omit the dedicated F binding.
+	const auto mappings = input.type == TYPE_BUTTON ? config->getMappedTo(input) : std::vector<std::string>{};
+	const bool dedicatedHotkey = input.type == TYPE_BUTTON &&
+		((mappings.size() == 1 && mappings.front() == "hotkey") ||
+		 (mappings.empty() && builtInRG35XXH && input.id == 11));
+	if (!dedicatedHotkey)
+	{
+		// Axis noise or an unrelated device must not interrupt a sequence of F taps.
+		if (input.device == mReaderShortcutDevice && input.value && (input.type == TYPE_BUTTON || input.type == TYPE_HAT))
+			resetReaderShortcutTaps();
+		return false;
+	}
+
+	// Use event timestamps so a stalled renderer cannot change the measured tap intervals.
+	const auto now = eventTime == 0 ? SDL_GetTicks() : eventTime;
+	if (input.value)
+	{
+		if (input.device != mReaderShortcutDevice)
+			resetReaderShortcutTaps();
+		else if (mReaderShortcutPressed)
+			return false;
+#if defined(_ENABLE_TTS_) && defined(__linux__)
+		updateBatteryTap(now);
+#endif
+		if (now - mReaderShortcutReleaseTime >= readerTapGap)
+			mReaderShortcutTaps = 0;
+		auto joystick = SDL_JoystickFromInstanceID(input.device);
+		if (!joystick)
+			return false;
+		for (int button = 0; button < SDL_JoystickNumButtons(joystick); ++button)
+		{
+			if (button != input.id && SDL_JoystickGetButton(joystick, button))
+			{
+				resetReaderShortcutTaps();
+				return false;
+			}
+		}
+		mReaderShortcutDevice = input.device;
+		mReaderShortcutPressTime = now;
+		mReaderShortcutPressed = true;
+	}
+	else if (mReaderShortcutPressed && input.device == mReaderShortcutDevice)
+	{
+		mReaderShortcutPressed = false;
+		if (now - mReaderShortcutPressTime >= readerMaxTapHold)
+		{
+			mReaderShortcutTaps = 0;
+			return false;
+		}
+		mReaderShortcutReleaseTime = now;
+		++mReaderShortcutTaps;
+		if (toggleEnabled && mReaderShortcutTaps == 3)
+		{
+			resetReaderShortcutTaps();
+			reader->setEnabledPreference(!reader->isEnabled());
+			return true;
+		}
+#if defined(_ENABLE_TTS_) && defined(__linux__)
+		if (readStatus && gesture == ScreenReaderStatus::DoubleTap && mReaderShortcutTaps == 2)
+		{
+			if (toggleEnabled)
+				mReaderBatteryDeadline = now + readerTapGap;
+			else
+			{
+				mReaderShortcutTaps = 0;
+				mReaderStatus->speakBattery();
+			}
+			return true;
+		}
+#endif
+	}
+#endif
+#endif
+	return false;
+}
+
+void Window::input(InputConfig* config, Input input, unsigned int eventTime)
 {
 	if (config == nullptr)
 		return;
+#if defined(KNULLI) && defined(_ENABLE_TTS_) && defined(__linux__)
+	if (mReaderStatus && mReaderStatus->shuttingDown())
+		return;
+#endif
 	
 	if (config->getDeviceIndex() >= 0 && Settings::getInstance()->getBool("FirstJoystickOnly"))
 	{
@@ -221,10 +496,16 @@ void Window::input(InputConfig* config, Input input)
 		if (playerDevice != playerDevices.cend())
 		{
 			if (config->getDeviceIndex() != playerDevice->second.index)
+			{
+				handleScreenReaderShortcut(config, input, eventTime);
 				return;
+			}
 		}
 		else if (config->getDeviceIndex() > 0) // Not found ? Use SDL device index
+		{
+			handleScreenReaderShortcut(config, input, eventTime);
 			return;
+		}
 	}
 
 	if (mScreenSaver) 
@@ -253,6 +534,14 @@ void Window::input(InputConfig* config, Input input)
 	}
 
 	if (cancelScreenSaver())
+		return;
+
+#if defined(KNULLI) && defined(_ENABLE_TTS_) && defined(__linux__)
+	if (mReaderStatus && input.value)
+		mReaderStatus->deferUsageHint();
+#endif
+
+	if (handleScreenReaderShortcut(config, input, eventTime))
 		return;
 
 	if (config->getDeviceId() == DEVICE_KEYBOARD && input.value && input.id == SDLK_g && SDL_GetModState() & KMOD_LCTRL) // && Settings::getInstance()->getBool("Debug"))
@@ -288,7 +577,7 @@ void Window::input(InputConfig* config, Input input)
 // Notification messages
 static std::mutex mNotificationMessagesLock;
 
-void Window::displayNotificationMessage(std::string message, int duration)
+void Window::displayNotificationMessage(std::string message, int duration, bool announce)
 {
 	std::unique_lock<std::mutex> lock(mNotificationMessagesLock);
 
@@ -301,10 +590,7 @@ void Window::displayNotificationMessage(std::string message, int duration)
 		duration *= 1000;
 	}
 
-	NotificationMessage msg;
-	msg.first = message;
-	msg.second = duration;
-	mNotificationMessages.push_back(msg);
+	mNotificationMessages.push_back({std::move(message), duration, announce});
 }
 
 
@@ -318,12 +604,12 @@ void Window::processNotificationMessages()
 	NotificationMessage msg = mNotificationMessages.back();
 	mNotificationMessages.pop_back();
 
-	LOG(LogDebug) << "Notification message :" << msg.first.c_str();
+	LOG(LogDebug) << "Notification message :" << msg.text;
 	
 	if (mNotificationPopups.size() == 0)
 		PowerSaver::pause();
 
-	auto infoPopup = new GuiInfoPopup(this, msg.first, msg.second);
+	auto infoPopup = new GuiInfoPopup(this, msg.text, msg.duration, msg.announce);
 	mNotificationPopups.push_back(infoPopup);
 
 	layoutNotificationPopups();
@@ -973,6 +1259,11 @@ void Window::renderHelpPromptsEarly(const Transform4x4f& transform)
 
 void Window::setHelpPrompts(const std::vector<HelpPrompt>& prompts, const HelpStyle& style)
 {
+#if defined(KNULLI) && defined(_ENABLE_TTS_) && defined(__linux__)
+	if (mReaderStatus)
+		mReaderStatus->setUsageHints(prompts);
+#endif
+
 	// Keep a temporary reference to the previous grid.
 	// It avoids unloading/reloading images if they are the same, and avoids flickerings
 	auto oldGrid = mHelp->getGrid();

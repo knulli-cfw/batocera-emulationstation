@@ -1,9 +1,25 @@
 #include "guis/GuiTextEditPopupKeyboard.h"
+#include "TextToSpeech.h"
 #include "components/MenuComponent.h"
 #include "utils/StringUtil.h"
 #include "Log.h"
 #include "LocaleES.h"
 #include "SystemConf.h"
+
+std::string GuiTextEditPopupKeyboard::spokenKey(const std::string& key) const
+{
+	if (key.empty())
+		return _("NO CHARACTER");
+	if (key == _U("\uF177"))
+		return _("DELETE");
+	if (key == _U("\uF058"))
+		return mAcceptBtnText;
+	if (key == _U("\uF149"))
+		return _("NEW LINE");
+	if (key == " ")
+		return _("SPACE");
+	return key;
+}
 
 #define OSK_WIDTH (Renderer::ScreenSettings::fullScreenMenus() ? Renderer::getScreenWidth() : Renderer::getScreenWidth() * 0.78f)
 #define OSK_HEIGHT (Renderer::ScreenSettings::fullScreenMenus() ? Renderer::getScreenHeight() : Renderer::getScreenHeight() * 0.60f)
@@ -97,8 +113,9 @@ std::vector<std::vector<const char*>> kbKr{
 };
 
 GuiTextEditPopupKeyboard::GuiTextEditPopupKeyboard(Window* window, const std::string& title, const std::string& initValue,
-	const std::function<void(const std::string&)>& okCallback, bool multiLine, const std::string acceptBtnText)
-	: GuiComponent(window), mBackground(window, ":/frame.png"), mGrid(window, Vector2i(1, 6)), mMultiLine(multiLine)
+	const std::function<void(const std::string&)>& okCallback, bool multiLine, const std::string acceptBtnText, bool privateText)
+	: GuiComponent(window), mBackground(window, ":/frame.png"), mGrid(window, Vector2i(1, 6)),
+	mAcceptBtnText(acceptBtnText.empty() || acceptBtnText == "OK" ? _("OK") : acceptBtnText), mMultiLine(multiLine)
 {
 	setTag("popup");
 
@@ -118,7 +135,7 @@ GuiTextEditPopupKeyboard::GuiTextEditPopupKeyboard(Window* window, const std::st
 	
 	mKeyboardGrid = std::make_shared<ComponentGrid>(mWindow, Vector2i(kbUs[0].size(), kbUs.size() / BUTTON_LAYER_SIZE));
 
-	mText = std::make_shared<TextEditComponent>(mWindow);
+	mText = std::make_shared<TextEditComponent>(mWindow, privateText);
 	mText->setValue(initValue);
 
 	if (!multiLine)
@@ -129,8 +146,6 @@ GuiTextEditPopupKeyboard::GuiTextEditPopupKeyboard(Window* window, const std::st
 
 	// Text edit add
 	mGrid.setEntry(mText, Vector2i(0, 1), true, false, Vector2i(1, 1), GridFlags::BORDER_TOP);
-
-	std::vector< std::vector< std::shared_ptr<ButtonComponent> > > buttonList;
 
 	// Keyboard
 	// Case for if multiline is enabled, then don't create the keyboard.
@@ -149,14 +164,17 @@ GuiTextEditPopupKeyboard::GuiTextEditPopupKeyboard(Window* window, const std::st
 		if (language == "fr")
 			layout = &kbFr;
 		else if (language == "ko")
+		{
 			layout = &kbKr;
+			mKoreanLayout = true;
+		}
 
 		for (unsigned int i = 0; i < layout->size() / BUTTON_LAYER_SIZE; i++)
 		{			
-			std::vector<std::shared_ptr<ButtonComponent>> buttons;
-			for (unsigned int j = 0; j < (*layout)[i].size(); j++)
+			const auto& baseRow = (*layout)[BUTTON_LAYER_SIZE * i];
+			for (unsigned int j = 0; j < baseRow.size(); j++)
 			{
-				std::string lower = (*layout)[BUTTON_LAYER_SIZE * i][j];
+				std::string lower = baseRow[j];
 				if (lower.empty() || lower == "-rowspan-" || lower == "-colspan-")
 					continue;
 
@@ -194,6 +212,8 @@ GuiTextEditPopupKeyboard::GuiTextEditPopupKeyboard(Window* window, const std::st
 				{
 					lower = " ";
 					upper = " ";
+					lowerAlted = " ";
+					upperAlted = " ";
 				}
 				else if (lower != "SHIFT" && lower.length() > 1)
 				{
@@ -208,23 +228,24 @@ GuiTextEditPopupKeyboard::GuiTextEditPopupKeyboard(Window* window, const std::st
 					// Special case for shift key
 					mShiftButton = std::make_shared<ButtonComponent>(mWindow, _U("\uF176"), _("SHIFTS FOR UPPER,LOWER, AND SPECIAL"), [this] { shiftKeys(); }, false);					
 					button = mShiftButton;
+					button->setAccessibilityLabel(_("SHIFT"));
 				}
 				else if (lower == "ALT")
 				{
 					mAltButton = std::make_shared<ButtonComponent>(mWindow, _U("\uF141"), _("ALT GR"), [this] { altKeys(); }, false);
 					button = mAltButton;
+					button->setAccessibilityLabel(_("ALT GR"));
 				}
 				else
 					button = makeButton(lower, upper, lowerAlted, upperAlted);
 
 				button->setPadding(Vector4f(BUTTON_GRID_HORIZ_PADDING / 4.0f, BUTTON_GRID_HORIZ_PADDING / 4.0f, BUTTON_GRID_HORIZ_PADDING / 4.0f, BUTTON_GRID_HORIZ_PADDING / 4.0f));
 				button->setRenderNonFocusedBackground(false);
-				buttons.push_back(button);
 
 				int colSpan = 1;
-				for (unsigned int cs = j + 1; cs < (*layout)[i].size(); cs++)
+				for (unsigned int cs = j + 1; cs < baseRow.size(); cs++)
 				{
-					if (std::string((*layout)[BUTTON_LAYER_SIZE * i][cs]) == "-colspan-")
+					if (std::string(baseRow[cs]) == "-colspan-")
 						colSpan++;
 					else
 						break;
@@ -240,8 +261,6 @@ GuiTextEditPopupKeyboard::GuiTextEditPopupKeyboard(Window* window, const std::st
 				}
 
 				mKeyboardGrid->setEntry(button, Vector2i(j, i), true, true, Vector2i(colSpan, rowSpan));
-
-				buttonList.push_back(buttons);
 			}
 		}		
 		// END KEYBOARD IF
@@ -386,8 +405,11 @@ bool GuiTextEditPopupKeyboard::input(InputConfig* config, Input input)
 	}
 
 	// For Shifting (Y)
-	if (config->isMappedTo("y", input) && input.value) 
+	if (config->isMappedTo("y", input) && input.value)
+	{
 		shiftKeys();
+		return true;
+	}
 
 	if (config->isMappedTo("x", input) && input.value && mOkCallback != nullptr)
 	{
@@ -399,22 +421,51 @@ bool GuiTextEditPopupKeyboard::input(InputConfig* config, Input input)
 	return false;
 }
 
-void GuiTextEditPopupKeyboard::toggleKeyState(bool& state, std::shared_ptr<ButtonComponent>& button)
+void GuiTextEditPopupKeyboard::onShow()
 {
-	state = !state;
-
-	if (state)
+	GuiComponent::onShow();
+	auto reader = TextToSpeech::getInstance();
+	reader->say(mTitle->getText() + ". " + keyboardMode());
+	if (mGrid.getSelectedComponent() == mKeyboardGrid)
 	{
-		button->setRenderNonFocusedBackground(true);
+		auto key = std::dynamic_pointer_cast<ButtonComponent>(mKeyboardGrid->getSelectedComponent());
+		if (key)
+			key->announceAccessibility(true);
+	}
+	else if (mGrid.getSelectedComponent() == mText)
+		mText->announceText({}, true);
+}
+
+std::string GuiTextEditPopupKeyboard::keyboardMode() const
+{
+	if (mKoreanLayout && !mAlt)
+		return mShift ? _("KOREAN KEYBOARD. SHIFT ENABLED") : _("KOREAN KEYBOARD");
+	if (!mKoreanLayout && mAlt)
+		return mShift ? _("SPECIAL CHARACTERS. SHIFT ENABLED") : _("SPECIAL CHARACTERS");
+	return mShift ? _("UPPERCASE LETTERS") : _("LOWERCASE LETTERS");
+}
+
+void GuiTextEditPopupKeyboard::announceKeyboardMode(bool expand)
+{
+	TextToSpeech::getInstance()->say(keyboardMode(), expand);
+	if (mGrid.getSelectedComponent() == mKeyboardGrid)
+	{
+		auto key = std::dynamic_pointer_cast<ButtonComponent>(mKeyboardGrid->getSelectedComponent());
+		if (key && key != mShiftButton && key != mAltButton)
+			key->announceAccessibility(true);
+	}
+}
+
+void GuiTextEditPopupKeyboard::setModifierStyle(const std::shared_ptr<ButtonComponent>& button, bool active)
+{
+	if (!button)
+		return;
+
+	button->setRenderNonFocusedBackground(active);
+	if (active)
 		button->setColorShift(0xFF0000FF);
-	}
 	else
-	{
-		button->setRenderNonFocusedBackground(false);
 		button->removeColorShift();
-	}
-
-	updateKeyboardButtons();
 }
 
 void GuiTextEditPopupKeyboard::updateKeyboardButtons()
@@ -425,30 +476,41 @@ void GuiTextEditPopupKeyboard::updateKeyboardButtons()
 			: (mAlt) ? kb.altedKey
 			: (mShift) ? kb.shiftedKey
 			: kb.key;
+		if (text == kb.button->getText())
+			continue;
 
 		auto sz = kb.button->getSize();
 		kb.button->setText(text, text, false);
+		kb.button->setAccessibilityLabel(spokenKey(text), true);
 		kb.button->setSize(sz);
 	}
 }
 
 // Shifts the keys when user hits the shift button.
-void GuiTextEditPopupKeyboard::shiftKeys() 
+void GuiTextEditPopupKeyboard::shiftKeys(bool expand)
 {
-	toggleKeyState(mShift, mShiftButton);
+	mShift = !mShift;
+	setModifierStyle(mShiftButton, mShift);
+	updateKeyboardButtons();
+	announceKeyboardMode(expand);
 }
 
 void GuiTextEditPopupKeyboard::altKeys()
 {
-	if (mShift)
-		toggleKeyState(mShift, mShiftButton);
-
-	toggleKeyState(mAlt, mAltButton);
+	mShift = false;
+	mAlt = !mAlt;
+	setModifierStyle(mShiftButton, false);
+	setModifierStyle(mAltButton, mAlt);
+	updateKeyboardButtons();
+	announceKeyboardMode();
 }
 
 std::vector<HelpPrompt> GuiTextEditPopupKeyboard::getHelpPrompts()
 {
 	std::vector<HelpPrompt> prompts = mGrid.getHelpPrompts();
+	for (auto& prompt : prompts)
+		if (prompt.first == BUTTON_OK)
+			prompt.pressAction = _("activate the selected key");
 
 	if (mOkCallback != nullptr)
 		prompts.push_back(HelpPrompt("x", _("RESET")));
@@ -524,8 +586,9 @@ std::shared_ptr<ButtonComponent> GuiTextEditPopupKeyboard::makeButton(const std:
 		mText->stopEditing();
 
 		if (Utils::String::isKorean(text) && mShift)
-			shiftKeys();
+			shiftKeys(true);
 	}, false);
+	button->setAccessibilityLabel(spokenKey(key), true);
 	
 	KeyboardButton kb(button, key, shiftedKey, altedKey, altedShiftedKey);
 	keyboardButtons.push_back(kb);

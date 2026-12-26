@@ -663,6 +663,12 @@ void SystemView::onCursorChanged(const CursorState& state)
 
 	int mCursor = mCarousel.getCursorIndex();
 
+	if (mShowing && mLastSpokenCursor != mCursor)
+	{
+		TextToSpeech::getInstance()->sayListItem(getSelected()->getFullName(), mCursor, static_cast<int>(mEntries.size()));
+		mLastSpokenCursor = mCursor;
+	}
+
 	if (AudioManager::isInitialized())
 		AudioManager::getInstance()->changePlaylist(getSelected()->getTheme());
 
@@ -767,12 +773,8 @@ void SystemView::onCursorChanged(const CursorState& state)
 	if (mLastCursor == mCursor)
 		return;
 
-	// tts
 	if (state == CURSOR_STOPPED)
-	{
-		TextToSpeech::getInstance()->say(getSelected()->getFullName());
 		Scripting::fireEvent("system-selected", getSelected()->getName());
-	}
 
 	int oldCursor = mLastCursor;
 	mLastCursor = mCursor;
@@ -1469,7 +1471,10 @@ void SystemView::onShow()
 		sb->onShow();
 
 	if (getSelected() != nullptr)
-		TextToSpeech::getInstance()->say(getSelected()->getFullName());
+	{
+		mLastSpokenCursor = mCarousel.getCursorIndex();
+		TextToSpeech::getInstance()->sayListItem(getSelected()->getFullName(), mLastSpokenCursor, static_cast<int>(mEntries.size()));
+	}
 }
 
 void SystemView::onHide()

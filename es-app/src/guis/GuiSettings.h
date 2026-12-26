@@ -16,7 +16,7 @@ public:
 		const std::string customButton = "",
 		const std::function<void(GuiSettings*)>& func = nullptr,
 		bool animate = false);
-	virtual ~GuiSettings(); // just calls save();
+	virtual ~GuiSettings();
 
 	void save();
 	void close();

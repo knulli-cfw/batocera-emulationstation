@@ -90,7 +90,24 @@ void ButtonComponent::onFocusGained()
 	mFocused = true;
 	updateImage();
 
-	TextToSpeech::getInstance()->say(mText, true);
+	announceAccessibility();
+}
+
+void ButtonComponent::announceAccessibility(bool expand) const
+{
+	auto reader = TextToSpeech::getInstance();
+	const auto text = getAccessibilityText();
+	if (mSpellAccessibilityCharacter && !text.empty())
+	{
+		size_t next = 0;
+		const auto character = Utils::String::chars2Unicode(text, next);
+		if (next == text.size())
+		{
+			reader->sayCharacter(character, expand);
+			return;
+		}
+	}
+	reader->say(text, expand);
 }
 
 void ButtonComponent::onFocusLost()

@@ -29,6 +29,7 @@ class VolumeInfoComponent;
 class BatteryIndicatorComponent;
 class Splash;
 class IBindable;
+class ScreenReaderStatus;
 
 class Window
 {
@@ -51,15 +52,20 @@ public:
 	~Window();
 
 	void pushGui(GuiComponent* gui);
-	void displayNotificationMessage(std::string message, int duration = -1); 
+	void displayNotificationMessage(std::string message, int duration = -1, bool announce = true);
 	void removeGui(GuiComponent* gui);
 	GuiComponent* peekGui();
 	inline int getGuiStackSize() { return (int)mGuiStack.size(); }
 
 	void textInput(const char* text);
-	void input(InputConfig* config, Input input);
+	void input(InputConfig* config, Input input, unsigned int eventTime = 0);
 	void update(int deltaTime);
 	void render();
+	bool processReaderStatusEvent(unsigned int type);
+	void updateReaderStatus();
+	void announceReaderStartup();
+	void finishReaderSession(bool shutdown, bool restart);
+	bool readerStatusWaiting() const;
 
 	bool init(bool initRenderer = true, bool initInputManager = true);
 	void deinit(bool deinitRenderer = true);
@@ -110,6 +116,25 @@ public:
 	bool hasMouseCapture(GuiComponent* mouseCapture) { return mMouseCapture == mouseCapture; }
 
 private:
+	bool handleScreenReaderShortcut(InputConfig* config, const Input& input, unsigned int eventTime);
+
+#ifdef KNULLI
+	void resetReaderShortcutTaps();
+	int mReaderShortcutDevice = -1;
+	unsigned int mReaderShortcutTaps = 0;
+	unsigned int mReaderShortcutPressTime = 0;
+	unsigned int mReaderShortcutReleaseTime = 0;
+	bool mReaderShortcutPressed = false;
+#if defined(_ENABLE_TTS_) && defined(__linux__)
+	std::unique_ptr<ScreenReaderStatus> mReaderStatus;
+	void updateBatteryTap(unsigned int now);
+	unsigned int mReaderBatteryDeadline = 0;
+	int mReaderConsumedDevice = -1;
+	int mReaderConsumedId = -1;
+	int mReaderConsumedType = -1;
+#endif
+#endif
+
 	std::vector<GuiComponent*> hitTest(int x, int y);
 
 	void processPostedFunctions();
@@ -145,7 +170,12 @@ private:
 	std::vector<GuiComponent*> mScreenExtras;
 	std::vector<GuiComponent*> mGuiStack;
 
-	typedef std::pair<std::string, int> NotificationMessage;
+	struct NotificationMessage
+	{
+		std::string text;
+		int duration;
+		bool announce;
+	};
 	std::vector<NotificationMessage> mNotificationMessages; 
 
 	std::vector< std::shared_ptr<Font> > mDefaultFonts;

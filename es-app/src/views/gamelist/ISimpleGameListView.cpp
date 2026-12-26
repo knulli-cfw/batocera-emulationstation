@@ -681,12 +681,16 @@ std::vector<HelpPrompt> ISimpleGameListView::getHelpPrompts()
 
 	bool invertNorthButton = Settings::getInstance()->getBool("GameOptionsAtNorth");
 
+	const auto cursor = getCursor();
+	const auto pressAction = cursor && cursor->getType() == GAME ? _("launch the game") : _("open the selection");
 	prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK"), [&] { goBack(); }));
 
 	if (invertNorthButton)
-		prompts.push_back(HelpPrompt(BUTTON_OK, _("SAVE STATES (HOLD)"), [&] { showSelectedGameSaveSnapshots(); }));
+		prompts.emplace_back(BUTTON_OK, _("SAVE STATES (HOLD)"), [&] { showSelectedGameSaveSnapshots(); },
+			pressAction, cursorHasSaveStatesEnabled() ? _("open save states") : "");
 	else 
-		prompts.push_back(HelpPrompt(BUTTON_OK, _("GAME OPTIONS (HOLD)"), [&] { showSelectedGameOptions(); }));
+		prompts.emplace_back(BUTTON_OK, _("GAME OPTIONS (HOLD)"), [&] { showSelectedGameOptions(); },
+			pressAction, cursor ? _("open game options") : "");
 
 	if (!UIModeController::getInstance()->isUIModeKid())
 		prompts.push_back(HelpPrompt("select", _("OPTIONS"), [&] { showGamelistOptions(); }));
