@@ -8,11 +8,11 @@
 #include <string.h>
 
 MameNames* MameNames::sInstance = nullptr;
+std::once_flag MameNames::sInitFlag;
 
 void MameNames::init()
 {
-	if(!sInstance)
-		sInstance = new MameNames();
+	getInstance();
 
 } // init
 
@@ -28,8 +28,9 @@ void MameNames::deinit()
 
 MameNames* MameNames::getInstance()
 {
-	if(!sInstance)
+	std::call_once(sInitFlag, []() {
 		sInstance = new MameNames();
+	});
 
 	return sInstance;
 

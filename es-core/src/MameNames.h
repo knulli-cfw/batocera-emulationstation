@@ -7,6 +7,7 @@
 #include <unordered_set>
 #include <unordered_map>
 #include <map>
+#include <mutex>
 
 class SystemData;
 
@@ -49,6 +50,7 @@ private:
 	~MameNames();
 
 	static MameNames* sInstance;
+	static std::once_flag sInitFlag;
 
 	std::unordered_map<std::string, ArcadeRom> mArcadeRoms;
 
