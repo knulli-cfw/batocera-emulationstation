@@ -169,6 +169,10 @@ void Settings::setDefaults()
 	mBoolMap["TTSBatteryAlertSound"] = false;
 	mBoolMap["TTSBatteryAlertRumble"] = false;
 	mIntMap["TTSBatteryRumbleDuration"] = ScreenReaderStatus::Medium;
+	mIntMap["TTSLowBatteryAlertChannels"] = -1;
+	mIntMap["TTSHighBatteryAlertChannels"] = -1;
+	mIntMap["TTSLowBatteryRumbleDuration"] = -1;
+	mIntMap["TTSHighBatteryRumbleDuration"] = -1;
 #endif
 	mIntMap["TTSRate"] = TextToSpeech::DEFAULT_RATE;
 	mIntMap["TTSPitch"] = TextToSpeech::DEFAULT_PITCH;

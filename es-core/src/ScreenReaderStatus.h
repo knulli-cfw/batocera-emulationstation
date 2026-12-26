@@ -26,8 +26,16 @@ public:
 	};
 	enum class DeviceReading
 	{
-		None, Time, Date, CpuLoad, GpuLoad, Memory, Storage, CpuTemperature
+		None, Time, Date, CpuLoad, GpuLoad, Memory, Storage, CpuTemperature, BatteryLevel, AllReadings
 	};
+	enum BatteryAlertChannel
+	{
+		Popup = 1, Voice = 2, Tone = 4, Vibration = 8
+	};
+	static const char* batteryAlertChannelsKey(bool high);
+	static const char* batteryAlertRumbleKey(bool high);
+	static int batteryAlertChannels(bool high);
+	static RumbleDuration batteryAlertRumble(bool high);
 	struct StatusShortcut
 	{
 		const char* setting;
@@ -60,6 +68,7 @@ private:
 	void sampleCpuLoad();
 	void sampleDeviceReadings(unsigned int now);
 	std::string describeBattery(const Utils::Platform::BatteryInformation& battery) const;
+	std::string describeDeviceReading(DeviceReading reading) const;
 	std::string describeScreen(bool locked) const;
 
 	class PowerListener;

@@ -1542,7 +1542,9 @@ void GuiMenu::openSystemSettings()
 					{_("GPU LOAD"), static_cast<int>(Reading::GpuLoad)},
 					{_("RAM USAGE"), static_cast<int>(Reading::Memory)},
 					{_("LOCAL STORAGE USAGE"), static_cast<int>(Reading::Storage)},
-					{_("CPU TEMPERATURE"), static_cast<int>(Reading::CpuTemperature)}};
+					{_("CPU TEMPERATURE"), static_cast<int>(Reading::CpuTemperature)},
+					{_("BATTERY LEVEL"), static_cast<int>(Reading::BatteryLevel)},
+					{_("ALL DEVICE READINGS"), static_cast<int>(Reading::AllReadings)}};
 				auto shortcuts = new GuiSettings(mWindow, _("DEVICE STATUS SHORTCUTS"));
 				for (const auto& shortcut : ScreenReaderStatus::statusShortcuts())
 					addSpeechOptions(shortcuts, "F + " + shortcut.label(), shortcut.setting, readings,
@@ -1551,22 +1553,43 @@ void GuiMenu::openSystemSettings()
 			});
 			speech->addSubMenu(_("BATTERY ALERTS"), [this, addSpeechOptions]
 			{
+				using Alert = ScreenReaderStatus;
 				auto alerts = new GuiSettings(mWindow, _("BATTERY ALERTS"));
-				std::vector<std::pair<std::string, int>> lowBattery = {{_("OFF"), 0}};
-				for (int threshold = 5; threshold <= 30; threshold += 5)
-					lowBattery.emplace_back(std::to_string(threshold) + "%", threshold);
-				addSpeechOptions(alerts, _("LOW BATTERY ALERT"), "TTSLowBattery", lowBattery, 0);
-				std::vector<std::pair<std::string, int>> highBattery = {{_("OFF"), 0}};
-				for (int threshold = 70; threshold <= 95; threshold += 5)
-					highBattery.emplace_back(std::to_string(threshold) + "%", threshold);
-				addSpeechOptions(alerts, _("CHARGE LEVEL ALERT"), "TTSHighBattery", highBattery, 80);
-				alerts->addSwitch(_("ON-SCREEN MESSAGE"), "TTSBatteryAlertVisual", true, nullptr);
-				alerts->addSwitch(_("SPOKEN MESSAGE"), "TTSBatteryAlertVoice", true, nullptr);
-				alerts->addSwitch(_("AUDIBLE SIGNAL"), "TTSBatteryAlertSound", true, nullptr);
-				alerts->addSwitch(_("VIBRATION"), "TTSBatteryAlertRumble", true, nullptr);
-				addSpeechOptions(alerts, _("VIBRATION LENGTH"), "TTSBatteryRumbleDuration",
-					{{_("SHORT VIBRATION"), ScreenReaderStatus::Short}, {_("MEDIUM VIBRATION"), ScreenReaderStatus::Medium},
-					 {_("LONG VIBRATION"), ScreenReaderStatus::Long}}, ScreenReaderStatus::Medium);
+				const auto addAlert = [this, alerts, addSpeechOptions](const std::string& title, bool high)
+				{
+					alerts->addSubMenu(title, [this, title, high, addSpeechOptions]
+					{
+						auto notification = new GuiSettings(mWindow, title);
+						std::vector<std::pair<std::string, int>> levels = {{_("OFF"), 0}};
+						const int max = high ? 95 : 30;
+						for (int level = high ? 70 : 5; level <= max; level += 5)
+							levels.emplace_back(std::to_string(level) + "%", level);
+						addSpeechOptions(notification, _("BATTERY ALERT THRESHOLD"), high ? "TTSHighBattery" : "TTSLowBattery",
+							levels, high ? 80 : 0);
+
+						const auto addChannel = [this, notification, high](const std::string& label, Alert::BatteryAlertChannel channel)
+						{
+							auto toggle = std::make_shared<SwitchComponent>(mWindow, (Alert::batteryAlertChannels(high) & channel) != 0);
+							toggle->setOnChangedCallback([high, channel, control = toggle.get()]
+							{
+								const int active = Alert::batteryAlertChannels(high);
+								Settings::getInstance()->setInt(Alert::batteryAlertChannelsKey(high),
+									control->getState() ? active | channel : active & ~channel);
+							});
+							notification->addWithLabel(label, toggle);
+						};
+						addChannel(_("ON-SCREEN MESSAGE"), Alert::Popup);
+						addChannel(_("SPOKEN MESSAGE"), Alert::Voice);
+						addChannel(_("AUDIBLE SIGNAL"), Alert::Tone);
+						addChannel(_("VIBRATION"), Alert::Vibration);
+						addSpeechOptions(notification, _("VIBRATION LENGTH"), Alert::batteryAlertRumbleKey(high),
+							{{_("SHORT VIBRATION"), Alert::Short}, {_("MEDIUM VIBRATION"), Alert::Medium},
+							 {_("LONG VIBRATION"), Alert::Long}}, Alert::batteryAlertRumble(high));
+						mWindow->pushGui(notification);
+					});
+				};
+				addAlert(_("LOW BATTERY ALERT"), false);
+				addAlert(_("CHARGE LEVEL ALERT"), true);
 				mWindow->pushGui(alerts);
 			});
 #endif

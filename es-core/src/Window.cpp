@@ -410,8 +410,9 @@ bool Window::handleScreenReaderShortcut(InputConfig* config, const Input& input,
 		 (mappings.empty() && builtInRG35XXH && input.id == 11));
 	if (!dedicatedHotkey)
 	{
-		// Axis noise or an unrelated device must not interrupt a sequence of F taps.
-		if (input.device == mReaderShortcutDevice && input.value && (input.type == TYPE_BUTTON || input.type == TYPE_HAT))
+		// Some handheld controllers emit an extra, unmapped button pulse when F is released.
+		if (input.device == mReaderShortcutDevice && input.value &&
+			(input.type == TYPE_HAT || (input.type == TYPE_BUTTON && !mappings.empty())))
 			resetReaderShortcutTaps();
 		return false;
 	}
@@ -434,7 +435,8 @@ bool Window::handleScreenReaderShortcut(InputConfig* config, const Input& input,
 			return false;
 		for (int button = 0; button < SDL_JoystickNumButtons(joystick); ++button)
 		{
-			if (button != input.id && SDL_JoystickGetButton(joystick, button))
+			if (button != input.id && SDL_JoystickGetButton(joystick, button) &&
+				!config->getMappedTo(Input(input.device, TYPE_BUTTON, button, 1, false)).empty())
 			{
 				resetReaderShortcutTaps();
 				return false;

@@ -200,7 +200,7 @@ const std::array<ScreenReaderStatus::StatusShortcut, 7>& ScreenReaderStatus::sta
 ScreenReaderStatus::DeviceReading ScreenReaderStatus::deviceReading(const StatusShortcut& shortcut)
 {
 	const int reading = Settings::getInstance()->getInt(shortcut.setting);
-	if (reading >= static_cast<int>(DeviceReading::None) && reading <= static_cast<int>(DeviceReading::CpuTemperature))
+	if (reading >= static_cast<int>(DeviceReading::None) && reading <= static_cast<int>(DeviceReading::AllReadings))
 		return static_cast<DeviceReading>(reading);
 	return DeviceReading::None;
 }
@@ -212,6 +212,37 @@ ScreenReaderStatus::BatteryGesture ScreenReaderStatus::batteryGesture()
 	if (gesture >= Disabled && gesture <= RightStick)
 		return static_cast<BatteryGesture>(gesture);
 	return settings->getBool("TTSBatteryShortcut") ? RightShoulder : Disabled;
+}
+
+const char* ScreenReaderStatus::batteryAlertChannelsKey(bool high)
+{
+	return high ? "TTSHighBatteryAlertChannels" : "TTSLowBatteryAlertChannels";
+}
+
+const char* ScreenReaderStatus::batteryAlertRumbleKey(bool high)
+{
+	return high ? "TTSHighBatteryRumbleDuration" : "TTSLowBatteryRumbleDuration";
+}
+
+int ScreenReaderStatus::batteryAlertChannels(bool high)
+{
+	const auto settings = Settings::getInstance();
+	const int configured = settings->getInt(batteryAlertChannelsKey(high));
+	if (configured >= 0 && configured <= (Popup | Voice | Tone | Vibration))
+		return configured;
+	return (settings->getBool("TTSBatteryAlertVisual") ? Popup : 0) |
+		(settings->getBool("TTSBatteryAlertVoice") ? Voice : 0) |
+		(settings->getBool("TTSBatteryAlertSound") ? Tone : 0) |
+		(settings->getBool("TTSBatteryAlertRumble") ? Vibration : 0);
+}
+
+ScreenReaderStatus::RumbleDuration ScreenReaderStatus::batteryAlertRumble(bool high)
+{
+	const auto settings = Settings::getInstance();
+	int duration = settings->getInt(batteryAlertRumbleKey(high));
+	if (duration < Short || duration > Long)
+		duration = settings->getInt("TTSBatteryRumbleDuration");
+	return duration >= Short && duration <= Long ? static_cast<RumbleDuration>(duration) : Medium;
 }
 
 void ScreenReaderStatus::announceStartup()
@@ -536,8 +567,8 @@ void ScreenReaderStatus::sampleDeviceReadings(unsigned int now)
 	for (const auto& shortcut : statusShortcuts())
 	{
 		const auto binding = deviceReading(shortcut);
-		cpu |= binding == DeviceReading::CpuLoad;
-		gpu |= binding == DeviceReading::GpuLoad;
+		cpu |= binding == DeviceReading::CpuLoad || binding == DeviceReading::AllReadings;
+		gpu |= binding == DeviceReading::GpuLoad || binding == DeviceReading::AllReadings;
 	}
 	if (cpu)
 		sampleCpuLoad();
@@ -608,23 +639,36 @@ static std::string describeClock(bool date)
 
 void ScreenReaderStatus::speakDeviceReading(DeviceReading reading) const
 {
+	TextToSpeech::getInstance()->say(describeDeviceReading(reading));
+}
+
+std::string ScreenReaderStatus::describeDeviceReading(DeviceReading reading) const
+{
 	const auto percent = [](int value, const std::string& format, const std::string& unavailable)
 	{
 		return value < 0 ? unavailable : Utils::String::format(format.c_str(), value);
 	};
-	std::string text;
 	switch (reading)
 	{
-	case DeviceReading::None: return;
-	case DeviceReading::Time: text = describeClock(false); break;
-	case DeviceReading::Date: text = describeClock(true); break;
-	case DeviceReading::CpuLoad: text = percent(mCpuPercent, _("CPU load %d percent"), _("CPU load unavailable")); break;
-	case DeviceReading::GpuLoad: text = percent(mGpuPercent, _("GPU load %d percent"), _("GPU load unavailable")); break;
-	case DeviceReading::Memory: text = percent(readMemoryLoad(), _("RAM usage %d percent"), _("RAM usage unavailable")); break;
-	case DeviceReading::Storage: text = storageUsage(); break;
-	case DeviceReading::CpuTemperature: text = cpuTemperature(); break;
+	case DeviceReading::None: return {};
+	case DeviceReading::Time: return describeClock(false);
+	case DeviceReading::Date: return describeClock(true);
+	case DeviceReading::CpuLoad: return percent(mCpuPercent, _("CPU load %d percent"), _("CPU load unavailable"));
+	case DeviceReading::GpuLoad: return percent(mGpuPercent, _("GPU load %d percent"), _("GPU load unavailable"));
+	case DeviceReading::Memory: return percent(readMemoryLoad(), _("RAM usage %d percent"), _("RAM usage unavailable"));
+	case DeviceReading::Storage: return storageUsage();
+	case DeviceReading::CpuTemperature: return cpuTemperature();
+	case DeviceReading::BatteryLevel: return describeBattery(currentBattery(true));
+	case DeviceReading::AllReadings:
+	{
+		std::vector<std::string> parts;
+		for (const auto part : {DeviceReading::Time, DeviceReading::Date, DeviceReading::BatteryLevel, DeviceReading::CpuLoad,
+			DeviceReading::GpuLoad, DeviceReading::Memory, DeviceReading::Storage, DeviceReading::CpuTemperature})
+			parts.push_back(describeDeviceReading(part));
+		return Utils::String::join(parts, ". ");
 	}
-	TextToSpeech::getInstance()->say(text);
+	}
+	return {};
 }
 
 std::string ScreenReaderStatus::describeScreen(bool locked) const
@@ -667,14 +711,15 @@ void ScreenReaderStatus::updateBattery()
 	mPreviousBattery = battery;
 
 	const bool alert = newlyLow || newlyHigh;
+	const int channels = alert ? batteryAlertChannels(newlyHigh) : 0;
 	const auto level = describeBattery(battery);
 	const auto alertReason = newlyLow ? _("Low battery") : _("Battery charge target reached");
-	if (alert && settings->getBool("TTSBatteryAlertVisual"))
+	if (channels & Popup)
 		mWindow.displayNotificationMessage(alertReason + ". " + level, 4200, false);
 
-	if (alert && settings->getBool("TTSBatteryAlertRumble"))
+	if (channels & Vibration)
 	{
-		const int duration = settings->getInt("TTSBatteryRumbleDuration");
+		const auto duration = batteryAlertRumble(newlyHigh);
 		const char* command = duration == Short ? "knulli-rumble 0.15" :
 			duration == Long ? "knulli-rumble 0.65" : "knulli-rumble 0.35";
 		Utils::Platform::ProcessStartInfo rumble(command);
@@ -694,13 +739,13 @@ void ScreenReaderStatus::updateBattery()
 		}
 		if (newlyFull && chargeAnnouncements)
 			parts.push_back(_("Battery fully charged"));
-		else if (alert && reader->isEnabled() && settings->getBool("TTSBatteryAlertVoice"))
+		else if ((channels & Voice) && reader->isEnabled())
 		{
 			if (parts.empty())
 				parts.push_back(level);
 			parts.push_back(alertReason);
 		}
-		if (alert && settings->getBool("TTSBatteryAlertSound"))
+		if (channels & Tone)
 			reader->signalBatteryAlert(newlyHigh, Utils::String::join(parts, ". "), mPowerSpeechPending);
 		else if (!parts.empty())
 			reader->say(Utils::String::join(parts, ". "), mPowerSpeechPending);
