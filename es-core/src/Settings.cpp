@@ -6,6 +6,7 @@
 #include "utils/Platform.h"
 #include <pugixml/src/pugixml.hpp>
 #include <algorithm>
+#include <sstream>
 #include <vector>
 #include "utils/StringUtil.h"
 #include "Paths.h"
@@ -447,8 +448,6 @@ bool Settings::saveFile()
 	if (!mWasChanged)
 		return false;
 
-	mWasChanged = false;
-
 	LOG(LogDebug) << "Settings::saveFile() : Saving Settings to file.";
 
 	const std::string path = Paths::getUserEmulationStationPath() + "/es_settings.cfg";
@@ -482,7 +481,14 @@ bool Settings::saveFile()
 		node.append_attribute("value").set_value(iter->second.c_str());
 	}
 
-	doc.save_file(WINSTRINGW(path).c_str());
+	std::ostringstream contents;
+	doc.save(contents);
+	if (!Utils::FileSystem::writeAllTextAtomically(path, contents.str()))
+	{
+		LOG(LogError) << "Could not save settings to " << path;
+		return false;
+	}
+	mWasChanged = false;
 
 	Scripting::fireEvent("config-changed");
 	Scripting::fireEvent("settings-changed");

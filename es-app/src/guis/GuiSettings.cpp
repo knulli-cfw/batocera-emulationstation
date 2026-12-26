@@ -70,14 +70,31 @@ void GuiSettings::save()
 	if (!mDoSave)
 		return;
 
-	if(!mSaveFuncs.size())
-		return;
-
 	for(auto it = mSaveFuncs.cbegin(); it != mSaveFuncs.cend(); it++)
 		(*it)();
 
 	Settings::getInstance()->saveFile();
 	SystemConf::getInstance()->saveSystemConf();
+}
+
+static void closeSettingsMenus(Window* window)
+{
+	while (auto* gui = window->peekGui())
+	{
+		if (gui == ViewController::get())
+			return;
+
+		if (auto* settings = dynamic_cast<GuiSettings*>(gui))
+		{
+			const int depth = window->getGuiStackSize();
+			settings->close();
+			// A save callback can open a confirmation, which must stay on screen.
+			if (window->getGuiStackSize() >= depth)
+				return;
+		}
+		else
+			delete gui;
+	}
 }
 
 bool GuiSettings::input(InputConfig* config, Input input)
@@ -90,10 +107,7 @@ bool GuiSettings::input(InputConfig* config, Input input)
 
 	if(config->isMappedTo(mCloseButton, input) && input.value != 0)
 	{
-		// close everything
-		Window* window = mWindow;
-		while(window->peekGui() && window->peekGui() != ViewController::get())
-			delete window->peekGui();
+		closeSettingsMenus(mWindow);
 		return true;
 	}
 	
@@ -115,13 +129,7 @@ std::vector<HelpPrompt> GuiSettings::getHelpPrompts()
 	std::vector<HelpPrompt> prompts = mMenu.getHelpPrompts();
 
 	prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK"), [&] { close(); }));
-	prompts.push_back(HelpPrompt(mCloseButton, _("CLOSE"), [&] 
-	{ 
-		// close everything
-		Window* window = mWindow;
-		while (window->peekGui() && window->peekGui() != ViewController::get())
-			delete window->peekGui(); 
-	}));
+	prompts.emplace_back(mCloseButton, _("CLOSE"), [window = mWindow] { closeSettingsMenus(window); });
 
 	return prompts;
 }

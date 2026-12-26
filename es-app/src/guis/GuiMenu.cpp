@@ -1471,21 +1471,7 @@ void GuiMenu::openSystemSettings()
 				}
 			};
 
-			class ReaderSettings : public GuiSettings
-			{
-			public:
-				ReaderSettings(Window* window, const std::string& title) : GuiSettings(window, title) {}
-
-				bool input(InputConfig* config, Input input) override
-				{
-					// START dismisses the entire menu stack instead of calling close().
-					if (input.value && config->isMappedTo("start", input))
-						save();
-					return GuiSettings::input(config, input);
-				}
-			};
-
-			auto speech = new ReaderSettings(mWindow, _("SCREEN READER (TEXT TO SPEECH)"));
+			auto speech = new GuiSettings(mWindow, _("SCREEN READER (TEXT TO SPEECH)"));
 			speech->setUpdateType(ComponentListFlags::UpdateType::UPDATE_ALWAYS);
 			speech->addWithLabel(_("SCREEN READER"), std::make_shared<ReaderSwitch>(mWindow));
 
@@ -1547,7 +1533,7 @@ void GuiMenu::openSystemSettings()
 				 {"F + R3", ScreenReaderStatus::RightStick}}, ScreenReaderStatus::batteryGesture());
 			speech->addSubMenu(_("BATTERY ALERTS"), [this, addSpeechOptions]
 			{
-				auto alerts = new ReaderSettings(mWindow, _("BATTERY ALERTS"));
+				auto alerts = new GuiSettings(mWindow, _("BATTERY ALERTS"));
 				std::vector<std::pair<std::string, int>> lowBattery = {{_("OFF"), 0}};
 				for (int threshold = 5; threshold <= 30; threshold += 5)
 					lowBattery.emplace_back(std::to_string(threshold) + "%", threshold);

@@ -7,6 +7,8 @@
 
 #include "Settings.h"
 #include <sys/stat.h>
+#include <cstdio>
+#include <cstdlib>
 #include <string.h>
 #include <algorithm>
 #include <set>
@@ -1276,6 +1278,56 @@ namespace Utils
 
 			fwrite(buffer, 1, size, file);
 			fclose(file);
+		}
+
+		bool writeAllTextAtomically(const std::string& fileName, const std::string& text)
+		{
+#ifdef WIN32
+			const auto directory = WINSTRINGW(getParent(fileName));
+			wchar_t temporary[MAX_PATH];
+			if (!GetTempFileNameW(directory.c_str(), L"esc", 0, temporary))
+				return false;
+			FILE* file = _wfopen(temporary, L"wb");
+#else
+			// Preserve existing configuration symlinks by replacing their target.
+			char* resolved = realpath(fileName.c_str(), nullptr);
+			if (!resolved && isSymlink(fileName))
+				return false;
+			const std::string destination = resolved ? resolved : fileName;
+			std::free(resolved);
+
+			struct stat64 previous;
+			const bool hadFile = stat64(destination.c_str(), &previous) == 0;
+			if (hadFile && !S_ISREG(previous.st_mode))
+				return false;
+
+			std::string temporary = destination + ".tmp.XXXXXX";
+			const int descriptor = mkstemp(&temporary[0]);
+			if (descriptor < 0)
+				return false;
+
+			if (hadFile && fchmod(descriptor, previous.st_mode & 0777) != 0)
+			{
+				close(descriptor);
+				unlink(temporary.c_str());
+				return false;
+			}
+			FILE* file = fdopen(descriptor, "wb");
+			if (!file)
+				close(descriptor);
+#endif
+			const bool wrote = file && std::fwrite(text.data(), 1, text.size(), file) == text.size();
+			const bool closed = file && std::fclose(file) == 0;
+#ifdef WIN32
+			if (wrote && closed && MoveFileExW(temporary, WINSTRINGW(fileName).c_str(), MOVEFILE_REPLACE_EXISTING))
+				return true;
+			DeleteFileW(temporary);
+#else
+			if (wrote && closed && std::rename(temporary.c_str(), destination.c_str()) == 0)
+				return true;
+			unlink(temporary.c_str());
+#endif
+			return false;
 		}
 
 		bool renameFile(const std::string src, const std::string dst, bool overWrite)

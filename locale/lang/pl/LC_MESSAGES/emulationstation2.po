@@ -4696,6 +4696,9 @@ msgstr[2] "%d gwiazdek"
 msgid "SPEECH VOLUME"
 msgstr "GŁOŚNOŚĆ MOWY"
 
+msgid "COLOR TEMPERATURE"
+msgstr "TEMPERATURA BARWOWA"
+
 msgid "Read saved passwords and keys. Typing follows the typing echo setting."
 msgstr ""
 "Czytaj zapisane hasła i klucze. Odczyt podczas wpisywania zależy od "
