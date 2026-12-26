@@ -566,9 +566,6 @@ int main(int argc, char* argv[])
 		window.renderSplashScreen(progressText);
 	}
 
-	MameNames::init();
-
-
 	const char* errorMsg = NULL;
 	if(!loadSystemConfigFile(splashScreen && splashScreenProgress ? &window : nullptr, &errorMsg))
 	{
