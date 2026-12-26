@@ -1446,7 +1446,16 @@ void GuiMenu::openSystemSettings()
 	s->addSaveFunc([this, power_saver]
 	{
 		if (Settings::PowerSaverMode() != "instant" && power_saver->getSelected() == "instant")
+		{
 			Settings::getInstance()->setBool("EnableSounds", false);
+			if (AudioManager::isInitialized())
+			{
+				if (!AudioManager::isAudioNeeded())
+					AudioManager::getInstance()->deinit();
+				else
+					AudioManager::getInstance()->unloadSounds();
+			}
+		}
 
 		Settings::setPowerSaverMode(power_saver->getSelected());
 		PowerSaver::init();
@@ -4020,9 +4029,16 @@ void GuiMenu::openSoundSettings()
 	s->addSwitch(_("FRONTEND MUSIC"), "audio.bgmusic", true, []
 	{
 		if (Settings::getInstance()->getBool("audio.bgmusic"))
+		{
+			AudioManager::getInstance()->init();
 			AudioManager::getInstance()->playRandomMusic();
+		}
 		else
+		{
 			AudioManager::getInstance()->stopMusic();
+			if (!AudioManager::isAudioNeeded())
+				AudioManager::getInstance()->deinit();
+		}
 	});
 
 	s->addSwitch(_("DISPLAY SONG TITLES"), "audio.display_titles", true);
@@ -4043,10 +4059,25 @@ void GuiMenu::openSoundSettings()
 
 	s->addSwitch(_("ENABLE NAVIGATION SOUNDS"), "EnableSounds", true, []
 	{
-		if (Settings::getInstance()->getBool("EnableSounds") && PowerSaver::getMode() == PowerSaver::INSTANT)
+		if (Settings::getInstance()->getBool("EnableSounds"))
 		{
-			Settings::getInstance()->setPowerSaverMode("default");
-			PowerSaver::init();
+			if (PowerSaver::getMode() == PowerSaver::INSTANT)
+			{
+				Settings::getInstance()->setPowerSaverMode("default");
+				PowerSaver::init();
+			}
+
+			if (!AudioManager::isInitialized())
+				AudioManager::getInstance()->init();
+			else
+				AudioManager::getInstance()->reloadSounds();
+		}
+		else if (AudioManager::isInitialized())
+		{
+			if (!AudioManager::isAudioNeeded())
+				AudioManager::getInstance()->deinit();
+			else
+				AudioManager::getInstance()->unloadSounds();
 		}
 	});
 

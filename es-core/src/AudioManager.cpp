@@ -25,9 +25,8 @@
 AudioManager* AudioManager::sInstance = NULL;
 std::vector<std::shared_ptr<Sound>> AudioManager::sSoundVector;
 
-AudioManager::AudioManager() : mInitialized(false), mCurrentMusic(nullptr), mMusicVolume(MIX_MAX_VOLUME), mVideoPlaying(false)
+AudioManager::AudioManager() : mInitialized(false), mCurrentMusic(nullptr), mMusicVolume(MIX_MAX_VOLUME), mVideoPlaying(false), mSongNameChanged(false), mPlayingSystemThemeSong("none")
 {
-	init();
 }
 
 AudioManager::~AudioManager()
@@ -52,9 +51,17 @@ bool AudioManager::isInitialized()
 	return sInstance->mInitialized;
 }
 
+bool AudioManager::isAudioNeeded()
+{
+	return Settings::BackgroundMusic() || Settings::getInstance()->getBool("EnableSounds");
+}
+
 void AudioManager::init()
 {
 	if (mInitialized)
+		return;
+
+	if (!isAudioNeeded())
 		return;
 	
 	mSongNameChanged = false;
@@ -67,8 +74,8 @@ void AudioManager::init()
 		return;
 	}
 
-	// Open the audio device and pause
-	if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 4096) < 0)
+	// Open the audio device at native 48 kHz to avoid software resampling
+	if (Mix_OpenAudio(48000, MIX_DEFAULT_FORMAT, 2, 2048) < 0)
 	{
 		mMusicVolume = 0;
 		LOG(LogError) << "MUSIC Error - Unable to open SDLMixer audio: " << SDL_GetError() << std::endl;
@@ -85,6 +92,21 @@ void AudioManager::init()
 		mMusicVolume = getMaxMusicVolume();
 		Mix_VolumeMusic(mMusicVolume);
 	}
+}
+
+void AudioManager::reloadSounds()
+{
+	if (!mInitialized)
+		return;
+
+	for (unsigned int i = 0; i < sSoundVector.size(); i++)
+		sSoundVector[i]->init();
+}
+
+void AudioManager::unloadSounds()
+{
+	for (unsigned int i = 0; i < sSoundVector.size(); i++)
+		sSoundVector[i]->deinit();
 }
 
 
@@ -117,13 +139,11 @@ void AudioManager::deinit()
 
 void AudioManager::registerSound(std::shared_ptr<Sound> & sound)
 {
-	getInstance();
 	sSoundVector.push_back(sound);
 }
 
 void AudioManager::unregisterSound(std::shared_ptr<Sound> & sound)
 {
-	getInstance();
 	for (unsigned int i = 0; i < sSoundVector.size(); i++)
 	{
 		if (sSoundVector.at(i) == sound)
@@ -138,7 +158,6 @@ void AudioManager::unregisterSound(std::shared_ptr<Sound> & sound)
 
 void AudioManager::play()
 {
-	getInstance();
 }
 
 void AudioManager::stop()

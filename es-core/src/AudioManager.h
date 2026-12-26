@@ -39,9 +39,12 @@ private:
 public:
 	static AudioManager* getInstance();
 	static bool isInitialized();
+	static bool isAudioNeeded();
 	
 	void init();
 	void deinit();
+	void reloadSounds();
+	void unloadSounds();
 
 	void registerSound(std::shared_ptr<Sound> & sound);
 	void unregisterSound(std::shared_ptr<Sound> & sound);
