@@ -158,6 +158,7 @@ private:
 	std::unique_ptr<TextCache> mFrameDataText;
 
 	int mClockElapsed;
+	bool mLastClockMode12;
 	std::shared_ptr<TextComponent>	mClock;
 	std::shared_ptr<ControllerActivityComponent>	mControllerActivity;
 	std::shared_ptr<VolumeInfoComponent> mVolumeInfo;

@@ -5,6 +5,7 @@
 ClockComponent::ClockComponent(Window* window) : TextComponent(window)
 {	
 	mClockElapsed = 0;
+	mLastClockMode12 = false;
 }
 
 void ClockComponent::update(int deltaTime)
@@ -16,9 +17,11 @@ void ClockComponent::update(int deltaTime)
 	if (!isVisible())
 		return;
 	
+	bool clockMode12 = Settings::ClockMode12();
 	mClockElapsed -= deltaTime;
-	if (mClockElapsed <= 0)
+	if (mClockElapsed <= 0 || clockMode12 != mLastClockMode12)
 	{
+		mLastClockMode12 = clockMode12;
 		time_t     clockNow = time(0);
 		struct tm  clockTstruct = *localtime(&clockNow);
 
@@ -28,7 +31,7 @@ void ClockComponent::update(int deltaTime)
 			// Visit http://en.cppreference.com/w/cpp/chrono/c/strftime for more information about date/time format
 
 			std::string clockBuf;
-			if (Settings::getInstance()->getBool("ClockMode12"))
+			if (clockMode12)
 				clockBuf = Utils::Time::timeToString(clockNow, "%I:%M %p");
 			else
 				clockBuf = Utils::Time::timeToString(clockNow, "%H:%M");
@@ -45,8 +48,13 @@ void ClockComponent::update(int deltaTime)
 				mSize.x() = sx;
 				setSize(sz);
 			}
-		}
 
-		mClockElapsed = 1000; // next update in 1000ms
+			int secsUntilNextMinute = 60 - clockTstruct.tm_sec;
+			mClockElapsed = (secsUntilNextMinute > 0 ? secsUntilNextMinute : 1) * 1000;
+		}
+		else
+		{
+			mClockElapsed = 1000; // re-check every second until system time is set
+		}
 	}
 }
