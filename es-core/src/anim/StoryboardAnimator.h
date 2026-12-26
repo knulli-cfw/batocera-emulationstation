@@ -174,6 +174,7 @@ public:
 private:
 	void addNewAnimations();
 	void clearStories();
+	bool isInfinite() const;
 
 	GuiComponent* mComponent;
 	ThemeStoryboard* mStoryBoard;
@@ -182,6 +183,7 @@ private:
 	int mCurrentTime;
 
 	bool mPaused;
+	bool mPowerSaverPaused;
 
 	std::vector<StoryAnimation*> _currentStories;
 	std::vector<StoryAnimation*> _finishedStories;
