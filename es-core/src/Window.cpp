@@ -1224,7 +1224,7 @@ void Window::postToUiThread(const std::function<void()>& func, void* data)
 	pf.func = func;
 	pf.container = data;
 	mFunctions.push_back(pf);
-	if (mSleeping || !PowerSaver::getState())
+	if (mSleeping || PowerSaver::getState())
 	{
 		mSleeping = false;
 		mTimeSinceLastInput = 0;
