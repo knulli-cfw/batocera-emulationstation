@@ -396,6 +396,9 @@ void Window::layoutNotificationPopups()
 
 void Window::processSongTitleNotifications()
 {
+	if (!AudioManager::isInitialized())
+		return;
+
 	if (AudioManager::getInstance()->songNameChanged())
 	{
 		if (Settings::getInstance()->getBool("audio.display_titles"))

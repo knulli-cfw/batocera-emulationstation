@@ -630,13 +630,19 @@ int main(int argc, char* argv[])
 	// Create a flag in  temporary directory to signal READY state
 	ApiSystem::getInstance()->setReadyFlag();
 
-	// Play music
-	AudioManager::getInstance()->init();
+	// Initialize audio lazily only when background music or UI navigation sounds are enabled
+	if (AudioManager::isAudioNeeded())
+	{
+		AudioManager::getInstance()->init();
 
-	if (ViewController::get()->getState().viewing == ViewController::GAME_LIST || ViewController::get()->getState().viewing == ViewController::SYSTEM_SELECT)
-		AudioManager::getInstance()->changePlaylist(ViewController::get()->getState().getSystem()->getTheme());
-	else
-		AudioManager::getInstance()->playRandomMusic();
+		if (Settings::BackgroundMusic())
+		{
+			if (ViewController::get()->getState().viewing == ViewController::GAME_LIST || ViewController::get()->getState().viewing == ViewController::SYSTEM_SELECT)
+				AudioManager::getInstance()->changePlaylist(ViewController::get()->getState().getSystem()->getTheme());
+			else
+				AudioManager::getInstance()->playRandomMusic();
+		}
+	}
 
 
 #ifdef WIN32	

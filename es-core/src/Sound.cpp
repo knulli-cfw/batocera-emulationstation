@@ -18,11 +18,8 @@ std::shared_ptr<Sound> Sound::get(const std::string& path)
 
 	std::shared_ptr<Sound> sound = std::shared_ptr<Sound>(new Sound(file));
 
-	if (AudioManager::isInitialized())
-	{
-		AudioManager::getInstance()->registerSound(sound);
-		sMap[file] = sound;
-	}
+	AudioManager::getInstance()->registerSound(sound);
+	sMap[file] = sound;
 
 	return sound;
 }
@@ -91,10 +88,16 @@ void Sound::deinit()
 
 void Sound::play()
 {
-	if (mSampleData == nullptr)
+	if (!Settings::getInstance()->getBool("EnableSounds"))
 		return;
 
-	if (!Settings::getInstance()->getBool("EnableSounds"))
+	if (!AudioManager::isInitialized())
+		AudioManager::getInstance()->init();
+
+	if (mSampleData == nullptr)
+		init();
+
+	if (mSampleData == nullptr)
 		return;
 
 	mPlayingChannel = Mix_PlayChannel(-1, mSampleData, 0);
