@@ -31,7 +31,7 @@
 #endif
 
 Window::Window() : mNormalizeNextUpdate(false), mFrameTimeElapsed(0), mFrameCountElapsed(0), mAverageDeltaTime(10),
-  mAllowSleep(true), mSleeping(false), mTimeSinceLastInput(0), mScreenSaver(NULL), mRenderScreenSaver(false), mClockElapsed(0), mMouseCapture(nullptr), mMenuBackgroundShaderTextureCache(-1)
+  mAllowSleep(true), mSleeping(false), mTimeSinceLastInput(0), mScreenSaver(NULL), mRenderScreenSaver(false), mClockElapsed(0), mLastClockMode12(false), mMouseCapture(nullptr), mMenuBackgroundShaderTextureCache(-1)
 {			
 	mTransitionOffset = 0;
 
@@ -487,9 +487,11 @@ void Window::update(int deltaTime)
 	/* draw the clock */ 
 	if (Settings::DrawClock() && mClock) 
 	{
+		bool clockMode12 = Settings::ClockMode12();
 		mClockElapsed -= deltaTime;
-		if (mClockElapsed <= 0)
+		if (mClockElapsed <= 0 || clockMode12 != mLastClockMode12)
 		{
+			mLastClockMode12 = clockMode12;
 			time_t     clockNow = time(0);
 			struct tm  clockTstruct = *localtime(&clockNow);
 
@@ -499,15 +501,20 @@ void Window::update(int deltaTime)
 				// Visit http://en.cppreference.com/w/cpp/chrono/c/strftime for more information about date/time format
 
 				std::string clockBuf;
-				if (Settings::ClockMode12())
+				if (clockMode12)
 					clockBuf = Utils::Time::timeToString(clockNow, "%I:%M %p");
 				else
 					clockBuf = Utils::Time::timeToString(clockNow, "%H:%M");
 
 				mClock->setText(clockBuf);
-			}
 
-			mClockElapsed = 1000; // next update in 1000ms
+				int secsUntilNextMinute = 60 - clockTstruct.tm_sec;
+				mClockElapsed = (secsUntilNextMinute > 0 ? secsUntilNextMinute : 1) * 1000;
+			}
+			else
+			{
+				mClockElapsed = 1000; // re-check every second until system time is set
+			}
 		}
 	}
 
