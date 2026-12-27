@@ -4708,6 +4708,39 @@ msgstr "TEMPERATURA BARWOWA"
 msgid "DEVICE STATUS SHORTCUTS"
 msgstr "SKRÓTY ODCZYTU STANU URZĄDZENIA"
 
+msgid "F6 ON USB KEYBOARD"
+msgstr "F6 NA KLAWIATURZE USB"
+
+msgid "TIME AND DATE"
+msgstr "GODZINA I DATA"
+
+msgid "WI-FI STATUS"
+msgstr "STAN WI-FI"
+
+msgid "BLUETOOTH STATUS"
+msgstr "STAN BLUETOOTH"
+
+msgid "WI-FI AND BLUETOOTH STATUS"
+msgstr "STAN WI-FI I BLUETOOTH"
+
+msgid "Wi-Fi off"
+msgstr "Wi-Fi wyłączone"
+
+msgid "Wi-Fi connected"
+msgstr "Połączono z Wi-Fi"
+
+msgid "Wi-Fi on, not connected"
+msgstr "Wi-Fi włączone, brak połączenia"
+
+msgid "Wi-Fi on, connection status unavailable"
+msgstr "Wi-Fi włączone, stan połączenia niedostępny"
+
+msgid "Bluetooth on"
+msgstr "Bluetooth włączony"
+
+msgid "Bluetooth off"
+msgstr "Bluetooth wyłączony"
+
 msgid "ALL DEVICE READINGS"
 msgstr "WSZYSTKIE ODCZYTY"
 

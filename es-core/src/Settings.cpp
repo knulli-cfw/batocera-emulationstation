@@ -155,7 +155,7 @@ void Settings::setDefaults()
 	mIntMap["TTSBatteryGesture"] = -1;
 #if defined(_ENABLE_TTS_) && defined(__linux__)
 	for (const auto& shortcut : ScreenReaderStatus::statusShortcuts())
-		mIntMap[shortcut.setting] = static_cast<int>(ScreenReaderStatus::DeviceReading::None);
+		mIntMap[shortcut.setting] = shortcut.legacyBatteryGesture == ScreenReaderStatus::Disabled ? 0 : -1;
 #endif
 	mBoolMap["TTSStartupAnnouncement"] = true;
 	mBoolMap["TTSShutdownAnnouncement"] = true;

@@ -7,6 +7,7 @@
 #include "LocaleES.h"
 #include "Log.h"
 #include "Settings.h"
+#include "SystemConf.h"
 #include "TextToSpeech.h"
 #include "Window.h"
 #include "utils/FileSystemUtil.h"
@@ -183,35 +184,49 @@ static Utils::Platform::BatteryInformation currentBattery(bool readIfUnknown = f
 ScreenReaderStatus::ScreenReaderStatus(Window& window) : mWindow(window), mPowerListener(new PowerListener) {}
 ScreenReaderStatus::~ScreenReaderStatus() = default;
 
-const std::array<ScreenReaderStatus::StatusShortcut, 7>& ScreenReaderStatus::statusShortcuts()
+const std::array<ScreenReaderStatus::StatusShortcut, 12>& ScreenReaderStatus::statusShortcuts()
 {
-	static const std::array<StatusShortcut, 7> shortcuts = {{
+	static const std::array<StatusShortcut, 12> shortcuts = {{
+		{"TTSStatusFDoubleTap", nullptr, [] { return _("PRESS F TWICE"); }, nullptr, ShortcutInput::DoubleTap, DoubleTap},
 		{"TTSStatusFLeftShoulder", "pageup", [] { return std::string("L1"); }, "l"},
+		{"TTSStatusFRightShoulder", "pagedown", [] { return std::string("R1"); }, "r", ShortcutInput::Chord, RightShoulder},
 		{"TTSStatusFLeftTrigger", "l2", [] { return std::string("L2"); }},
 		{"TTSStatusFRightTrigger", "r2", [] { return std::string("R2"); }},
+		{"TTSStatusFLeftStick", "l3", [] { return std::string("L3"); }, nullptr, ShortcutInput::Chord, LeftStick},
+		{"TTSStatusFRightStick", "r3", [] { return std::string("R3"); }, nullptr, ShortcutInput::Chord, RightStick},
 		{"TTSStatusFUp", "up", [] { return _("Up"); }},
 		{"TTSStatusFDown", "down", [] { return _("Down"); }},
 		{"TTSStatusFLeft", "left", [] { return _("Left"); }},
-		{"TTSStatusFRight", "right", [] { return _("Right"); }}
+		{"TTSStatusFRight", "right", [] { return _("Right"); }},
+		{"TTSStatusF6", nullptr, [] { return _("F6 ON USB KEYBOARD"); }, nullptr, ShortcutInput::Keyboard, AnyBatteryGesture}
 	}};
 	return shortcuts;
 }
 
 ScreenReaderStatus::DeviceReading ScreenReaderStatus::deviceReading(const StatusShortcut& shortcut)
 {
-	const int reading = Settings::getInstance()->getInt(shortcut.setting);
-	if (reading >= static_cast<int>(DeviceReading::None) && reading <= static_cast<int>(DeviceReading::AllReadings))
+	const auto settings = Settings::getInstance();
+	const int reading = settings->getInt(shortcut.setting);
+	if (reading >= static_cast<int>(DeviceReading::None) && reading <= static_cast<int>(DeviceReading::TimeAndBattery))
 		return static_cast<DeviceReading>(reading);
+	// Unset bindings inherit the old battery gesture without rewriting the profile.
+	if (reading == -1 && shortcut.legacyBatteryGesture != Disabled)
+	{
+		int legacy = settings->getInt("TTSBatteryGesture");
+		if (legacy < Disabled || legacy > RightStick)
+			legacy = settings->getBool("TTSBatteryShortcut") ? RightShoulder : Disabled;
+		if (legacy != Disabled && (legacy == shortcut.legacyBatteryGesture || shortcut.legacyBatteryGesture == AnyBatteryGesture))
+			return DeviceReading::BatteryLevel;
+	}
 	return DeviceReading::None;
 }
 
-ScreenReaderStatus::BatteryGesture ScreenReaderStatus::batteryGesture()
+ScreenReaderStatus::DeviceReading ScreenReaderStatus::deviceReading(ShortcutInput input)
 {
-	const auto settings = Settings::getInstance();
-	const int gesture = settings->getInt("TTSBatteryGesture");
-	if (gesture >= Disabled && gesture <= RightStick)
-		return static_cast<BatteryGesture>(gesture);
-	return settings->getBool("TTSBatteryShortcut") ? RightShoulder : Disabled;
+	for (const auto& shortcut : statusShortcuts())
+		if (shortcut.input == input)
+			return deviceReading(shortcut);
+	return DeviceReading::None;
 }
 
 const char* ScreenReaderStatus::batteryAlertChannelsKey(bool high)
@@ -463,11 +478,6 @@ std::string ScreenReaderStatus::describeBattery(const Utils::Platform::BatteryIn
 	return Utils::String::format(_("Battery %d percent").c_str(), battery.level);
 }
 
-void ScreenReaderStatus::speakBattery() const
-{
-	TextToSpeech::getInstance()->say(describeBattery(currentBattery(true)));
-}
-
 void ScreenReaderStatus::sampleCpuLoad()
 {
 	std::ifstream stats("/proc/stat");
@@ -625,9 +635,8 @@ static std::string storageUsage()
 	return parts.empty() ? _("Local storage usage unavailable") : Utils::String::join(parts, ". ");
 }
 
-static std::string describeClock(bool date)
+static std::string describeClock(bool date, time_t now = time(nullptr))
 {
-	const auto now = time(nullptr);
 	tm local{};
 	// TRANSLATION: strftime format for the spoken date. Keep the percent codes.
 	const auto pattern = date ? _("%A, %d %B %Y") : Settings::ClockMode12() ? "%I:%M %p" : "%H:%M";
@@ -635,6 +644,40 @@ static std::string describeClock(bool date)
 	if (!localtime_r(&now, &local) || local.tm_year < 100 || !strftime(formatted, sizeof(formatted), pattern.c_str(), &local))
 		return date ? _("Date unavailable") : _("Time unavailable");
 	return Utils::String::format((date ? _("Date %s") : _("Time %s")).c_str(), formatted);
+}
+
+static std::string describeWiFi()
+{
+	if (!SystemConf::getInstance()->getBool("wifi.enabled"))
+		return _("Wi-Fi off");
+
+	bool connectionKnown = false;
+	for (const auto& interface : Utils::FileSystem::getDirContent("/sys/class/net"))
+	{
+		if (!Utils::FileSystem::exists(interface + "/wireless") && !Utils::FileSystem::exists(interface + "/phy80211"))
+			continue;
+		std::ifstream carrier(interface + "/carrier");
+		int connected;
+		if (carrier >> connected)
+		{
+			if (connected == 1)
+				return _("Wi-Fi connected");
+			connectionKnown |= connected == 0;
+		}
+		else
+		{
+			std::ifstream operstate(interface + "/operstate");
+			std::string state;
+			if (operstate >> state)
+				connectionKnown |= state == "down" || state == "dormant" || state == "lowerlayerdown";
+		}
+	}
+	return connectionKnown ? _("Wi-Fi on, not connected") : _("Wi-Fi on, connection status unavailable");
+}
+
+static std::string describeBluetooth()
+{
+	return SystemConf::getInstance()->getBool("controllers.bluetooth.enabled") ? _("Bluetooth on") : _("Bluetooth off");
 }
 
 void ScreenReaderStatus::speakDeviceReading(DeviceReading reading) const
@@ -653,6 +696,15 @@ std::string ScreenReaderStatus::describeDeviceReading(DeviceReading reading) con
 	case DeviceReading::None: return {};
 	case DeviceReading::Time: return describeClock(false);
 	case DeviceReading::Date: return describeClock(true);
+	case DeviceReading::TimeAndDate:
+	{
+		const auto now = time(nullptr);
+		return describeClock(false, now) + ". " + describeClock(true, now);
+	}
+	case DeviceReading::WiFi: return describeWiFi();
+	case DeviceReading::Bluetooth: return describeBluetooth();
+	case DeviceReading::WiFiAndBluetooth: return describeWiFi() + ". " + describeBluetooth();
+	case DeviceReading::TimeAndBattery: return describeClock(false) + ". " + describeBattery(currentBattery(true));
 	case DeviceReading::CpuLoad: return percent(mCpuPercent, _("CPU load %d percent"), _("CPU load unavailable"));
 	case DeviceReading::GpuLoad: return percent(mGpuPercent, _("GPU load %d percent"), _("GPU load unavailable"));
 	case DeviceReading::Memory: return percent(readMemoryLoad(), _("RAM usage %d percent"), _("RAM usage unavailable"));
@@ -662,8 +714,8 @@ std::string ScreenReaderStatus::describeDeviceReading(DeviceReading reading) con
 	case DeviceReading::AllReadings:
 	{
 		std::vector<std::string> parts;
-		for (const auto part : {DeviceReading::Time, DeviceReading::Date, DeviceReading::BatteryLevel, DeviceReading::CpuLoad,
-			DeviceReading::GpuLoad, DeviceReading::Memory, DeviceReading::Storage, DeviceReading::CpuTemperature})
+		for (const auto part : {DeviceReading::TimeAndDate, DeviceReading::BatteryLevel, DeviceReading::WiFiAndBluetooth,
+			DeviceReading::CpuLoad, DeviceReading::GpuLoad, DeviceReading::Memory, DeviceReading::Storage, DeviceReading::CpuTemperature})
 			parts.push_back(describeDeviceReading(part));
 		return Utils::String::join(parts, ". ");
 	}

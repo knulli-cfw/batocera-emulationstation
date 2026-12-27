@@ -127,8 +127,8 @@ private:
 	bool mReaderShortcutPressed = false;
 #if defined(_ENABLE_TTS_) && defined(__linux__)
 	std::unique_ptr<ScreenReaderStatus> mReaderStatus;
-	void updateBatteryTap(unsigned int now);
-	unsigned int mReaderBatteryDeadline = 0;
+	void updateStatusTap(unsigned int now);
+	unsigned int mReaderStatusDeadline = 0;
 	int mReaderConsumedDevice = -1;
 	int mReaderConsumedId = -1;
 	int mReaderConsumedType = -1;

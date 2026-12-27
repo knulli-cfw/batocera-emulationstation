@@ -20,13 +20,18 @@ public:
 	{
 		Short, Medium, Long
 	};
-	enum BatteryGesture
+	enum LegacyBatteryGesture
 	{
-		Disabled, RightShoulder, DoubleTap, LeftStick, RightStick
+		Disabled, RightShoulder, DoubleTap, LeftStick, RightStick, AnyBatteryGesture
 	};
 	enum class DeviceReading
 	{
-		None, Time, Date, CpuLoad, GpuLoad, Memory, Storage, CpuTemperature, BatteryLevel, AllReadings
+		None, Time, Date, CpuLoad, GpuLoad, Memory, Storage, CpuTemperature, BatteryLevel, AllReadings,
+		TimeAndDate, WiFi, Bluetooth, WiFiAndBluetooth, TimeAndBattery
+	};
+	enum class ShortcutInput
+	{
+		Chord, DoubleTap, Keyboard
 	};
 	enum BatteryAlertChannel
 	{
@@ -42,9 +47,12 @@ public:
 		const char* button;
 		std::string (*label)();
 		const char* alternateButton = nullptr;
+		ShortcutInput input = ShortcutInput::Chord;
+		LegacyBatteryGesture legacyBatteryGesture = Disabled;
 	};
-	static const std::array<StatusShortcut, 7>& statusShortcuts();
+	static const std::array<StatusShortcut, 12>& statusShortcuts();
 	static DeviceReading deviceReading(const StatusShortcut& shortcut);
+	static DeviceReading deviceReading(ShortcutInput input);
 
 	explicit ScreenReaderStatus(Window& window);
 	~ScreenReaderStatus();
@@ -53,9 +61,7 @@ public:
 	void update();
 	bool waitingForSpeech() const;
 	bool shuttingDown() const { return mPowerSpeechPending && mShutdownSpeech; }
-	void speakBattery() const;
 	void speakDeviceReading(DeviceReading reading) const;
-	static BatteryGesture batteryGesture();
 	static void announceStartup();
 	static std::string shutdownMessage(bool restart);
 	void setUsageHints(const std::vector<HelpPrompt>& prompts);

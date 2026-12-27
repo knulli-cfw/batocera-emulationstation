@@ -1530,28 +1530,31 @@ void GuiMenu::openSystemSettings()
 			speech->addSwitch(_("SPEAK BRIGHTNESS CHANGES"), "TTSBrightnessAnnouncements", true, nullptr);
 			speech->addSwitch(_("CHARGING ANNOUNCEMENTS"), _("Announce when charging starts, stops or completes."),
 				"TTSChargeAnnouncements", true, nullptr);
-			addSpeechOptions(speech, _("BATTERY STATUS SHORTCUT"), "TTSBatteryGesture",
-				{{_("OFF"), ScreenReaderStatus::Disabled}, {"F + R1", ScreenReaderStatus::RightShoulder},
-				 {_("PRESS F TWICE"), ScreenReaderStatus::DoubleTap}, {"F + L3", ScreenReaderStatus::LeftStick},
-				 {"F + R3", ScreenReaderStatus::RightStick}}, ScreenReaderStatus::batteryGesture());
 			speech->addSubMenu(_("DEVICE STATUS SHORTCUTS"), [this, addSpeechOptions]
 			{
 				using Reading = ScreenReaderStatus::DeviceReading;
 				const std::vector<std::pair<std::string, int>> readings = {
 					{_("OFF"), static_cast<int>(Reading::None)},
+					{_("BATTERY LEVEL"), static_cast<int>(Reading::BatteryLevel)},
 					{_("TIME"), static_cast<int>(Reading::Time)},
 					{_("DATE"), static_cast<int>(Reading::Date)},
+					{_("TIME AND DATE"), static_cast<int>(Reading::TimeAndDate)},
+					{_("TIME AND BATTERY"), static_cast<int>(Reading::TimeAndBattery)},
+					{_("WI-FI STATUS"), static_cast<int>(Reading::WiFi)},
+					{_("BLUETOOTH STATUS"), static_cast<int>(Reading::Bluetooth)},
+					{_("WI-FI AND BLUETOOTH STATUS"), static_cast<int>(Reading::WiFiAndBluetooth)},
 					{_("CPU LOAD"), static_cast<int>(Reading::CpuLoad)},
 					{_("GPU LOAD"), static_cast<int>(Reading::GpuLoad)},
 					{_("RAM USAGE"), static_cast<int>(Reading::Memory)},
 					{_("LOCAL STORAGE USAGE"), static_cast<int>(Reading::Storage)},
 					{_("CPU TEMPERATURE"), static_cast<int>(Reading::CpuTemperature)},
-					{_("BATTERY LEVEL"), static_cast<int>(Reading::BatteryLevel)},
 					{_("ALL DEVICE READINGS"), static_cast<int>(Reading::AllReadings)}};
 				auto shortcuts = new GuiSettings(mWindow, _("DEVICE STATUS SHORTCUTS"));
 				for (const auto& shortcut : ScreenReaderStatus::statusShortcuts())
-					addSpeechOptions(shortcuts, "F + " + shortcut.label(), shortcut.setting, readings,
-						static_cast<int>(ScreenReaderStatus::deviceReading(shortcut)));
+				{
+					const auto label = shortcut.input == ScreenReaderStatus::ShortcutInput::Chord ? "F + " + shortcut.label() : shortcut.label();
+					addSpeechOptions(shortcuts, label, shortcut.setting, readings, static_cast<int>(ScreenReaderStatus::deviceReading(shortcut)));
+				}
 				mWindow->pushGui(shortcuts);
 			});
 			speech->addSubMenu(_("BATTERY ALERTS"), [this, addSpeechOptions]
