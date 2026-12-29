@@ -10,6 +10,7 @@
 #include "FileSorts.h"
 #include "GuiMetaDataEd.h"
 #include "SystemData.h"
+#include "Gamelist.h"
 #include "LocaleES.h"
 #include "guis/GuiMenu.h"
 #include "guis/GuiMsgBox.h"
@@ -386,6 +387,8 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiComponent(wi
 				game->getMetadata().importScrappedMetadata(result.mdl);	
 				game->detectLanguageAndRegion(true);
 				game->getMetadata().setScrapeDate(result.scraper);
+
+				updateGamelist(scraperParams.system);
 
 				ViewController::get()->onFileChanged(game, FILE_METADATA_CHANGED);
 			});
