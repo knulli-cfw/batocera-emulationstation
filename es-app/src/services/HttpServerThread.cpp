@@ -19,6 +19,7 @@
 #include "HttpApi.h"
 #include "Settings.h"
 #include "ApiSystem.h"
+#include "Scripting.h"
 
 #include "ThreadedHasher.h"
 #include "scrapers/ThreadedScraper.h"
@@ -614,6 +615,8 @@ void HttpServerThread::run()
 					Window* w = mWindow;
 					mWindow->postToUiThread([w, file]() {
 						w->cancelScreenSaver();
+						// The game was not selected in the UI, so hooks that follow the selection (marquees, backglass, DMD) would otherwise keep showing the previous game.
+						Scripting::fireEvent("game-selected", file->getSourceFileData()->getSystem()->getName(), file->getPath(), file->getName());
 						ViewController::get()->launch(file);
 					});
 					return;
