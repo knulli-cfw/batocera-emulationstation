@@ -616,6 +616,7 @@ void HttpServerThread::run()
 						w->cancelScreenSaver();
 						ViewController::get()->launch(file);
 					});
+					return;
 				}
 			}
 		}
