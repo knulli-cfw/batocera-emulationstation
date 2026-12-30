@@ -13,6 +13,8 @@
 #include "renderers/Renderer.h"
 #include "Paths.h"
 #include "math/Vector4f.h"
+#include <cmath>
+#include <cstdint>
 #include <limits>
 #include <memory>
 #include <new>
@@ -64,6 +66,40 @@ Vector2i ImageIO::getRasterOutputSize(
 
 namespace
 {
+	uint32_t readPngUint32(const unsigned char* p)
+	{
+		return (uint32_t(p[0]) << 24) | (uint32_t(p[1]) << 16) |
+			(uint32_t(p[2]) << 8) | p[3];
+	}
+
+	// The gamma tag comes before the palette and image data.
+	uint32_t pngGamma(const unsigned char* data, size_t size)
+	{
+		for (size_t pos = 8; size - pos >= 12; )
+		{
+			const auto length = readPngUint32(data + pos);
+			const auto type = data + pos + 4;
+			if (length > size - pos - 12 || !memcmp(type, "IDAT", 4) || !memcmp(type, "PLTE", 4))
+				break;
+			if (!memcmp(type, "gAMA", 4) && length == 4)
+				return readPngUint32(type + 4);
+			pos += length + 12;
+		}
+		return 0;
+	}
+
+	void copyGammaCorrected(unsigned char* dest, const unsigned char* src,
+		size_t pixels, const unsigned char* table)
+	{
+		for (size_t i = 0; i < pixels; ++i, dest += 4, src += 4)
+		{
+			dest[0] = table[src[0]];
+			dest[1] = table[src[1]];
+			dest[2] = table[src[2]];
+			dest[3] = src[3];
+		}
+	}
+
 	unsigned char* loadStbRGBA(
 		const unsigned char* data, size_t size,
 		size_t& width, size_t& height,
@@ -79,16 +115,31 @@ namespace
 		if (!isPng || size > static_cast<size_t>(std::numeric_limits<int>::max()))
 			return nullptr;
 
+		const auto gamma = pngGamma(data, size);
+		const double displayGamma = 2.2 * gamma / 100000.0;
+		// Use the same rounding and cutoff as libpng.
+		const double exponent = gamma ? std::round(100000.0 / displayGamma) / 100000.0 : 1.0;
+		const bool correctGamma = gamma && (displayGamma < 0.95 || exponent < 0.95);
+		unsigned char gammaTable[256];
+		if (correctGamma)
+		{
+			// Let FreeImage handle colors this table can't match.
+			if (size < 33 || data[24] != 8 || gamma < 1000 || gamma > 1000000)
+				return nullptr;
+
+			for (int i = 0; i < 256; ++i)
+				gammaTable[i] = static_cast<unsigned char>(std::lround(255 * std::pow(i / 255.0, exponent)));
+		}
+
 		int sourceWidth = 0;
 		int sourceHeight = 0;
-		int channels = 0;
 
 		std::unique_ptr<unsigned char, decltype(&stbi_image_free)>
 			pixels(nullptr, &stbi_image_free);
 
 		pixels.reset(stbi_load_from_memory(
 			data, static_cast<int>(size),
-			&sourceWidth, &sourceHeight, &channels, 4));
+			&sourceWidth, &sourceHeight, nullptr, STBI_rgb_alpha));
 
 		if (!pixels)
 			return nullptr;
@@ -117,7 +168,10 @@ namespace
 
 		if (resized)
 		{
-			// Write bottom-up RGBA directly into ES's output buffer.
+			if (correctGamma)
+				copyGammaCorrected(pixels.get(), pixels.get(), size_t(sourceWidth) * sourceHeight, gammaTable);
+
+			// ES stores the bottom row first.
 			void* result = stbir_resize(
 				pixels.get(), sourceWidth, sourceHeight, sourceWidth * 4,
 				output.get() + rowBytes * (target.y() - 1),
@@ -130,13 +184,14 @@ namespace
 		}
 		else
 		{
-			// ES owns this buffer, stb uses its own allocator.
 			for (int y = 0; y < sourceHeight; ++y)
 			{
-				memcpy(
-					output.get() + rowBytes * (sourceHeight - 1 - y),
-					pixels.get() + rowBytes * y,
-					rowBytes);
+				auto dest = output.get() + rowBytes * (sourceHeight - 1 - y);
+				auto src = pixels.get() + rowBytes * y;
+				if (correctGamma)
+					copyGammaCorrected(dest, src, sourceWidth, gammaTable);
+				else
+					memcpy(dest, src, rowBytes);
 			}
 		}
 
@@ -176,7 +231,7 @@ namespace
 
 				if (destinationPitch <= intMax)
 				{
-					// Preserve channel order and filter alpha independently.
+					// Keep alpha from changing how the colors are mixed.
 					const stbir_pixel_layout layout = bpp == 32 ? STBIR_4CHANNEL : STBIR_RGB;
 
 					void* resized = stbir_resize(
@@ -285,7 +340,7 @@ unsigned char* ImageIO::loadFromMemoryRGBA32(const unsigned char * data, const s
 					if (baseSize != nullptr)
 						*baseSize = Vector2i(width, height);
 
-					const Vector2i sz = getRasterOutputSize(Vector2i(width, height), maxSize, Vector2i(Renderer::getScreenWidth(), Renderer::getScreenHeight()));
+					const Vector2i sz = ImageIO::getRasterOutputSize(Vector2i(width, height), maxSize, Vector2i(Renderer::getScreenWidth(), Renderer::getScreenHeight()));
 						
 					if (sz.x() != width || sz.y() != height)
 					{
