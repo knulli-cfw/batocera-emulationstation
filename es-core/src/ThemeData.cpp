@@ -805,75 +805,25 @@ ThemeData::ThemeData(bool temporary)
 	mLanguage = Utils::String::toLower(language);
 }
 
-ThemeFileCache* ThemeFileCache::_instance;
-
-std::string& ThemeFileCache::getXmlDocument(const std::string& path)
+std::shared_ptr<const pugi::xml_document> ThemeFileCache::getParsedXmlDocument(const std::string& path)
 {
-	std::unique_lock<std::mutex> lock(_lock);
+	std::lock_guard<std::mutex> lock(_lock);
+	auto cached = _cache.find(path);
+	if (cached != _cache.end())
+		return cached->second;
 
-	auto it = _cache.find(path);
-	if (it != _cache.cend())
-		return it->second;
+	const auto xml = Utils::FileSystem::readAllText(path);
+	auto document = std::make_shared<pugi::xml_document>();
+	if (document->load_buffer(xml.data(), xml.size()))
+		_cache.emplace(path, document);
 
-	/*
-	pugi::xml_document* doc = new pugi::xml_document();
-	pugi::xml_parse_result res = doc->load_file(WINSTRINGW(path).c_str());
-	if (!res)
-	{
-		ThemeException error;
-		throw error << "XML parsing error: \n    " << res.description();
-	}
-	*/
-
-	_cache[path] = Utils::FileSystem::readAllText(path);
-
-	std::string& buffer = _cache[path];	
-	return buffer;
-}
-
-std::shared_ptr<const pugi::xml_document>
-ThemeFileCache::getParsedXmlDocument(const std::string& path)
-{
-	std::shared_ptr<const pugi::xml_document> source;
-
-	{
-		std::unique_lock<std::mutex> lock(_lock);
-
-		auto cached = _domCache.find(path);
-		if (cached != _domCache.end())
-		{
-			source = cached->second;
-		}
-		else
-		{
-			auto text = _cache.find(path);
-			if (text == _cache.end())
-			{
-				text = _cache.emplace(path, Utils::FileSystem::readAllText(path)).first;
-			}
-
-			auto document = std::make_shared<pugi::xml_document>();
-			auto result = document->load_buffer(text->second.c_str(), text->second.size());
-
-			source = document;
-
-			if (result)
-				_domCache.emplace(path, source);
-		}
-	}
-
-	return source;
+	return document;
 }
 
 void ThemeFileCache::clear()
 {
-	std::unique_lock<std::mutex> lock(_lock);
-	
-//	for (auto& item : _cache)
-//		delete item.second;
-
+	std::lock_guard<std::mutex> lock(_lock);
 	_cache.clear();
-	_domCache.clear();
 
 	{
 		std::lock_guard<std::mutex> propertiesLock(sharedPropertiesMutex);
