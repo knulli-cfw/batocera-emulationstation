@@ -601,7 +601,7 @@ Vector3f DetailedContainer::getLaunchTarget(Vector2f* size)
 
 #define GRIDPADDING Renderer::getScreenHeight() * 0.004f
 
-void DetailedContainer::createFolderGrid(Vector2f targetSize, std::vector<std::string> thumbs)
+void DetailedContainer::createFolderGrid(Vector2f targetSize, const std::vector<std::string>& thumbs)
 {
 	if (thumbs.size() == 0)
 		return;
@@ -621,6 +621,7 @@ void DetailedContainer::createFolderGrid(Vector2f targetSize, std::vector<std::s
 
 			auto image = std::make_shared<ImageComponent>(mWindow);
 			image->setMaxSize(sz);
+			image->setOrigin(0.5f, 0.5f);
 			image->setIsLinear(true);
 			image->setImage(thumbs[idx]);
 			image->setPadding(Vector4f(GRIDPADDING, GRIDPADDING, GRIDPADDING, GRIDPADDING));
@@ -683,14 +684,16 @@ void DetailedContainer::updateDetailsForFolder(FolderData* folder)
 	std::vector<std::string> thumbs;
 	for (auto child : games)
 	{
-		if (!child->getThumbnailPath().empty())
-			thumbs.push_back(child->getThumbnailPath());
+		auto imagePath = child->getImagePath();
+		if (imagePath.empty())
+			imagePath = child->getThumbnailPath();
+		if (imagePath.empty())
+			continue;
 
-		if (firstGameWithImage == nullptr && !child->getImagePath().empty())
-			firstGameWithImage = child;		
+		thumbs.push_back(imagePath);
+		if (firstGameWithImage == nullptr)
+			firstGameWithImage = child;
 	}
-
-
 
 	if (firstGameWithImage != nullptr)
 	{
