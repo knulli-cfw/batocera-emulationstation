@@ -27,17 +27,6 @@
 
 const MaxSizeInfo MaxSizeInfo::Empty;
 
-MaxSizeInfo ImageIO::getTextureDecodeSize(
-	const MaxSizeInfo& requested, const Vector2i& screenSize, bool optimizeVRAM)
-{
-	if (optimizeVRAM && !requested.empty() && requested.x() < screenSize.x() && requested.y() < screenSize.y())
-	{
-		return requested;
-	}
-
-	return MaxSizeInfo(screenSize.x(), screenSize.y(), false);
-}
-
 Vector2i ImageIO::getRasterOutputSize(
 	const Vector2i& sourceSize, const MaxSizeInfo* maxSize, const Vector2i& screenSize)
 {
