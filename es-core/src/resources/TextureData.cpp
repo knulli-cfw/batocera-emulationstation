@@ -583,6 +583,19 @@ bool TextureData::uploadAndBind()
 	return true;
 }
 
+bool TextureData::unload()
+{
+	// Wait for image decoding to finish before unloading.
+	std::lock_guard<std::mutex> loadLock(mImageLoadMutex);
+
+	if (!isLoaded())
+		return false;
+
+	releaseVRAM();
+	releaseRAM();
+	return true;
+}
+
 void TextureData::releaseVRAM()
 {
 	std::unique_lock<std::mutex> lock(mMutex);
@@ -672,7 +685,8 @@ bool TextureData::rasterizeAt(float width, float height)
 {
 	std::unique_lock<std::mutex> lock(mMutex);
 
-	if (mSize.empty())
+	// An SVG can receive a resize request before its first pixels are ready.
+	if (!mScalable && mSize.empty())
 		return false;
 
 	int h = (int)Math::round(height);

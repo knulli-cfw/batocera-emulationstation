@@ -42,6 +42,7 @@ public:
 	bool loadFromVideo();
 
 	bool isLoaded();
+	bool unload();
 
 	// Upload the texture to VRAM if necessary and bind. Returns true if bound ok or
 	// false if either not loaded
