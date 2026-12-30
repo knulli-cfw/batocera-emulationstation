@@ -680,6 +680,11 @@ void AudioManager::changePlaylist(const std::shared_ptr<ThemeData>& theme, bool 
 		playRandomMusic(false);
 }
 
+static bool shouldDuckMusic(bool videoPlaying)
+{
+	return videoPlaying && AudioManager::getVideoVolume() > 0;
+}
+
 void AudioManager::setVideoPlaying(bool state)
 {
 	if (sInstance == nullptr || !sInstance->mInitialized || !Settings::BackgroundMusic())
@@ -694,22 +699,45 @@ void AudioManager::setVideoPlaying(bool state)
 	sInstance->mVideoPlaying = state;
 }
 
+// Use a logarithmic volume curve for more natural perceived loudness.
+// Map 1–100% to equal dB steps, reserving 0% for mute.
+// Round only when converting to the output device's volume scale.
+static double volumeGain(int percent)
+{
+	if (percent <= 0)
+		return 0.0;
+	if (percent >= 100)
+		return 1.0;
+
+	return std::pow(double(MIX_MAX_VOLUME), (percent - 100) / 99.0);
+}
+
+static int toMixerVolume(int percent)
+{
+	return static_cast<int>(std::lround(volumeGain(percent) * MIX_MAX_VOLUME));
+}
+
+void AudioManager::updateVideoVolume()
+{
+	static int lastPercent = 100;
+	const int percent = Settings::getInstance()->getInt("VideoVolume");
+	if (percent == lastPercent)
+		return;
+
+	lastPercent = percent;
+	// Convert on the UI thread so SDL's audio callback only reads the mixer level.
+	sVideoVolume = toMixerVolume(percent);
+}
+
 int AudioManager::getMaxMusicVolume()
 {
-	int linearVolume = Settings::getInstance()->getInt("MusicVolume");
-	double logarithmicVolume = (linearVolume == 0) ? 0 : std::pow(10.0, (linearVolume - 100) / 40.0) * MIX_MAX_VOLUME;
-	int ret = static_cast<int>(logarithmicVolume);
-	if (ret > MIX_MAX_VOLUME)
-		return MIX_MAX_VOLUME;
-
-	if (ret < 0)
-		return 0;
-
-	return ret;
+	return toMixerVolume(Settings::getInstance()->getInt("MusicVolume"));
 }
 
 void AudioManager::update(int deltaTime)
 {
+	updateVideoVolume();
+
 	if (sInstance == nullptr || !sInstance->mInitialized || !Settings::BackgroundMusic())
 		return;
 
@@ -722,7 +750,8 @@ void AudioManager::update(int deltaTime)
 	if (maxVol > 0 && minVol == 0)
 		minVol = 1;
 
-	if (sInstance->mVideoPlaying && sInstance->mMusicVolume != minVol)
+	const bool duckMusic = shouldDuckMusic(sInstance->mVideoPlaying);
+	if (duckMusic && sInstance->mMusicVolume != minVol)
 	{		
 		if (sInstance->mMusicVolume > minVol)
 		{
@@ -733,7 +762,7 @@ void AudioManager::update(int deltaTime)
 
 		Mix_VolumeMusic((int)sInstance->mMusicVolume);
 	}
-	else if (!sInstance->mVideoPlaying && sInstance->mMusicVolume != maxVol)
+	else if (!duckMusic && sInstance->mMusicVolume != maxVol)
 	{
 		if (sInstance->mMusicVolume < maxVol)
 		{

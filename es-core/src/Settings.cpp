@@ -299,7 +299,8 @@ void Settings::setDefaults()
 	mBoolMap["VolumePopup"] = Settings::_VolumePopup;
 	mBoolMap["RightStickVolume"] = true;
 
-	mIntMap["MusicVolume"] = 128;
+	mIntMap["MusicVolume"] = 100;
+	mIntMap["VideoVolume"] = 100;
 
 	// Audio out device for Video playback using OMX player.
 	mStringMap["OMXAudioDev"] = "both";
