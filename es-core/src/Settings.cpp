@@ -268,6 +268,7 @@ void Settings::setDefaults()
 	mBoolMap["SlideshowScreenSaverRecurse"] = false;
 	mBoolMap["SlideshowScreenSaverGameName"] = true;
 	mStringMap["ScreenSaverDecorations"] = "none";
+	mStringMap["ScreenSaverCollection"] = "all";
 
 	mBoolMap["ShowCheevosIcon"] = true;
 
