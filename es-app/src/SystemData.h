@@ -172,8 +172,7 @@ public:
 	unsigned int getSortId() const { return mSortId; };
 	void setSortId(const unsigned int sortId = 0);
 
-	bool isUnlimitedRecursiveDepth() const { return mUnlimitedRecursiveDepth; };
-	void setUnlimitedRecursiveDepth(const bool unlimitedRecursiveDepth = false);
+	int getIndexDirectoryDepth();
 
 	std::string getSystemViewMode() const { if (mViewMode == "automatic") return ""; else return mViewMode; };
 	bool setSystemViewMode(std::string newViewMode, Vector2f gridSizeOverride = Vector2f(0, 0), bool setChanged = true);
@@ -255,7 +254,7 @@ private:
 	SystemEnvironmentData* mEnvData;
 	std::shared_ptr<ThemeData> mTheme;
 
-	void populateFolder(FolderData* folder, std::unordered_map<std::string, FileData*>& fileMap, int depth);
+	void populateFolder(FolderData* folder, std::unordered_map<std::string, FileData*>& fileMap, int depth = 0, int maxDepth = 0);
 	void indexAllGameFilters(const FolderData* folder);
 	void setIsGameSystemStatus();
 	void removeMultiDiskContent(std::unordered_map<std::string, FileData*>& fileMap);
@@ -271,7 +270,6 @@ private:
 	std::vector<EmulatorData> mEmulators;
 	
 	unsigned int mSortId;
-	bool mUnlimitedRecursiveDepth;
 	std::string mViewMode;
 	Vector2f    mGridSizeOverride;
 	

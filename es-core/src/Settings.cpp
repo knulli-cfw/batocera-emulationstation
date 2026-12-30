@@ -214,6 +214,7 @@ void Settings::setDefaults()
 	
 	mIntMap["RecentlyScrappedFilter"] = 3;
 	mIntMap["ScraperMediaFilter"] = 1;
+	mIntMap["IndexDirectoryDepth"] = 1; // 0 = unlimited
 	
 	mIntMap["ScreenSaverTime"] = Settings::_ScreenSaverTime;
 	mIntMap["FpsLimit"] = 0;

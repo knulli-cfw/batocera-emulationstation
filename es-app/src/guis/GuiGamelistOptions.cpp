@@ -157,13 +157,6 @@ GuiGamelistOptions::GuiGamelistOptions(Window* window, IGameListView* gamelist, 
 		}
 		mMenu.addWithLabel(_("SORT GAMES BY"), mListSort);
 
-		if (!system->isCollection()) {
-			mMenu.addGroup(_("GAME DETECTION OPTIONS"));
-			mSwitchUnlimitedRecursiveDepth = std::make_shared<SwitchComponent>(mWindow);
-			mSwitchUnlimitedRecursiveDepth->setState(mSystem->isUnlimitedRecursiveDepth());
-			mMenu.addWithDescription(_("UNLIMITED RECURSION DEPTH"), _("Might slow down gamelist updates significantly!"), mSwitchUnlimitedRecursiveDepth);
-		}
-
 	}
 
 	if (!isInRelevancyMode)
@@ -367,11 +360,6 @@ GuiGamelistOptions::~GuiGamelistOptions()
 		(*it)();
 
 	bool saveSort = !fromPlaceholder || mSystem == CollectionSystemManager::get()->getCustomCollectionsBundle();
-
-	// Set
-	if (mSwitchUnlimitedRecursiveDepth != nullptr && mSwitchUnlimitedRecursiveDepth->getState() != mSystem->isUnlimitedRecursiveDepth()) {
-		mSystem->setUnlimitedRecursiveDepth(mSwitchUnlimitedRecursiveDepth->getState());
-	}
 
 	// apply sort
 	if (mListSort && saveSort && mListSort->getSelected() != mSystem->getSortId())

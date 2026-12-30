@@ -79,14 +79,6 @@ SystemData::SystemData(const SystemMetadata& meta, SystemEnvironmentData* envDat
 	mGameListHash = 0;
 	mGameCountInfo = nullptr;
 	mSortId = Settings::getInstance()->getInt(getName() + ".sort");
-	mUnlimitedRecursiveDepth = Settings::getInstance()->getBool(getName() + ".unlimited_recursive_depth");
-	int depth;
-	if (mUnlimitedRecursiveDepth) {
-		depth = -1;
-	} else {
-		depth = 1;
-	}
-
 	mGridSizeOverride = Vector2f(0, 0);
 
 	mFilterIndex = nullptr;
@@ -108,13 +100,14 @@ SystemData::SystemData(const SystemMetadata& meta, SystemEnvironmentData* envDat
 		std::unordered_map<std::string, FileData*> fileMap;
 		fileMap[mEnvData->mStartPath] = mRootFolder;
 
+		int indexDepth = getIndexDirectoryDepth();
 		if (!Settings::ParseGamelistOnly())
 		{
-			populateFolder(mRootFolder, fileMap, depth);
+			populateFolder(mRootFolder, fileMap, 0, indexDepth);
 
 			if (!UIModeController::LoadEmptySystems())
 			{
-				if (mRootFolder->getChildren().size() == 0)
+				if (indexDepth == 0 && mRootFolder->getChildren().empty())
 					return;
 
 				if (mHidden && !Settings::HiddenSystemsShowGames())
@@ -130,6 +123,10 @@ SystemData::SystemData(const SystemMetadata& meta, SystemEnvironmentData* envDat
 			parseGamelist(this, fileMap);
 		}
 		
+		// A limited scan can miss games listed in gamelist.xml.
+		if (indexDepth > 0 && !Settings::ParseGamelistOnly() && !UIModeController::LoadEmptySystems() && mRootFolder->getChildren().empty())
+			return;
+
 		if (Settings::RemoveMultiDiskContent() || Settings::BuildMultiDiskContentCache())
 			removeMultiDiskContent(fileMap);
 	}
@@ -303,7 +300,19 @@ void SystemData::setIsGameSystemStatus()
 	mIsGameSystem = (mMetadata.name != "retropie" && mMetadata.name != "retrobat");
 }
 
-void SystemData::populateFolder(FolderData* folder, std::unordered_map<std::string, FileData*>& fileMap, int depth)
+int SystemData::getIndexDirectoryDepth()
+{
+	// Global value depth of subfolders to index under roms/<system> (0 = unlimited)
+	int maxDepth = Settings::IndexDirectoryDepth();
+	// Per-system override
+	auto sysDepth = Settings::getInstance()->getString(getName() + ".IndexDirectoryDepth");
+	if (!sysDepth.empty() && sysDepth != "auto")
+		maxDepth = Utils::String::toInteger(sysDepth);
+
+	return maxDepth > 0 ? maxDepth : 0;
+}
+
+void SystemData::populateFolder(FolderData* folder, std::unordered_map<std::string, FileData*>& fileMap, int depth, int maxDepth)
 {
 	const std::string& folderPath = folder->getPath();
 
@@ -374,10 +383,8 @@ void SystemData::populateFolder(FolderData* folder, std::unordered_map<std::stri
 		{
 			std::string fn = Utils::String::toLower(Utils::FileSystem::getFileName(filePath));
 
-			// Do not recurse into folders if remaining depth is 0
-			if (depth == 0) {
+			if (maxDepth > 0 && depth >= maxDepth)
 				continue;
-			}
 
 			// Never look in "artwork", reserved for mame roms artwork
 			if (fn == "artwork")
@@ -415,7 +422,7 @@ void SystemData::populateFolder(FolderData* folder, std::unordered_map<std::stri
 				continue;			
 
 			FolderData* newFolder = new FolderData(filePath, this);
-			populateFolder(newFolder, fileMap, depth - 1);
+			populateFolder(newFolder, fileMap, depth + 1, maxDepth);
 
 			//ignore folders that do not contain games
 			if(newFolder->getChildren().size() == 0)
@@ -1692,12 +1699,6 @@ void SystemData::setSortId(const unsigned int sortId)
 {
 	mSortId = sortId;
 	Settings::getInstance()->setInt(getName() + ".sort", mSortId);
-}
-
-void SystemData::setUnlimitedRecursiveDepth(const bool unlimitedRecursiveDepth)
-{
-	mUnlimitedRecursiveDepth = unlimitedRecursiveDepth;
-	Settings::getInstance()->setBool(getName() + ".unlimited_recursive_depth", mUnlimitedRecursiveDepth);
 }
 
 bool SystemData::setSystemViewMode(std::string newViewMode, Vector2f gridSizeOverride, bool setChanged)
