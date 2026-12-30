@@ -47,7 +47,7 @@ private:
         void openConfigInput(); 
         void openScraperSettings();
         void openScreensaverOptions();  
-        void openSoundSettings();
+        void openSoundSettings(int selectDefault = 0);
         void openUISettings();
         void openUpdatesSettings(bool selectTorrentService = false);
         
