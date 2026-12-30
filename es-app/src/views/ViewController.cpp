@@ -38,25 +38,6 @@
 #include <set>
 #include <atomic>
 
-namespace
-{
-	bool hasPlaylistInTree(GuiComponent* component)
-	{
-		if (auto image = dynamic_cast<ImageComponent*>(component))
-			if (image->getPlaylist() != nullptr)
-				return true;
-
-		if (auto video = dynamic_cast<VideoComponent*>(component))
-			if (video->getPlaylist() != nullptr)
-				return true;
-
-		return !component->visitArtworkChildren([](GuiComponent* child)
-		{
-			return !hasPlaylistInTree(child);
-		});
-	}
-}
-
 ViewController* ViewController::sInstance = nullptr;
 
 ViewController* ViewController::get()
@@ -483,52 +464,20 @@ void ViewController::onFileChanged(FileData* file, FileChangeType change)
 
 bool ViewController::doLaunchGame(FileData* game, LaunchGameOptions options)
 {
-	SystemData* returnSystem = nullptr;
-	Vector3f returnPosition;
-
-	for (const auto& entry : mGameListViews)
-	{
-		if (entry.second == mCurrentView)
-		{
-			returnSystem = entry.first;
-			returnPosition = mCurrentView->getPosition();
-			break;
-		}
-	}
-
 	if (mCurrentView)
 		mCurrentView->onHide();
-
-	TextureResource::suspendLoading();
-
-	if (mSystemListView)
-		mSystemListView->releaseExtrasForGameLaunch();
-
-	releaseInactiveGameListView(true);
-
-	const bool rebuildOnReturn = returnSystem != nullptr && mCurrentView == nullptr;
 
 	// Silence TTS when launching a game.
 	TextToSpeech::getInstance()->say(" ");
 
 	const bool launched = game->launchGame(mWindow, options);
 
-	// Resume loading here too in case launchGame returns early.
-	TextureResource::resumeLoading();
-
 	if (launched && game->getSourceFileData()->getSystemName() == "windows_installers")
 		return true;
 
-	// Refresh retained views before rebuilding the released view.
 	onFileChanged(game, FILE_METADATA_CHANGED);
-
-	if (rebuildOnReturn)
-	{
-		mCurrentView = getGameListView(returnSystem);
-		mCurrentView->setPosition(returnPosition);
+	if (!launched && mCurrentView && !mCurrentView->isShowing())
 		mCurrentView->onShow();
-		updateHelpPrompts();
-	}
 
 	return false;
 }
@@ -1044,65 +993,6 @@ bool ViewController::input(InputConfig* config, Input input)
 	return false;
 }
 
-void ViewController::releaseInactiveGameListView(bool forGameLaunch)
-{
-	if (mDeferPlayViewTransitionTo != nullptr)
-		return;
-
-	if (!forGameLaunch && (mLockInput || isAnimationPlaying(0) || mWindow->peekGui() != this))
-		return;
-
-	for (auto it = mGameListViews.begin(); it != mGameListViews.end(); )
-	{
-		auto& view = it->second;
-
-		const bool isCurrent = view == mCurrentView;
-
-		if ((!forGameLaunch && isCurrent) || view->isShowing() ||
-			view.use_count() != (isCurrent ? 2 : 1))
-		{
-			++it;
-			continue;
-		}
-
-		if (view->isArtworkReleased())
-		{
-			++it;
-			continue;
-		}
-
-		auto simple = dynamic_cast<ISimpleGameListView*>(view.get());
-		if (simple == nullptr)
-		{
-			++it;
-			continue;
-		}
-
-		if (hasPlaylistInTree(view.get()))
-		{
-			// Keep playlist state, but release hidden artwork.
-			view->releaseArtwork();
-
-			++it;
-			if (!forGameLaunch)
-				break;
-
-			continue;
-		}
-
-		mGameListNavigation[it->first] = simple->saveNavigationState();
-
-		if (isCurrent)
-			mCurrentView.reset();
-
-		removeChild(view.get());
-		it = mGameListViews.erase(it);
-
-		if (!forGameLaunch)
-			break;
-	}
-}
-
 void ViewController::update(int deltaTime)
 {
 	mSize = Vector2f(Renderer::getScreenWidth(), Renderer::getScreenHeight());
@@ -1123,16 +1013,6 @@ void ViewController::update(int deltaTime)
 		playViewTransition(false);
 	}
 
-	// Prepare the hidden system view once the gamelist transition has finished.
-	if (mSystemListView && mCurrentView && mCurrentView != mSystemListView && !mLockInput && !isAnimationPlaying(0))
-	{
-		if (mState.viewing == GAME_LIST)
-			mSystemListView->prepareHiddenSystem(mState.system);
-		else
-			mSystemListView->releaseHiddenExtras();
-	}
-
-	releaseInactiveGameListView();
 }
 
 void ViewController::render(const Transform4x4f& parentTrans)

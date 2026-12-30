@@ -13,7 +13,6 @@
 #include "components/CarouselComponent.h"
 #include "components/TextListComponent.h"
 #include "components/ImageGridComponent.h"
-#include "components/ArtworkResidencyTracker.h"
 
 #include <memory>
 #include <functional>
@@ -27,21 +26,11 @@
 class AnimatedImageComponent;
 class SystemData;
 class VideoVlcComponent;
-class IPlaylist;
-
-struct SystemViewPlaylistState
-{
-	std::shared_ptr<IPlaylist> playlist;
-	std::string path;
-	bool tiled = false;
-};
-
 struct SystemViewData
 {
 	SystemData* object;
 	std::vector<GuiComponent*> backgroundExtras;
 	bool extrasLoaded = false;
-	std::map<std::vector<std::string>, SystemViewPlaylistState> playlists;
 };
 
 class SystemView : public GuiComponent, public IWatcherNotify
@@ -54,13 +43,6 @@ public:
 
 	void onThemeChanged(const std::shared_ptr<ThemeData>& theme);
 	void reloadTheme(SystemData* system);
-
-	void releaseExtrasForGameLaunch();
-	void prepareHiddenSystem(SystemData* system);
-	void releaseHiddenExtras()
-	{
-		updateExtraResidency(ExtraResidencyMode::Hidden);
-	}
 
 	SystemData* getActiveSystem();
 
@@ -97,25 +79,8 @@ protected:
 	SystemData* getSelected();
 
 private:
-	enum class ExtraResidencyMode
-	{
-		Navigation,
-		Hidden,
-		HiddenPrepared,
-		GameLaunch
-	};
-
-	using ExtraResidencyKey = std::tuple<int, int, int, int, int, ExtraResidencyMode>;
-	using ExtraTracker = ArtworkResidencyTracker<ExtraResidencyKey>;
-
-	ExtraTracker mExtraResidency;
-
-	void	 loadExtras(SystemData* system, bool preservePlaylists = false);
-	void	 saveExtraPlaylists(SystemViewData& entry);
+	void	 loadExtras(SystemData* system);
 	void	 ensureExtras(int index);
-	void	 prepareExtras(int index, bool prioritize);
-	void	 ensureWarmExtras();
-	void	 releaseExtras(SystemViewData& entry);
 
 	void	 updateExtraTextBinding();
 	void	 showQuickSearch();
@@ -126,8 +91,6 @@ private:
 	void	 activateExtras(int cursor, bool activate = true);	
 	void	 updateExtras(const std::function<void(GuiComponent*)>& func);
 	void	 collectExtraUpdateEntries(std::unordered_set<int>& entries);
-	void	 collectExtraResidencyEntries(std::unordered_set<int>& entries, int padding);
-	bool	 updateExtraResidency(ExtraResidencyMode mode, bool allowRelease = false);
 	void	 clearEntries();
 
 	int		 moveCursorFast(bool forward = true);

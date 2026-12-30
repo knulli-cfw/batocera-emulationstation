@@ -32,85 +32,6 @@
 #include <cmath>
 #include "utils/Randomizer.h"
 
-namespace
-{
-	constexpr int EXTRA_LOAD_PADDING = 2;
-	constexpr int EXTRA_RETAIN_PADDING = 4;
-
-	// Keep visible extras and playlists we cannot restore.
-	bool canReleaseExtraTree(GuiComponent* component, bool restorable)
-	{
-		if (component->isShowing())
-			return false;
-
-		if (!restorable)
-		{
-			if (auto video = dynamic_cast<VideoComponent*>(component))
-			{
-				if (video->getPlaylist() != nullptr)
-					return false;
-			}
-
-			if (auto image = dynamic_cast<ImageComponent*>(component))
-			{
-				if (image->getPlaylist() != nullptr)
-					return false;
-			}
-		}
-
-		for (unsigned int i = 0; i < component->getChildCount(); i++)
-		{
-			auto child = component->getChild(i);
-			bool childRestorable = restorable && child->getExtraType() == ExtraType::EXTRACHILDREN;
-
-			if (!canReleaseExtraTree(child, childRestorable))
-				return false;
-		}
-
-		return true;
-	}
-
-	template <typename Visitor>
-	void visitThemeExtraTree(
-		GuiComponent* component,
-		std::vector<std::string>& path,
-		const Visitor& visitor)
-	{
-		path.push_back(component->getTag());
-		visitor(component, path);
-
-		for (unsigned int i = 0; i < component->getChildCount(); i++)
-		{
-			auto child = component->getChild(i);
-			if (child->getExtraType() == ExtraType::EXTRACHILDREN)
-				visitThemeExtraTree(child, path, visitor);
-		}
-
-		path.pop_back();
-	}
-
-	bool restoreExtraPlaylist(
-		GuiComponent* component,
-		const SystemViewPlaylistState& state)
-	{
-		if (auto video = dynamic_cast<VideoComponent*>(component))
-		{
-			video->setPlaylist(state.playlist, false);
-			video->setVideo(state.path);
-			return true;
-		}
-
-		if (auto image = dynamic_cast<ImageComponent*>(component))
-		{
-			image->setPlaylist(state.playlist, false);
-			image->setImage(state.path, state.tiled, MaxSizeInfo::Empty, true, false);
-			return true;
-		}
-
-		return false;
-	}
-}
-
 SystemView::SystemView(Window* window) : GuiComponent(window),
 	mViewNeedsReload(true),
 	mSystemInfo(window, _("SYSTEM INFO"), Font::get(FONT_SIZE_SMALL), 0x33333300, ALIGN_CENTER), mYButton("y")
@@ -154,8 +75,6 @@ SystemView::~SystemView()
 
 void SystemView::clearEntries()
 {
-	mExtraResidency.invalidate();
-
 	for (auto& entry : mEntries)
 	{
 		setExtraRequired(entry, false);
@@ -172,8 +91,6 @@ void SystemView::clearEntries()
 
 void SystemView::reloadTheme(SystemData* system)
 {
-	mExtraResidency.invalidate();
-
 	auto carousel = mCarousel.asCarousel();
 	if (carousel == nullptr)
 	{
@@ -214,40 +131,6 @@ void SystemView::reloadTheme(SystemData* system)
 	loadExtras(system);	
 }
 
-void SystemView::saveExtraPlaylists(SystemViewData& entry)
-{
-	if (!entry.extrasLoaded)
-		return;
-
-	entry.playlists.clear();
-
-	auto save = [&entry](GuiComponent* extra, const std::vector<std::string>& path)
-	{
-		SystemViewPlaylistState state;
-
-		if (extra->isKindOf<VideoComponent>())
-		{
-			auto video = static_cast<VideoComponent*>(extra);
-			state.playlist = video->getPlaylist();
-			state.path = video->getPlaylistMediaPath();
-		}
-		else if (extra->isKindOf<ImageComponent>())
-		{
-			auto image = static_cast<ImageComponent*>(extra);
-			state.playlist = image->getPlaylist();
-			state.path = image->getPlaylistMediaPath();
-			state.tiled = image->isTiled();
-		}
-
-		if (state.playlist != nullptr)
-			entry.playlists.emplace(path, std::move(state));
-	};
-
-	std::vector<std::string> path;
-	for (auto extra : entry.backgroundExtras)
-		visitThemeExtraTree(extra, path, save);
-}
-
 void SystemView::ensureExtras(int index)
 {
 	if (index < 0 || index >= static_cast<int>(mEntries.size()))
@@ -258,37 +141,17 @@ void SystemView::ensureExtras(int index)
 
 	auto system = mEntries[index].object;
 
-	loadExtras(system, true);
+	loadExtras(system);
 
 	for (auto extra : mEntries[index].backgroundExtras)
 		BindingManager::updateBindings(extra, system);
 }
 
-void SystemView::prepareExtras(int index, bool prioritize)
+void SystemView::loadExtras(SystemData* system)
 {
-	if (index < 0 || index >= static_cast<int>(mEntries.size()))
-		return;
-
-	ensureExtras(index);
-
-	for (auto extra : mEntries[index].backgroundExtras)
-		extra->preloadArtwork(prioritize);
-}
-
-void SystemView::loadExtras(SystemData* system, bool preservePlaylists)
-{
-	mExtraResidency.invalidate();
-
 	auto it = std::find_if(mEntries.begin(), mEntries.end(), [system](const SystemViewData& ss) { return ss.object == system; });
 	if (it != mEntries.cend())
 	{
-		if (preservePlaylists)
-			saveExtraPlaylists(*it);
-		else
-			it->playlists.clear();
-
-		it->extrasLoaded = false;
-
 		// delete any existing extras
 		for (auto extra : it->backgroundExtras)
 			delete extra;
@@ -299,34 +162,8 @@ void SystemView::loadExtras(SystemData* system, bool preservePlaylists)
 	// make background extras
 	auto extras = ThemeData::makeExtras(system->getTheme(), "system", mWindow);
 
-	if (preservePlaylists && it != mEntries.cend())
-	{
-		auto restore = [&it](GuiComponent* extra, const std::vector<std::string>& path)
-		{
-			// Roots are restored in the existing initialization loop below.
-			if (path.size() == 1)
-				return;
-
-			auto saved = it->playlists.find(path);
-			if (saved != it->playlists.end())
-				restoreExtraPlaylist(extra, saved->second);
-		};
-
-		std::vector<std::string> path;
-		for (auto extra : extras)
-			visitThemeExtraTree(extra, path, restore);
-	}
-
 	for (auto extra : extras)
 	{
-		if (preservePlaylists && it != mEntries.cend())
-		{
-			auto saved = it->playlists.find(std::vector<std::string>{extra->getTag()});
-
-			if (saved != it->playlists.end() && restoreExtraPlaylist(extra, saved->second))
-				continue;
-		}
-
 		if (extra->isKindOf<VideoComponent>())
 		{
 			auto elem = system->getTheme()->getElement("system", extra->getTag(), "video");
@@ -429,50 +266,6 @@ void SystemView::populate()
 
 		return;
 	}
-}
-
-void SystemView::prepareHiddenSystem(SystemData* system)
-{
-	if (isShowing() || system == nullptr || mEntries.empty())
-		return;
-
-	if (!mCarousel.supportsHiddenArtwork())
-	{
-		releaseHiddenExtras();
-		return;
-	}
-
-	if (getSelected() != system || mCarousel.getScrollingVelocity() != 0)
-	{
-		if (!mCarousel.setHiddenCursor(system))
-			return;
-	}
-
-	if (!mCarousel.prepareHiddenArtwork())
-		return;
-
-	const int cursor = mCarousel.getCursorIndex();
-
-	mLastCursor = cursor;
-	mCamOffset = static_cast<float>(cursor);
-	mExtrasCamOffset = static_cast<float>(cursor);
-	mExtrasFadeOpacity = 0.0f;
-	mExtrasFadeMove = 0.0f;
-	mExtrasFadeOldCursor = -1;
-
-	updateExtraResidency(ExtraResidencyMode::HiddenPrepared, true);
-}
-
-void SystemView::releaseExtrasForGameLaunch()
-{
-	mExtraResidency.invalidate();
-
-	if (isShowing())
-		return;
-
-	mCarousel.releaseHiddenArtwork();
-
-	updateExtraResidency(ExtraResidencyMode::GameLaunch);
 }
 
 void SystemView::goToSystem(SystemData* system, bool animate)
@@ -875,169 +668,6 @@ void SystemView::collectExtraUpdateEntries(std::unordered_set<int>& entries)
 		addEntry(mExtrasFadeOldCursor);
 }
 
-void SystemView::collectExtraResidencyEntries(
-	std::unordered_set<int>& entries, int padding)
-{
-	collectExtraUpdateEntries(entries);
-
-	if (mEntries.empty())
-		return;
-
-	const int entryCount = (int)mEntries.size();
-
-	// Add padding around the original entries.
-	const std::vector<int> activeEntries(entries.begin(), entries.end());
-	const int distance = Math::min(Math::max(0, padding), entryCount - 1);
-
-	for (int index : activeEntries)
-	{
-		for (int offset = 1; offset <= distance; offset++)
-		{
-			entries.insert((index + offset) % entryCount);
-			entries.insert((index - offset + entryCount) % entryCount);
-		}
-	}
-}
-
-void SystemView::ensureWarmExtras()
-{
-	std::unordered_set<int> entries;
-	collectExtraResidencyEntries(entries, EXTRA_LOAD_PADDING);
-
-	const int cursor = mCarousel.getCursorIndex();
-
-	// Request selected artwork before its neighbors.
-	prepareExtras(cursor, true);
-
-	for (int index : entries)
-	{
-		if (index != cursor)
-			prepareExtras(index, false);
-	}
-}
-
-void SystemView::releaseExtras(SystemViewData& entry)
-{
-	mExtraResidency.invalidate();
-	saveExtraPlaylists(entry);
-	setExtraRequired(entry, false);
-
-	for (auto extra : entry.backgroundExtras)
-		delete extra;
-
-	std::vector<GuiComponent*>().swap(entry.backgroundExtras);
-	entry.extrasLoaded = false;
-}
-
-bool SystemView::updateExtraResidency(ExtraResidencyMode mode, bool allowRelease)
-{
-	if (mEntries.empty())
-	{
-		mExtraResidency.invalidate();
-		return true;
-	}
-
-	if (mode != ExtraResidencyMode::Navigation)
-	{
-		// Don't release artwork while the view is still showing.
-		if (isShowing())
-			return false;
-	}
-	else if (!isShowing() || mScreensaverActive || mDisable || mLockExtraChanges || mLockCamOffsetChanges)
-	{
-		return false;
-	}
-
-	const bool maintainRange =
-		mode == ExtraResidencyMode::Navigation ||
-		mode == ExtraResidencyMode::HiddenPrepared;
-
-	const auto key = std::make_tuple(
-		static_cast<int>(mEntries.size()),
-		mCarousel.getCursorIndex(),
-		static_cast<int>(mExtrasCamOffset),
-		static_cast<int>(mExtrasCamOffset + 0.99999f),
-		mExtrasFadeOldCursor,
-		mode);
-
-	std::unordered_set<int> retainEntries;
-
-	if (maintainRange)
-	{
-		const auto work = mExtraResidency.workFor(key);
-
-		if (work == ExtraTracker::Work::None)
-			return true;
-
-		if (work == ExtraTracker::Work::Prepare)
-		{
-			if (mode == ExtraResidencyMode::Navigation)
-				ensureWarmExtras();
-			else
-				prepareExtras(mCarousel.getCursorIndex(), false);
-
-			// Prepare artwork now; wait for cleanup if needed.
-			mExtraResidency.complete(key, true);
-		}
-
-		if (!allowRelease ||
-			isAnimationPlaying(0) ||
-			mCarousel.getScrollingVelocity() != 0 ||
-			TextureResource::getQueueSize() != 0)
-		{
-			return false;
-		}
-
-		collectExtraResidencyEntries(retainEntries, EXTRA_RETAIN_PADDING);
-	}
-	else
-	{
-		// Force a fresh cleanup even if the browsing state hasn't changed.
-		mExtraResidency.invalidate();
-	}
-
-	for (int index = 0; index < static_cast<int>(mEntries.size()); ++index)
-	{
-		auto& entry = mEntries[index];
-
-		if (!entry.extrasLoaded || entry.backgroundExtras.empty() ||
-			retainEntries.count(index) != 0)
-		{
-			continue;
-		}
-
-		// Only release hidden views if their playlist state can be restored.
-		bool canRelease = true;
-		for (auto extra : entry.backgroundExtras)
-		{
-			if (!canReleaseExtraTree(extra, true))
-			{
-				canRelease = false;
-				break;
-			}
-		}
-
-		if (!canRelease)
-			continue;
-
-		releaseExtras(entry);
-
-		// Release one per update, or all eligible extras at game launch.
-		if (mode != ExtraResidencyMode::GameLaunch)
-		{
-			if (maintainRange)
-				mExtraResidency.complete(key, true);
-
-			return false;
-		}
-	}
-
-	if (maintainRange)
-		mExtraResidency.complete(key, false);
-
-	return true;
-}
-
 void SystemView::OnWatcherChanged(IWatcher* component)
 {
 	if (dynamic_cast<NetworkStateWatcher*>(component) != nullptr)
@@ -1074,8 +704,6 @@ void SystemView::update(int deltaTime)
 
 	if (mYButton.isLongPressed(deltaTime))
 		selectRandomSystem();
-
-	updateExtraResidency(ExtraResidencyMode::Navigation);
 }
 
 void SystemView::updateExtraTextBinding()
@@ -1321,8 +949,6 @@ void SystemView::render(const Transform4x4f& parentTrans)
 	if (!Renderer::isVisibleOnScreen(rect))
 		return;
 
-	const bool loaderWasIdle = TextureResource::getQueueSize() == 0;
-
 	auto carouselZindex = mCarousel.getZIndex();
 	auto systemInfoZIndex = mSystemInfo.getZIndex();
 	auto minMax = std::minmax(carouselZindex, systemInfoZIndex);
@@ -1345,8 +971,6 @@ void SystemView::render(const Transform4x4f& parentTrans)
 		renderInfoBar(trans);
 
 	renderExtras(trans, minMax.second, INT16_MAX);
-
-	updateExtraResidency(ExtraResidencyMode::Navigation, loaderWasIdle);
 }
 
 std::vector<HelpPrompt> SystemView::getHelpPrompts()
@@ -1829,13 +1453,10 @@ void SystemView::getCarouselFromTheme(const ThemeData::ThemeElement* elem)
 
 void SystemView::onShow()
 {
-	mExtraResidency.invalidate();
-
 	GuiComponent::onShow();
 	mCarousel.onShow();
 
 	activateExtras(mCarousel.getCursorIndex());
-	updateExtraResidency(ExtraResidencyMode::Navigation, false);
 
 	for (auto sb : mStaticBackgrounds)
 		sb->onShow();
@@ -1846,8 +1467,6 @@ void SystemView::onShow()
 
 void SystemView::onHide()
 {
-	mExtraResidency.invalidate();
-
 	finishAnimation(0);
 	cancelAnimation(1);
 	cancelAnimation(2);
@@ -1920,7 +1539,6 @@ void SystemView::activateExtras(int cursor, bool activate)
 	}
 
 	setExtraRequired(data, activate);
-
 }
 
 SystemData* SystemView::getActiveSystem()

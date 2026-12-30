@@ -8,8 +8,6 @@
 #include "Window.h"
 #include "Log.h"
 #include "BindingManager.h"
-#include <cmath>
-#include "resources/TextureResource.h"
 
 // buffer values for scrolling velocity (left, stopped, right)
 const int logoBuffersLeft[] = { -5, -2, -1 };
@@ -69,10 +67,6 @@ CarouselComponent::~CarouselComponent()
 
 void CarouselComponent::clearEntries()
 {
-	mArtworkResidency.invalidate();
-	cancelAnimation(0);
-	mResidentLogos.clear();
-
 	mWasRendered = false;
 	mLogoStoryboardsRunning = false;
 	mEntries.clear();
@@ -179,32 +173,17 @@ void CarouselComponent::startLogoStoryboard(GuiComponent& logo)
 	mLogoStoryboardsRunning = true;
 }
 
-void CarouselComponent::getActiveRange(int& first, int& last)
+void CarouselComponent::getLogoRange(int& first, int& last)
 {
-	getLogoRange(mCamOffset, first, last);
-}
+	int center = (int)(mCamOffset);
+	int logoCount = Math::min(mMaxLogoCount, (int)mEntries.size());
 
-void CarouselComponent::getLogoRange(float offset, int& first, int& last)
-{
-	const int entryCount = (int)mEntries.size();
-
-	if (entryCount == 0)
-	{
-		first = 0;
-		last = -1;
-		return;
-	}
-
-	const int center = (int)std::floor(offset);
-	const int logoCount = Math::min(mMaxLogoCount, entryCount);
-
-	int bufferIndex =
-		Math::max(0, Math::min(2, getScrollingVelocity() + 1));
-
+	// Adding texture loading buffers depending on scrolling speed and status
+	int bufferIndex = Math::max(0, Math::min(2, getScrollingVelocity() + 1));
 	int bufferLeft = logoBuffersLeft[bufferIndex];
 	int bufferRight = logoBuffersRight[bufferIndex];
 
-	if (logoCount == 1 && offset == 0)
+	if (logoCount == 1 && mCamOffset == 0)
 	{
 		bufferLeft = 0;
 		bufferRight = 0;
@@ -216,53 +195,49 @@ void CarouselComponent::getLogoRange(float offset, int& first, int& last)
 
 void CarouselComponent::update(int deltaTime)
 {
-	if (!isShowing())
-		return;
-
-	updateArtworkResidency();
-
-	if (!mEntries.empty())
+	const int count = (int)mEntries.size();
+	if (count > 0)
 	{
-		const int entryCount = (int)mEntries.size();
+		int first, last;
+		getLogoRange(first, last);
 
-		int first;
-		int last;
-		getActiveRange(first, last);
+		// A short carousel can render the same logo more than once.
+		const int visible = Math::min(count, last - first + 1);
+		int index = first % count;
+		if (index < 0)
+			index += count;
 
-		// A short carousel may draw the same logo more than once.
-		const int visible = Math::min(entryCount, last - first + 1);
-		const int start = (first % entryCount + entryCount) % entryCount;
-		auto inRange = [=](int index)
-		{
-			return (index + entryCount - start) % entryCount < visible;
-		};
-		auto updateLogo = [this, deltaTime](int index)
+		const int start = index;
+		bool cursorUpdated = false;
+		for (int i = 0; i < visible; i++)
 		{
 			const auto& logo = mEntries[index].data.logo;
-			if (logo && logo->isShowing())
+			if (logo)
 				logo->update(deltaTime);
-		};
 
-		for (int i = 0; i < visible; ++i)
-			updateLogo((start + i) % entryCount);
+			if (index == mCursor)
+				cursorUpdated = true;
 
-		// A jump can move both ends of a transition outside the camera range.
-		if (mCursor >= 0 && mCursor < entryCount && !inRange(mCursor))
-			updateLogo(mCursor);
-		if (mLastCursor >= 0 && mLastCursor < entryCount && mLastCursor != mCursor && !inRange(mLastCursor))
-			updateLogo(mLastCursor);
+			if (++index == count)
+				index = 0;
+		}
 
-		// Finish finite transitions without updating offscreen media.
+		// A jump can activate a logo before it reaches the camera.
+		if (!cursorUpdated && mCursor >= 0 && mCursor < count && mEntries[mCursor].data.logo)
+			mEntries[mCursor].data.logo->update(deltaTime);
+
+		// Logos can leave the camera range before their storyboards finish.
 		if (mLogoStoryboardsRunning)
 		{
 			mLogoStoryboardsRunning = false;
-			for (int i = 0; i < entryCount; ++i)
+			for (int i = 0; i < count; ++i)
 			{
 				const auto& logo = mEntries[i].data.logo;
 				if (!logo)
 					continue;
 
-				const bool updated = logo->isShowing() && (inRange(i) || i == mCursor || i == mLastCursor);
+				const int offset = i < start ? i + count - start : i - start;
+				const bool updated = offset < visible || i == mCursor;
 				mLogoStoryboardsRunning |= logo->updatePendingStoryboards(deltaTime, updated);
 			}
 		}
@@ -271,18 +246,10 @@ void CarouselComponent::update(int deltaTime)
 	listUpdate(deltaTime);
 
 	GuiComponent::update(deltaTime);
-	updateArtworkResidency();
 }
 
 void CarouselComponent::onCursorChanged(const CursorState& state)
 {
-	if (mEntries.empty())
-	{
-		cancelAnimation(0);
-		mResidentLogos.clear();
-		return;
-	}
-
 	// update help style
 	updateHelpPrompts();
 
@@ -331,13 +298,7 @@ void CarouselComponent::onCursorChanged(const CursorState& state)
 	if (!mScrollSound.empty())
 		Sound::get(mScrollSound)->play();
 
-	Animation* anim;
-	bool move_carousel = Settings::getInstance()->getBool("MoveCarousel");
-
-	if (Settings::PowerSaverMode() == "instant")
-		move_carousel = false;
-
-	cancelAnimation(0);
+	ensureLogos();
 
 	int oldCursor = mLastCursor;
 	
@@ -381,9 +342,14 @@ void CarouselComponent::onCursorChanged(const CursorState& state)
 			continue;
 
 		auto logo = mEntries.at(i).data.logo;
-		if (logo && logo->isShowing() && logo->selectStoryboard("scroll"))
+		if (logo && logo->selectStoryboard("scroll"))
 			startLogoStoryboard(*logo);
 	}
+
+	Animation* anim;
+	bool move_carousel = Settings::getInstance()->getBool("MoveCarousel");
+	if (Settings::PowerSaverMode() == "instant")
+		move_carousel = false;
 
 	if (transition_style == "fade" || transition_style == "fade & slide")
 	{
@@ -428,13 +394,7 @@ void CarouselComponent::onCursorChanged(const CursorState& state)
 	mLastCursor = mCursor;
 	mLastCursorState = state;
 
-	mWindow->normalizeNextUpdate();
-
-	setAnimation(anim, 0, [this] {
-		updateArtworkResidency();
-	});
-
-	updateArtworkResidency();
+	setAnimation(anim, 0);
 }
 
 void CarouselComponent::render(const Transform4x4f& parentTrans)
@@ -448,8 +408,6 @@ void CarouselComponent::render(const Transform4x4f& parentTrans)
 	if (!Renderer::isVisibleOnScreen(rect))
 		return;
 
-	const bool loaderWasIdle = TextureResource::getQueueSize() == 0;
-
 	Renderer::pushClipRect(rect);
 	renderCarousel(trans);
 	Renderer::popClipRect();
@@ -459,8 +417,6 @@ void CarouselComponent::render(const Transform4x4f& parentTrans)
 		mWasRendered = true;
 		onShow();
 	}
-
-	updateArtworkResidency(loaderWasIdle);
 }
 
 std::vector<HelpPrompt> CarouselComponent::getHelpPrompts()
@@ -483,196 +439,30 @@ void CarouselComponent::setDefaultBackground(unsigned int color, unsigned int co
 }
 
 //  Render system carousel
-std::shared_ptr<GuiComponent> CarouselComponent::retainLogo(int index)
+void CarouselComponent::ensureLogos()
 {
-	const int count = (int)mEntries.size();
-	index = (index % count + count) % count;
-
-	auto& entry = mEntries[index];
-	ensureLogo(entry);
-
-	if (mResidentLogos.insert(entry.data.logo).second)
-	{
-		mArtworkResidency.invalidate();
-		entry.data.logo->preloadArtwork(false);
-	}
-
-	return entry.data.logo;
-}
-
-bool CarouselComponent::setHiddenCursor(IBindable* object)
-{
-	if (isShowing())
-		return false;
-
-	auto entry = findEntry(object);
-	if (entry == mEntries.end())
-		return false;
-
-	cancelAnimation(0);
-	cancelAnimation(1);
-	cancelAnimation(2);
-
-	// Stop scrolling without triggering a cursor change.
-	mScrollVelocity = 0;
-	listInput(0);
-	mTitleOverlayOpacity = 0;
-
-	mCursor = static_cast<int>(entry - mEntries.begin());
-	mCamOffset = static_cast<float>(mCursor);
-	mLastCursor = mCursor;
-	mLastCursorState = CURSOR_STOPPED;
-
-	mPressedCursor = -1;
-
-	return true;
-}
-
-bool CarouselComponent::visitArtworkChildren(
-	const std::function<bool(GuiComponent*)>& visitor)
-{
-	if (!GuiComponent::visitArtworkChildren(visitor))
-		return false;
-
-	for (const auto& entry : mEntries)
-	{
-		if (entry.data.logo && !visitor(entry.data.logo.get()))
-			return false;
-	}
-
-	return true;
-}
-
-void CarouselComponent::releaseArtwork()
-{
-	if (isShowing())
+	if (mEntries.size() == 0)
 		return;
 
-	GuiComponent::releaseArtwork();
+	int center = mCursor;
+	int logoCount = Math::min(mMaxLogoCount, (int)mEntries.size());
+	int bufferLeft = logoBuffersLeft[0];
+	int bufferRight = logoBuffersRight[0];
 
-	mResidentLogos.clear();
-	mArtworkResidency.invalidate();
-}
-
-void CarouselComponent::releaseHiddenArtwork()
-{
-	releaseArtwork();
-}
-
-bool CarouselComponent::prepareHiddenArtwork()
-{
-	if (isShowing())
-		return false;
-
-	return updateArtworkResidency(true, true);
-}
-
-bool CarouselComponent::updateArtworkResidency(bool allowRelease, bool prepareHidden)
-{
-	if (mEntries.empty())
+	if (logoCount == 1)
 	{
-		mArtworkResidency.invalidate();
-		return true;
+		bufferLeft = 0;
+		bufferRight = 0;
 	}
 
-	const int count = static_cast<int>(mEntries.size());
-	const bool showing = isShowing();
-
-	int first, last;
-	getActiveRange(first, last);
-
-	const auto key = std::make_tuple(first, last, count, mCursor, showing, prepareHidden);
-	const auto work = mArtworkResidency.workFor(key);
-
-	if (work == ArtworkTracker::Work::None)
-		return true;
-
-	bool canRelease = allowRelease &&
-		(showing || prepareHidden) &&
-		!isAnimationPlaying(0) &&
-		getScrollingVelocity() == 0 &&
-		TextureResource::getQueueSize() == 0;
-
-	// Prepare the new range even if cleanup has to wait.
-	if (work == ArtworkTracker::Work::Cleanup && !canRelease)
-		return false;
-
-	std::set<std::shared_ptr<GuiComponent>> visible;
-	std::set<std::shared_ptr<GuiComponent>> retained;
-
-	if (showing)
+	for (int i = center - logoCount / 2 + bufferLeft; i <= center + logoCount / 2 + bufferRight; i++)
 	{
-		const int warmCount = std::min(last - first + 5, count);
+		int index = i % (int)mEntries.size();
+		if (index < 0)
+			index += (int)mEntries.size();
 
-		for (int offset = 0; offset < warmCount; ++offset)
-			retainLogo(first - 2 + offset);
+		ensureLogo(mEntries.at(index));
 	}
-
-	if (showing || prepareHidden)
-	{
-		const int activeCount = std::min(last - first + 1, count);
-
-		for (int offset = 0; offset < activeCount; ++offset)
-		{
-			auto logo = retainLogo(first + offset);
-
-			if (showing)
-			{
-				if (work == ArtworkTracker::Work::Prepare)
-					logo->preloadArtwork(true);
-
-				visible.insert(logo);
-			}
-		}
-	}
-
-	const int retainCount = std::min(last - first + 9, count);
-
-	for (int offset = 0; offset < retainCount; ++offset)
-	{
-		const int index = ((first - 4 + offset) % count + count) % count;
-
-		if (mEntries[index].data.logo)
-			retained.insert(mEntries[index].data.logo);
-	}
-
-	// Check again since preparing the range may have queued more artwork.
-	if (canRelease)
-		canRelease = TextureResource::getQueueSize() == 0;
-
-	bool cleanupPending = false;
-
-	for (auto it = mResidentLogos.begin(); it != mResidentLogos.end(); )
-	{
-		auto logo = *it;
-
-		if (visible.count(logo))
-		{
-			if (!logo->isShowing())
-				logo->onShow();
-		}
-		else if (logo->isShowing())
-		{
-			logo->onHide();
-		}
-
-		if (canRelease && !retained.count(logo))
-		{
-			logo->releaseArtwork();
-			it = mResidentLogos.erase(it);
-			canRelease = false;
-		}
-		else
-		{
-			if (!retained.count(logo))
-				cleanupPending = true;
-
-			++it;
-		}
-	}
-
-	mArtworkResidency.complete(key, cleanupPending);
-	return !cleanupPending;
 }
 
 //  Render system carousel
@@ -741,9 +531,8 @@ void CarouselComponent::renderCarousel(const Transform4x4f& trans)
 	if (mLogoPos.y() >= 0)
 		yOff = mLogoPos.y() - (mType == CarouselType::VERTICAL ? (mCamOffset * logoSpacing[1]) : 0);
 
-	int first;
-	int last;
-	getActiveRange(first, last);
+	int first, last;
+	getLogoRange(first, last);
 
 	auto renderLogo = [this, carouselTrans, logoSpacing, xOff, yOff](int i)
 	{
@@ -778,7 +567,7 @@ void CarouselComponent::renderCarousel(const Transform4x4f& trans)
 		int opacity = (int)Math::round(opref + ((0xFF - opref) * (1.0f - fabs(distance))));
 		opacity = Math::max((int)opref, opacity);
 
-		retainLogo(index);
+		ensureLogo(mEntries.at(index));
 
 		const std::shared_ptr<GuiComponent> &comp = mEntries.at(index).data.logo;
 		if (mType == CarouselType::VERTICAL_WHEEL || mType == CarouselType::HORIZONTAL_WHEEL)
@@ -798,7 +587,6 @@ void CarouselComponent::renderCarousel(const Transform4x4f& trans)
 
 
 	std::vector<int> activePositions;
-
 	for (int i = first; i <= last; i++)
 	{
 		int index = i % (int)mEntries.size();
@@ -908,17 +696,22 @@ void CarouselComponent::getCarouselFromTheme(const ThemeData::ThemeElement* elem
 
 void CarouselComponent::onShow()
 {
-	mArtworkResidency.invalidate();
-	GuiComponent::onShow();
-	updateArtworkResidency();
+	GuiComponent::onShow();		
 
 	if (!mWasRendered)
 	{
-		// Start the storyboards on the first render.
+		// If it's not rendered yet, every logo is null. Do defer storyboarding to the 1st render()
 		return;
 	}
 
 	bool cursorStoryboardSet = false;
+
+	for (int i = 0; i < mEntries.size(); i++)
+	{
+		auto logo = mEntries.at(i).data.logo;
+		if (logo)
+			logo->isShowing() = true;
+	}
 
 	if (mCursor >= 0 && mCursor < mEntries.size())
 	{
@@ -946,20 +739,21 @@ void CarouselComponent::onShow()
 			continue;
 
 		auto logo = mEntries.at(i).data.logo;
-		if (logo && logo->isShowing() && (logo->selectStoryboard("scroll") || logo->selectStoryboard()))
+		if (logo && (logo->selectStoryboard("scroll") || logo->selectStoryboard()))
 			startLogoStoryboard(*logo);
 	}
 }
 
 void CarouselComponent::onHide()
 {
-	mArtworkResidency.invalidate();
-	GuiComponent::onHide();
+	GuiComponent::onHide();	
 
-	cancelAnimation(0);
-	mCamOffset = (float)mCursor;
-
-	updateArtworkResidency();
+	for (int i = 0; i < mEntries.size(); i++)
+	{
+		auto logo = mEntries.at(i).data.logo;
+		if (logo)
+			logo->isShowing() = false;
+	}
 }
 
 void CarouselComponent::onScreenSaverActivate()
@@ -1117,7 +911,6 @@ void CarouselComponent::add(const std::string& name, IBindable* obj, bool preloa
 
 void CarouselComponent::applyTheme(const std::shared_ptr<ThemeData>& theme, const std::string& view, const std::string& element, unsigned int properties)
 {
-	mArtworkResidency.invalidate();
 	mTheme = theme;
 	mThemeViewName = view;
 

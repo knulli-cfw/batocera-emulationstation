@@ -119,7 +119,6 @@ private:
 	static ViewController* sInstance;
 
 	void playViewTransition(bool forceImmediate);
-	void releaseInactiveGameListView(bool forGameLaunch = false);
 	bool doLaunchGame(FileData* game, LaunchGameOptions options);
 	bool checkLaunchOptions(FileData* game, LaunchGameOptions options, Vector3f center, Vector2f targetSize);
 	std::shared_future<bool> checkMissingBiosAsync(FileData* game);
