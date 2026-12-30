@@ -86,7 +86,7 @@ msgstr "zadajte cestu ku kabici"
 msgid "Fan art"
 msgstr "Fan art"
 
-msgid "enter path to fanart"
+msgid "enter path to fan art"
 msgstr "zadajte cestu k fanartu"
 
 msgid "Title shot"
@@ -903,7 +903,7 @@ msgstr "Hotkey"
 msgid "DEFAULT"
 msgstr "Predvolené"
 
-msgid "NO DEVICE FOUND (JAMMASD, IPAC, ...)"
+msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr "Nenašlo sa zariadenie (JammaSD, IPAC)"
 
 msgid "DECLARE A NEW GLOBAL HOTKEY"
@@ -2212,7 +2212,7 @@ msgstr "Obrázok pri spustení Batocera"
 msgid "SPLASH SETTING"
 msgstr "Nastavenia úvodnej obrazovky"
 
-msgid "RETROACHIEVEMENT SETTINGS"
+msgid "RETROACHIEVEMENTS SETTINGS"
 msgstr "Nastavenia Retroachievements"
 
 msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
@@ -2389,10 +2389,9 @@ msgstr "Uložené pozície"
 msgid "AUTO SAVE/LOAD"
 msgstr "Automaticky uložiť/načítať"
 
-msgid "Load latest savestate on game launch and savestate when exiting game."
+msgid "Load latest savestate on game launch and save state when exiting game."
 msgstr ""
-"Načítať posledný uložený stav pri spustení hry a uložiť stav pri ukončení "
-"hry."
+"Načítať najnovší uložený stav pri spustení hry a uložiť stav pri ukočení hry."
 
 msgid "DUMP SRM SAVES WHILE IN GAME"
 msgstr ""
@@ -2778,25 +2777,25 @@ msgstr "Stav internetu"
 msgid "HOSTNAME"
 msgstr "Názov hostiteľa"
 
-msgid "ENABLE WIFI"
+msgid "ENABLE WI-FI"
 msgstr "Povoliť Wi-Fi"
 
-msgid "WIFI SSID"
+msgid "WI-FI SSID"
 msgstr "Názov siete"
 
-msgid "WIFI KEY"
+msgid "WI-FI KEY"
 msgstr "Wi-Fi heslo"
 
-msgid "WIFI COUNTRY"
-msgstr "Krajina WIFI"
+msgid "WI-FI COUNTRY"
+msgstr "Krajina WI-FI"
 
 msgid "N/A"
 msgstr "N/A"
 
-msgid "WIFI ENABLED"
+msgid "WI-FI ENABLED"
 msgstr "Wi-Fi povolené"
 
-msgid "WIFI CONFIGURATION ERROR"
+msgid "WI-FI CONFIGURATION ERROR"
 msgstr "Chyba konfigurácie Wi-Fi"
 
 msgid "QUICK ACCESS"
@@ -3213,9 +3212,6 @@ msgstr "Hodnotenie komunity"
 msgid "VIDEO"
 msgstr "Video"
 
-msgid "FANART"
-msgstr "Fanart"
-
 msgid "BEZEL (16:9)"
 msgstr "Okraj (16:9)"
 
@@ -3335,9 +3331,6 @@ msgstr "Zobraziť úspechy tejto hry"
 
 msgid "GAME"
 msgstr "Hra"
-
-msgid "SAVE STATES"
-msgstr "Uložené pozície"
 
 msgid "OPEN"
 msgstr "Otvoriť"
@@ -3626,8 +3619,8 @@ msgstr "Neoficiálne úspechy"
 msgid "Enable unlocking of unofficial achievements."
 msgstr "Povoliť odomknutie vlastných úspechov."
 
-msgid "RETROACHIEVEMENT UNLOCK SOUND"
-msgstr "RetroAchievement odomknúť zvuk"
+msgid "RETROACHIEVEMENTS UNLOCK SOUND"
+msgstr "RetroAchievements odomknúť zvuk"
 
 msgid "UNLOCK SOUND"
 msgstr "Odomknúť zvuk"
@@ -3635,8 +3628,8 @@ msgstr "Odomknúť zvuk"
 msgid "SHOW RETROACHIEVEMENTS ENTRY IN MAIN MENU"
 msgstr "Zobraziť položku Retroachievements v hlavnej ponuke"
 
-msgid "View your RetroAchievement stats right from the main menu!"
-msgstr "Zobraziť vaše RetroAchievement štatistiky z hlavnej ponuky!"
+msgid "View your RetroAchievements stats right from the main menu!"
+msgstr "Zobraziť vaše RetroAchievements štatistiky z hlavnej ponuky!"
 
 msgid "UNABLE TO ACTIVATE RETROACHIEVEMENTS:"
 msgstr "Nemôžem aktivovať RetroAchievementy:"
@@ -3770,7 +3763,7 @@ msgstr "Navigačná lišta"
 msgid "Games similar to"
 msgstr "Hry podobné ako"
 
-msgid "SAVE STATES (HOLD)"
+msgid "SAVESTATES (HOLD)"
 msgstr "Uložiť stavy (podržať)"
 
 msgid "GAME OPTIONS (HOLD)"
@@ -3796,11 +3789,11 @@ msgid "Times played"
 msgstr "Počet hraní"
 
 #, c-format
-msgid "This folder contains %i game, including :%s"
-msgid_plural "This folder contains %i games, including :%s"
-msgstr[0] "Tento priečinok obsahuje %i hru, vrátane:%s"
-msgstr[1] "Tento priečinok obsahuje %i hry, vrátane:%s"
-msgstr[2] "Tento priečinok obsahuje %i hier, vrátane:%s"
+msgid "This folder contains %i game, including: %s"
+msgid_plural "This folder contains %i games, including: %s"
+msgstr[0] "Tento priečinok obsahuje %i hru, vrátane: %s"
+msgstr[1] "Tento priečinok obsahuje %i hry, vrátane: %s"
+msgstr[2] "Tento priečinok obsahuje %i hier, vrátane: %s"
 
 msgid "Full"
 msgstr "Plné"
@@ -3958,8 +3951,8 @@ msgstr "4 hráči"
 msgid "never played"
 msgstr "nikdy nehrané"
 
-msgid "retroachievements"
-msgstr "retroachievements"
+msgid "RetroAchievements"
+msgstr "RetroAchievements"
 
 msgid "arcade"
 msgstr "arkáda"
@@ -3997,11 +3990,11 @@ msgid "Various"
 msgstr "Rôzne"
 
 #, c-format
-msgid "This collection contains %i game:%s"
-msgid_plural "This collection contains %i games, including:%s"
-msgstr[0] "Táto kolekcia obsahuje %i hru:%s"
-msgstr[1] "Táto kolekcia obsahuje %i hry, vrátane:%s"
-msgstr[2] "Táto kolekcia obsahuje %i hier, vrátane:%s"
+msgid "This collection contains %i game: %s"
+msgid_plural "This collection contains %i games, including: %s"
+msgstr[0] "Táto kolekcia obsahuje %i hru: %s"
+msgstr[1] "Táto kolekcia obsahuje %i hry, vrátane: %s"
+msgstr[2] "Táto kolekcia obsahuje %i hier, vrátane: %s"
 
 msgid "Searching for devices..."
 msgstr "Hľadám zariadenia..."
@@ -4328,7 +4321,7 @@ msgstr "Stlačte niečo"
 msgid "ALREADY TAKEN"
 msgstr "Už použité"
 
-msgid "SHIFTS FOR UPPER,LOWER, AND SPECIAL"
+msgid "SHIFTS FOR UPPER, LOWER, AND SPECIAL"
 msgstr "Zdvih pre horný, dolný a špeciálny"
 
 msgid "ALT GR"

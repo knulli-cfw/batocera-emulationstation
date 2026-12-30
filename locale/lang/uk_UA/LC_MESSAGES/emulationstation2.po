@@ -83,7 +83,7 @@ msgstr "введіть шлях для коробки"
 msgid "Fan art"
 msgstr "Фан арт"
 
-msgid "enter path to fanart"
+msgid "enter path to fan art"
 msgstr "введіть шлях для фан арту"
 
 msgid "Title shot"
@@ -896,7 +896,7 @@ msgstr "ГАРЯЧА КНОПКА"
 msgid "DEFAULT"
 msgstr ""
 
-msgid "NO DEVICE FOUND (JAMMASD, IPAC, ...)"
+msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr ""
 
 msgid "DECLARE A NEW GLOBAL HOTKEY"
@@ -2190,7 +2190,7 @@ msgstr ""
 msgid "SPLASH SETTING"
 msgstr ""
 
-msgid "RETROACHIEVEMENT SETTINGS"
+msgid "RETROACHIEVEMENTS SETTINGS"
 msgstr "НАЛАШТУВАННЯ РЕСТРОДОСЯГНЕНЬ"
 
 msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
@@ -2363,7 +2363,7 @@ msgstr ""
 msgid "AUTO SAVE/LOAD"
 msgstr ""
 
-msgid "Load latest savestate on game launch and savestate when exiting game."
+msgid "Load latest savestate on game launch and save state when exiting game."
 msgstr ""
 
 msgid "DUMP SRM SAVES WHILE IN GAME"
@@ -2749,25 +2749,25 @@ msgstr "СТАТУС ІНТЕРНЕТУ"
 msgid "HOSTNAME"
 msgstr "ІМ'Я ХОСТУ"
 
-msgid "ENABLE WIFI"
+msgid "ENABLE WI-FI"
 msgstr "УВІМКНУТИ WI-FI"
 
-msgid "WIFI SSID"
+msgid "WI-FI SSID"
 msgstr "ІМ'Я МЕРЕЖІ WI-FI"
 
-msgid "WIFI KEY"
+msgid "WI-FI KEY"
 msgstr "ПАРОЛЬ МЕРЕЖІ WI-FI"
 
-msgid "WIFI COUNTRY"
+msgid "WI-FI COUNTRY"
 msgstr ""
 
 msgid "N/A"
 msgstr ""
 
-msgid "WIFI ENABLED"
+msgid "WI-FI ENABLED"
 msgstr "WI-FI УВІМКНУТО"
 
-msgid "WIFI CONFIGURATION ERROR"
+msgid "WI-FI CONFIGURATION ERROR"
 msgstr "ПОМИЛКА КОНФІГУРАЦІЇ WI-FI"
 
 msgid "QUICK ACCESS"
@@ -3182,9 +3182,6 @@ msgstr ""
 msgid "VIDEO"
 msgstr ""
 
-msgid "FANART"
-msgstr ""
-
 msgid "BEZEL (16:9)"
 msgstr ""
 
@@ -3299,9 +3296,6 @@ msgid "VIEW THIS GAME'S ACHIEVEMENTS"
 msgstr ""
 
 msgid "GAME"
-msgstr ""
-
-msgid "SAVE STATES"
 msgstr ""
 
 msgid "OPEN"
@@ -3591,7 +3585,7 @@ msgstr ""
 msgid "Enable unlocking of unofficial achievements."
 msgstr ""
 
-msgid "RETROACHIEVEMENT UNLOCK SOUND"
+msgid "RETROACHIEVEMENTS UNLOCK SOUND"
 msgstr "ЗВУК РОЗБЛОКУВАННЯ РЕТРОДОСЯГНЕНЬ"
 
 msgid "UNLOCK SOUND"
@@ -3600,7 +3594,7 @@ msgstr "ЗВУК РОЗБЛОКУВАННЯ"
 msgid "SHOW RETROACHIEVEMENTS ENTRY IN MAIN MENU"
 msgstr "ВІДОБРАЖАТИ РЕТРОДОСЯГНЕННЯ В ГОЛОВНОМУ МЕНЮ"
 
-msgid "View your RetroAchievement stats right from the main menu!"
+msgid "View your RetroAchievements stats right from the main menu!"
 msgstr "Переглянути статистику ваших РетроДосягненнь в головному меню! "
 
 msgid "UNABLE TO ACTIVATE RETROACHIEVEMENTS:"
@@ -3735,7 +3729,7 @@ msgstr ""
 msgid "Games similar to"
 msgstr ""
 
-msgid "SAVE STATES (HOLD)"
+msgid "SAVESTATES (HOLD)"
 msgstr ""
 
 msgid "GAME OPTIONS (HOLD)"
@@ -3761,8 +3755,8 @@ msgid "Times played"
 msgstr "Зіграно раз"
 
 #, c-format
-msgid "This folder contains %i game, including :%s"
-msgid_plural "This folder contains %i games, including :%s"
+msgid "This folder contains %i game, including: %s"
+msgid_plural "This folder contains %i games, including: %s"
 msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
@@ -3917,7 +3911,7 @@ msgstr "4 гравці"
 msgid "never played"
 msgstr "не запускалась"
 
-msgid "retroachievements"
+msgid "RetroAchievements"
 msgstr "ретродосягнення"
 
 msgid "arcade"
@@ -3956,8 +3950,8 @@ msgid "Various"
 msgstr "Різні"
 
 #, c-format
-msgid "This collection contains %i game:%s"
-msgid_plural "This collection contains %i games, including:%s"
+msgid "This collection contains %i game: %s"
+msgid_plural "This collection contains %i games, including: %s"
 msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
@@ -4285,7 +4279,7 @@ msgstr "НАТИСНІТЬ БУДЬ-ЯКУ КНОПКУ"
 msgid "ALREADY TAKEN"
 msgstr "ВЖЕ ЗАЙНЯТО"
 
-msgid "SHIFTS FOR UPPER,LOWER, AND SPECIAL"
+msgid "SHIFTS FOR UPPER, LOWER, AND SPECIAL"
 msgstr "SHIFT ДЛЯ РЕЄСТРУ ТА СИМВОЛІВ"
 
 msgid "ALT GR"

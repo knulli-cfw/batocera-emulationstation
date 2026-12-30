@@ -88,7 +88,7 @@ msgstr "أدخل مسار الغلاف"
 msgid "Fan art"
 msgstr "تصاميم هواة"
 
-msgid "enter path to fanart"
+msgid "enter path to fan art"
 msgstr "أدخل مسار تصاميم الهواة"
 
 msgid "Title shot"
@@ -905,8 +905,8 @@ msgstr "مفتاح اختصار"
 msgid "DEFAULT"
 msgstr "افتراضي"
 
-msgid "NO DEVICE FOUND (JAMMASD, IPAC, ...)"
-msgstr "لم يتم العثور على جهاز (JAMMASD، IPAC، ...)"
+msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
+msgstr "لم يتم العثور على جهاز (JAMMASD، IPAC…)"
 
 msgid "DECLARE A NEW GLOBAL HOTKEY"
 msgstr "تعيين مفتاح اختصار عام جديد"
@@ -2210,7 +2210,7 @@ msgstr "صورة إقلاع باتْسِيرا"
 msgid "SPLASH SETTING"
 msgstr "خصائص شاشة الافتتاحية"
 
-msgid "RETROACHIEVEMENT SETTINGS"
+msgid "RETROACHIEVEMENTS SETTINGS"
 msgstr "خصائص إنجازات ريترو"
 
 msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
@@ -2387,8 +2387,8 @@ msgstr "حالات الحفظ"
 msgid "AUTO SAVE/LOAD"
 msgstr "الحفظ/التحميل التلقائي"
 
-msgid "Load latest savestate on game launch and savestate when exiting game."
-msgstr "تشغيل آخر حالة حفظ للعبة حين تشغيلها وحفظ الحالة عند الخروج منها."
+msgid "Load latest savestate on game launch and save state when exiting game."
+msgstr "تحميل آخر مِلف حفظ حين تشغيل اللعبة وحفظ حالة اللعبة حين الخروج."
 
 msgid "DUMP SRM SAVES WHILE IN GAME"
 msgstr ""
@@ -2775,25 +2775,25 @@ msgstr "حالة الإنترنت"
 msgid "HOSTNAME"
 msgstr "اسم المضيف"
 
-msgid "ENABLE WIFI"
+msgid "ENABLE WI-FI"
 msgstr "تفعيل الويفي"
 
-msgid "WIFI SSID"
+msgid "WI-FI SSID"
 msgstr "اسم الشبكة"
 
-msgid "WIFI KEY"
+msgid "WI-FI KEY"
 msgstr "كلمة سر الوايفاي"
 
-msgid "WIFI COUNTRY"
-msgstr "دولة الواي فاي"
+msgid "WI-FI COUNTRY"
+msgstr "دولة الوايفاي"
 
 msgid "N/A"
 msgstr "غير متاح"
 
-msgid "WIFI ENABLED"
+msgid "WI-FI ENABLED"
 msgstr "تم تفعيل الـ WIFI"
 
-msgid "WIFI CONFIGURATION ERROR"
+msgid "WI-FI CONFIGURATION ERROR"
 msgstr "خطأ في إعدادات الواي فاي"
 
 msgid "QUICK ACCESS"
@@ -3208,9 +3208,6 @@ msgstr "تقييم الجماهير"
 msgid "VIDEO"
 msgstr "فيديو"
 
-msgid "FANART"
-msgstr "تصاميم الهواة"
-
 msgid "BEZEL (16:9)"
 msgstr "حواف (٩:١٦)"
 
@@ -3330,9 +3327,6 @@ msgstr "عرض إنجازات اللعبة"
 
 msgid "GAME"
 msgstr "اللعبة"
-
-msgid "SAVE STATES"
-msgstr "حالات الحفظ"
 
 msgid "OPEN"
 msgstr "فتح"
@@ -3622,7 +3616,7 @@ msgstr "إنجازات غير رسمية"
 msgid "Enable unlocking of unofficial achievements."
 msgstr ".تمكين فتح الإنجازات غير الرسمية"
 
-msgid "RETROACHIEVEMENT UNLOCK SOUND"
+msgid "RETROACHIEVEMENTS UNLOCK SOUND"
 msgstr "صوت فتح إنجاز من إنجازات الريترو"
 
 msgid "UNLOCK SOUND"
@@ -3631,7 +3625,7 @@ msgstr "فك قُفل الصوت"
 msgid "SHOW RETROACHIEVEMENTS ENTRY IN MAIN MENU"
 msgstr "عرض خِيار إنجازات الريترو في القائمة الأساسية"
 
-msgid "View your RetroAchievement stats right from the main menu!"
+msgid "View your RetroAchievements stats right from the main menu!"
 msgstr "عرض إحصائيات إنجازاتك للريترو من القائمة الأساسية!"
 
 msgid "UNABLE TO ACTIVATE RETROACHIEVEMENTS:"
@@ -3775,8 +3769,8 @@ msgstr "شريط التنقل"
 msgid "Games similar to"
 msgstr "ألعاب متشابهة مع"
 
-msgid "SAVE STATES (HOLD)"
-msgstr "حالات الحفظ (ابقى ضاغطا)"
+msgid "SAVESTATES (HOLD)"
+msgstr "حالات الحفظ (اضغط مع الاستمرار)"
 
 msgid "GAME OPTIONS (HOLD)"
 msgstr "خيارات اللعبة (ابقى ضاغطا)"
@@ -3801,14 +3795,14 @@ msgid "Times played"
 msgstr "مرات اللعب"
 
 #, c-format
-msgid "This folder contains %i game, including :%s"
-msgid_plural "This folder contains %i games, including :%s"
-msgstr[0] "يحتوي هذا الملف على %i لعبة، بما في ذلك :%s"
-msgstr[1] "يحتوي هذا الملف على %i لعبة، بما في ذلك :%s"
-msgstr[2] "يحتوي هذا الملف على لعبتين %i ، بما في ذلك :%s"
-msgstr[3] "يحتوي هذا الملف على %i ألعاب، بما في ذلك :%s"
-msgstr[4] "يحتوي هذا الملف على %i لعبة، بما في ذلك :%s"
-msgstr[5] "يحتوي هذا الملف على %i لعبة، بما في ذلك :%s"
+msgid "This folder contains %i game, including: %s"
+msgid_plural "This folder contains %i games, including: %s"
+msgstr[0] "يحتوي هذا الملف على %i لعبة، بما في ذلك: %s"
+msgstr[1] "يحتوي هذا الملف على %i لعبة، بما في ذلك: %s"
+msgstr[2] "يحتوي هذا الملف على لعبتين %i ، بما في ذلك: %s"
+msgstr[3] "يحتوي هذا الملف على %i ألعاب، بما في ذلك: %s"
+msgstr[4] "يحتوي هذا الملف على %i لعبة، بما في ذلك: %s"
+msgstr[5] "يحتوي هذا الملف على %i لعبة، بما في ذلك: %s"
 
 msgid "Full"
 msgstr "كامل"
@@ -3965,7 +3959,7 @@ msgstr "٤ لاعبِين"
 msgid "never played"
 msgstr "لم يتم اللعب"
 
-msgid "retroachievements"
+msgid "RetroAchievements"
 msgstr "إنجازات الريترو"
 
 msgid "arcade"
@@ -4004,14 +3998,14 @@ msgid "Various"
 msgstr "العديد"
 
 #, c-format
-msgid "This collection contains %i game:%s"
-msgid_plural "This collection contains %i games, including:%s"
-msgstr[0] "تحتوي المجموعة على %i لعبة:%s"
-msgstr[1] "تحتوي المجموعة على %i لعبتين:%s"
-msgstr[2] "تحتوي المجموعة على %i ألعاب:%s"
-msgstr[3] "تحتوي المجموعة على %i ألعاب:%s"
-msgstr[4] "تحتوي المجموعة على %i ألعاب:%s"
-msgstr[5] "تحتوي المجموعة على %i ألعاب:%s"
+msgid "This collection contains %i game: %s"
+msgid_plural "This collection contains %i games, including: %s"
+msgstr[0] "تحتوي المجموعة على %i لعبة: %s"
+msgstr[1] "تحتوي المجموعة على %i لعبتين: %s"
+msgstr[2] "تحتوي المجموعة على %i ألعاب: %s"
+msgstr[3] "تحتوي المجموعة على %i ألعاب: %s"
+msgstr[4] "تحتوي المجموعة على %i ألعاب: %s"
+msgstr[5] "تحتوي المجموعة على %i ألعاب: %s"
 
 msgid "Searching for devices..."
 msgstr "جار البحث عن وحدة تحكم..."
@@ -4344,7 +4338,7 @@ msgstr "اضغط أي مفتاح"
 msgid "ALREADY TAKEN"
 msgstr "تم تكوينه مسبقا"
 
-msgid "SHIFTS FOR UPPER,LOWER, AND SPECIAL"
+msgid "SHIFTS FOR UPPER, LOWER, AND SPECIAL"
 msgstr "تبديل لـ عالي، منخفض وخاص"
 
 msgid "ALT GR"

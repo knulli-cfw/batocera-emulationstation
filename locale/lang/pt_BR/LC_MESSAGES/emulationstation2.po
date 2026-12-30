@@ -83,7 +83,7 @@ msgstr "insira o caminho do diretório para a caixa do jogo"
 msgid "Fan art"
 msgstr "Fã-arte"
 
-msgid "enter path to fanart"
+msgid "enter path to fan art"
 msgstr "insira o caminho do diretório para a arte do fã-arte"
 
 msgid "Title shot"
@@ -904,8 +904,8 @@ msgstr "TECLA DE ATALHO"
 msgid "DEFAULT"
 msgstr "PADRÃO"
 
-msgid "NO DEVICE FOUND (JAMMASD, IPAC, ...)"
-msgstr "NENHUM APARELHO DETECTADO (JAMMASD, IPAC, ...)"
+msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
+msgstr "NENHUM APARELHO DETECTADO (JAMMASD, IPAC…)"
 
 msgid "DECLARE A NEW GLOBAL HOTKEY"
 msgstr "DECLARAR UMA NOVA TECLA DE ATALHO GLOBAL"
@@ -2232,7 +2232,7 @@ msgstr "IMAGEM DO BATOCERA"
 msgid "SPLASH SETTING"
 msgstr "AJUSTES DA TELA DE ABERTURA"
 
-msgid "RETROACHIEVEMENT SETTINGS"
+msgid "RETROACHIEVEMENTS SETTINGS"
 msgstr "AJUSTES DAS CONQUISTAS RETRÔ"
 
 msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
@@ -2409,7 +2409,7 @@ msgstr "ESTADOS DE SALVAMENTO"
 msgid "AUTO SAVE/LOAD"
 msgstr "SALVAR/CARREGAR AUTOMÁTICO"
 
-msgid "Load latest savestate on game launch and savestate when exiting game."
+msgid "Load latest savestate on game launch and save state when exiting game."
 msgstr ""
 "Carrega o estado de salvamento mais recente ao iniciar o jogo e salva o "
 "estado ao sair do jogo."
@@ -2799,26 +2799,26 @@ msgstr "ESTADO DA CONEXÃO COM A INTERNET"
 msgid "HOSTNAME"
 msgstr "NOME DA MÁQUINA"
 
-msgid "ENABLE WIFI"
-msgstr "ATIVAR WIFI"
+msgid "ENABLE WI-FI"
+msgstr "ATIVAR WI-FI"
 
-msgid "WIFI SSID"
-msgstr "NOME DA REDE WIFI (SSID)"
+msgid "WI-FI SSID"
+msgstr "NOME DA REDE WI-FI (SSID)"
 
-msgid "WIFI KEY"
-msgstr "SENHA DO WIFI"
+msgid "WI-FI KEY"
+msgstr "SENHA DO WI-FI"
 
-msgid "WIFI COUNTRY"
-msgstr "PAÍS DO WIFI"
+msgid "WI-FI COUNTRY"
+msgstr "PAÍS DO WI-FI"
 
 msgid "N/A"
 msgstr "NÃO APLICÁVEL"
 
-msgid "WIFI ENABLED"
-msgstr "WIFI ATIVO"
+msgid "WI-FI ENABLED"
+msgstr "WI-FI ATIVO"
 
-msgid "WIFI CONFIGURATION ERROR"
-msgstr "ERRO NA CONFIGURAÇÃO DO WIFI"
+msgid "WI-FI CONFIGURATION ERROR"
+msgstr "ERRO NA CONFIGURAÇÃO DO WI-FI"
 
 msgid "QUICK ACCESS"
 msgstr "ACESSO RÁPIDO"
@@ -3193,7 +3193,7 @@ msgid "BOX 3D"
 msgstr "CAIXA 3D"
 
 msgid "FAN ART"
-msgstr "FÃ-ARTE"
+msgstr "ARTE DE FÃ"
 
 msgid "BOX SOURCE"
 msgstr "FONTE DA MÍDIA DA CAIXA"
@@ -3233,9 +3233,6 @@ msgstr "AVALIAÇÃO DA COMUNIDADE"
 
 msgid "VIDEO"
 msgstr "VÍDEO"
-
-msgid "FANART"
-msgstr "FÃ-ARTE"
 
 msgid "BEZEL (16:9)"
 msgstr "MOLDURA (16:9)"
@@ -3356,9 +3353,6 @@ msgstr "VISUALIZAR CONQUISTAS DESTE JOGO"
 
 msgid "GAME"
 msgstr "JOGO"
-
-msgid "SAVE STATES"
-msgstr "ESTADOS DE SALVAMENTO"
 
 msgid "OPEN"
 msgstr "ABRIR"
@@ -3656,7 +3650,7 @@ msgstr "Conquistas não oficias"
 msgid "Enable unlocking of unofficial achievements."
 msgstr "Ativar conquistas não oficias."
 
-msgid "RETROACHIEVEMENT UNLOCK SOUND"
+msgid "RETROACHIEVEMENTS UNLOCK SOUND"
 msgstr "SOM AO DESBLOQUEAR NOVAS CONQUISTAS"
 
 msgid "UNLOCK SOUND"
@@ -3665,7 +3659,7 @@ msgstr "SOM AO DESBLOQUEAR CONQUISTAS"
 msgid "SHOW RETROACHIEVEMENTS ENTRY IN MAIN MENU"
 msgstr "EXIBIR CONQUISTAS ALCANÇADAS NO MENU PRINCIPAL"
 
-msgid "View your RetroAchievement stats right from the main menu!"
+msgid "View your RetroAchievements stats right from the main menu!"
 msgstr ""
 "Mostra ou oculta as estatísticas relacionados as conquistas retrô "
 "diretamente do menu principal!"
@@ -3799,7 +3793,7 @@ msgstr "BARRA DE NAVEGAÇÃO"
 msgid "Games similar to"
 msgstr "Jogos semelhantes a"
 
-msgid "SAVE STATES (HOLD)"
+msgid "SAVESTATES (HOLD)"
 msgstr "ESTADO DE SALVAMENTO (SEGURE)"
 
 msgid "GAME OPTIONS (HOLD)"
@@ -3825,10 +3819,10 @@ msgid "Times played"
 msgstr "Número de partidas"
 
 #, c-format
-msgid "This folder contains %i game, including :%s"
-msgid_plural "This folder contains %i games, including :%s"
-msgstr[0] "Esta pasta contém %i jogo, incluindo :%s"
-msgstr[1] "Esta pasta contém %i jogos, incluindo :%s"
+msgid "This folder contains %i game, including: %s"
+msgid_plural "This folder contains %i games, including: %s"
+msgstr[0] "Esta pasta contém %i jogo, incluindo: %s"
+msgstr[1] "Esta pasta contém %i jogos, incluindo: %s"
 
 msgid "Full"
 msgstr "Completo"
@@ -3986,7 +3980,7 @@ msgstr "4 jogadores"
 msgid "never played"
 msgstr "nunca jogado"
 
-msgid "retroachievements"
+msgid "RetroAchievements"
 msgstr "conquistas retrô"
 
 msgid "arcade"
@@ -4025,10 +4019,10 @@ msgid "Various"
 msgstr "Vários"
 
 #, c-format
-msgid "This collection contains %i game:%s"
-msgid_plural "This collection contains %i games, including:%s"
-msgstr[0] "Esta coleção contêm %i jogo:%s"
-msgstr[1] "Esta coleção contêm %i jogos, incluído:%s"
+msgid "This collection contains %i game: %s"
+msgid_plural "This collection contains %i games, including: %s"
+msgstr[0] "Esta coleção contêm %i jogo: %s"
+msgstr[1] "Esta coleção contêm %i jogos, incluído: %s"
 
 msgid "Searching for devices..."
 msgstr "Procurando controles..."
@@ -4354,7 +4348,7 @@ msgstr "PRESSIONE QUALQUER BOTÃO"
 msgid "ALREADY TAKEN"
 msgstr "BOTÃO JÁ MAPEADO"
 
-msgid "SHIFTS FOR UPPER,LOWER, AND SPECIAL"
+msgid "SHIFTS FOR UPPER, LOWER, AND SPECIAL"
 msgstr "ALTERNAR PARA MAIÚSCULAS, MINÚSCULAS E CARACTERES ESPECIAIS"
 
 msgid "ALT GR"

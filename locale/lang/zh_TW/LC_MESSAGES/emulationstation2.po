@@ -85,7 +85,7 @@ msgstr "輸入包裝盒路徑"
 msgid "Fan art"
 msgstr "粉絲繪圖"
 
-msgid "enter path to fanart"
+msgid "enter path to fan art"
 msgstr "輸入粉絲繪圖路徑"
 
 msgid "Title shot"
@@ -900,7 +900,7 @@ msgstr ""
 msgid "DEFAULT"
 msgstr "預設"
 
-msgid "NO DEVICE FOUND (JAMMASD, IPAC, ...)"
+msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr ""
 
 msgid "DECLARE A NEW GLOBAL HOTKEY"
@@ -2197,7 +2197,7 @@ msgstr "BATOCERA 開機畫面圖片"
 msgid "SPLASH SETTING"
 msgstr "開機畫面設定"
 
-msgid "RETROACHIEVEMENT SETTINGS"
+msgid "RETROACHIEVEMENTS SETTINGS"
 msgstr "RETROACHIEVEMENT 設定"
 
 msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
@@ -2370,8 +2370,8 @@ msgstr "即時存檔"
 msgid "AUTO SAVE/LOAD"
 msgstr "自動儲存/載入"
 
-msgid "Load latest savestate on game launch and savestate when exiting game."
-msgstr "在遊戲啟動時載入最後的即時存檔，並在退出遊戲時儲存即時存檔。"
+msgid "Load latest savestate on game launch and save state when exiting game."
+msgstr "在遊戲啟動時載入最近的即時存檔，並在離開遊戲時儲存即時存檔。"
 
 msgid "DUMP SRM SAVES WHILE IN GAME"
 msgstr ""
@@ -2756,26 +2756,26 @@ msgstr "網路狀態"
 msgid "HOSTNAME"
 msgstr "主機名稱"
 
-msgid "ENABLE WIFI"
-msgstr "啟用 WIFI 無線網絡"
+msgid "ENABLE WI-FI"
+msgstr "啟用 WI-FI 無線網絡"
 
-msgid "WIFI SSID"
-msgstr "WIFI 連線名稱"
+msgid "WI-FI SSID"
+msgstr "WI-FI 連線名稱"
 
-msgid "WIFI KEY"
-msgstr "WIFI 連線金鑰"
+msgid "WI-FI KEY"
+msgstr "WI-FI 連線金鑰"
 
-msgid "WIFI COUNTRY"
+msgid "WI-FI COUNTRY"
 msgstr ""
 
 msgid "N/A"
 msgstr ""
 
-msgid "WIFI ENABLED"
-msgstr "已啟用 WIFI 無線網路"
+msgid "WI-FI ENABLED"
+msgstr "已啟用 WI-FI 無線網路"
 
-msgid "WIFI CONFIGURATION ERROR"
-msgstr "WIFI 無線網路設定錯誤"
+msgid "WI-FI CONFIGURATION ERROR"
+msgstr "WI-FI 無線網路設定錯誤"
 
 msgid "QUICK ACCESS"
 msgstr "快速存取"
@@ -3189,9 +3189,6 @@ msgstr "社群評分"
 msgid "VIDEO"
 msgstr "影片"
 
-msgid "FANART"
-msgstr "粉絲繪圖"
-
 msgid "BEZEL (16:9)"
 msgstr "框體 (16:9)"
 
@@ -3311,9 +3308,6 @@ msgstr "檢視這個遊戲的成就"
 
 msgid "GAME"
 msgstr "遊戲"
-
-msgid "SAVE STATES"
-msgstr "即時存檔"
 
 msgid "OPEN"
 msgstr "開啟"
@@ -3599,8 +3593,8 @@ msgstr ""
 msgid "Enable unlocking of unofficial achievements."
 msgstr ""
 
-msgid "RETROACHIEVEMENT UNLOCK SOUND"
-msgstr "RETROACHIEVEMENT 解鎖音效"
+msgid "RETROACHIEVEMENTS UNLOCK SOUND"
+msgstr "RETROACHIEVEMENTS 解鎖音效"
 
 msgid "UNLOCK SOUND"
 msgstr "解鎖音效"
@@ -3608,8 +3602,8 @@ msgstr "解鎖音效"
 msgid "SHOW RETROACHIEVEMENTS ENTRY IN MAIN MENU"
 msgstr "顯示 RETROACHIEVEMENT 項目在主選單"
 
-msgid "View your RetroAchievement stats right from the main menu!"
-msgstr "從主選單直接檢視您的 RetroAchievement 狀態！"
+msgid "View your RetroAchievements stats right from the main menu!"
+msgstr "從主選單直接檢視您的 RetroAchievements 狀態！"
 
 msgid "UNABLE TO ACTIVATE RETROACHIEVEMENTS:"
 msgstr "無法啟用 RETROACHIEVEMENTS："
@@ -3737,7 +3731,7 @@ msgstr "導航列"
 msgid "Games similar to"
 msgstr "遊戲相似於"
 
-msgid "SAVE STATES (HOLD)"
+msgid "SAVESTATES (HOLD)"
 msgstr "即時存檔（按住）"
 
 msgid "GAME OPTIONS (HOLD)"
@@ -3763,8 +3757,8 @@ msgid "Times played"
 msgstr "遊戲執行次數"
 
 #, c-format
-msgid "This folder contains %i game, including :%s"
-msgid_plural "This folder contains %i games, including :%s"
+msgid "This folder contains %i game, including: %s"
+msgid_plural "This folder contains %i games, including: %s"
 msgstr[0] "這個資料夾包含 %i 個遊戲，包括：%s"
 
 msgid "Full"
@@ -3921,7 +3915,7 @@ msgstr "四人遊戲"
 msgid "never played"
 msgstr "從未玩過"
 
-msgid "retroachievements"
+msgid "RetroAchievements"
 msgstr "retroachievements"
 
 msgid "arcade"
@@ -3960,8 +3954,8 @@ msgid "Various"
 msgstr "各式各樣"
 
 #, c-format
-msgid "This collection contains %i game:%s"
-msgid_plural "This collection contains %i games, including:%s"
+msgid "This collection contains %i game: %s"
+msgid_plural "This collection contains %i games, including: %s"
 msgstr[0] "這個合輯包含 %i 個遊戲：%s"
 
 msgid "Searching for devices..."
@@ -4283,7 +4277,7 @@ msgstr "按下對應的按鈕"
 msgid "ALREADY TAKEN"
 msgstr "已經被指派了"
 
-msgid "SHIFTS FOR UPPER,LOWER, AND SPECIAL"
+msgid "SHIFTS FOR UPPER, LOWER, AND SPECIAL"
 msgstr "SHIFT 鍵可用於切換大小寫或特殊符號"
 
 msgid "ALT GR"

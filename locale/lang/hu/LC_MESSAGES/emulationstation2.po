@@ -83,7 +83,7 @@ msgstr "doboz elérési útja"
 msgid "Fan art"
 msgstr "Rajongói kép"
 
-msgid "enter path to fanart"
+msgid "enter path to fan art"
 msgstr "rajongói kép elérési útja"
 
 msgid "Title shot"
@@ -901,8 +901,8 @@ msgstr "GYORSBILLENTYŰ"
 msgid "DEFAULT"
 msgstr "ALAPÉRTELMEZETT"
 
-msgid "NO DEVICE FOUND (JAMMASD, IPAC, ...)"
-msgstr "NEM TALÁLHATÓ ESZKÖZ (JAMMASD, IPAC, ...)"
+msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
+msgstr "NEM TALÁLHATÓ ESZKÖZ (JAMMASD, IPAC…)"
 
 msgid "DECLARE A NEW GLOBAL HOTKEY"
 msgstr "ÚJ GLOBÁLIS GYORSBILLENTYŰ MEGADÁSA"
@@ -2225,8 +2225,8 @@ msgstr "BATOCERA KEZDŐKÉPE"
 msgid "SPLASH SETTING"
 msgstr "KEZDŐKÉP BEÁLLÍTÁS"
 
-msgid "RETROACHIEVEMENT SETTINGS"
-msgstr "RETROACHIEVEMENT BEÁLLÍTÁSOK"
+msgid "RETROACHIEVEMENTS SETTINGS"
+msgstr "RETROACHIEVEMENTS BEÁLLÍTÁSOK"
 
 msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
 msgstr "JÁTÉK FUTTATÁSA ELŐTT A BIOSOK ELLENŐRZÉSE"
@@ -2401,7 +2401,7 @@ msgstr "JÁTÉKÁLLÁS REKESZ"
 msgid "AUTO SAVE/LOAD"
 msgstr "AUTOMATIKUS MENTÉS/BETÖLTÉS"
 
-msgid "Load latest savestate on game launch and savestate when exiting game."
+msgid "Load latest savestate on game launch and save state when exiting game."
 msgstr ""
 "Töltse be a legújabb játékállást a játék indításakor és mentse a játékállást"
 " a játékból való kilépéskor."
@@ -2793,26 +2793,26 @@ msgstr "INTERNET ÁLLAPOTA"
 msgid "HOSTNAME"
 msgstr "HOSZTNÉV"
 
-msgid "ENABLE WIFI"
-msgstr "WIFI ENGEDÉLYEZÉSE"
+msgid "ENABLE WI-FI"
+msgstr "WI-FI ENGEDÉLYEZÉSE"
 
-msgid "WIFI SSID"
-msgstr "WIFI SSID"
+msgid "WI-FI SSID"
+msgstr "WI-FI SSID"
 
-msgid "WIFI KEY"
-msgstr "WIFI JELSZÓ"
+msgid "WI-FI KEY"
+msgstr "WI-FI JELSZÓ"
 
-msgid "WIFI COUNTRY"
-msgstr "WIFI ORSZÁG"
+msgid "WI-FI COUNTRY"
+msgstr "WI-FI ORSZÁG"
 
 msgid "N/A"
 msgstr "Ismeretlen"
 
-msgid "WIFI ENABLED"
-msgstr "WIFI ENGEDÉLYEZVE"
+msgid "WI-FI ENABLED"
+msgstr "WI-FI ENGEDÉLYEZVE"
 
-msgid "WIFI CONFIGURATION ERROR"
-msgstr "WIFI BEÁLLÍTÁSI HIBA"
+msgid "WI-FI CONFIGURATION ERROR"
+msgstr "WI-FI BEÁLLÍTÁSI HIBA"
 
 msgid "QUICK ACCESS"
 msgstr "GYORS ELÉRÉS"
@@ -3229,9 +3229,6 @@ msgstr "KÖZÖSSÉGI ÉRTÉKELÉS"
 msgid "VIDEO"
 msgstr "VIDEO"
 
-msgid "FANART"
-msgstr "RAJONGÓI ALKOTÁS"
-
 msgid "BEZEL (16:9)"
 msgstr "KERET (16:9)"
 
@@ -3351,9 +3348,6 @@ msgstr "A JÁTÉK EREDMÉNYEINEK MEGTEKINTÉSE"
 
 msgid "GAME"
 msgstr "JÁTÉK"
-
-msgid "SAVE STATES"
-msgstr "ÁLLAPOTOK MENTÉSE"
 
 msgid "OPEN"
 msgstr "MEGNYITÁS"
@@ -3648,8 +3642,8 @@ msgstr "NEM HIVATALOS EREDMÉNYEK"
 msgid "Enable unlocking of unofficial achievements."
 msgstr "Nem hivatalos eredmények feloldásának engedélyezése."
 
-msgid "RETROACHIEVEMENT UNLOCK SOUND"
-msgstr "RETROACHIEVEMENT FELOLDÁS HANG"
+msgid "RETROACHIEVEMENTS UNLOCK SOUND"
+msgstr "RETROACHIEVEMENTS FELOLDÁS HANG"
 
 msgid "UNLOCK SOUND"
 msgstr "HANGOK ENGEDÉLYEZÉSE"
@@ -3657,8 +3651,8 @@ msgstr "HANGOK ENGEDÉLYEZÉSE"
 msgid "SHOW RETROACHIEVEMENTS ENTRY IN MAIN MENU"
 msgstr "RETROACHIEVEMENTS BEJEGYZÉS MEGJELENÍTÉSE A FŐMENÜBEN"
 
-msgid "View your RetroAchievement stats right from the main menu!"
-msgstr "Tekintse meg RetroAchievement statisztikáit közvetlenül a főmenüből!"
+msgid "View your RetroAchievements stats right from the main menu!"
+msgstr "Tekintse meg RetroAchievements statisztikáit közvetlenül a főmenüből!"
 
 msgid "UNABLE TO ACTIVATE RETROACHIEVEMENTS:"
 msgstr "NEM LEHET AKTIVÁLNI A RETROACHIEVEMENTS-EKET:"
@@ -3789,7 +3783,7 @@ msgstr "NAVIGÁCIÓS SÁV"
 msgid "Games similar to"
 msgstr "Játék ami hasonló"
 
-msgid "SAVE STATES (HOLD)"
+msgid "SAVESTATES (HOLD)"
 msgstr "JÁTÉKÁLLÁS MENTÉSE (TARTÁS)"
 
 msgid "GAME OPTIONS (HOLD)"
@@ -3815,8 +3809,8 @@ msgid "Times played"
 msgstr "Játszott idő"
 
 #, c-format
-msgid "This folder contains %i game, including :%s"
-msgid_plural "This folder contains %i games, including :%s"
+msgid "This folder contains %i game, including: %s"
+msgid_plural "This folder contains %i games, including: %s"
 msgstr[0] "Ez a könyvtár %i játékot tartalmaz, beleértve: %s"
 msgstr[1] "Ez a könyvtár %i játékot tartalmaz, beleértve: %s"
 
@@ -3976,8 +3970,8 @@ msgstr "Négy játékos"
 msgid "never played"
 msgstr "sosem indított"
 
-msgid "retroachievements"
-msgstr "retroachievements"
+msgid "RetroAchievements"
+msgstr "RetroAchievements"
 
 msgid "arcade"
 msgstr "arcade"
@@ -4015,8 +4009,8 @@ msgid "Various"
 msgstr "Különféle"
 
 #, c-format
-msgid "This collection contains %i game:%s"
-msgid_plural "This collection contains %i games, including:%s"
+msgid "This collection contains %i game: %s"
+msgid_plural "This collection contains %i games, including: %s"
 msgstr[0] "Ez a gyűjtemény tartalmazza %i játék:%s"
 msgstr[1] "Ez a gyűjtemény %i játékokat tartalmaz, többek között:%s"
 
@@ -4344,7 +4338,7 @@ msgstr "NYOMJ LE EGY GOMBOT"
 msgid "ALREADY TAKEN"
 msgstr "MÁR BE VAN ÁLLÍTVA"
 
-msgid "SHIFTS FOR UPPER,LOWER, AND SPECIAL"
+msgid "SHIFTS FOR UPPER, LOWER, AND SPECIAL"
 msgstr "VÁLTÁS NAGYBETŰ, KISBETŰ, SPECIÁLIS KÖZÖTT"
 
 msgid "ALT GR"

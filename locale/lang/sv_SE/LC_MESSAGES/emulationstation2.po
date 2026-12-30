@@ -83,7 +83,7 @@ msgstr "ange sökväg till fodral"
 msgid "Fan art"
 msgstr "Entusiastkonst"
 
-msgid "enter path to fanart"
+msgid "enter path to fan art"
 msgstr "ange sökväg till entusiastkonst"
 
 msgid "Title shot"
@@ -900,8 +900,8 @@ msgstr "HOTKEY"
 msgid "DEFAULT"
 msgstr "STANDARD"
 
-msgid "NO DEVICE FOUND (JAMMASD, IPAC, ...)"
-msgstr "INGEN ENHET HITTADES (JAMMASD, IPAC, ...)"
+msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
+msgstr "INGEN ENHET HITTADES (JAMMASD, IPAC…)"
 
 msgid "DECLARE A NEW GLOBAL HOTKEY"
 msgstr "ANGE EN NY GLOBAL SNABBTANGENT"
@@ -2215,7 +2215,7 @@ msgstr "BATOCERA UPPSTARTSBILD"
 msgid "SPLASH SETTING"
 msgstr "INSTÄLLNINGAR FÖR UPPSTARTSBILD"
 
-msgid "RETROACHIEVEMENT SETTINGS"
+msgid "RETROACHIEVEMENTS SETTINGS"
 msgstr "INSTÄLLNINGAR FÖR RETROPRESTATIONER"
 
 msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
@@ -2391,7 +2391,7 @@ msgstr "SAVESTATES"
 msgid "AUTO SAVE/LOAD"
 msgstr "SPARA/LADDA AUTOMATISKT"
 
-msgid "Load latest savestate on game launch and savestate when exiting game."
+msgid "Load latest savestate on game launch and save state when exiting game."
 msgstr ""
 "Ladda senaste sparläge vid spelstart och sparläge när du avslutar spelet."
 
@@ -2781,25 +2781,25 @@ msgstr "INTERNETSTATUS"
 msgid "HOSTNAME"
 msgstr "VÄRDNAMN"
 
-msgid "ENABLE WIFI"
-msgstr "AKTIVERA WIFI"
+msgid "ENABLE WI-FI"
+msgstr "AKTIVERA WI-FI"
 
-msgid "WIFI SSID"
+msgid "WI-FI SSID"
 msgstr "WIFI-SSID"
 
-msgid "WIFI KEY"
-msgstr "WIFI-NYCKEL"
+msgid "WI-FI KEY"
+msgstr "WI-FI-NYCKEL"
 
-msgid "WIFI COUNTRY"
-msgstr "WIFI LAND"
+msgid "WI-FI COUNTRY"
+msgstr "WI-FI LAND"
 
 msgid "N/A"
 msgstr "-"
 
-msgid "WIFI ENABLED"
+msgid "WI-FI ENABLED"
 msgstr "WIFI AKTIVERAT"
 
-msgid "WIFI CONFIGURATION ERROR"
+msgid "WI-FI CONFIGURATION ERROR"
 msgstr "WIFI KONFIGURATIONSFEL"
 
 msgid "QUICK ACCESS"
@@ -3215,9 +3215,6 @@ msgstr "ANVÄNDARBETYG"
 msgid "VIDEO"
 msgstr "VIDEO"
 
-msgid "FANART"
-msgstr "FANART"
-
 msgid "BEZEL (16:9)"
 msgstr "INFATTNING (16:9)"
 
@@ -3337,9 +3334,6 @@ msgstr "VISA DETTA SPELETS PRESTATIONER"
 
 msgid "GAME"
 msgstr "SPEL"
-
-msgid "SAVE STATES"
-msgstr "SAVE STATES"
 
 msgid "OPEN"
 msgstr "ÖPPNA"
@@ -3631,7 +3625,7 @@ msgstr "INOFFICIELLA PRESTATIONER"
 msgid "Enable unlocking of unofficial achievements."
 msgstr "Möjliggör upplåsning av inofficiella prestationer."
 
-msgid "RETROACHIEVEMENT UNLOCK SOUND"
+msgid "RETROACHIEVEMENTS UNLOCK SOUND"
 msgstr "UPPLÅSNINGSLJUD FÖR RETROPRESTATION"
 
 msgid "UNLOCK SOUND"
@@ -3640,7 +3634,7 @@ msgstr "UPPLÅSNINGSLJUD"
 msgid "SHOW RETROACHIEVEMENTS ENTRY IN MAIN MENU"
 msgstr "VISA RETROPRESTATIONSPOSTER I HUVUDMENYN"
 
-msgid "View your RetroAchievement stats right from the main menu!"
+msgid "View your RetroAchievements stats right from the main menu!"
 msgstr "Visa dina RetroAchivmentsuppgifter direkt från huvudmenyn!"
 
 msgid "UNABLE TO ACTIVATE RETROACHIEVEMENTS:"
@@ -3772,7 +3766,7 @@ msgstr "NAVIGERINGSFÄLT"
 msgid "Games similar to"
 msgstr "Spel som liknar"
 
-msgid "SAVE STATES (HOLD)"
+msgid "SAVESTATES (HOLD)"
 msgstr "SPARLÄGEN (HÅLL INNE)"
 
 msgid "GAME OPTIONS (HOLD)"
@@ -3798,8 +3792,8 @@ msgid "Times played"
 msgstr "Antal gånger spelat"
 
 #, c-format
-msgid "This folder contains %i game, including :%s"
-msgid_plural "This folder contains %i games, including :%s"
+msgid "This folder contains %i game, including: %s"
+msgid_plural "This folder contains %i games, including: %s"
 msgstr[0] "Denna mapp innehåller %i spel, inklusive :%s"
 msgstr[1] "Denna mapp innehåller %i spel, inklusive :%s"
 
@@ -3959,7 +3953,7 @@ msgstr "4 spelare"
 msgid "never played"
 msgstr "aldrig spelat"
 
-msgid "retroachievements"
+msgid "RetroAchievements"
 msgstr "retroprestationer"
 
 msgid "arcade"
@@ -3998,8 +3992,8 @@ msgid "Various"
 msgstr "Diverse"
 
 #, c-format
-msgid "This collection contains %i game:%s"
-msgid_plural "This collection contains %i games, including:%s"
+msgid "This collection contains %i game: %s"
+msgid_plural "This collection contains %i games, including: %s"
 msgstr[0] "Denna samling innehåller %i spel:%s"
 msgstr[1] "Denna samling innehåller %i spel, inklusive:%s"
 
@@ -4326,7 +4320,7 @@ msgstr "TRYCK PÅ NÅGONTING"
 msgid "ALREADY TAKEN"
 msgstr "ANVÄNDS REDAN"
 
-msgid "SHIFTS FOR UPPER,LOWER, AND SPECIAL"
+msgid "SHIFTS FOR UPPER, LOWER, AND SPECIAL"
 msgstr "VÄXLAR MELLAN STORA, SMÅ OCH SPECIALTECKEN"
 
 msgid "ALT GR"

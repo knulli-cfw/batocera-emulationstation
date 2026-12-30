@@ -83,7 +83,7 @@ msgstr "введите путь к обложке"
 msgid "Fan art"
 msgstr "Фан-арт"
 
-msgid "enter path to fanart"
+msgid "enter path to fan art"
 msgstr "введите путь к фан-арту"
 
 msgid "Title shot"
@@ -900,8 +900,8 @@ msgstr "ГОРЯЧАЯ КНОПКА"
 msgid "DEFAULT"
 msgstr "ПО УМОЛЧАНИЮ"
 
-msgid "NO DEVICE FOUND (JAMMASD, IPAC, ...)"
-msgstr "УСТРОЙСТВО НЕ НАЙДЕНО (JAMMASD, IPAC, ...)"
+msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
+msgstr "УСТРОЙСТВО НЕ НАЙДЕНО (JAMMASD, IPAC…)"
 
 msgid "DECLARE A NEW GLOBAL HOTKEY"
 msgstr "НАЗНАЧИТЬ НОВЫЙ ГЛОБАЛЬНЫЙ ХОТКЕЙ"
@@ -2214,7 +2214,7 @@ msgstr "BATOCERA ИНТРО ИЗОБРАЖЕНИЕ"
 msgid "SPLASH SETTING"
 msgstr "НАСТРОЙКИ ИНТРО"
 
-msgid "RETROACHIEVEMENT SETTINGS"
+msgid "RETROACHIEVEMENTS SETTINGS"
 msgstr "НАСТРОЙКИ РЕТРОДОСТИЖЕНИЙ"
 
 msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
@@ -2389,9 +2389,10 @@ msgstr "БЫСТРЫЕ СОХРАНЕНИЯ"
 msgid "AUTO SAVE/LOAD"
 msgstr "АВТО СОХРАНЕНИЕ/ЗАГРУЗКА"
 
-msgid "Load latest savestate on game launch and savestate when exiting game."
+msgid "Load latest savestate on game launch and save state when exiting game."
 msgstr ""
-"Загрузка последнего сохранения при запуске и сохранение при выходе из игры."
+"Загружает последнее сохранение при запуске игры и сохраняет при выходе из "
+"игры."
 
 msgid "DUMP SRM SAVES WHILE IN GAME"
 msgstr ""
@@ -2778,25 +2779,25 @@ msgstr "СТАТУС СЕТИ"
 msgid "HOSTNAME"
 msgstr "ИМЯ ХОСТА"
 
-msgid "ENABLE WIFI"
+msgid "ENABLE WI-FI"
 msgstr "ВКЛЮЧИТЬ WI-FI"
 
-msgid "WIFI SSID"
+msgid "WI-FI SSID"
 msgstr "ИМЯ СЕТИ WI-FI"
 
-msgid "WIFI KEY"
+msgid "WI-FI KEY"
 msgstr "ПАРОЛЬ СЕТИ WI-FI"
 
-msgid "WIFI COUNTRY"
+msgid "WI-FI COUNTRY"
 msgstr "СТРАНА WI-FI"
 
 msgid "N/A"
 msgstr "N/A"
 
-msgid "WIFI ENABLED"
+msgid "WI-FI ENABLED"
 msgstr "WI-FI ВКЛЮЧЕН"
 
-msgid "WIFI CONFIGURATION ERROR"
+msgid "WI-FI CONFIGURATION ERROR"
 msgstr "ОШИБКА WI-FI КОНФИГУРАЦИИ"
 
 msgid "QUICK ACCESS"
@@ -3213,9 +3214,6 @@ msgstr "РЕЙТИНГ СООБЩЕСТВА"
 msgid "VIDEO"
 msgstr "ВИДЕО"
 
-msgid "FANART"
-msgstr "ФАН-АРТ"
-
 msgid "BEZEL (16:9)"
 msgstr "РАМКИ (16:9)"
 
@@ -3335,9 +3333,6 @@ msgstr "ПОСМОТРЕТЬ ДОСТИЖЕНИЯ ИГРЫ"
 
 msgid "GAME"
 msgstr "ИГРА"
-
-msgid "SAVE STATES"
-msgstr "БЫСТРОЕ СОХРАНЕНИЕ"
 
 msgid "OPEN"
 msgstr "ОТКРЫТЬ"
@@ -3631,7 +3626,7 @@ msgstr "НЕОФИЦИАЛЬНЫЕ ДОСТИЖЕНИЯ"
 msgid "Enable unlocking of unofficial achievements."
 msgstr "Включить разблокировку неофициальных достижений."
 
-msgid "RETROACHIEVEMENT UNLOCK SOUND"
+msgid "RETROACHIEVEMENTS UNLOCK SOUND"
 msgstr "ЗВУК ПОЛУЧЕНИЯ РЕТРОДОСТИЖЕНИЙ"
 
 msgid "UNLOCK SOUND"
@@ -3640,8 +3635,8 @@ msgstr "ЗВУК ПОЛУЧЕНИЯ"
 msgid "SHOW RETROACHIEVEMENTS ENTRY IN MAIN MENU"
 msgstr "ПОКАЗЫВАТЬ РЕТРОДОСТИЖЕНИЯ В ГЛАВНОМ МЕНЮ"
 
-msgid "View your RetroAchievement stats right from the main menu!"
-msgstr "Показать свою статистику RetroAchievement прямо из главного меню!"
+msgid "View your RetroAchievements stats right from the main menu!"
+msgstr "Показать свою статистику RetroAchievements прямо из главного меню!"
 
 msgid "UNABLE TO ACTIVATE RETROACHIEVEMENTS:"
 msgstr "НЕВОЗМОЖНО АКТИВИРОВАТЬ РЕТРОДОСТИЖЕНИЯ:"
@@ -3775,7 +3770,7 @@ msgstr "ПАНЕЛЬ НАВИГАЦИИ"
 msgid "Games similar to"
 msgstr "Игры похожие на"
 
-msgid "SAVE STATES (HOLD)"
+msgid "SAVESTATES (HOLD)"
 msgstr "БЫСТРЫЕ СОХРАНЕНИЯ (УДЕРЖИВАТЬ)"
 
 msgid "GAME OPTIONS (HOLD)"
@@ -3801,11 +3796,11 @@ msgid "Times played"
 msgstr "Сыграно раз"
 
 #, c-format
-msgid "This folder contains %i game, including :%s"
-msgid_plural "This folder contains %i games, including :%s"
-msgstr[0] "Папка содержит %i игру, включая :%s"
-msgstr[1] "Папка содержит %i игры, включая :%s"
-msgstr[2] "Папка содержит %i игр, включая :%s"
+msgid "This folder contains %i game, including: %s"
+msgid_plural "This folder contains %i games, including: %s"
+msgstr[0] "Папка содержит %i игру, включая: %s"
+msgstr[1] "Папка содержит %i игры, включая: %s"
+msgstr[2] "Папка содержит %i игр, включая: %s"
 
 msgid "Full"
 msgstr "Полный"
@@ -3963,7 +3958,7 @@ msgstr "4 игрока"
 msgid "never played"
 msgstr "не играл"
 
-msgid "retroachievements"
+msgid "RetroAchievements"
 msgstr "ретродостижения"
 
 msgid "arcade"
@@ -4002,11 +3997,11 @@ msgid "Various"
 msgstr "Различные"
 
 #, c-format
-msgid "This collection contains %i game:%s"
-msgid_plural "This collection contains %i games, including:%s"
-msgstr[0] "Коллекция содержит %i игру:%s"
-msgstr[1] "Коллекция содержит %i игры, включая:%s"
-msgstr[2] "Коллекция содержит %i игр, включая:%s"
+msgid "This collection contains %i game: %s"
+msgid_plural "This collection contains %i games, including: %s"
+msgstr[0] "Коллекция содержит %i игру: %s"
+msgstr[1] "Коллекция содержит %i игры, включая: %s"
+msgstr[2] "Коллекция содержит %i игр, включая: %s"
 
 msgid "Searching for devices..."
 msgstr "Поиск устройств..."
@@ -4333,7 +4328,7 @@ msgstr "НАЖМИТЕ ЛЮБУЮ КНОПКУ"
 msgid "ALREADY TAKEN"
 msgstr "УЖЕ ЗАНЯТО"
 
-msgid "SHIFTS FOR UPPER,LOWER, AND SPECIAL"
+msgid "SHIFTS FOR UPPER, LOWER, AND SPECIAL"
 msgstr "SHIFT ДЛЯ РЕГИСТРА И СИМВОЛОВ"
 
 msgid "ALT GR"

@@ -83,7 +83,7 @@ msgstr "kutucuğun yolunu girin"
 msgid "Fan art"
 msgstr "Fan görseli"
 
-msgid "enter path to fanart"
+msgid "enter path to fan art"
 msgstr "fan görseli yolunu girin"
 
 msgid "Title shot"
@@ -900,8 +900,8 @@ msgstr "HOTKEY"
 msgid "DEFAULT"
 msgstr "VARSAYILAN"
 
-msgid "NO DEVICE FOUND (JAMMASD, IPAC, ...)"
-msgstr "CİHAZ BULUNAMADI (JAMMASD, IPAC, ...)"
+msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
+msgstr "CİHAZ BULUNAMADI (JAMMASD, IPAC...)"
 
 msgid "DECLARE A NEW GLOBAL HOTKEY"
 msgstr "YENİ BİR GENEL KISAYOL TUŞU TANIMLA"
@@ -2217,7 +2217,7 @@ msgstr "BATOCERA GÖRSEL GÖRÜNTÜSÜ"
 msgid "SPLASH SETTING"
 msgstr "GÖRSEL AYARLARI"
 
-msgid "RETROACHIEVEMENT SETTINGS"
+msgid "RETROACHIEVEMENTS SETTINGS"
 msgstr "RETROBAŞARIM AYARLARI"
 
 msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
@@ -2393,7 +2393,7 @@ msgstr "KAYITYERLERİ"
 msgid "AUTO SAVE/LOAD"
 msgstr "OTO KAYDET/YÜKLE"
 
-msgid "Load latest savestate on game launch and savestate when exiting game."
+msgid "Load latest savestate on game launch and save state when exiting game."
 msgstr ""
 "Oyun başlatıldığında en son kayıtyeri'ni yükle ve oyundan çıkarken kaydet."
 
@@ -2782,25 +2782,25 @@ msgstr "İNTERNET DURUMU"
 msgid "HOSTNAME"
 msgstr "SUNUCU ADI"
 
-msgid "ENABLE WIFI"
+msgid "ENABLE WI-FI"
 msgstr "WIFI ETKİNLEŞTİR"
 
-msgid "WIFI SSID"
+msgid "WI-FI SSID"
 msgstr "WIFI SSID"
 
-msgid "WIFI KEY"
+msgid "WI-FI KEY"
 msgstr "WIFI ANAHTARI"
 
-msgid "WIFI COUNTRY"
+msgid "WI-FI COUNTRY"
 msgstr "WİFİ ÜLKESİ"
 
 msgid "N/A"
 msgstr "YOK"
 
-msgid "WIFI ENABLED"
+msgid "WI-FI ENABLED"
 msgstr "WIFI ETKİN"
 
-msgid "WIFI CONFIGURATION ERROR"
+msgid "WI-FI CONFIGURATION ERROR"
 msgstr "WIFI YAPILANDIRMA HATASI"
 
 msgid "QUICK ACCESS"
@@ -3217,9 +3217,6 @@ msgstr "TOPLULUK DEĞERLENDİRMESİ"
 msgid "VIDEO"
 msgstr "VİDEO"
 
-msgid "FANART"
-msgstr "FANGÖRSELİ"
-
 msgid "BEZEL (16:9)"
 msgstr "ÇERÇEVE (16:9)"
 
@@ -3339,9 +3336,6 @@ msgstr "BU OYUNUN BAŞARIMLARINI GÖSTER"
 
 msgid "GAME"
 msgstr "OYUN"
-
-msgid "SAVE STATES"
-msgstr "KAYIT NOKTALARI"
 
 msgid "OPEN"
 msgstr "AÇ"
@@ -3635,7 +3629,7 @@ msgstr "GAYRİ RESMİ BAŞARIMLAR"
 msgid "Enable unlocking of unofficial achievements."
 msgstr "Gayri resmi başarımların kilidini açmayı etkinleştirin."
 
-msgid "RETROACHIEVEMENT UNLOCK SOUND"
+msgid "RETROACHIEVEMENTS UNLOCK SOUND"
 msgstr "RETROBAŞARIM AÇILMA SESİ"
 
 msgid "UNLOCK SOUND"
@@ -3644,7 +3638,7 @@ msgstr "SES KİLİDİNİ AÇ"
 msgid "SHOW RETROACHIEVEMENTS ENTRY IN MAIN MENU"
 msgstr "ANA MENÜDE RETROBAŞARIM GİRİŞİNİ GÖSTER"
 
-msgid "View your RetroAchievement stats right from the main menu!"
+msgid "View your RetroAchievements stats right from the main menu!"
 msgstr "RetroBaşarım istatistiklerinizi doğrudan ana menüden görüntüleyin!"
 
 msgid "UNABLE TO ACTIVATE RETROACHIEVEMENTS:"
@@ -3776,7 +3770,7 @@ msgstr "GEZİNTİ ÇUBUĞU"
 msgid "Games similar to"
 msgstr "Benzeşen oyunlar"
 
-msgid "SAVE STATES (HOLD)"
+msgid "SAVESTATES (HOLD)"
 msgstr "OYUN KONUMLARI (TUT)"
 
 msgid "GAME OPTIONS (HOLD)"
@@ -3802,8 +3796,8 @@ msgid "Times played"
 msgstr "Kaç kez oynandı"
 
 #, c-format
-msgid "This folder contains %i game, including :%s"
-msgid_plural "This folder contains %i games, including :%s"
+msgid "This folder contains %i game, including: %s"
+msgid_plural "This folder contains %i games, including: %s"
 msgstr[0] "Bu klasör %i oyununu barındırıyor, içeriği :%s"
 msgstr[1] "Bu klasör %i oyunlarını barındırıyor, içeriği :%s"
 
@@ -3963,7 +3957,7 @@ msgstr "4 oyuncu"
 msgid "never played"
 msgstr "daha once oynanmadı"
 
-msgid "retroachievements"
+msgid "RetroAchievements"
 msgstr "retrobaşarımlar"
 
 msgid "arcade"
@@ -4002,8 +3996,8 @@ msgid "Various"
 msgstr "Çeşitli"
 
 #, c-format
-msgid "This collection contains %i game:%s"
-msgid_plural "This collection contains %i games, including:%s"
+msgid "This collection contains %i game: %s"
+msgid_plural "This collection contains %i games, including: %s"
 msgstr[0] "Bu koleksiyon %i oyun içerir:%s"
 msgstr[1] "Bu koleksiyon %i oyunlar içerir, bunlar dahil: %s"
 
@@ -4330,7 +4324,7 @@ msgstr "HERHANGİ BİR TUŞA BASIN"
 msgid "ALREADY TAKEN"
 msgstr "ZATEN ALINMIŞ"
 
-msgid "SHIFTS FOR UPPER,LOWER, AND SPECIAL"
+msgid "SHIFTS FOR UPPER, LOWER, AND SPECIAL"
 msgstr "ÜST, ALT VE ÖZEL İÇİN DEĞİŞTİRME"
 
 msgid "ALT GR"

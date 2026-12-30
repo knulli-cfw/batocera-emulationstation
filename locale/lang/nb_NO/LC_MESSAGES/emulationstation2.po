@@ -85,7 +85,7 @@ msgstr "skriv inn sti til boks"
 msgid "Fan art"
 msgstr "Fan kunst"
 
-msgid "enter path to fanart"
+msgid "enter path to fan art"
 msgstr "skriv inn sti til fankunst"
 
 msgid "Title shot"
@@ -902,7 +902,7 @@ msgstr ""
 msgid "DEFAULT"
 msgstr "STANDARD"
 
-msgid "NO DEVICE FOUND (JAMMASD, IPAC, ...)"
+msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr ""
 
 msgid "DECLARE A NEW GLOBAL HOTKEY"
@@ -2209,8 +2209,8 @@ msgstr "BATOCERA SPLASH BILDE"
 msgid "SPLASH SETTING"
 msgstr "SPLASH INNSTILLINGER"
 
-msgid "RETROACHIEVEMENT SETTINGS"
-msgstr "RETROACHIEVEMENT INNSTILLINGER"
+msgid "RETROACHIEVEMENTS SETTINGS"
+msgstr "RETROACHIEVEMENTS INNSTILLINGER"
 
 msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
 msgstr "SJEKK BIOS FILER FØR START AV SPILL"
@@ -2385,7 +2385,7 @@ msgstr "LAGRINGSTILSTAND"
 msgid "AUTO SAVE/LOAD"
 msgstr "AUTO LAGRE/LAST"
 
-msgid "Load latest savestate on game launch and savestate when exiting game."
+msgid "Load latest savestate on game launch and save state when exiting game."
 msgstr ""
 "Last inn siste lagringstilstand ved spillstart og lagringstilstand når du "
 "avslutter spillet."
@@ -2776,26 +2776,26 @@ msgstr "INTERNETT STATUS"
 msgid "HOSTNAME"
 msgstr "ENHETSNAVN"
 
-msgid "ENABLE WIFI"
-msgstr "AKTIVER WIFI"
+msgid "ENABLE WI-FI"
+msgstr "AKTIVER WI-FI"
 
-msgid "WIFI SSID"
+msgid "WI-FI SSID"
 msgstr "NETTVERKSNAVN"
 
-msgid "WIFI KEY"
+msgid "WI-FI KEY"
 msgstr "NETTVERKSPASSORD"
 
-msgid "WIFI COUNTRY"
+msgid "WI-FI COUNTRY"
 msgstr ""
 
 msgid "N/A"
 msgstr ""
 
-msgid "WIFI ENABLED"
-msgstr "WIFI AKTIVERT"
+msgid "WI-FI ENABLED"
+msgstr "WI-FI AKTIVERT"
 
-msgid "WIFI CONFIGURATION ERROR"
-msgstr "WIFI KONFIGURASJONSFEIL"
+msgid "WI-FI CONFIGURATION ERROR"
+msgstr "WI-FI KONFIGURASJONSFEIL"
 
 msgid "QUICK ACCESS"
 msgstr "RASK TILGANG"
@@ -3211,9 +3211,6 @@ msgstr "FELLESSKAPS VURDERING"
 msgid "VIDEO"
 msgstr "VIDEO"
 
-msgid "FANART"
-msgstr "FAN KUNST"
-
 msgid "BEZEL (16:9)"
 msgstr "RAMME (16:9)"
 
@@ -3333,9 +3330,6 @@ msgstr "SE DETTE SPILLETS PRESTASJONER"
 
 msgid "GAME"
 msgstr "SPILL"
-
-msgid "SAVE STATES"
-msgstr "LAGRE TILSTAND"
 
 msgid "OPEN"
 msgstr "ÅPNE"
@@ -3622,8 +3616,8 @@ msgstr ""
 msgid "Enable unlocking of unofficial achievements."
 msgstr ""
 
-msgid "RETROACHIEVEMENT UNLOCK SOUND"
-msgstr "RETROACHIEVEMENT LÅS-OPP-LYD"
+msgid "RETROACHIEVEMENTS UNLOCK SOUND"
+msgstr "RETROACHIEVEMENTS LÅS-OPP-LYD"
 
 msgid "UNLOCK SOUND"
 msgstr "LÅS OPP LYD"
@@ -3631,8 +3625,8 @@ msgstr "LÅS OPP LYD"
 msgid "SHOW RETROACHIEVEMENTS ENTRY IN MAIN MENU"
 msgstr "VIS RETROACHIEVEMENTS INNLEGG I HOVEDMENY"
 
-msgid "View your RetroAchievement stats right from the main menu!"
-msgstr "Se RetroAchievement-statistikken din rett fra hovedmenyen!"
+msgid "View your RetroAchievements stats right from the main menu!"
+msgstr "Se RetroAchievements-statistikken din rett fra hovedmenyen!"
 
 msgid "UNABLE TO ACTIVATE RETROACHIEVEMENTS:"
 msgstr "KUNNE IKKE AKTIVERE RETROACHIEVEMENTS:"
@@ -3763,7 +3757,7 @@ msgstr "NAVIGASJONSBAR"
 msgid "Games similar to"
 msgstr "Spill lignende som"
 
-msgid "SAVE STATES (HOLD)"
+msgid "SAVESTATES (HOLD)"
 msgstr "LAGRINGSTILSTAND (HOLD)"
 
 msgid "GAME OPTIONS (HOLD)"
@@ -3789,10 +3783,10 @@ msgid "Times played"
 msgstr "Ganger spilt"
 
 #, c-format
-msgid "This folder contains %i game, including :%s"
-msgid_plural "This folder contains %i games, including :%s"
-msgstr[0] "Denne mappen inneholder %i spill, inkludert :%s"
-msgstr[1] "Denne mappen inneholder %i spill, inkludert :%s"
+msgid "This folder contains %i game, including: %s"
+msgid_plural "This folder contains %i games, including: %s"
+msgstr[0] "Denne mappen inneholder %i spill, inkludert: %s"
+msgstr[1] "Denne mappen inneholder %i spill, inkludert: %s"
 
 msgid "Full"
 msgstr "Full"
@@ -3950,8 +3944,8 @@ msgstr "4 spillere"
 msgid "never played"
 msgstr "aldri spilt"
 
-msgid "retroachievements"
-msgstr "retroachievements"
+msgid "RetroAchievements"
+msgstr "RetroAchievements"
 
 msgid "arcade"
 msgstr "arkade"
@@ -3989,10 +3983,10 @@ msgid "Various"
 msgstr "Diverse"
 
 #, c-format
-msgid "This collection contains %i game:%s"
-msgid_plural "This collection contains %i games, including:%s"
-msgstr[0] "Denne samlingen inneholder %i spill, inkludert :%s"
-msgstr[1] "Denne samlingen inneholder %i spill, inkludert :%s"
+msgid "This collection contains %i game: %s"
+msgid_plural "This collection contains %i games, including: %s"
+msgstr[0] "Denne samlingen inneholder %i spill, inkludert: %s"
+msgstr[1] "Denne samlingen inneholder %i spill, inkludert: %s"
 
 msgid "Searching for devices..."
 msgstr "Søker etter enheter..."
@@ -4317,7 +4311,7 @@ msgstr "TRYKK HVA SOM HELST"
 msgid "ALREADY TAKEN"
 msgstr "ALLEREDE OPPTATT"
 
-msgid "SHIFTS FOR UPPER,LOWER, AND SPECIAL"
+msgid "SHIFTS FOR UPPER, LOWER, AND SPECIAL"
 msgstr "SKIFT TEGN"
 
 msgid "ALT GR"

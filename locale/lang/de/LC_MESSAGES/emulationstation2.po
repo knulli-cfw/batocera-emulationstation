@@ -85,7 +85,7 @@ msgstr "Pfad zu Box eingeben"
 msgid "Fan art"
 msgstr "Fan-Art"
 
-msgid "enter path to fanart"
+msgid "enter path to fan art"
 msgstr "Pfad zu Fan-Art eingeben"
 
 msgid "Title shot"
@@ -910,8 +910,8 @@ msgstr "HOTKEY"
 msgid "DEFAULT"
 msgstr "STANDARD"
 
-msgid "NO DEVICE FOUND (JAMMASD, IPAC, ...)"
-msgstr "KEIN GERÄT GEFUNDEN (JAMMASD, IPAC, …)"
+msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
+msgstr "KEIN GERÄT GEFUNDEN (JAMMASD, IPAC…)"
 
 msgid "DECLARE A NEW GLOBAL HOTKEY"
 msgstr "NEUEN GLOBALEN HOTKEY FESTLEGEN"
@@ -2237,8 +2237,8 @@ msgstr "BATOCERA SPLASH-BILD"
 msgid "SPLASH SETTING"
 msgstr "SPLASH-EINSTELLUNGEN"
 
-msgid "RETROACHIEVEMENT SETTINGS"
-msgstr "RETROACHIEVEMENT EINSTELLUNGEN"
+msgid "RETROACHIEVEMENTS SETTINGS"
+msgstr "RETROACHIEVEMENTS EINSTELLUNGEN"
 
 msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
 msgstr "BIOS-DATEIEN VOR DEM SPIELSTART ÜBERPRÜFEN"
@@ -2417,7 +2417,7 @@ msgstr "SPEICHERSTÄNDE"
 msgid "AUTO SAVE/LOAD"
 msgstr "AUTO SPEICHERN/LADEN"
 
-msgid "Load latest savestate on game launch and savestate when exiting game."
+msgid "Load latest savestate on game launch and save state when exiting game."
 msgstr ""
 "Laden des aktuellsten Speicherstands bei Spielstart und automatisches "
 "Speichern des Spielstandes bei Spielende."
@@ -2815,25 +2815,25 @@ msgstr "INTERNET STATUS"
 msgid "HOSTNAME"
 msgstr "HOSTNAME"
 
-msgid "ENABLE WIFI"
+msgid "ENABLE WI-FI"
 msgstr "WLAN AKTIVIEREN"
 
-msgid "WIFI SSID"
+msgid "WI-FI SSID"
 msgstr "WLAN SSID"
 
-msgid "WIFI KEY"
+msgid "WI-FI KEY"
 msgstr "WLAN PASSWORT"
 
-msgid "WIFI COUNTRY"
+msgid "WI-FI COUNTRY"
 msgstr "WLAN-LAND"
 
 msgid "N/A"
 msgstr "N/A"
 
-msgid "WIFI ENABLED"
+msgid "WI-FI ENABLED"
 msgstr "WLAN AKTIVIERT"
 
-msgid "WIFI CONFIGURATION ERROR"
+msgid "WI-FI CONFIGURATION ERROR"
 msgstr "WLAN KONFIGURATIONSFEHLER"
 
 msgid "QUICK ACCESS"
@@ -3250,9 +3250,6 @@ msgstr "COMMUNITY-WERTUNG"
 msgid "VIDEO"
 msgstr "VIDEO"
 
-msgid "FANART"
-msgstr "FAN ART"
-
 msgid "BEZEL (16:9)"
 msgstr "BEZEL (16:9)"
 
@@ -3372,9 +3369,6 @@ msgstr "ERRUNGENSCHAFTEN DIESES SPIELS ANSEHEN"
 
 msgid "GAME"
 msgstr "SPIEL"
-
-msgid "SAVE STATES"
-msgstr "SPEICHERSTÄNDE"
 
 msgid "OPEN"
 msgstr "ÖFFNEN"
@@ -3668,8 +3662,8 @@ msgstr "INOFFIZIELLE ERRUNGENSCHAFTEN"
 msgid "Enable unlocking of unofficial achievements."
 msgstr "Freischalten von inoffiziellen Errungenschaften aktivieren."
 
-msgid "RETROACHIEVEMENT UNLOCK SOUND"
-msgstr "RETROACHIEVEMENT FREISCHALT-TON"
+msgid "RETROACHIEVEMENTS UNLOCK SOUND"
+msgstr "RETROACHIEVEMENTS FREISCHALT-TON"
 
 msgid "UNLOCK SOUND"
 msgstr "FREISCHALT-TON"
@@ -3677,9 +3671,9 @@ msgstr "FREISCHALT-TON"
 msgid "SHOW RETROACHIEVEMENTS ENTRY IN MAIN MENU"
 msgstr "RETROACHIEVEMENTS IM HAUPTMENÜ ANZEIGEN"
 
-msgid "View your RetroAchievement stats right from the main menu!"
+msgid "View your RetroAchievements stats right from the main menu!"
 msgstr ""
-"Sehen Sie sich ihre RetroAchievement-Statistiken direkt im Hauptmenü an!"
+"Sehen Sie sich ihre RetroAchievements-Statistiken direkt im Hauptmenü an!"
 
 msgid "UNABLE TO ACTIVATE RETROACHIEVEMENTS:"
 msgstr "RETROACHIEVEMENTS KÖNNEN NICHT AKTIVIERT WERDEN:"
@@ -3810,7 +3804,7 @@ msgstr "NAVIGATIONSLEISTE"
 msgid "Games similar to"
 msgstr "Spiele ähnlich zu"
 
-msgid "SAVE STATES (HOLD)"
+msgid "SAVESTATES (HOLD)"
 msgstr "SPEICHERSTÄNDE (HALTEN)"
 
 msgid "GAME OPTIONS (HOLD)"
@@ -3836,10 +3830,10 @@ msgid "Times played"
 msgstr "Anzahl der Spielaufrufe"
 
 #, c-format
-msgid "This folder contains %i game, including :%s"
-msgid_plural "This folder contains %i games, including :%s"
-msgstr[0] "Dieser Ordner beinhaltet %i Spiel, einschließlich :%s"
-msgstr[1] "Dieser Ordner beinhaltet %i Spiele, einschließlich :%s"
+msgid "This folder contains %i game, including: %s"
+msgid_plural "This folder contains %i games, including: %s"
+msgstr[0] "Dieser Ordner beinhaltet %i Spiel, einschließlich: %s"
+msgstr[1] "Dieser Ordner beinhaltet %i Spiele, einschließlich: %s"
 
 msgid "Full"
 msgstr "Vollständig"
@@ -3997,7 +3991,7 @@ msgstr "4 Spieler"
 msgid "never played"
 msgstr "noch nie gespielt"
 
-msgid "retroachievements"
+msgid "RetroAchievements"
 msgstr "RetroAchievements"
 
 msgid "arcade"
@@ -4036,10 +4030,10 @@ msgid "Various"
 msgstr "Verschiedene"
 
 #, c-format
-msgid "This collection contains %i game:%s"
-msgid_plural "This collection contains %i games, including:%s"
+msgid "This collection contains %i game: %s"
+msgid_plural "This collection contains %i games, including: %s"
 msgstr[0] "Diese Sammlung beinhaltet %i Spiel:/%s"
-msgstr[1] "Diese Sammlung beinhaltet %i Spiele, inklusive:%s"
+msgstr[1] "Diese Sammlung beinhaltet %i Spiele, inklusive: %s"
 
 msgid "Searching for devices..."
 msgstr "Suche nach Geräten..."
@@ -4366,7 +4360,7 @@ msgstr "BELIEBIGE TASTE DRÜCKEN"
 msgid "ALREADY TAKEN"
 msgstr "BEREITS VERGEBEN"
 
-msgid "SHIFTS FOR UPPER,LOWER, AND SPECIAL"
+msgid "SHIFTS FOR UPPER, LOWER, AND SPECIAL"
 msgstr "SHIFT FÜR GROSS-, KLEINSCHREIBUNG UND SONDERZEICHEN"
 
 msgid "ALT GR"

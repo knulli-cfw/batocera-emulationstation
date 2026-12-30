@@ -80,7 +80,7 @@ msgstr "sartu kutxarako bidea"
 msgid "Fan art"
 msgstr "Zale artea"
 
-msgid "enter path to fanart"
+msgid "enter path to fan art"
 msgstr "sartu zale arterako bidea"
 
 msgid "Title shot"
@@ -569,7 +569,7 @@ msgstr "EZ DAGO EGUNERAKETARIK ERABILGARRI"
 
 #, c-format
 msgid "UPDATING %s"
-msgstr "%S EGUNERATZEN"
+msgstr "%s EGUNERATZEN"
 
 msgid "UPDATE IS READY"
 msgstr "EGUNERAKETA PREST DAGO"
@@ -600,7 +600,7 @@ msgstr "EGUNERATU"
 
 #, c-format
 msgid "'%s' ADDED TO DOWNLOAD QUEUE"
-msgstr "'%S' GEHITUTA DESKARGA LERROAN"
+msgstr "'%s' GEHITUTA DESKARGA LERROAN"
 
 msgid "UNINSTALLATION ADDED TO QUEUE"
 msgstr "DESINSTALAZIOA GEHITUTA LERROAN"
@@ -898,7 +898,7 @@ msgstr "HOTKEY"
 msgid "DEFAULT"
 msgstr "BESTERIK EZEKO AUKERA"
 
-msgid "NO DEVICE FOUND (JAMMASD, IPAC, ...)"
+msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr ""
 
 msgid "DECLARE A NEW GLOBAL HOTKEY"
@@ -2212,8 +2212,8 @@ msgstr "BATOCERA ABIARAZTE IRUDIA"
 msgid "SPLASH SETTING"
 msgstr "ABIARAZTE PANTAILA"
 
-msgid "RETROACHIEVEMENT SETTINGS"
-msgstr "RETROACHIEVEMENT KONFIGURAZIOA"
+msgid "RETROACHIEVEMENTS SETTINGS"
+msgstr "RETROACHIEVEMENTS KONFIGURAZIOA"
 
 msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
 msgstr "KONPROBATU BIOS FITXATEGIAK JOKO BAT EXEKUTATU AURRETIK"
@@ -2389,10 +2389,9 @@ msgstr "EGOERA GORDETZEA"
 msgid "AUTO SAVE/LOAD"
 msgstr "GORDE/KARGATU AUTOMATIKOKI"
 
-msgid "Load latest savestate on game launch and savestate when exiting game."
+msgid "Load latest savestate on game launch and save state when exiting game."
 msgstr ""
-"Kargatu gordetako azken egoera jokua abiaraztean eta gorde egoera jokotik "
-"irtetean"
+"Kargatu azken gordetze egoera jokoa abiaraztean eta gorde jokutik irtetean."
 
 msgid "DUMP SRM SAVES WHILE IN GAME"
 msgstr ""
@@ -2781,26 +2780,26 @@ msgstr "INTERNET EGOERA"
 msgid "HOSTNAME"
 msgstr "GAILUAREN IZENA"
 
-msgid "ENABLE WIFI"
-msgstr "WIFI-a AKTIBATU"
+msgid "ENABLE WI-FI"
+msgstr "WI-FI-a AKTIBATU"
 
-msgid "WIFI SSID"
-msgstr "WIFI SSID-a"
+msgid "WI-FI SSID"
+msgstr "WI-FI SSID-a"
 
-msgid "WIFI KEY"
-msgstr "WIFI GAKOA"
+msgid "WI-FI KEY"
+msgstr "WI-FI GAKOA"
 
-msgid "WIFI COUNTRY"
+msgid "WI-FI COUNTRY"
 msgstr ""
 
 msgid "N/A"
 msgstr ""
 
-msgid "WIFI ENABLED"
-msgstr "WIFI-a AKTIBATUTA"
+msgid "WI-FI ENABLED"
+msgstr "WI-FI-a AKTIBATUTA"
 
-msgid "WIFI CONFIGURATION ERROR"
-msgstr "WIFI KONFIGURAZIO ERROREA"
+msgid "WI-FI CONFIGURATION ERROR"
+msgstr "WI-FI KONFIGURAZIO ERROREA"
 
 msgid "QUICK ACCESS"
 msgstr "ATZIPEN AZKARRA"
@@ -3215,9 +3214,6 @@ msgstr "KOMUNIDADEAREN KALIFIKAZIOA"
 msgid "VIDEO"
 msgstr "BIDEOA"
 
-msgid "FANART"
-msgstr "ZALE ARTEA"
-
 msgid "BEZEL (16:9)"
 msgstr "BEZEL-Z (16-9)"
 
@@ -3337,9 +3333,6 @@ msgstr "IKUSI JOKU HONEN LORPENAK"
 
 msgid "GAME"
 msgstr "JOKOA"
-
-msgid "SAVE STATES"
-msgstr "GORDETAKO EGOERAK"
 
 msgid "OPEN"
 msgstr "IREKI"
@@ -3630,8 +3623,8 @@ msgstr ""
 msgid "Enable unlocking of unofficial achievements."
 msgstr ""
 
-msgid "RETROACHIEVEMENT UNLOCK SOUND"
-msgstr "RETROACHIEVEMENT SOINUA DESBLOKEATU"
+msgid "RETROACHIEVEMENTS UNLOCK SOUND"
+msgstr "RETROACHIEVEMENTS SOINUA DESBLOKEATU"
 
 msgid "UNLOCK SOUND"
 msgstr "DESBLOKEATU SOINUA"
@@ -3639,7 +3632,7 @@ msgstr "DESBLOKEATU SOINUA"
 msgid "SHOW RETROACHIEVEMENTS ENTRY IN MAIN MENU"
 msgstr "ERAKUTSI RETROACHIEVMENT SARRERA MENU NAGUSIAN"
 
-msgid "View your RetroAchievement stats right from the main menu!"
+msgid "View your RetroAchievements stats right from the main menu!"
 msgstr "Ikusi zure RetroAchivement egoera menu nagusitik zuzenean!"
 
 msgid "UNABLE TO ACTIVATE RETROACHIEVEMENTS:"
@@ -3772,7 +3765,7 @@ msgstr "NABIGAZIO BARRA"
 msgid "Games similar to"
 msgstr "Honakoaren antzeko jokoak"
 
-msgid "SAVE STATES (HOLD)"
+msgid "SAVESTATES (HOLD)"
 msgstr "GORDETAKO EGOERAK (MANTENDU)"
 
 msgid "GAME OPTIONS (HOLD)"
@@ -3798,8 +3791,8 @@ msgid "Times played"
 msgstr "Zenbat aldiz jokatua"
 
 #, c-format
-msgid "This folder contains %i game, including :%s"
-msgid_plural "This folder contains %i games, including :%s"
+msgid "This folder contains %i game, including: %s"
+msgid_plural "This folder contains %i games, including: %s"
 msgstr[0] "Karpeta honek %i jokoa dauka, %s barne"
 msgstr[1] "Karpeta honek %i jokoak dauzka, %s barne"
 
@@ -3959,8 +3952,8 @@ msgstr "4 jokalari"
 msgid "never played"
 msgstr "sekula jolastu gabe"
 
-msgid "retroachievements"
-msgstr "retroachievements"
+msgid "RetroAchievements"
+msgstr "RetroAchievements"
 
 msgid "arcade"
 msgstr "arkade"
@@ -3998,9 +3991,9 @@ msgid "Various"
 msgstr "Anitzak"
 
 #, c-format
-msgid "This collection contains %i game:%s"
-msgid_plural "This collection contains %i games, including:%s"
-msgstr[0] "Kolekzio honek %i jokoa dauka:%s"
+msgid "This collection contains %i game: %s"
+msgid_plural "This collection contains %i games, including: %s"
+msgstr[0] "Kolekzio honek %i jokoa dauka: %s"
 msgstr[1] "Kolekzio honek %i jokoak dauzka, %s barne"
 
 msgid "Searching for devices..."
@@ -4326,7 +4319,7 @@ msgstr "EDOZEIN BOTOI SAKATU"
 msgid "ALREADY TAKEN"
 msgstr "ERABILITA"
 
-msgid "SHIFTS FOR UPPER,LOWER, AND SPECIAL"
+msgid "SHIFTS FOR UPPER, LOWER, AND SPECIAL"
 msgstr "SHIFT ERABILI MAIUSKULA, MINUSKULA ETA BEREZIENTZAT "
 
 msgid "ALT GR"

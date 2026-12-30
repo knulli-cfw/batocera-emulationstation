@@ -85,7 +85,7 @@ msgstr "voer pad naar doos in"
 msgid "Fan art"
 msgstr "Fanart"
 
-msgid "enter path to fanart"
+msgid "enter path to fan art"
 msgstr "voer pad naar fanart in"
 
 msgid "Title shot"
@@ -903,8 +903,8 @@ msgstr "SNELTOETS"
 msgid "DEFAULT"
 msgstr "STANDAARD"
 
-msgid "NO DEVICE FOUND (JAMMASD, IPAC, ...)"
-msgstr "GEEN APPARAAT GEVONDEN (JAMMASD, IPAC, ...)"
+msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
+msgstr "GEEN APPARAAT GEVONDEN (JAMMASD, IPAC…)"
 
 msgid "DECLARE A NEW GLOBAL HOTKEY"
 msgstr "WIJS EEN NIEUWE GLOBALE SNELTOETS AAN"
@@ -2229,7 +2229,7 @@ msgstr "BATOCERA SPLASH AFBEELDING"
 msgid "SPLASH SETTING"
 msgstr "SPLASH INSTELLING"
 
-msgid "RETROACHIEVEMENT SETTINGS"
+msgid "RETROACHIEVEMENTS SETTINGS"
 msgstr "RETROPRESTATIE INSTELLINGEN"
 
 msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
@@ -2406,7 +2406,7 @@ msgstr "SAVESTATES"
 msgid "AUTO SAVE/LOAD"
 msgstr "AUTOMATISCH OPSLAAN/LADEN"
 
-msgid "Load latest savestate on game launch and savestate when exiting game."
+msgid "Load latest savestate on game launch and save state when exiting game."
 msgstr ""
 "Laad de nieuwste savestate bij het starten van het spel en de savestate bij "
 "het afsluiten van het spel."
@@ -2798,26 +2798,26 @@ msgstr "INTERNET STATUS"
 msgid "HOSTNAME"
 msgstr "HOSTNAAM"
 
-msgid "ENABLE WIFI"
-msgstr "WIFI INSCHAKELEN"
+msgid "ENABLE WI-FI"
+msgstr "WI-FI INSCHAKELEN"
 
-msgid "WIFI SSID"
-msgstr "WIFI SSID"
+msgid "WI-FI SSID"
+msgstr "WI-FI SSID"
 
-msgid "WIFI KEY"
-msgstr "WIFI KEY"
+msgid "WI-FI KEY"
+msgstr "WI-FI KEY"
 
-msgid "WIFI COUNTRY"
-msgstr "WIFI LAND"
+msgid "WI-FI COUNTRY"
+msgstr "WI-FI LAND"
 
 msgid "N/A"
 msgstr "N/A"
 
-msgid "WIFI ENABLED"
-msgstr "WIFI IS INGESCHAKELD"
+msgid "WI-FI ENABLED"
+msgstr "WI-FI IS INGESCHAKELD"
 
-msgid "WIFI CONFIGURATION ERROR"
-msgstr "WIFI CONFIGURATIEFOUT"
+msgid "WI-FI CONFIGURATION ERROR"
+msgstr "WI-FI CONFIGURATIEFOUT"
 
 msgid "QUICK ACCESS"
 msgstr "SNELLE TOEGANG"
@@ -3235,9 +3235,6 @@ msgstr "COMMUNITY BEOORDELING"
 msgid "VIDEO"
 msgstr "VIDEO"
 
-msgid "FANART"
-msgstr "FANART"
-
 msgid "BEZEL (16:9)"
 msgstr "OMLIJSTING (16:9)"
 
@@ -3355,9 +3352,6 @@ msgstr "LAAT DE PRESTATIES VAN DIT SPEL ZIEN"
 
 msgid "GAME"
 msgstr "SPEL"
-
-msgid "SAVE STATES"
-msgstr "SAVESTATES"
 
 msgid "OPEN"
 msgstr "OPEN"
@@ -3651,7 +3645,7 @@ msgstr "ONOFFICIËLE PRESTATIES"
 msgid "Enable unlocking of unofficial achievements."
 msgstr "Maak het ontgrendelen van onofficiële prestaties mogelijk."
 
-msgid "RETROACHIEVEMENT UNLOCK SOUND"
+msgid "RETROACHIEVEMENTS UNLOCK SOUND"
 msgstr "RETROPRESTATIE GELUID ONTGRENDELEN"
 
 msgid "UNLOCK SOUND"
@@ -3660,7 +3654,7 @@ msgstr "ONTGRENDEL GELUID"
 msgid "SHOW RETROACHIEVEMENTS ENTRY IN MAIN MENU"
 msgstr "TOON RETROPRESTATIES IN HOOFDMENU"
 
-msgid "View your RetroAchievement stats right from the main menu!"
+msgid "View your RetroAchievements stats right from the main menu!"
 msgstr "Bekijk je Retroprestaties statistieken direct vanuit het hoofdmenu!"
 
 msgid "UNABLE TO ACTIVATE RETROACHIEVEMENTS:"
@@ -3792,7 +3786,7 @@ msgstr "NAVIGATIEBALK"
 msgid "Games similar to"
 msgstr "Soortgelijke spellen"
 
-msgid "SAVE STATES (HOLD)"
+msgid "SAVESTATES (HOLD)"
 msgstr "SAVESTATES (INGEDRUKT HOUDEN)"
 
 msgid "GAME OPTIONS (HOLD)"
@@ -3818,10 +3812,10 @@ msgid "Times played"
 msgstr "Aantal keer gespeeld"
 
 #, c-format
-msgid "This folder contains %i game, including :%s"
-msgid_plural "This folder contains %i games, including :%s"
-msgstr[0] "Deze map bevat %i spel, inclusief :%s"
-msgstr[1] "Deze map bevat %i spellen, inclusief :%s"
+msgid "This folder contains %i game, including: %s"
+msgid_plural "This folder contains %i games, including: %s"
+msgstr[0] "Deze map bevat %i spel, inclusief: %s"
+msgstr[1] "Deze map bevat %i spellen, inclusief: %s"
 
 msgid "Full"
 msgstr "Volledig"
@@ -3979,7 +3973,7 @@ msgstr "4 spelers"
 msgid "never played"
 msgstr "nooit gespeeld"
 
-msgid "retroachievements"
+msgid "RetroAchievements"
 msgstr "retroprestaties"
 
 msgid "arcade"
@@ -4018,10 +4012,10 @@ msgid "Various"
 msgstr "Diverse"
 
 #, c-format
-msgid "This collection contains %i game:%s"
-msgid_plural "This collection contains %i games, including:%s"
-msgstr[0] "Deze collectie heeft %i spel:%s"
-msgstr[1] "Deze collectie heeft %i spellen, inclusief:%s"
+msgid "This collection contains %i game: %s"
+msgid_plural "This collection contains %i games, including: %s"
+msgstr[0] "Deze collectie heeft %i spel: %s"
+msgstr[1] "Deze collectie heeft %i spellen, inclusief: %s"
 
 msgid "Searching for devices..."
 msgstr "Zoeken naar apparaten..."
@@ -4346,7 +4340,7 @@ msgstr "DRUK OP EEN WILLEKEURIGE KNOP/TOETS"
 msgid "ALREADY TAKEN"
 msgstr "AL GEBRUIKT"
 
-msgid "SHIFTS FOR UPPER,LOWER, AND SPECIAL"
+msgid "SHIFTS FOR UPPER, LOWER, AND SPECIAL"
 msgstr "SHIFTS VOOR HOGER,LAGER EN SPECIAAL"
 
 msgid "ALT GR"

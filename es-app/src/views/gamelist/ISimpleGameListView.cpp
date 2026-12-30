@@ -788,7 +788,7 @@ std::vector<HelpPrompt> ISimpleGameListView::getHelpPrompts()
 	prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK"), [&] { goBack(); }));
 
 	if (invertNorthButton)
-		prompts.push_back(HelpPrompt(BUTTON_OK, _("SAVE STATES (HOLD)"), [&] { showSelectedGameSaveSnapshots(); }));
+		prompts.push_back(HelpPrompt(BUTTON_OK, _("SAVESTATES (HOLD)"), [&] { showSelectedGameSaveSnapshots(); }));
 	else 
 		prompts.push_back(HelpPrompt(BUTTON_OK, _("GAME OPTIONS (HOLD)"), [&] { showSelectedGameOptions(); }));
 
@@ -807,9 +807,9 @@ std::vector<HelpPrompt> ISimpleGameListView::getHelpPrompts()
 		else
 		{
 			if (UIModeController::getInstance()->isUIModeKid())
-				prompts.push_back(HelpPrompt("x", _("SAVE STATES"), [&] { showSelectedGameSaveSnapshots(); }));
+				prompts.push_back(HelpPrompt("x", _("SAVESTATES"), [&] { showSelectedGameSaveSnapshots(); }));
 			else
-				prompts.push_back(HelpPrompt("x", _("SAVE STATES") + std::string("/") + _("FAVORITE"), [&] { showSelectedGameSaveSnapshots(); }));
+				prompts.push_back(HelpPrompt("x", _("SAVESTATES") + std::string("/") + _("FAVORITE"), [&] { showSelectedGameSaveSnapshots(); }));
 		}
 	}
 	else if (!UIModeController::getInstance()->isUIModeKid())

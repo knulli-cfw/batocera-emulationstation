@@ -81,7 +81,7 @@ msgstr "nhập dường dẫn đến Box"
 msgid "Fan art"
 msgstr "Fan art"
 
-msgid "enter path to fanart"
+msgid "enter path to fan art"
 msgstr "nhập đường dẫn đến Fan art"
 
 msgid "Title shot"
@@ -898,7 +898,7 @@ msgstr ""
 msgid "DEFAULT"
 msgstr "MẶC ĐỊNH"
 
-msgid "NO DEVICE FOUND (JAMMASD, IPAC, ...)"
+msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr ""
 
 msgid "DECLARE A NEW GLOBAL HOTKEY"
@@ -2214,8 +2214,8 @@ msgstr "HÌNH ẢNH BATOCERA NHANH"
 msgid "SPLASH SETTING"
 msgstr "CÀI ĐẶT NHANH"
 
-msgid "RETROACHIEVEMENT SETTINGS"
-msgstr "CÀI ĐẶT RETROACHIEVEMENT"
+msgid "RETROACHIEVEMENTS SETTINGS"
+msgstr "CÀI ĐẶT RETROACHIEVEMENTS"
 
 msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
 msgstr "KIỂM TRA TẬP TIN BIOS TRƯỚC KHI CHẠY TRÒ CHƠI"
@@ -2391,7 +2391,7 @@ msgstr "ĐIỂM LƯU"
 msgid "AUTO SAVE/LOAD"
 msgstr "TỰ ĐỘNG LƯU/NẠP"
 
-msgid "Load latest savestate on game launch and savestate when exiting game."
+msgid "Load latest savestate on game launch and save state when exiting game."
 msgstr ""
 "Nạp trạng thái lưu mới nhất khi khởi chạy trò chơi và trạng thái lưu khi "
 "thoát khỏi trò chơi."
@@ -2782,26 +2782,26 @@ msgstr "TRẠNG THÁI MẠNG"
 msgid "HOSTNAME"
 msgstr "TÊN MÁY CHỦ"
 
-msgid "ENABLE WIFI"
-msgstr "BẬT WIFI"
+msgid "ENABLE WI-FI"
+msgstr "BẬT WI-FI"
 
-msgid "WIFI SSID"
-msgstr "WIFI SSID"
+msgid "WI-FI SSID"
+msgstr "WI-FI SSID"
 
-msgid "WIFI KEY"
-msgstr "WIFI KEY"
+msgid "WI-FI KEY"
+msgstr "WI-FI KEY"
 
-msgid "WIFI COUNTRY"
+msgid "WI-FI COUNTRY"
 msgstr ""
 
 msgid "N/A"
 msgstr ""
 
-msgid "WIFI ENABLED"
-msgstr "ĐÃ KÍCH HOẠT WIFI"
+msgid "WI-FI ENABLED"
+msgstr "ĐÃ KÍCH HOẠT WI-FI"
 
-msgid "WIFI CONFIGURATION ERROR"
-msgstr "LỖI CẤU HÌNH WIFI"
+msgid "WI-FI CONFIGURATION ERROR"
+msgstr "LỖI CẤU HÌNH WI-FI"
 
 msgid "QUICK ACCESS"
 msgstr "TRUY CẬP NHANH"
@@ -3217,9 +3217,6 @@ msgstr "ĐÁNH GIÁ CỘNG ĐỒNG"
 msgid "VIDEO"
 msgstr "VIDEO"
 
-msgid "FANART"
-msgstr "FANART"
-
 msgid "BEZEL (16:9)"
 msgstr "BEZEL (16:9)"
 
@@ -3339,9 +3336,6 @@ msgstr "XEM THÀNH TÍCH CỦA TRÒ CHƠI NÀY"
 
 msgid "GAME"
 msgstr "TRÒ CHƠI"
-
-msgid "SAVE STATES"
-msgstr "ĐIỂM LƯU"
 
 msgid "OPEN"
 msgstr "MỞ"
@@ -3632,7 +3626,7 @@ msgstr ""
 msgid "Enable unlocking of unofficial achievements."
 msgstr ""
 
-msgid "RETROACHIEVEMENT UNLOCK SOUND"
+msgid "RETROACHIEVEMENTS UNLOCK SOUND"
 msgstr "ÂM THANH MỞ KHÓA RETROACHIEVEMENT"
 
 msgid "UNLOCK SOUND"
@@ -3641,7 +3635,7 @@ msgstr "ÂM THANH MỞ KHOÁ"
 msgid "SHOW RETROACHIEVEMENTS ENTRY IN MAIN MENU"
 msgstr "HIỂN THỊ MỤC NHẬP RETROACHIEVEMENTS TRONG MENU CHÍNH"
 
-msgid "View your RetroAchievement stats right from the main menu!"
+msgid "View your RetroAchievements stats right from the main menu!"
 msgstr "Xem số liệu thống kê RetroAchievement của bạn ngay từ menu chính!"
 
 msgid "UNABLE TO ACTIVATE RETROACHIEVEMENTS:"
@@ -3750,19 +3744,16 @@ msgstr "CẤU HÌNH"
 msgid "%i COLLECTION"
 msgid_plural "%i COLLECTIONS"
 msgstr[0] "%i BỘ SƯU TẬP"
-msgstr[1] "%i BỘ SƯU TẬP"
 
 #, c-format
 msgid "%i ITEM"
 msgid_plural "%i ITEMS"
 msgstr[0] "%i MỤC"
-msgstr[1] "%i MỤC"
 
 #, c-format
 msgid "%i GAME"
 msgid_plural "%i GAMES"
 msgstr[0] "%i TRÒ CHƠI"
-msgstr[1] "%i TRÒ CHƠI"
 
 msgid "RANDOM"
 msgstr "NGẪU NHIÊN"
@@ -3773,7 +3764,7 @@ msgstr "THANH ĐIỀU HƯỚNG"
 msgid "Games similar to"
 msgstr "Trò chơi tương tự"
 
-msgid "SAVE STATES (HOLD)"
+msgid "SAVESTATES (HOLD)"
 msgstr "LƯU TRẠNG THÁI (GIỮ)"
 
 msgid "GAME OPTIONS (HOLD)"
@@ -3799,10 +3790,9 @@ msgid "Times played"
 msgstr "Số lần chơi"
 
 #, c-format
-msgid "This folder contains %i game, including :%s"
-msgid_plural "This folder contains %i games, including :%s"
+msgid "This folder contains %i game, including: %s"
+msgid_plural "This folder contains %i games, including: %s"
 msgstr[0] "Thư mục này chứa %i trò chơi, bao gồm: %s"
-msgstr[1] "Thư mục này chứa %i trò chơi, bao gồm: %s"
 
 msgid "Full"
 msgstr "Đầy đủ"
@@ -3960,8 +3950,8 @@ msgstr "4 người chơi"
 msgid "never played"
 msgstr "chưa bao giờ chơi"
 
-msgid "retroachievements"
-msgstr "retroachievements"
+msgid "RetroAchievements"
+msgstr "RetroAchievements"
 
 msgid "arcade"
 msgstr "arcade"
@@ -3999,10 +3989,9 @@ msgid "Various"
 msgstr "Khác"
 
 #, c-format
-msgid "This collection contains %i game:%s"
-msgid_plural "This collection contains %i games, including:%s"
-msgstr[0] "Bộ sưu tập này chứa %i trò chơi:%s"
-msgstr[1] "Bộ sưu tập này chứa %i trò chơi, bao gồm:%s"
+msgid "This collection contains %i game: %s"
+msgid_plural "This collection contains %i games, including: %s"
+msgstr[0] "Bộ sưu tập này chứa %i trò chơi, bao gồm: %s"
 
 msgid "Searching for devices..."
 msgstr "Đang tìm thiết bị..."
@@ -4169,7 +4158,6 @@ msgstr "CHÀO MỪNG"
 msgid "%i GAMEPAD DETECTED"
 msgid_plural "%i GAMEPADS DETECTED"
 msgstr[0] "ĐÃ PHÁT HIỆN %i GAMEPAD"
-msgstr[1] "ĐÃ PHÁT HIỆN %i GAMEPAD"
 
 msgid "NO GAMEPADS DETECTED"
 msgstr "KHÔNG PHÁT HIỆN GAMEPAD NÀO"
@@ -4319,7 +4307,6 @@ msgstr "KHÔNG GÁN PHÍM NÓNG"
 msgid "HOLD FOR %iS TO SKIP"
 msgid_plural "HOLD FOR %iS TO SKIP"
 msgstr[0] "GIỮ %i ĐỂ BỎ QUA"
-msgstr[1] "GIỮ %i ĐỂ BỎ QUA"
 
 msgid "PRESS ANYTHING"
 msgstr "NHẤN PHÍM BẤT KỲ"
@@ -4327,7 +4314,7 @@ msgstr "NHẤN PHÍM BẤT KỲ"
 msgid "ALREADY TAKEN"
 msgstr "ĐÃ ĐƯỢC CHỤP"
 
-msgid "SHIFTS FOR UPPER,LOWER, AND SPECIAL"
+msgid "SHIFTS FOR UPPER, LOWER, AND SPECIAL"
 msgstr "SHIFT ĐỂ VIẾT HOA, THƯỜNG, VÀ ĐẶC BIỆT"
 
 msgid "ALT GR"
@@ -4460,7 +4447,6 @@ msgstr "không chọn"
 msgid "%i SELECTED"
 msgid_plural "%i SELECTED"
 msgstr[0] "ĐÃ CHỌN %i"
-msgstr[1] "ĐÃ CHỌN %i"
 
 msgid "SCREEN READER ENABLED"
 msgstr "BẬT TRÌNH ĐỌC MÀN HÌNH"
@@ -4494,28 +4480,23 @@ msgstr "%d giây"
 msgid "%d year ago"
 msgid_plural "%d years ago"
 msgstr[0] "%d năm trước"
-msgstr[1] "%d năm trước"
 
 #, c-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] "%d ngày trước"
-msgstr[1] "%d ngày trước"
 
 #, c-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
 msgstr[0] "%d giờ trước"
-msgstr[1] "%d giờ trước"
 
 #, c-format
 msgid "%d minute ago"
 msgid_plural "%d minutes ago"
 msgstr[0] "%d phút trước"
-msgstr[1] "%d phút trước"
 
 #, c-format
 msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d giây trước"
-msgstr[1] "%d giây trước"

@@ -83,7 +83,7 @@ msgstr "inserisci percorso immagine box"
 msgid "Fan art"
 msgstr "Fan art"
 
-msgid "enter path to fanart"
+msgid "enter path to fan art"
 msgstr "inserisci percorso fan art"
 
 msgid "Title shot"
@@ -900,8 +900,8 @@ msgstr "HOTKEY"
 msgid "DEFAULT"
 msgstr "DEFAULT"
 
-msgid "NO DEVICE FOUND (JAMMASD, IPAC, ...)"
-msgstr "NESSUN DISPOSITIVO TROVATO (JAMMASD, IPAC, ...)"
+msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
+msgstr "NESSUN DISPOSITIVO TROVATO (JAMMASD, IPAC…)"
 
 msgid "DECLARE A NEW GLOBAL HOTKEY"
 msgstr "DICHIARA UN NUOVO HOTKEY GLOBALE"
@@ -2213,7 +2213,7 @@ msgstr "IMMAGINE SPLASH BATOCERA"
 msgid "SPLASH SETTING"
 msgstr "IMPOSTAZIONE SCHERMATA DI AVVIO"
 
-msgid "RETROACHIEVEMENT SETTINGS"
+msgid "RETROACHIEVEMENTS SETTINGS"
 msgstr "OPZIONI TROFEI"
 
 msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
@@ -2391,9 +2391,9 @@ msgstr "SALVATAGGI ISTANTANEI"
 msgid "AUTO SAVE/LOAD"
 msgstr "AUTOSALVATAGGIO/CARICAMENTO"
 
-msgid "Load latest savestate on game launch and savestate when exiting game."
+msgid "Load latest savestate on game launch and save state when exiting game."
 msgstr ""
-"Carica l'ultimo salvataggio al momento del lancio e salva prima di uscire."
+"Carica l'ultimo salvataggio al lancio del gioco e salva prima di uscire."
 
 msgid "DUMP SRM SAVES WHILE IN GAME"
 msgstr ""
@@ -2782,26 +2782,26 @@ msgstr "STATO DI RETE"
 msgid "HOSTNAME"
 msgstr "NOME HOST"
 
-msgid "ENABLE WIFI"
-msgstr "ATTIVA WIFI"
+msgid "ENABLE WI-FI"
+msgstr "ATTIVA WI-FI"
 
-msgid "WIFI SSID"
-msgstr "SSID WIFI"
+msgid "WI-FI SSID"
+msgstr "SSID WI-FI"
 
-msgid "WIFI KEY"
-msgstr "CHIAVE WIFI"
+msgid "WI-FI KEY"
+msgstr "CHIAVE WI-FI"
 
-msgid "WIFI COUNTRY"
-msgstr "PAESE WIFI"
+msgid "WI-FI COUNTRY"
+msgstr "PAESE WI-FI"
 
 msgid "N/A"
 msgstr "N/A"
 
-msgid "WIFI ENABLED"
-msgstr "WIFI ATTIVO"
+msgid "WI-FI ENABLED"
+msgstr "WI-FI ATTIVO"
 
-msgid "WIFI CONFIGURATION ERROR"
-msgstr "ERRORE DI CONFIGURAZIONE WIFI"
+msgid "WI-FI CONFIGURATION ERROR"
+msgstr "ERRORE DI CONFIGURAZIONE WI-FI"
 
 msgid "QUICK ACCESS"
 msgstr "ACCESSO RAPIDO"
@@ -3216,9 +3216,6 @@ msgstr "PUNTEGGIO COMUNITÀ"
 msgid "VIDEO"
 msgstr "VIDEO"
 
-msgid "FANART"
-msgstr "ARTE DEI FAN"
-
 msgid "BEZEL (16:9)"
 msgstr "CORNICE (16:9)"
 
@@ -3338,9 +3335,6 @@ msgstr "MOSTRA IL TROFEO DEL GIOCO"
 
 msgid "GAME"
 msgstr "GIOCO"
-
-msgid "SAVE STATES"
-msgstr "SALVATAGGI ISTANTANEI"
 
 msgid "OPEN"
 msgstr "APRI"
@@ -3631,7 +3625,7 @@ msgstr "SUCCESSI NON-UFFICIALI"
 msgid "Enable unlocking of unofficial achievements."
 msgstr "Abilita e sblocca i successi non-ufficiali"
 
-msgid "RETROACHIEVEMENT UNLOCK SOUND"
+msgid "RETROACHIEVEMENTS UNLOCK SOUND"
 msgstr "SUONO DI SBLOCCO TROFEO"
 
 msgid "UNLOCK SOUND"
@@ -3640,7 +3634,7 @@ msgstr "SUONO DI SBLOCCO"
 msgid "SHOW RETROACHIEVEMENTS ENTRY IN MAIN MENU"
 msgstr "MOSTRA LA VOCE TROFEI NEL MENU PRINCIPALE"
 
-msgid "View your RetroAchievement stats right from the main menu!"
+msgid "View your RetroAchievements stats right from the main menu!"
 msgstr "Mostra le statistiche Retroconquiste nel menu principale!"
 
 msgid "UNABLE TO ACTIVATE RETROACHIEVEMENTS:"
@@ -3772,7 +3766,7 @@ msgstr "BARRA DI NAVIGAZIONE"
 msgid "Games similar to"
 msgstr "Giochi simili a"
 
-msgid "SAVE STATES (HOLD)"
+msgid "SAVESTATES (HOLD)"
 msgstr "SALVATAGGI (PREMI)"
 
 msgid "GAME OPTIONS (HOLD)"
@@ -3798,10 +3792,10 @@ msgid "Times played"
 msgstr "Numero partite"
 
 #, c-format
-msgid "This folder contains %i game, including :%s"
-msgid_plural "This folder contains %i games, including :%s"
-msgstr[0] "Questa cartella contiene %i gioco, incluso :%s"
-msgstr[1] "Questa cartella contiene %i giochi, inclusi :%s"
+msgid "This folder contains %i game, including: %s"
+msgid_plural "This folder contains %i games, including: %s"
+msgstr[0] "Questa cartella contiene %i gioco, incluso: %s"
+msgstr[1] "Questa cartella contiene %i giochi, inclusi: %s"
 
 msgid "Full"
 msgstr "Completa"
@@ -3959,8 +3953,8 @@ msgstr "4 giocatori"
 msgid "never played"
 msgstr "mai giocato"
 
-msgid "retroachievements"
-msgstr "retroachievements (trofei)"
+msgid "RetroAchievements"
+msgstr "RetroAchievements (trofei)"
 
 msgid "arcade"
 msgstr "arcade"
@@ -3998,10 +3992,10 @@ msgid "Various"
 msgstr "Vari"
 
 #, c-format
-msgid "This collection contains %i game:%s"
-msgid_plural "This collection contains %i games, including:%s"
-msgstr[0] "Questa collezione contiene %i gioco:%s"
-msgstr[1] "Questa collezione contiene %i giochi, incluso:%s"
+msgid "This collection contains %i game: %s"
+msgid_plural "This collection contains %i games, including: %s"
+msgstr[0] "Questa collezione contiene %i gioco: %s"
+msgstr[1] "Questa collezione contiene %i giochi, incluso: %s"
 
 msgid "Searching for devices..."
 msgstr "Ricerca controller..."
@@ -4327,7 +4321,7 @@ msgstr "PREMI UN PULSANTE"
 msgid "ALREADY TAKEN"
 msgstr "GIÀ UTILIZZATO"
 
-msgid "SHIFTS FOR UPPER,LOWER, AND SPECIAL"
+msgid "SHIFTS FOR UPPER, LOWER, AND SPECIAL"
 msgstr "PREMI SHIFT PER MAIUSCOLE, MINUSCOLE E SPECIALI"
 
 msgid "ALT GR"

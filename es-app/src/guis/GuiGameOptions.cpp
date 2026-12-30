@@ -148,7 +148,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiComponent(wi
 
 		if (SaveStateRepository::isEnabled(game))
 		{
-			mMenu.addEntry(_("SAVE STATES"), false, [window, game, this]
+			mMenu.addEntry(_("SAVESTATES"), false, [window, game, this]
 			{
 				mWindow->pushGui(new GuiSaveState(mWindow, game, [this, game](SaveState* state)
 				{

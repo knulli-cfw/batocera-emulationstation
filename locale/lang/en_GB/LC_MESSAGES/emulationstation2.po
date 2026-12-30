@@ -83,8 +83,8 @@ msgstr "enter path to box"
 msgid "Fan art"
 msgstr "Fan art"
 
-msgid "enter path to fanart"
-msgstr "enter path to fanart"
+msgid "enter path to fan art"
+msgstr "enter path to fan art"
 
 msgid "Title shot"
 msgstr "Title shot"
@@ -900,7 +900,7 @@ msgstr ""
 msgid "DEFAULT"
 msgstr "DEFAULT"
 
-msgid "NO DEVICE FOUND (JAMMASD, IPAC, ...)"
+msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr ""
 
 msgid "DECLARE A NEW GLOBAL HOTKEY"
@@ -2207,8 +2207,8 @@ msgstr "BATOCERA SPLASH IMAGE"
 msgid "SPLASH SETTING"
 msgstr "SPLASH SETTING"
 
-msgid "RETROACHIEVEMENT SETTINGS"
-msgstr "RETROACHIEVEMENT SETTINGS"
+msgid "RETROACHIEVEMENTS SETTINGS"
+msgstr "RETROACHIEVEMENTS SETTINGS"
 
 msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
 msgstr "CHECK BIOS FILES BEFORE RUNNING A GAME"
@@ -2383,8 +2383,9 @@ msgstr "SAVESTATES"
 msgid "AUTO SAVE/LOAD"
 msgstr "AUTO SAVE/LOAD"
 
-msgid "Load latest savestate on game launch and savestate when exiting game."
-msgstr "Load latest savestate on game launch and savestate when exiting game."
+msgid "Load latest savestate on game launch and save state when exiting game."
+msgstr ""
+"Load latest savestate on game launch and save state when exiting game."
 
 msgid "DUMP SRM SAVES WHILE IN GAME"
 msgstr ""
@@ -2770,26 +2771,26 @@ msgstr "INTERNET STATUS"
 msgid "HOSTNAME"
 msgstr "HOSTNAME"
 
-msgid "ENABLE WIFI"
-msgstr "ENABLE WIFI"
+msgid "ENABLE WI-FI"
+msgstr "ENABLE WI-FI"
 
-msgid "WIFI SSID"
-msgstr "WIFI SSID"
+msgid "WI-FI SSID"
+msgstr "WI-FI SSID"
 
-msgid "WIFI KEY"
-msgstr "WIFI KEY"
+msgid "WI-FI KEY"
+msgstr "WI-FI KEY"
 
-msgid "WIFI COUNTRY"
+msgid "WI-FI COUNTRY"
 msgstr ""
 
 msgid "N/A"
 msgstr ""
 
-msgid "WIFI ENABLED"
-msgstr "WIFI ENABLED"
+msgid "WI-FI ENABLED"
+msgstr "WI-FI ENABLED"
 
-msgid "WIFI CONFIGURATION ERROR"
-msgstr "WIFI CONFIGURATION ERROR"
+msgid "WI-FI CONFIGURATION ERROR"
+msgstr "WI-FI CONFIGURATION ERROR"
 
 msgid "QUICK ACCESS"
 msgstr "QUICK ACCESS"
@@ -3204,9 +3205,6 @@ msgstr "COMMUNITY RATING"
 msgid "VIDEO"
 msgstr "VIDEO"
 
-msgid "FANART"
-msgstr "FANART"
-
 msgid "BEZEL (16:9)"
 msgstr "BEZEL (16:9)"
 
@@ -3326,9 +3324,6 @@ msgstr "VIEW THIS GAME'S ACHIEVEMENTS"
 
 msgid "GAME"
 msgstr "GAME"
-
-msgid "SAVE STATES"
-msgstr "SAVE STATES"
 
 msgid "OPEN"
 msgstr "OPEN"
@@ -3619,8 +3614,8 @@ msgstr ""
 msgid "Enable unlocking of unofficial achievements."
 msgstr ""
 
-msgid "RETROACHIEVEMENT UNLOCK SOUND"
-msgstr "RETROACHIEVEMENT UNLOCK SOUND"
+msgid "RETROACHIEVEMENTS UNLOCK SOUND"
+msgstr "RETROACHIEVEMENTS UNLOCK SOUND"
 
 msgid "UNLOCK SOUND"
 msgstr "UNLOCK SOUND"
@@ -3628,8 +3623,8 @@ msgstr "UNLOCK SOUND"
 msgid "SHOW RETROACHIEVEMENTS ENTRY IN MAIN MENU"
 msgstr "SHOW RETROACHIEVEMENTS ENTRY IN MAIN MENU"
 
-msgid "View your RetroAchievement stats right from the main menu!"
-msgstr "View your RetroAchievement stats right from the main menu!"
+msgid "View your RetroAchievements stats right from the main menu!"
+msgstr "View your RetroAchievements stats right from the main menu!"
 
 msgid "UNABLE TO ACTIVATE RETROACHIEVEMENTS:"
 msgstr "UNABLE TO ACTIVATE RETROACHIEVEMENTS:"
@@ -3760,8 +3755,8 @@ msgstr "NAVIGATION BAR"
 msgid "Games similar to"
 msgstr "Games similar to"
 
-msgid "SAVE STATES (HOLD)"
-msgstr "SAVE STATES (HOLD)"
+msgid "SAVESTATES (HOLD)"
+msgstr "SAVESTATES (HOLD)"
 
 msgid "GAME OPTIONS (HOLD)"
 msgstr "GAME OPTIONS (HOLD)"
@@ -3786,10 +3781,10 @@ msgid "Times played"
 msgstr "Times played"
 
 #, c-format
-msgid "This folder contains %i game, including :%s"
-msgid_plural "This folder contains %i games, including :%s"
-msgstr[0] "This folder contains %i game, including :%s"
-msgstr[1] "This folder contains %i games, including :%s"
+msgid "This folder contains %i game, including: %s"
+msgid_plural "This folder contains %i games, including: %s"
+msgstr[0] "This folder contains %i game, including: %s"
+msgstr[1] "This folder contains %i games, including: %s"
 
 msgid "Full"
 msgstr "Full"
@@ -3947,8 +3942,8 @@ msgstr "4 players"
 msgid "never played"
 msgstr "never played"
 
-msgid "retroachievements"
-msgstr "retroachievements"
+msgid "RetroAchievements"
+msgstr "RetroAchievements"
 
 msgid "arcade"
 msgstr "arcade"
@@ -3986,10 +3981,10 @@ msgid "Various"
 msgstr "Various"
 
 #, c-format
-msgid "This collection contains %i game:%s"
-msgid_plural "This collection contains %i games, including:%s"
-msgstr[0] "This collection contains %i game:%s"
-msgstr[1] "This collection contains %i games, including:%s"
+msgid "This collection contains %i game: %s"
+msgid_plural "This collection contains %i games, including: %s"
+msgstr[0] "This collection contains %i game: %s"
+msgstr[1] "This collection contains %i games, including: %s"
 
 msgid "Searching for devices..."
 msgstr "Searching for devices..."
@@ -4314,7 +4309,7 @@ msgstr "PRESS ANYTHING"
 msgid "ALREADY TAKEN"
 msgstr "ALREADY TAKEN"
 
-msgid "SHIFTS FOR UPPER,LOWER, AND SPECIAL"
+msgid "SHIFTS FOR UPPER, LOWER, AND SPECIAL"
 msgstr "SHIFTS FOR UPPER, LOWER, AND SPECIAL"
 
 msgid "ALT GR"

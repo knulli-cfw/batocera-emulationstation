@@ -83,7 +83,7 @@ msgstr "entrer le chemin vers la boîte"
 msgid "Fan art"
 msgstr "Fanart"
 
-msgid "enter path to fanart"
+msgid "enter path to fan art"
 msgstr "entrer le chemin vers le fanart"
 
 msgid "Title shot"
@@ -902,8 +902,8 @@ msgstr "HOTKEY"
 msgid "DEFAULT"
 msgstr "PAR DÉFAUT"
 
-msgid "NO DEVICE FOUND (JAMMASD, IPAC, ...)"
-msgstr "PÉRIPHÉRIQUE NON TROUVÉ (JAMMASD, IPAC, ...)"
+msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
+msgstr "PÉRIPHÉRIQUE NON TROUVÉ (JAMMASD, IPAC…)"
 
 msgid "DECLARE A NEW GLOBAL HOTKEY"
 msgstr "DÉCLARER UNE NOUVELLE HOTKEY GLOBALE"
@@ -2219,8 +2219,8 @@ msgstr "IMAGE SPLASH BATOCERA"
 msgid "SPLASH SETTING"
 msgstr "PARAMÈTRE DU SPLASH"
 
-msgid "RETROACHIEVEMENT SETTINGS"
-msgstr "PARAMÈTRES DES SUCCÈS RÉTRO"
+msgid "RETROACHIEVEMENTS SETTINGS"
+msgstr "PARAMÈTRES RETROACHIEVEMENTS"
 
 msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
 msgstr "VÉRIFIER LES BIOS AVANT DE LANCER UN JEU"
@@ -2391,14 +2391,14 @@ msgid "BIOS SETTINGS"
 msgstr "RÉGLAGES DU BIOS"
 
 msgid "SAVESTATES"
-msgstr "SAUVEGARDES"
+msgstr "SAUVEGARDES D'ÉTAT"
 
 msgid "AUTO SAVE/LOAD"
 msgstr "SAUVEGARDE / CHARGEMENT AUTO"
 
-msgid "Load latest savestate on game launch and savestate when exiting game."
+msgid "Load latest savestate on game launch and save state when exiting game."
 msgstr ""
-"Charge et enregistre l'état de jeu le plus récent en lançant et quittant le "
+"Charge la dernière sauvegarde d'état automatiquement et sauve en quittant le "
 "jeu."
 
 msgid "DUMP SRM SAVES WHILE IN GAME"
@@ -2788,26 +2788,26 @@ msgstr "STATUT INTERNET"
 msgid "HOSTNAME"
 msgstr "NOM SUR LE RÉSEAU"
 
-msgid "ENABLE WIFI"
-msgstr "ACTIVER LE WIFI"
+msgid "ENABLE WI-FI"
+msgstr "ACTIVER LE WI-FI"
 
-msgid "WIFI SSID"
-msgstr "NOM DU RÉSEAU WIFI"
+msgid "WI-FI SSID"
+msgstr "NOM DU RÉSEAU WI-FI"
 
-msgid "WIFI KEY"
-msgstr "CLÉ WIFI"
+msgid "WI-FI KEY"
+msgstr "CLÉ WI-FI"
 
-msgid "WIFI COUNTRY"
-msgstr "WIFI PAYS"
+msgid "WI-FI COUNTRY"
+msgstr "WI-FI PAYS"
 
 msgid "N/A"
 msgstr "N/D"
 
-msgid "WIFI ENABLED"
-msgstr "WIFI ACTIVÉ"
+msgid "WI-FI ENABLED"
+msgstr "WI-FI ACTIVÉ"
 
-msgid "WIFI CONFIGURATION ERROR"
-msgstr "IMPOSSIBLE DE CONFIGURER LE WIFI"
+msgid "WI-FI CONFIGURATION ERROR"
+msgstr "ERREUR DE CONFIGURATION WI-FI"
 
 msgid "QUICK ACCESS"
 msgstr "ACCÈS RAPIDE"
@@ -3181,7 +3181,7 @@ msgid "BOX 3D"
 msgstr "BOÎTE 3D"
 
 msgid "FAN ART"
-msgstr "FANART"
+msgstr "FAN ART"
 
 msgid "BOX SOURCE"
 msgstr "BOÎTE SOURCE"
@@ -3221,9 +3221,6 @@ msgstr "NOTES"
 
 msgid "VIDEO"
 msgstr "VIDÉO"
-
-msgid "FANART"
-msgstr "FANART"
 
 msgid "BEZEL (16:9)"
 msgstr "DÉCORATION (16:9)"
@@ -3344,9 +3341,6 @@ msgstr "VOIR LES SUCCÈS DU JEU"
 
 msgid "GAME"
 msgstr "JEU"
-
-msgid "SAVE STATES"
-msgstr "SAUVEGARDES"
 
 msgid "OPEN"
 msgstr "OUVRIR"
@@ -3643,8 +3637,8 @@ msgstr "SUCCÈS NON OFFICIELS"
 msgid "Enable unlocking of unofficial achievements."
 msgstr "Activer le déverrouillage des succès non officiels."
 
-msgid "RETROACHIEVEMENT UNLOCK SOUND"
-msgstr "SON DE DÉVERROUILLAGE DES SUCCÈS RÉTRO"
+msgid "RETROACHIEVEMENTS UNLOCK SOUND"
+msgstr "SON DE DÉBLOQUAGE DE RETROACHIEVEMENTS"
 
 msgid "UNLOCK SOUND"
 msgstr "SON DE DÉVERROUILLAGE"
@@ -3652,8 +3646,8 @@ msgstr "SON DE DÉVERROUILLAGE"
 msgid "SHOW RETROACHIEVEMENTS ENTRY IN MAIN MENU"
 msgstr "AFFICHER DANS LE MENU PRINCIPAL"
 
-msgid "View your RetroAchievement stats right from the main menu!"
-msgstr "Accéder aux stats RetroAchievement depuis le menu principal!"
+msgid "View your RetroAchievements stats right from the main menu!"
+msgstr "Voir les stats RetroAchievements depuis le menu principal !"
 
 msgid "UNABLE TO ACTIVATE RETROACHIEVEMENTS:"
 msgstr "IMPOSSIBLE D’ACTIVER LES SUCCÈS RÉTRO :"
@@ -3785,8 +3779,8 @@ msgstr "VOLET NAVIGATION"
 msgid "Games similar to"
 msgstr "Jeux similaires à"
 
-msgid "SAVE STATES (HOLD)"
-msgstr "SAUVEGARDES (MAINTENU)"
+msgid "SAVESTATES (HOLD)"
+msgstr "SAUVEGARDES D'ÉTAT (MAINTENU)"
 
 msgid "GAME OPTIONS (HOLD)"
 msgstr "OPTIONS DU JEU (MAINTENU)"
@@ -3811,10 +3805,10 @@ msgid "Times played"
 msgstr "Nombre de parties"
 
 #, c-format
-msgid "This folder contains %i game, including :%s"
-msgid_plural "This folder contains %i games, including :%s"
-msgstr[0] "Ce dossier contient %i jeu, incluant :%s"
-msgstr[1] "Ce dossier contient %i jeux, incluant :%s"
+msgid "This folder contains %i game, including: %s"
+msgid_plural "This folder contains %i games, including: %s"
+msgstr[0] "Ce dossier contient %i jeu, incluant : %s"
+msgstr[1] "Ce dossier contient %i jeux, incluant : %s"
 
 msgid "Full"
 msgstr "Complet"
@@ -3972,8 +3966,8 @@ msgstr "4 joueurs"
 msgid "never played"
 msgstr "jamais joué"
 
-msgid "retroachievements"
-msgstr "succès rétro"
+msgid "RetroAchievements"
+msgstr "RetroAchievements"
 
 msgid "arcade"
 msgstr "arcade"
@@ -4011,10 +4005,10 @@ msgid "Various"
 msgstr "Divers"
 
 #, c-format
-msgid "This collection contains %i game:%s"
-msgid_plural "This collection contains %i games, including:%s"
-msgstr[0] "Cette collection contient %i jeu : %s"
-msgstr[1] "Cette collection contient %i jeux : %s"
+msgid "This collection contains %i game: %s"
+msgid_plural "This collection contains %i games, including: %s"
+msgstr[0] "Cette collection contient %i jeu : %s"
+msgstr[1] "Cette collection contient %i jeux : %s"
 
 msgid "Searching for devices..."
 msgstr "Recherche de manettes..."
@@ -4339,7 +4333,7 @@ msgstr "APPUYEZ SUR UN BOUTON"
 msgid "ALREADY TAKEN"
 msgstr "DÉJÀ UTILISÉ"
 
-msgid "SHIFTS FOR UPPER,LOWER, AND SPECIAL"
+msgid "SHIFTS FOR UPPER, LOWER, AND SPECIAL"
 msgstr "MAJ POUR MAJUSCULE, MINUSCULE ET SPÉCIAL"
 
 msgid "ALT GR"

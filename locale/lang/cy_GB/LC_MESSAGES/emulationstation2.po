@@ -83,7 +83,7 @@ msgstr "gosod llwybr i'r bocs"
 msgid "Fan art"
 msgstr "Celf ffan"
 
-msgid "enter path to fanart"
+msgid "enter path to fan art"
 msgstr "gosod llwybr i'r celf ffan"
 
 msgid "Title shot"
@@ -894,7 +894,7 @@ msgstr "BYSELL FRYS"
 msgid "DEFAULT"
 msgstr ""
 
-msgid "NO DEVICE FOUND (JAMMASD, IPAC, ...)"
+msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr ""
 
 msgid "DECLARE A NEW GLOBAL HOTKEY"
@@ -2188,7 +2188,7 @@ msgstr ""
 msgid "SPLASH SETTING"
 msgstr ""
 
-msgid "RETROACHIEVEMENT SETTINGS"
+msgid "RETROACHIEVEMENTS SETTINGS"
 msgstr ""
 
 msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
@@ -2361,7 +2361,7 @@ msgstr ""
 msgid "AUTO SAVE/LOAD"
 msgstr ""
 
-msgid "Load latest savestate on game launch and savestate when exiting game."
+msgid "Load latest savestate on game launch and save state when exiting game."
 msgstr ""
 
 msgid "DUMP SRM SAVES WHILE IN GAME"
@@ -2747,26 +2747,26 @@ msgstr "STATWS RHYNGRWYD"
 msgid "HOSTNAME"
 msgstr "ENW HOST"
 
-msgid "ENABLE WIFI"
-msgstr "GALLUOGI WIFI"
+msgid "ENABLE WI-FI"
+msgstr "GALLUOGI WI-FI"
 
-msgid "WIFI SSID"
-msgstr "SSID WIFI"
+msgid "WI-FI SSID"
+msgstr "SSID WI-FI"
 
-msgid "WIFI KEY"
-msgstr "ALLWEDD WIFI"
+msgid "WI-FI KEY"
+msgstr "ALLWEDD WI-FI"
 
-msgid "WIFI COUNTRY"
+msgid "WI-FI COUNTRY"
 msgstr ""
 
 msgid "N/A"
 msgstr ""
 
-msgid "WIFI ENABLED"
-msgstr "GALLUOGI WIFI"
+msgid "WI-FI ENABLED"
+msgstr "GALLUOGI WI-FI"
 
-msgid "WIFI CONFIGURATION ERROR"
-msgstr "GWALL TRAWSWEDDU WIFI"
+msgid "WI-FI CONFIGURATION ERROR"
+msgstr "GWALL TRAWSWEDDU WI-FI"
 
 msgid "QUICK ACCESS"
 msgstr "MYNEDIAD CYFLYM"
@@ -3180,9 +3180,6 @@ msgstr ""
 msgid "VIDEO"
 msgstr ""
 
-msgid "FANART"
-msgstr ""
-
 msgid "BEZEL (16:9)"
 msgstr ""
 
@@ -3298,9 +3295,6 @@ msgstr ""
 
 msgid "GAME"
 msgstr "GÊM"
-
-msgid "SAVE STATES"
-msgstr ""
 
 msgid "OPEN"
 msgstr ""
@@ -3586,7 +3580,7 @@ msgstr ""
 msgid "Enable unlocking of unofficial achievements."
 msgstr ""
 
-msgid "RETROACHIEVEMENT UNLOCK SOUND"
+msgid "RETROACHIEVEMENTS UNLOCK SOUND"
 msgstr ""
 
 msgid "UNLOCK SOUND"
@@ -3595,7 +3589,7 @@ msgstr ""
 msgid "SHOW RETROACHIEVEMENTS ENTRY IN MAIN MENU"
 msgstr ""
 
-msgid "View your RetroAchievement stats right from the main menu!"
+msgid "View your RetroAchievements stats right from the main menu!"
 msgstr ""
 
 msgid "UNABLE TO ACTIVATE RETROACHIEVEMENTS:"
@@ -3739,7 +3733,7 @@ msgstr ""
 msgid "Games similar to"
 msgstr "Gemau tebyg i"
 
-msgid "SAVE STATES (HOLD)"
+msgid "SAVESTATES (HOLD)"
 msgstr ""
 
 msgid "GAME OPTIONS (HOLD)"
@@ -3765,8 +3759,8 @@ msgid "Times played"
 msgstr "Nifer o weithiau chwaraewyd"
 
 #, c-format
-msgid "This folder contains %i game, including :%s"
-msgid_plural "This folder contains %i games, including :%s"
+msgid "This folder contains %i game, including: %s"
+msgid_plural "This folder contains %i games, including: %s"
 msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
@@ -3925,7 +3919,7 @@ msgstr "4 chwaraewyr"
 msgid "never played"
 msgstr "erioed wedi chwarae"
 
-msgid "retroachievements"
+msgid "RetroAchievements"
 msgstr "cyflawniadau-retro"
 
 msgid "arcade"
@@ -3964,8 +3958,8 @@ msgid "Various"
 msgstr "Amrywiol"
 
 #, c-format
-msgid "This collection contains %i game:%s"
-msgid_plural "This collection contains %i games, including:%s"
+msgid "This collection contains %i game: %s"
+msgid_plural "This collection contains %i games, including: %s"
 msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
@@ -4302,7 +4296,7 @@ msgstr "PWYSO UNRHYWBETH"
 msgid "ALREADY TAKEN"
 msgstr "WEDI CYMRYD YN BAROD"
 
-msgid "SHIFTS FOR UPPER,LOWER, AND SPECIAL"
+msgid "SHIFTS FOR UPPER, LOWER, AND SPECIAL"
 msgstr "SHIFT AM UCHAF, ISEL, AC ARBENNIG"
 
 msgid "ALT GR"

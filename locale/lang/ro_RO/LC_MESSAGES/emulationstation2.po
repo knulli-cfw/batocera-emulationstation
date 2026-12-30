@@ -83,7 +83,7 @@ msgstr "introdu calea către cutie"
 msgid "Fan art"
 msgstr "Fan art"
 
-msgid "enter path to fanart"
+msgid "enter path to fan art"
 msgstr "introdu calea către fanart"
 
 msgid "Title shot"
@@ -904,8 +904,8 @@ msgstr "TASTĂ RAPIDĂ"
 msgid "DEFAULT"
 msgstr "IMPLICIT"
 
-msgid "NO DEVICE FOUND (JAMMASD, IPAC, ...)"
-msgstr "NICIUN DISPOZITIV GĂSIT (JAMMASD, IPAC, ...)"
+msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
+msgstr "NICIUN DISPOZITIV GĂSIT (JAMMASD, IPAC…)"
 
 msgid "DECLARE A NEW GLOBAL HOTKEY"
 msgstr "DECLARĂ O SCURTĂTURĂ GLOBALĂ"
@@ -2225,7 +2225,7 @@ msgstr "IMAGINE BATOCERA"
 msgid "SPLASH SETTING"
 msgstr "SETĂRI ECRAN DE PORNIRE"
 
-msgid "RETROACHIEVEMENT SETTINGS"
+msgid "RETROACHIEVEMENTS SETTINGS"
 msgstr "SETĂRI RETROREALIZĂRI"
 
 msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
@@ -2405,10 +2405,10 @@ msgstr "STĂRI SALVATE"
 msgid "AUTO SAVE/LOAD"
 msgstr "SALVEAZĂ/ÎNCARCĂ AUTOMAT"
 
-msgid "Load latest savestate on game launch and savestate when exiting game."
+msgid "Load latest savestate on game launch and save state when exiting game."
 msgstr ""
 "Încarcă ultima stare salvată la lansarea jocului și salvează starea la "
-"închiderea lui."
+"închiderea acestuia."
 
 msgid "DUMP SRM SAVES WHILE IN GAME"
 msgstr ""
@@ -2796,26 +2796,26 @@ msgstr "STARE INTERNET"
 msgid "HOSTNAME"
 msgstr "NUME SISTEM"
 
-msgid "ENABLE WIFI"
-msgstr "ACTIVEAZĂ WIFI"
+msgid "ENABLE WI-FI"
+msgstr "ACTIVEAZĂ WI-FI"
 
-msgid "WIFI SSID"
-msgstr "SSID WIFI"
+msgid "WI-FI SSID"
+msgstr "SSID WI-FI"
 
-msgid "WIFI KEY"
-msgstr "CHEIE WIFI"
+msgid "WI-FI KEY"
+msgstr "CHEIE WI-FI"
 
-msgid "WIFI COUNTRY"
-msgstr "ȚARĂ WIFI"
+msgid "WI-FI COUNTRY"
+msgstr "ȚARĂ WI-FI"
 
 msgid "N/A"
 msgstr "N/A"
 
-msgid "WIFI ENABLED"
-msgstr "WIFI ACTIVAT"
+msgid "WI-FI ENABLED"
+msgstr "WI-FI ACTIVAT"
 
-msgid "WIFI CONFIGURATION ERROR"
-msgstr "EROARE DE CONFIGURARE WIFI"
+msgid "WI-FI CONFIGURATION ERROR"
+msgstr "EROARE DE CONFIGURARE WI-FI"
 
 msgid "QUICK ACCESS"
 msgstr "ACCES RAPID"
@@ -3231,9 +3231,6 @@ msgstr "SCORUL COMUNITĂȚII"
 msgid "VIDEO"
 msgstr "VIDEOCLIP"
 
-msgid "FANART"
-msgstr "FANART"
-
 msgid "BEZEL (16:9)"
 msgstr "RAMĂ (16:9)"
 
@@ -3353,9 +3350,6 @@ msgstr "VEZI REALIZĂRILE ACESTUI JOC"
 
 msgid "GAME"
 msgstr "JOC"
-
-msgid "SAVE STATES"
-msgstr "STĂRI SALVATE"
 
 msgid "OPEN"
 msgstr "DESCHIDE"
@@ -3652,7 +3646,7 @@ msgstr "REALIZĂRI NEOFICIALE"
 msgid "Enable unlocking of unofficial achievements."
 msgstr "Permite deblocarea de realizări neoficiale."
 
-msgid "RETROACHIEVEMENT UNLOCK SOUND"
+msgid "RETROACHIEVEMENTS UNLOCK SOUND"
 msgstr "SUNET DEBLOCARE RETROREALIZARE"
 
 msgid "UNLOCK SOUND"
@@ -3661,7 +3655,7 @@ msgstr "SUNET DEBLOCARE"
 msgid "SHOW RETROACHIEVEMENTS ENTRY IN MAIN MENU"
 msgstr "AFIȘEAZĂ RETROREALIZĂRI ÎN MENIUL PRINCIPAL"
 
-msgid "View your RetroAchievement stats right from the main menu!"
+msgid "View your RetroAchievements stats right from the main menu!"
 msgstr "Vezi statisticile RetroRealizări direct din meniul principal!"
 
 msgid "UNABLE TO ACTIVATE RETROACHIEVEMENTS:"
@@ -3796,7 +3790,7 @@ msgstr "BARĂ DE NAVIGAȚIE"
 msgid "Games similar to"
 msgstr "Jocuri similare cu"
 
-msgid "SAVE STATES (HOLD)"
+msgid "SAVESTATES (HOLD)"
 msgstr "STĂRI SALVATE (ȚINE APĂSAT)"
 
 msgid "GAME OPTIONS (HOLD)"
@@ -3822,8 +3816,8 @@ msgid "Times played"
 msgstr "Număr partide jucate"
 
 #, c-format
-msgid "This folder contains %i game, including :%s"
-msgid_plural "This folder contains %i games, including :%s"
+msgid "This folder contains %i game, including: %s"
+msgid_plural "This folder contains %i games, including: %s"
 msgstr[0] "Acest dosar conține %i joc, incluzând: %s"
 msgstr[1] "Acest dosar conține %i jocuri, incluzând: %s"
 msgstr[2] "Acest dosar conține %i de jocuri, incluzând: %s"
@@ -3984,8 +3978,8 @@ msgstr "4 jucători"
 msgid "never played"
 msgstr "jucat niciodată"
 
-msgid "retroachievements"
-msgstr "retrorealizări"
+msgid "RetroAchievements"
+msgstr "RetroRealizări"
 
 msgid "arcade"
 msgstr "arcade"
@@ -4023,8 +4017,8 @@ msgid "Various"
 msgstr "Diverse"
 
 #, c-format
-msgid "This collection contains %i game:%s"
-msgid_plural "This collection contains %i games, including:%s"
+msgid "This collection contains %i game: %s"
+msgid_plural "This collection contains %i games, including: %s"
 msgstr[0] "Această colecție conține %i joc: %s"
 msgstr[1] "Această colecție conține %i jocuri, incluzând: %s"
 msgstr[2] "Această colecție conține %i de jocuri, incluzând: %s"
@@ -4355,7 +4349,7 @@ msgstr "APASĂ ORICE"
 msgid "ALREADY TAKEN"
 msgstr "DEJA FOLOSIT"
 
-msgid "SHIFTS FOR UPPER,LOWER, AND SPECIAL"
+msgid "SHIFTS FOR UPPER, LOWER, AND SPECIAL"
 msgstr "SHIFT PENTRU MAJUSCULE, MINUSCULE ȘI SPECIALE"
 
 msgid "ALT GR"

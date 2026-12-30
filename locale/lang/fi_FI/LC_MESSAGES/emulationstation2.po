@@ -83,7 +83,7 @@ msgstr "polku kansikuvaan"
 msgid "Fan art"
 msgstr "Fanikuva"
 
-msgid "enter path to fanart"
+msgid "enter path to fan art"
 msgstr "polku fanitaiteeseen"
 
 msgid "Title shot"
@@ -896,7 +896,7 @@ msgstr ""
 msgid "DEFAULT"
 msgstr "OLETUS"
 
-msgid "NO DEVICE FOUND (JAMMASD, IPAC, ...)"
+msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr ""
 
 msgid "DECLARE A NEW GLOBAL HOTKEY"
@@ -2201,8 +2201,8 @@ msgstr "BATOCERAN ANIMAATIOKUVA"
 msgid "SPLASH SETTING"
 msgstr "ANIMAATION ASETUKSET"
 
-msgid "RETROACHIEVEMENT SETTINGS"
-msgstr "RETROACHIEVEMENT-ASETUKSET"
+msgid "RETROACHIEVEMENTS SETTINGS"
+msgstr "RETROACHIEVEMENTS-ASETUKSET"
 
 msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
 msgstr "TARKISTA BIOS-TIEDOSTOT ENNEN PELIN KÄYNNISTYSTÄ"
@@ -2376,7 +2376,7 @@ msgstr "TILATALLENNUKSET"
 msgid "AUTO SAVE/LOAD"
 msgstr "AUTOMAATTINEN TALLENNUS/LATAUS"
 
-msgid "Load latest savestate on game launch and savestate when exiting game."
+msgid "Load latest savestate on game launch and save state when exiting game."
 msgstr ""
 "Lataa viimeisin tilatallennus, kun avaat pelin, ja tallenna tila kun poistut"
 " pelistä."
@@ -2766,26 +2766,26 @@ msgstr "INTERNET-YHTEYDEN TILA"
 msgid "HOSTNAME"
 msgstr "ISÄNTÄNIMI"
 
-msgid "ENABLE WIFI"
-msgstr "OTA WIFI KÄYTTÖÖN"
+msgid "ENABLE WI-FI"
+msgstr "OTA WI-FI KÄYTTÖÖN"
 
-msgid "WIFI SSID"
-msgstr "WIFI:N SSID"
+msgid "WI-FI SSID"
+msgstr "WI-FI:N SSID"
 
-msgid "WIFI KEY"
-msgstr "WIFI:N SALASANA"
+msgid "WI-FI KEY"
+msgstr "WI-FI:N SALASANA"
 
-msgid "WIFI COUNTRY"
+msgid "WI-FI COUNTRY"
 msgstr ""
 
 msgid "N/A"
 msgstr ""
 
-msgid "WIFI ENABLED"
-msgstr "WIFI KÄYTÖSSÄ"
+msgid "WI-FI ENABLED"
+msgstr "WI-FI KÄYTÖSSÄ"
 
-msgid "WIFI CONFIGURATION ERROR"
-msgstr "VIRHE WIFI:N ASETUKSISSA"
+msgid "WI-FI CONFIGURATION ERROR"
+msgstr "VIRHE WI-FI:N ASETUKSISSA"
 
 msgid "QUICK ACCESS"
 msgstr ""
@@ -3201,9 +3201,6 @@ msgstr "YHTEISÖN ARVOSANA"
 msgid "VIDEO"
 msgstr "VIDEO"
 
-msgid "FANART"
-msgstr "FANITAIDE"
-
 msgid "BEZEL (16:9)"
 msgstr "KEHYS (16:9)"
 
@@ -3322,9 +3319,6 @@ msgstr "NÄYTÄ TÄMÄN PELIN SAAVUTUKSET"
 
 msgid "GAME"
 msgstr "PELI"
-
-msgid "SAVE STATES"
-msgstr "PELITILA TALLENNUKSET"
 
 msgid "OPEN"
 msgstr "AVAA"
@@ -3612,7 +3606,7 @@ msgstr ""
 msgid "Enable unlocking of unofficial achievements."
 msgstr ""
 
-msgid "RETROACHIEVEMENT UNLOCK SOUND"
+msgid "RETROACHIEVEMENTS UNLOCK SOUND"
 msgstr ""
 
 msgid "UNLOCK SOUND"
@@ -3621,7 +3615,7 @@ msgstr ""
 msgid "SHOW RETROACHIEVEMENTS ENTRY IN MAIN MENU"
 msgstr ""
 
-msgid "View your RetroAchievement stats right from the main menu!"
+msgid "View your RetroAchievements stats right from the main menu!"
 msgstr ""
 
 msgid "UNABLE TO ACTIVATE RETROACHIEVEMENTS:"
@@ -3755,7 +3749,7 @@ msgstr "NAVIGAATIOPALKKI"
 msgid "Games similar to"
 msgstr ""
 
-msgid "SAVE STATES (HOLD)"
+msgid "SAVESTATES (HOLD)"
 msgstr ""
 
 msgid "GAME OPTIONS (HOLD)"
@@ -3781,8 +3775,8 @@ msgid "Times played"
 msgstr "Kertoja pelattu"
 
 #, c-format
-msgid "This folder contains %i game, including :%s"
-msgid_plural "This folder contains %i games, including :%s"
+msgid "This folder contains %i game, including: %s"
+msgid_plural "This folder contains %i games, including: %s"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -3940,8 +3934,8 @@ msgstr "4 pelaajaa"
 msgid "never played"
 msgstr "ei koskaan pelattu"
 
-msgid "retroachievements"
-msgstr "retroachievements"
+msgid "RetroAchievements"
+msgstr "RetroAchievements"
 
 msgid "arcade"
 msgstr ""
@@ -3979,8 +3973,8 @@ msgid "Various"
 msgstr "Useita"
 
 #, c-format
-msgid "This collection contains %i game:%s"
-msgid_plural "This collection contains %i games, including:%s"
+msgid "This collection contains %i game: %s"
+msgid_plural "This collection contains %i games, including: %s"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -4305,7 +4299,7 @@ msgstr ""
 msgid "ALREADY TAKEN"
 msgstr ""
 
-msgid "SHIFTS FOR UPPER,LOWER, AND SPECIAL"
+msgid "SHIFTS FOR UPPER, LOWER, AND SPECIAL"
 msgstr ""
 
 msgid "ALT GR"

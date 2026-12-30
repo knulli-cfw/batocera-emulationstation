@@ -83,7 +83,7 @@ msgstr "introduza o camiño da Caixa"
 msgid "Fan art"
 msgstr "Arte dos Fans <fanart>"
 
-msgid "enter path to fanart"
+msgid "enter path to fan art"
 msgstr "introduce o camiño do arte dos fans"
 
 msgid "Title shot"
@@ -901,8 +901,8 @@ msgstr "TECLA DE ATALLO"
 msgid "DEFAULT"
 msgstr "PREDETERMINADO"
 
-msgid "NO DEVICE FOUND (JAMMASD, IPAC, ...)"
-msgstr "DISPOSITIVO NON ATOPADO (JAMMASD, IPAC, ...)"
+msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
+msgstr "DISPOSITIVO NON ATOPADO (JAMMASD, IPAC…)"
 
 msgid "DECLARE A NEW GLOBAL HOTKEY"
 msgstr "DECLARAR UNHA NOVA TECLA DE ATALLO GLOBAL"
@@ -2224,7 +2224,7 @@ msgstr "IMAXE PANTALLA DE ARRANQUE DE BATOCERA"
 msgid "SPLASH SETTING"
 msgstr "CONFIGURACIÓN DE PANTALLA DE ARRANQUE"
 
-msgid "RETROACHIEVEMENT SETTINGS"
+msgid "RETROACHIEVEMENTS SETTINGS"
 msgstr "CONFIGURACIÓN DE RETROLOGROS"
 
 msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
@@ -2403,7 +2403,7 @@ msgstr "PARTIDAS GARDADAS"
 msgid "AUTO SAVE/LOAD"
 msgstr "AUTO CARGAR/GARDAR"
 
-msgid "Load latest savestate on game launch and savestate when exiting game."
+msgid "Load latest savestate on game launch and save state when exiting game."
 msgstr ""
 "Carga a partida gardada máis recente ao iniciar o xogo e a garda ao saír do "
 "xogo."
@@ -2794,25 +2794,25 @@ msgstr "ESTADO DA REDE"
 msgid "HOSTNAME"
 msgstr "NOME DO EQUIPO"
 
-msgid "ENABLE WIFI"
+msgid "ENABLE WI-FI"
 msgstr "PERMITIR REDE SEN FIOS"
 
-msgid "WIFI SSID"
+msgid "WI-FI SSID"
 msgstr "NOME DA REDE SEN FIOS"
 
-msgid "WIFI KEY"
+msgid "WI-FI KEY"
 msgstr "CONTRASINAL REDE SEN FIOS"
 
-msgid "WIFI COUNTRY"
-msgstr "PAÍS DA WIFI"
+msgid "WI-FI COUNTRY"
+msgstr "PAÍS DA WI-FI"
 
 msgid "N/A"
 msgstr "N/D"
 
-msgid "WIFI ENABLED"
+msgid "WI-FI ENABLED"
 msgstr "REDE SEN FIOS ACTIVADA"
 
-msgid "WIFI CONFIGURATION ERROR"
+msgid "WI-FI CONFIGURATION ERROR"
 msgstr "ERRO NA CONFIGURACION SEN FIOS"
 
 msgid "QUICK ACCESS"
@@ -3228,9 +3228,6 @@ msgstr "VALORACIÓN DA COMUNIDADE"
 msgid "VIDEO"
 msgstr "VIDEO"
 
-msgid "FANART"
-msgstr "ARTE DOS FANS"
-
 msgid "BEZEL (16:9)"
 msgstr "BISEL (16:9)"
 
@@ -3350,9 +3347,6 @@ msgstr "VER OS LOGROS DESTE XOGO"
 
 msgid "GAME"
 msgstr "XOGO"
-
-msgid "SAVE STATES"
-msgstr "PARTIDAS GARDADAS"
 
 msgid "OPEN"
 msgstr "ABRIR"
@@ -3649,7 +3643,7 @@ msgstr "LOGROS NON OFICIAIS"
 msgid "Enable unlocking of unofficial achievements."
 msgstr "Activar o desbloqueo de logros non oficiais."
 
-msgid "RETROACHIEVEMENT UNLOCK SOUND"
+msgid "RETROACHIEVEMENTS UNLOCK SOUND"
 msgstr "SON DE DESBLOQUEO DE RETROLOGO"
 
 msgid "UNLOCK SOUND"
@@ -3658,7 +3652,7 @@ msgstr "DESBLOQUEAR SON"
 msgid "SHOW RETROACHIEVEMENTS ENTRY IN MAIN MENU"
 msgstr "AMOSAR A ENTRADA DE RETROLOGROS NO MENÚ PRINCIPAL"
 
-msgid "View your RetroAchievement stats right from the main menu!"
+msgid "View your RetroAchievements stats right from the main menu!"
 msgstr ""
 "Consulta as túas estatísticas de Retrologros directamente desde o menú "
 "principal!"
@@ -3792,7 +3786,7 @@ msgstr "BARRA DE NAVEGACIÓN"
 msgid "Games similar to"
 msgstr "Xogos semellantes a"
 
-msgid "SAVE STATES (HOLD)"
+msgid "SAVESTATES (HOLD)"
 msgstr "GARDAR PARTIDAS (MANTER)"
 
 msgid "GAME OPTIONS (HOLD)"
@@ -3818,10 +3812,10 @@ msgid "Times played"
 msgstr "Tempos xogado"
 
 #, c-format
-msgid "This folder contains %i game, including :%s"
-msgid_plural "This folder contains %i games, including :%s"
-msgstr[0] "Este cartafol contén %i xogo, incluíndo :%s"
-msgstr[1] "Este cartafol contén %i xogos, incluíndo :%s"
+msgid "This folder contains %i game, including: %s"
+msgid_plural "This folder contains %i games, including: %s"
+msgstr[0] "Este cartafol contén %i xogo, incluíndo: %s"
+msgstr[1] "Este cartafol contén %i xogos, incluíndo: %s"
 
 msgid "Full"
 msgstr "Completa"
@@ -3979,7 +3973,7 @@ msgstr "4 xogadores"
 msgid "never played"
 msgstr "xamais xogados"
 
-msgid "retroachievements"
+msgid "RetroAchievements"
 msgstr "logros (retraarchievements)"
 
 msgid "arcade"
@@ -4018,8 +4012,8 @@ msgid "Various"
 msgstr "Varios"
 
 #, c-format
-msgid "This collection contains %i game:%s"
-msgid_plural "This collection contains %i games, including:%s"
+msgid "This collection contains %i game: %s"
+msgid_plural "This collection contains %i games, including: %s"
 msgstr[0] "Esta colección contén %i xogo:%s"
 msgstr[1] "Esta colección contén %i xogos, incluindo:%s"
 
@@ -4346,7 +4340,7 @@ msgstr "PREME CALQUER BOTÓN"
 msgid "ALREADY TAKEN"
 msgstr "XA EN USO"
 
-msgid "SHIFTS FOR UPPER,LOWER, AND SPECIAL"
+msgid "SHIFTS FOR UPPER, LOWER, AND SPECIAL"
 msgstr "MAIUS PARA MAIUSCULAS, MINUSCULAS, E ESPECIAIS"
 
 msgid "ALT GR"

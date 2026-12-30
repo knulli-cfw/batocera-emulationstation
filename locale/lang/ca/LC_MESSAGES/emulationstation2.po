@@ -85,7 +85,7 @@ msgstr "introdueix la ruta de la capsa"
 msgid "Fan art"
 msgstr "Fan art"
 
-msgid "enter path to fanart"
+msgid "enter path to fan art"
 msgstr "introdueix la ruta del fanart"
 
 msgid "Title shot"
@@ -903,8 +903,8 @@ msgstr "BOTÓ DREÇERA"
 msgid "DEFAULT"
 msgstr "PER DEFECTE"
 
-msgid "NO DEVICE FOUND (JAMMASD, IPAC, ...)"
-msgstr "DISPOSITIU NO TROBAT (JAMMASD, IPAC, ...)"
+msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
+msgstr "DISPOSITIU NO TROBAT (JAMMASD, IPAC…)"
 
 msgid "DECLARE A NEW GLOBAL HOTKEY"
 msgstr "DECLARAR UNA NOVA DREÇERA GLOBAL"
@@ -2224,7 +2224,7 @@ msgstr "IMATGE DE PRESENTACIÓ DE BATOCERA"
 msgid "SPLASH SETTING"
 msgstr "AJUSTOS D'IMATGE DE PRESENTACIÓ"
 
-msgid "RETROACHIEVEMENT SETTINGS"
+msgid "RETROACHIEVEMENTS SETTINGS"
 msgstr "AJUSTOS DE RETROACHIEVEMENTS"
 
 msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
@@ -2404,9 +2404,9 @@ msgstr "ESTATS DESATS"
 msgid "AUTO SAVE/LOAD"
 msgstr "AUTO DESAR/CARREGAR"
 
-msgid "Load latest savestate on game launch and savestate when exiting game."
+msgid "Load latest savestate on game launch and save state when exiting game."
 msgstr ""
-"Carregar últim estat desat al iniciar un joc i desar estat al treure'l."
+"Carrega el darrer estat desat del joc a l'iniciar-lo i el desa al sortir."
 
 msgid "DUMP SRM SAVES WHILE IN GAME"
 msgstr ""
@@ -2796,26 +2796,26 @@ msgstr "ESTAT D'INTERNET"
 msgid "HOSTNAME"
 msgstr "NOM DE LA MÀQUINA"
 
-msgid "ENABLE WIFI"
+msgid "ENABLE WI-FI"
 msgstr "ACTIVA EL WIFI"
 
-msgid "WIFI SSID"
-msgstr "SSID DEL WIFI"
+msgid "WI-FI SSID"
+msgstr "SSID DEL WI-FI"
 
-msgid "WIFI KEY"
-msgstr "CLAU DEL WIFI"
+msgid "WI-FI KEY"
+msgstr "CLAU DEL WI-FI"
 
-msgid "WIFI COUNTRY"
-msgstr "PAÍS DE LA WIFI"
+msgid "WI-FI COUNTRY"
+msgstr "PAÍS DE LA WI-FI"
 
 msgid "N/A"
 msgstr "N/D"
 
-msgid "WIFI ENABLED"
-msgstr "EL WIFI ESTÀ ACTIU"
+msgid "WI-FI ENABLED"
+msgstr "EL WI-FI ESTÀ ACTIU"
 
-msgid "WIFI CONFIGURATION ERROR"
-msgstr "ERROR EN LA CONFIGURACIÓ DEL WIFI"
+msgid "WI-FI CONFIGURATION ERROR"
+msgstr "ERROR EN LA CONFIGURACIÓ DEL WI-FI"
 
 msgid "QUICK ACCESS"
 msgstr "ACCÈS RÀPID"
@@ -3230,9 +3230,6 @@ msgstr "PUNTUACIÓ DE LA COMUNITAT"
 msgid "VIDEO"
 msgstr "VÍDEO"
 
-msgid "FANART"
-msgstr "FANART"
-
 msgid "BEZEL (16:9)"
 msgstr "MOTLLURA (16:9)"
 
@@ -3353,9 +3350,6 @@ msgstr "VEURE ELS TROFEUS DEL JOC"
 
 msgid "GAME"
 msgstr "JOC"
-
-msgid "SAVE STATES"
-msgstr "ESTATS DESATS"
 
 msgid "OPEN"
 msgstr "OBRIR"
@@ -3649,7 +3643,7 @@ msgstr "TROFEUS NO OFICIALS"
 msgid "Enable unlocking of unofficial achievements."
 msgstr "Habilitar desbloqueig de trofeus no oficials."
 
-msgid "RETROACHIEVEMENT UNLOCK SOUND"
+msgid "RETROACHIEVEMENTS UNLOCK SOUND"
 msgstr "SO D’ASSOLIMENT D’UN RETROACHIEVEMENT"
 
 msgid "UNLOCK SOUND"
@@ -3658,7 +3652,7 @@ msgstr "SO D’ASSOLIMENTS"
 msgid "SHOW RETROACHIEVEMENTS ENTRY IN MAIN MENU"
 msgstr "MOSTRAR RETROACHIEVEMENTS AL MENÚ PRINCIPAL"
 
-msgid "View your RetroAchievement stats right from the main menu!"
+msgid "View your RetroAchievements stats right from the main menu!"
 msgstr ""
 "Veure les teves estadístiques de RetroAchievements a la dreta del menú "
 "principal!"
@@ -3792,7 +3786,7 @@ msgstr "BARRA DE NAVEGACIÓ"
 msgid "Games similar to"
 msgstr "Jocs similar a"
 
-msgid "SAVE STATES (HOLD)"
+msgid "SAVESTATES (HOLD)"
 msgstr "ESTATS DESATS (MANTENIR)"
 
 msgid "GAME OPTIONS (HOLD)"
@@ -3818,8 +3812,8 @@ msgid "Times played"
 msgstr "Nombre de vegades que s'ha jugat"
 
 #, c-format
-msgid "This folder contains %i game, including :%s"
-msgid_plural "This folder contains %i games, including :%s"
+msgid "This folder contains %i game, including: %s"
+msgid_plural "This folder contains %i games, including: %s"
 msgstr[0] "Aquesta carpeta conté %i joc, incloent: %s"
 msgstr[1] "Aquesta carpeta conté %i jocs, incloent: %s"
 
@@ -3979,7 +3973,7 @@ msgstr "4 jugadors"
 msgid "never played"
 msgstr "mai jugat"
 
-msgid "retroachievements"
+msgid "RetroAchievements"
 msgstr "retroachievements (trofeus)"
 
 msgid "arcade"
@@ -4019,10 +4013,10 @@ msgid "Various"
 msgstr "Diversos"
 
 #, c-format
-msgid "This collection contains %i game:%s"
-msgid_plural "This collection contains %i games, including:%s"
-msgstr[0] "Aquesta col·lecció conté %i joc:%s"
-msgstr[1] "Aquesta col·lecció conté %i jocs, incloent:%s"
+msgid "This collection contains %i game: %s"
+msgid_plural "This collection contains %i games, including: %s"
+msgstr[0] "Aquesta col·lecció conté %i joc: %s"
+msgstr[1] "Aquesta col·lecció conté %i jocs, incloent: %s"
 
 msgid "Searching for devices..."
 msgstr "Buscant comandaments…"
@@ -4347,7 +4341,7 @@ msgstr "PREMEU QUALSEVOL COSA"
 msgid "ALREADY TAKEN"
 msgstr "JA ESTÀ AGAFAT"
 
-msgid "SHIFTS FOR UPPER,LOWER, AND SPECIAL"
+msgid "SHIFTS FOR UPPER, LOWER, AND SPECIAL"
 msgstr "ALTERNA ENTRE MAJÚSCULES, MINÚSCULES I ESPECIALS"
 
 msgid "ALT GR"
