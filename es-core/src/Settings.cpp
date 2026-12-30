@@ -291,6 +291,8 @@ void Settings::setDefaults()
 		mBoolMap["ScreenSaverOmxPlayer"] = false;
 	#endif
 
+	mIntMap["AttractGameInterval"] = 15;
+	mIntMap["AttractSystemGames"] = 5;
 	mIntMap["ScreenSaverSwapVideoTimeout"] = 30000;
 
 	mBoolMap["VideoAudio"] = true;
