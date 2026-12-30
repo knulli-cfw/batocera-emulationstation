@@ -22,7 +22,8 @@ namespace
 		}
 
 		NetworkStateWatcher::Snapshot state;
-		state.connected = !Utils::Platform::queryIPAddress().empty();
+		state.ipAddress = Utils::Platform::queryIPAddress();
+		state.connected = !state.ipAddress.empty();
 
 		auto activity = IExternalActivity::Instance;
 		state.planeMode = activity != nullptr && activity->isReadPlaneModeSupported() && activity->isPlaneMode();
@@ -56,9 +57,10 @@ bool NetworkStateWatcher::check()
 {
 	auto state = refreshNetworkSnapshot(false);
 
-	bool changed = state.connected != mIsConnected ||
+	bool changed = state.ipAddress != mIPAddress ||
 		state.planeMode != mIsPlaneMode;
 
+	mIPAddress = state.ipAddress;
 	mIsConnected = state.connected;
 	mIsPlaneMode = state.planeMode;
 

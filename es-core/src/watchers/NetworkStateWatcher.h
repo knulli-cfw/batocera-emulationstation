@@ -1,6 +1,7 @@
 #pragma once
 
 #include "WatchersManager.h"
+#include <string>
 
 class NetworkStateWatcher : public IWatcher
 {
@@ -9,6 +10,7 @@ public:
 	{
 		bool connected = false;
 		bool planeMode = false;
+		std::string ipAddress;
 	};
 
 	static Snapshot getSnapshot();
@@ -26,6 +28,7 @@ protected:
 	bool check() override;
 
 private:
+	std::string mIPAddress;
 	bool mIsConnected;
 	bool mIsPlaneMode;
 };

@@ -28,6 +28,7 @@
 #include "BindingManager.h"
 #include "guis/GuiRetroAchievements.h"
 #include "components/CarouselComponent.h"
+#include "watchers/NetworkStateWatcher.h"
 #include <cmath>
 #include "utils/Randomizer.h"
 
@@ -136,10 +137,12 @@ SystemView::SystemView(Window* window) : GuiComponent(window),
 
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 	populate();
+	WatchersManager::RegisterNotify(this);
 }
 
 SystemView::~SystemView()
 {
+	WatchersManager::UnregisterNotify(this);
 	mCarousel.attach(nullptr);
 
 	for (auto sb : mStaticBackgrounds)
@@ -1032,8 +1035,18 @@ bool SystemView::updateExtraResidency(ExtraResidencyMode mode, bool allowRelease
 	return true;
 }
 
+void SystemView::OnWatcherChanged(IWatcher* component)
+{
+	if (dynamic_cast<NetworkStateWatcher*>(component) != nullptr)
+		mNetworkBindingsDirty = true;
+}
+
 void SystemView::update(int deltaTime)
 {
+	// Watcher notifications arrive on a worker thread; refresh the theme here.
+	if (mNetworkBindingsDirty.exchange(false))
+		updateExtraTextBinding();
+
 	mCarousel.update(deltaTime);
 	mSystemInfo.update(deltaTime);
 
