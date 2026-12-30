@@ -1,4 +1,5 @@
 #include "guis/GuiMenu.h"
+#include "resources/Font.h"
 
 #include "components/OptionListComponent.h"
 #include "components/SliderComponent.h"
@@ -1451,7 +1452,11 @@ void GuiMenu::openSystemSettings()
 	if (language.empty())
 		language = "en_US";
 
+#ifdef HAVE_FRIBIDI
+	language_choice->add(Font::processRTLText("العربية"), "ar_YE", language == "ar_YE");
+#else
 	language_choice->add("ARABIC",               "ar_YE", language == "ar_YE");
+#endif
 	language_choice->add("CATALÀ",               "ca_ES", language == "ca_ES");
 	language_choice->add("ČEŠTINA",                "cs_CZ", language == "cs_CZ");
 	language_choice->add("CYMRAEG",              "cy_GB", language == "cy_GB");
@@ -1465,7 +1470,7 @@ void GuiMenu::openSystemSettings()
 	language_choice->add("SUOMI",                "fi_FI", language == "fi_FI");
 	language_choice->add("FRANÇAIS",             "fr_FR", language == "fr_FR" || language == "fr");
 	language_choice->add("GALEGO",               "gl_ES", language == "gl_ES");
-	language_choice->add("עברית",                "he_IL", language == "he_IL");
+	language_choice->add(Font::processRTLText("עברית"), "he_IL", language == "he_IL");
 	language_choice->add("HUNGARIAN",            "hu_HU", language == "hu_HU");
 	language_choice->add("BAHASA INDONESIA",     "id_ID", language == "id_ID");
 	language_choice->add("ITALIANO",             "it_IT", language == "it_IT");
