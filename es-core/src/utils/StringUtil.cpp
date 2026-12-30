@@ -201,40 +201,33 @@ namespace Utils
 
 		unsigned int chars2Unicode(const std::string& _string, size_t& _cursor)
 		{
-			unsigned const char checkCharType = _string[_cursor];
-			unsigned int result = '?';
+			if (_cursor >= _string.size())
+				return 0;
 
-			// 0xxxxxxx, one byte character.
-			if (checkCharType <= 0x7F) {
-				// 0xxxxxxx
-				result = (_string[_cursor++]);
-			}
-			// 11110xxx, four byte character.
-			else if (checkCharType >= 0xF0 && _cursor < _string.length() - 2) {
-				// 11110xxx 10xxxxxx 10xxxxxx 10xxxxxx
-				result = (_string[_cursor++] & 0x07) << 18;
-				result |= (_string[_cursor++] & 0x3F) << 12;
-				result |= (_string[_cursor++] & 0x3F) << 6;
-				result |= _string[_cursor++] & 0x3F;
-			}
-			// 1110xxxx, three byte character.
-			else if (checkCharType >= 0xE0 && _cursor < _string.length() - 1) {
-				// 1110xxxx 10xxxxxx 10xxxxxx
-				result = (_string[_cursor++] & 0x0F) << 12;
-				result |= (_string[_cursor++] & 0x3F) << 6;
-				result |= _string[_cursor++] & 0x3F;
-			}
-			// 110xxxxx, two byte character.
-			else if (checkCharType >= 0xC0 && _cursor < _string.length()) {
-				// 110xxxxx 10xxxxxx
-				result = (_string[_cursor++] & 0x1F) << 6;
-				result |= _string[_cursor++] & 0x3F;
-			}
-			else {
-				// Error, invalid character.
-				++_cursor;
+			const auto first = static_cast<unsigned char>(_string[_cursor++]);
+			if (first < 0x80)
+				return first;
+			if (first < 0xc2 || first > 0xf4)
+				return '?';
+
+			const size_t following = first < 0xe0 ? 1 : first < 0xf0 ? 2 : 3;
+			if (following > _string.size() - _cursor)
+				return '?';
+
+			unsigned int result = first & (0x3f >> following);
+			for (size_t i = 0; i < following; ++i)
+			{
+				const auto next = static_cast<unsigned char>(_string[_cursor + i]);
+				if ((next & 0xc0) != 0x80)
+					return '?';
+				result = (result << 6) | (next & 0x3f);
 			}
 
+			const unsigned int minimum[] = {0, 0x80, 0x800, 0x10000};
+			if (result < minimum[following] || result > 0x10ffff || (result >= 0xd800 && result <= 0xdfff))
+				return '?';
+
+			_cursor += following;
 			return result;
 
 		} // chars2Unicode

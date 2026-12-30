@@ -3,6 +3,8 @@
 #include "resources/Font.h"
 #include "LocaleES.h"
 #include "Window.h"
+#include "TextToSpeech.h"
+#include <algorithm>
 #include "utils/HtmlColor.h"
 
 #define MOVE_REPEAT_DELAY 500
@@ -129,12 +131,12 @@ bool SliderComponent::input(InputConfig* config, Input input)
 			else if (mIsAutoMode && mValue <= mMin)
 			{
 				// If at or below the min, move to AUTO
-				setAuto(true);
+				setValue(mMin - mSingleIncrement, true);
 			}
 			else
 			{
 				// Move left, decrease the value
-				setValue(mValue - mSingleIncrement);
+				setValue(mValue - mSingleIncrement, true);
 				mMoveRate = -mSingleIncrement;
 				mMoveAccumulator = -MOVE_REPEAT_DELAY;
 			}
@@ -157,12 +159,12 @@ bool SliderComponent::input(InputConfig* config, Input input)
 			if (mIsAutoMode && getAuto())
 			{
 				// If at AUTO, move to min
-				setValue(mMin);
+				setValue(mMin, true);
 			}
 			else
 			{
 				// Move right, increase the value
-				setValue(mValue + mSingleIncrement);
+				setValue(mValue + mSingleIncrement, true);
 				mMoveRate = mSingleIncrement;
 				mMoveAccumulator = -MOVE_REPEAT_DELAY;
 			}
@@ -196,7 +198,7 @@ void SliderComponent::update(int deltaTime)
 			else if (newValue > mMax)
 				newValue = mMax;
 
-			setValue(newValue);
+			setValue(newValue, true);
 
 			mMoveAccumulator -= MOVE_REPEAT_RATE;
 		}
@@ -231,29 +233,35 @@ void SliderComponent::render(const Transform4x4f& parentTrans)
 	GuiComponent::renderChildren(trans);
 }
 
-void SliderComponent::setValue(float value)
+void SliderComponent::setValue(float value, bool announce)
 {
+	if (!mIsAutoMode || value != mMin - mSingleIncrement)
+		value = std::max(mMin, std::min(value, mMax));
+
 	if (mValue == value)
 		return;
 
-	if (mIsAutoMode && value == (mMin - mSingleIncrement))
-	{
-		mValue = mMin - mSingleIncrement;  // AUTO
-	}
-	else
-	{
-		if (value < mMin)
-			mValue = mMin;
-		else if (value > mMax)
-			mValue = mMax;
-		else
-			mValue = value;
-	}
-
+	mValue = value;
 	onValueChanged();
 
 	if (mValueChanged)
 		mValueChanged(mValue);
+	if (announce)
+		TextToSpeech::getInstance()->say(getAccessibilityText());
+}
+
+std::string SliderComponent::getAccessibilityText() const
+{
+	return mIsAutoMode && getAuto() ? _("AUTO") : formatValue(mValue);
+}
+
+std::string SliderComponent::formatValue(float value) const
+{
+	std::stringstream text;
+	text << std::fixed;
+	text.precision(mSingleIncrement < 1 ? calculatePrecision(mSingleIncrement) : 0);
+	text << value << mSuffix;
+	return text.str();
 }
 
 float SliderComponent::getValue()
@@ -273,45 +281,8 @@ void SliderComponent::onValueChanged()
 	// update suffix textcache
 	if (mFont)
 	{
-		std::stringstream ss;
-
-		int precision = calculatePrecision(mSingleIncrement);
-
-		if (mIsAutoMode && getAuto())
-		{
-			ss << "Auto";  // Display "AUTO"
-		}
-		else
-		{
-			ss << std::fixed;
-			if (mSingleIncrement < 1)
-			{
-				ss.precision(precision);
-			}
-			else
-			{
-				ss.precision(0);
-			}
-			ss << mValue;
-			ss << mSuffix;
-		}
-
-		const std::string val = ss.str();
-
-		ss.str("");
-		ss.clear();
-		ss << std::fixed;
-		if (mSingleIncrement < 1)
-		{
-			ss.precision(precision);
-		}
-		else
-		{
-			ss.precision(0);
-		}
-		ss << mMax;
-		ss << mSuffix;
-		const std::string max = ss.str();
+		const auto val = getAccessibilityText();
+		const auto max = formatValue(mMax);
 
 		Vector2f textSize = mFont->sizeText(max);
 		mValueCache = std::shared_ptr<TextCache>(mFont->buildTextCache(val, mSize.x() - textSize.x(), (mSize.y() - textSize.y()) / 2, getCurColor()));
@@ -394,15 +365,15 @@ void SliderComponent::onMouseMove(int x, int y)
 		pos = lineLength;
 
 	float value = (float)pos / lineLength;
-	value = mMin + (value) * mMax;
+	value = mMin + value * (mMax - mMin);
 
 	// Special case for AUTO: If the position is at the extreme left, set to AUTO
 	if (mIsAutoMode && pos == 0)
 	{
-		setAuto(true);  // Set to AUTO mode dynamically
+		setValue(mMin - mSingleIncrement, true);
 	}
 	else
 	{
-		setValue(value);
+		setValue(value, true);
 	}
 }

@@ -402,7 +402,8 @@ void InputManager::rebuildAllJoysticks(bool deinit)
 		if (ver.major >= 2 && ver.minor >= 24)
 			devicePath = Win32RawInput.getInputDeviceParent(Win32RawInput.SDL_JoystickPathForIndex(idx));
 #elif SDL_VERSION_ATLEAST(2, 24, 0)
-		devicePath = SDL_JoystickPathForIndex(idx);
+		if (const auto* path = SDL_JoystickPathForIndex(idx))
+			devicePath = path;
 #endif
 
 		mInputConfigs[joyId] = new InputConfig(joyId, idx, SDL_JoystickName(joy), guid, SDL_JoystickNumButtons(joy), SDL_JoystickNumHats(joy), SDL_JoystickNumAxes(joy), devicePath);
@@ -551,7 +552,9 @@ bool InputManager::parseEvent(const SDL_Event& ev, Window* window)
 	}
 	case SDL_JOYBUTTONDOWN:
 	case SDL_JOYBUTTONUP:
-		window->input(getInputConfigByDevice(ev.jbutton.which), Input(ev.jbutton.which, TYPE_BUTTON, ev.jbutton.button, ev.jbutton.state == SDL_PRESSED, false));
+		window->input(getInputConfigByDevice(ev.jbutton.which),
+			Input(ev.jbutton.which, TYPE_BUTTON, ev.jbutton.button, ev.jbutton.state == SDL_PRESSED, false),
+			ev.jbutton.timestamp);
 		return true;
 
 	case SDL_MOUSEBUTTONDOWN:

@@ -1355,12 +1355,12 @@ Vector3f DetailedContainerHost::getLaunchTarget()
 	return mContainer->getLaunchTarget();
 }
 
-void DetailedContainerHost::updateControls(FileData* file, bool isClearing, int moveBy)
+void DetailedContainerHost::updateControls(FileData* file, bool isClearing, int moveBy, int count)
 {
 	if (!mContainer->anyComponentHasStoryBoard() || file == nullptr || isClearing || moveBy == 0)
 	{
 		if (file != nullptr && !isClearing)
-			file->setSelectedGame();
+			file->setSelectedGame(mParent->getCursorIndex(), count);
 
 		mContainer->updateControls(file, isClearing, moveBy);
 		return;
@@ -1376,7 +1376,7 @@ void DetailedContainerHost::updateControls(FileData* file, bool isClearing, int 
 	}
 
 	mActiveFile = file;
-	mActiveFile->setSelectedGame();
+	mActiveFile->setSelectedGame(mParent->getCursorIndex(), count);
 	bool clear = isClearing;
 	int by = moveBy;
 

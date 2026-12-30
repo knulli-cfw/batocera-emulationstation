@@ -46,6 +46,7 @@ namespace Utils
 		};
 
 		int quitES(QuitMode mode = QuitMode::QUIT);
+		QuitMode getQuitMode();
 		bool isFastShutdown();
 		void processQuitMode();
 
@@ -61,6 +62,10 @@ namespace Utils
 			bool hasBattery;
 			int  level;
 			bool isCharging;
+			bool levelKnown = false;
+			bool powerKnown = false;
+			bool powerConnected = false;
+			bool isFull = false;
 		};
 
 		BatteryInformation queryBatteryInformation();

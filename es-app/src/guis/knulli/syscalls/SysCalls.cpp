@@ -1,15 +1,17 @@
 #include "SysCalls.h"
-#include <iostream>
-#include <stdexcept>
 #include <stdio.h>
-#include <iostream>
+#include <sys/wait.h>
 #include <vector>
 #include <algorithm>
 #include <string>
 
+static bool exitedSuccessfully(int status)
+{
+    return status != -1 && WIFEXITED(status) && WEXITSTATUS(status) == 0;
+}
+
 bool SysCalls::execute(const char* cmd) {
-	int result = system(cmd);
-	return WEXITSTATUS(result) == 0;
+    return exitedSuccessfully(system(cmd));
 }
 
 bool SysCalls::execute(const std::string cmd) {
@@ -20,7 +22,8 @@ std::string SysCalls::executeAndCatchOutput(const char* cmd) {
     char buffer[128];
     std::string result = "";
     FILE* pipe = popen(cmd, "r");
-    if (!pipe) throw std::runtime_error("popen() failed!");
+    if (!pipe)
+        return {};
     try {
         while (fgets(buffer, sizeof buffer, pipe) != NULL) {
             result += buffer;
@@ -29,7 +32,8 @@ std::string SysCalls::executeAndCatchOutput(const char* cmd) {
         pclose(pipe);
         throw;
     }
-    pclose(pipe);
+    if (!exitedSuccessfully(pclose(pipe)))
+        return {};
 
     // Sanitize output by removing spaces, newlines, and carriage returns
     result.erase(std::remove(result.begin(), result.end(), ' '), result.cend());

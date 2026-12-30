@@ -269,6 +269,7 @@ set(CORE_SOURCES
 	# Watchers
 	${CMAKE_CURRENT_SOURCE_DIR}/src/watchers/WatchersManager.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/watchers/BatteryLevelWatcher.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/src/ScreenReaderStatus.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/watchers/NetworkStateWatcher.cpp
 
 	# Knulli Syncthing Integration

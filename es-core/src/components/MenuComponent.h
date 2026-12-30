@@ -57,6 +57,7 @@ public:
 	virtual std::vector<HelpPrompt> getHelpPrompts() override;
 
 	void onShow() override;
+	void topWindow(bool isTop) override;
 
 	float getHeaderGridHeight() const;
 	float getTitleHeight() const;

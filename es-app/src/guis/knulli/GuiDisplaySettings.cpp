@@ -39,7 +39,9 @@ GuiDisplaySettings::GuiDisplaySettings(Window* window) : ExtendedGuiSettings(win
         // make an uppercase copy safely
         std::string label = capability;
         std::transform(label.begin(), label.end(), label.begin(), [](unsigned char c){ return std::toupper(c); });
-		std::shared_ptr<SliderComponent> slider = createSlider(_(label.c_str()), 0.f, 100.f, 5.f, "", _(""), true);
+		std::shared_ptr<SliderComponent> slider = createSlider(
+			capability == "temperature" ? _("COLOR TEMPERATURE") : _(label.c_str()),
+			0.f, 100.f, 5.f, "%", "", true);
 		setConfigValueForSlider(slider, 50.f, CONF_PREFIX + capability);
 
 		// on change, set the value via DisplaySettings syscall
@@ -59,7 +61,6 @@ GuiDisplaySettings::GuiDisplaySettings(Window* window) : ExtendedGuiSettings(win
 			float value = sliders[i]->getValue();
 			SystemConf::getInstance()->set(CONF_PREFIX + sliderLabels[i], std::to_string((int)value));
 		}
-		SystemConf::getInstance()->saveSystemConf();
 	});
 
 }

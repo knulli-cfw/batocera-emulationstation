@@ -43,7 +43,7 @@ void DetailedGameListView::updateInfoPanel()
 
 	FileData* file = (mList.size() == 0 || mList.isScrolling()) ? NULL : mList.getSelected();	
 	bool isClearing = mList.getObjects().size() == 0 && mList.getCursorIndex() == 0 && mList.getScrollingVelocity() == 0;
-	mDetails.updateControls(file, isClearing, mList.getCursorIndex() - mList.getLastCursor());
+	mDetails.updateControls(file, isClearing, mList.getCursorIndex() - mList.getLastCursor(), mList.size());
 }
 
 void DetailedGameListView::launch(FileData* game)
@@ -55,7 +55,7 @@ void DetailedGameListView::launch(FileData* game)
 
 void DetailedGameListView::onShow()
 {
-	BasicGameListView::onShow();
+	ISimpleGameListView::onShow();
 	updateInfoPanel();
 }
 

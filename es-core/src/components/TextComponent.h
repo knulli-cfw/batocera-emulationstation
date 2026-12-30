@@ -39,6 +39,7 @@ public:
 	void render(const Transform4x4f& parentTrans) override;
 
 	std::string getValue() const override;
+	std::string getAccessibilityText() const override { return getValue(); }
 	void setValue(const std::string& value) override;
 	
 	void onOpacityChanged() override;

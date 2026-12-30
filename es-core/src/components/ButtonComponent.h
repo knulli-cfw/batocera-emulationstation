@@ -22,6 +22,13 @@ public:
 	void setText(const std::string& text, const std::string& helpText, bool upperCase = true);
 
 	inline const std::string& getText() const { return mText; };
+	std::string getAccessibilityText() const override { return mAccessibilityLabel.empty() ? mText : mAccessibilityLabel; }
+	void setAccessibilityLabel(const std::string& label, bool spellCharacter = false)
+	{
+		mAccessibilityLabel = label;
+		mSpellAccessibilityCharacter = spellCharacter;
+	}
+	void announceAccessibility(bool expand = false) const;
 	inline const std::function<void()>& getPressedFunc() const { return mPressedFunc; };
 
 	void onSizeChanged() override;
@@ -59,6 +66,8 @@ private:
 	void updateImage();
 
 	std::string mText;
+	std::string mAccessibilityLabel;
+	bool mSpellAccessibilityCharacter = false;
 	std::string mHelpText;
 	std::unique_ptr<TextCache> mTextCache;
 	NinePatchComponent mBox;

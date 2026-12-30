@@ -1034,7 +1034,7 @@ namespace Renderer
 
 //////////////////////////////////////////////////////////////////////////
 
-	void GLES20Renderer::swapBuffers()
+	void GLES20Renderer::swapBuffers(bool screenCurtain)
 	{
 		useProgram(nullptr);
 
@@ -1042,6 +1042,15 @@ namespace Renderer
 		glFlush();
 		Sleep(0);
 #endif
+		if (screenCurtain)
+		{
+			const bool scissorEnabled = glIsEnabled(GL_SCISSOR_TEST);
+			if (scissorEnabled)
+				glDisable(GL_SCISSOR_TEST);
+			glClear(GL_COLOR_BUFFER_BIT);
+			if (scissorEnabled)
+				glEnable(GL_SCISSOR_TEST);
+		}
 		SDL_GL_SwapWindow(getSDLWindow());
 		GL_CHECK_ERROR(glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT));
 	} // swapBuffers

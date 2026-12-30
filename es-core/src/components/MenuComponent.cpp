@@ -2,6 +2,7 @@
 #include "components/ButtonComponent.h"
 #include "components/MultiLineMenuEntry.h"
 #include "TextToSpeech.h"
+#include "Settings.h"
 
 #define BUTTON_GRID_VERT_PADDING  (Renderer::getScreenHeight()*0.0296296)
 #define BUTTON_GRID_HORIZ_PADDING (Renderer::getScreenWidth()*0.0052083333)
@@ -54,6 +55,9 @@ MenuComponent::MenuComponent(Window* window,
 	//mGrid.setEntry(mTitle, Vector2i(0, 0), false);
 
 	mGrid.setUnhandledInputCallback([this](InputConfig* config, Input input) -> bool {
+		if (!Settings::getInstance()->getBool("WrapLists"))
+			return false;
+
 		if (config->isMappedLike("down", input)) {
 			mGrid.setCursorTo(mList);
 			mList->setCursorIndex(0);
@@ -431,9 +435,35 @@ std::vector<HelpPrompt> MenuComponent::getHelpPrompts()
 
 void MenuComponent::onShow()
 {
-  GuiComponent::onShow();
-  //TextToSpeech::getInstance()->say(mTitle->getText());
-  getList()->saySelectedLine();
+	const auto title = mTitle->getText();
+	auto reader = TextToSpeech::getInstance();
+	const auto context = reader->wasJustAnnounced(title) ? std::string{} : title;
+	GuiComponent::onShow();
+	if (mGrid.getSelectedComponent() == mButtonGrid && mButtonGrid)
+	{
+		const auto button = mButtonGrid->getSelectedComponent();
+		const auto focus = button ? button->getAccessibilityText() : std::string{};
+		reader->say(context.empty() || focus.empty() ? context + focus : context + ". " + focus);
+	}
+	else
+		mList->saySelectedLine(context);
+}
+
+void MenuComponent::topWindow(bool isTop)
+{
+	GuiComponent::topWindow(isTop);
+	if (!isTop)
+		return;
+
+	auto selected = mGrid.getSelectedComponent();
+	if (selected == mList)
+		mList->saySelectedLine();
+	else if (selected == mButtonGrid && mButtonGrid)
+	{
+		auto button = mButtonGrid->getSelectedComponent();
+		if (button)
+			TextToSpeech::getInstance()->say(button->getAccessibilityText());
+	}
 }
 
 std::shared_ptr<ComponentGrid> makeButtonGrid(Window* window, const std::vector< std::shared_ptr<ButtonComponent> >& buttons)

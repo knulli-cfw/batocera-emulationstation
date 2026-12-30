@@ -196,8 +196,8 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiComponent(wi
 				msgBox->addSaveFunc([public_announce] { SystemConf::getInstance()->setBool("global.netplay_public_announce", public_announce->getState()); });
 						
 				// passwords
-				msgBox->addInputTextRow(_("PLAYER PASSWORD"), "global.netplay.password", false);
-				msgBox->addInputTextRow(_("VIEWER PASSWORD"), "global.netplay.spectatepassword", false);
+				msgBox->addInputTextRow(_("PLAYER PASSWORD"), "global.netplay.password", true);
+				msgBox->addInputTextRow(_("VIEWER PASSWORD"), "global.netplay.spectatepassword", true);
 
 				mWindow->pushGui(msgBox);
 				close();

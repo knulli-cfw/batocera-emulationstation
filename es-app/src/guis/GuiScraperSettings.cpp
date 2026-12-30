@@ -181,7 +181,7 @@ GuiScraperSettings::GuiScraperSettings(Window* window) : GuiSettings(window, _("
 	if (scraper == "TheGamesDB")
 	{
 		addGroup(_("ACCOUNT"));
-		addInputTextRow(_("API KEY"), "TheGamesDBApiKey", false, true);
+		addInputTextRow(_("API KEY"), "TheGamesDBApiKey", true, true);
 	}
 
 }

@@ -15,8 +15,9 @@ public:
 	//Minimum value (far left of the slider), maximum value (far right of the slider), increment size (how much just pressing L/R moves by), unit to display (optional).
 	SliderComponent(Window* window, float min, float max, float increment, const std::string& suffix = "", bool isAuto = false);
 
-	void setValue(float val);
+	void setValue(float val, bool announce = false);
 	float getValue();
+	std::string getAccessibilityText() const override;
 	void setAutoMode(bool isAuto);
 	std::string getSuffix() {return mSuffix; }
 
@@ -44,6 +45,7 @@ public:
 	float getMax() const { return mMax; }
 
 private:
+	std::string formatValue(float value) const;
 	void onValueChanged();
 	unsigned int getCurColor() const;
 

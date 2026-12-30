@@ -33,7 +33,6 @@ private:
 
 
 	std::string mSystemConfFile;
-	std::string mSystemConfFileTmp;
 };
 
 

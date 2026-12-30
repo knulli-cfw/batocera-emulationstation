@@ -10,6 +10,7 @@
 
 #include <set>
 #include <regex>
+#include <sstream>
 #include <string>
 #include <iostream>
 #include <SDL_timer.h>
@@ -53,7 +54,6 @@ SystemConf::SystemConf()
 	if (mSystemConfFile.empty())
 		return;
 	
-	mSystemConfFileTmp = mSystemConfFile + ".tmp";
 	loadSystemConf();	
 }
 
@@ -185,25 +185,17 @@ bool SystemConf::saveSystemConf()
 
 	LOG(LogDebug) << "saveSystemConf :  " << lastTime;
 
-	std::ofstream fileout(mSystemConfFileTmp); //Temporary file
-	if (!fileout)
+	std::ostringstream contents;
+	for (const auto& line : fileLines)
 	{
-		LOG(LogError) << "Unable to open for saving :  " << mSystemConfFileTmp << "\n";
+		if (line != removeID)
+			contents << line << "\n";
+	}
+	if (!Utils::FileSystem::writeAllTextAtomically(mSystemConfFile, contents.str()))
+	{
+		LOG(LogError) << "Could not save system configuration to " << mSystemConfFile;
 		return false;
 	}
-	for (int i = 0; i < fileLines.size(); i++) 
-	{
-		if (fileLines[i] != removeID)
-			fileout << fileLines[i] << "\n";
-	}
-
-	fileout.close();
-	
-	std::ifstream  src(mSystemConfFileTmp, std::ios::binary);
-	std::ofstream  dst(mSystemConfFile, std::ios::binary);
-	dst << src.rdbuf();
-
-	remove(mSystemConfFileTmp.c_str());
 	changedConf.clear();
 
 	Scripting::fireEvent("config-changed");

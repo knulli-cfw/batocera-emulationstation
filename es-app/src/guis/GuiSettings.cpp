@@ -11,6 +11,8 @@
 #include "guis/GuiMsgBox.h"
 #include "components/SwitchComponent.h"
 #include "components/OptionListComponent.h"
+#include "components/TextEditComponent.h"
+#include <algorithm>
 
 GuiSettings::GuiSettings(Window* window, 
 	const std::string title,
@@ -68,14 +70,31 @@ void GuiSettings::save()
 	if (!mDoSave)
 		return;
 
-	if(!mSaveFuncs.size())
-		return;
-
 	for(auto it = mSaveFuncs.cbegin(); it != mSaveFuncs.cend(); it++)
 		(*it)();
 
 	Settings::getInstance()->saveFile();
 	SystemConf::getInstance()->saveSystemConf();
+}
+
+static void closeSettingsMenus(Window* window)
+{
+	while (auto* gui = window->peekGui())
+	{
+		if (gui == ViewController::get())
+			return;
+
+		if (auto* settings = dynamic_cast<GuiSettings*>(gui))
+		{
+			const int depth = window->getGuiStackSize();
+			settings->close();
+			// A save callback can open a confirmation, which must stay on screen.
+			if (window->getGuiStackSize() >= depth)
+				return;
+		}
+		else
+			delete gui;
+	}
 }
 
 bool GuiSettings::input(InputConfig* config, Input input)
@@ -88,10 +107,7 @@ bool GuiSettings::input(InputConfig* config, Input input)
 
 	if(config->isMappedTo(mCloseButton, input) && input.value != 0)
 	{
-		// close everything
-		Window* window = mWindow;
-		while(window->peekGui() && window->peekGui() != ViewController::get())
-			delete window->peekGui();
+		closeSettingsMenus(mWindow);
 		return true;
 	}
 	
@@ -113,13 +129,7 @@ std::vector<HelpPrompt> GuiSettings::getHelpPrompts()
 	std::vector<HelpPrompt> prompts = mMenu.getHelpPrompts();
 
 	prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK"), [&] { close(); }));
-	prompts.push_back(HelpPrompt(mCloseButton, _("CLOSE"), [&] 
-	{ 
-		// close everything
-		Window* window = mWindow;
-		while (window->peekGui() && window->peekGui() != ViewController::get())
-			delete window->peekGui(); 
-	}));
+	prompts.emplace_back(mCloseButton, _("CLOSE"), [window = mWindow] { closeSettingsMenus(window); });
 
 	return prompts;
 }
@@ -166,15 +176,29 @@ void GuiSettings::addInputTextRow(const std::string& title, const std::string& s
 
 	std::string value = storeInSettings ? Settings::getInstance()->getString(settingsID) : SystemConf::getInstance()->get(settingsID);
 
-	std::string text = ((password && value != "") ? "*********" : value);
+	const auto text = password ? TextEditComponent::maskProtectedValue(value) : value;
+	const auto fieldWidth = [font, password](const std::string& text)
+	{
+		const auto width = font->sizeText(text + "  ").x();
+		// Keep long saved keys from taking space away from the row label.
+		return password ? std::min(width, font->sizeText("*********  ").x()) : width;
+	};
 	std::shared_ptr<TextComponent> ed = std::make_shared<TextComponent>(window, text, font, color, ALIGN_RIGHT);
 	if (EsLocale::isRTL())
 		ed->setHorizontalAlignment(Alignment::ALIGN_LEFT);
 		
 	// ed->setRenderBackground(true); ed->setBackgroundColor(0xFFFF00FF); // Debug only
 	
-	ed->setSize(font->sizeText(text+"  ").x(), 0);
-	row.addElement(ed, false);
+	ed->setSize(fieldWidth(text), 0);
+	row.addElement(ed, false, !password);
+	if (password)
+	{
+		row.accessibilitySpeech = [settingsID, storeInSettings]
+		{
+			const auto value = storeInSettings ? Settings::getInstance()->getString(settingsID) : SystemConf::getInstance()->get(settingsID);
+			TextEditComponent::announceProtectedValue(value, true);
+		};
+	}
 
 	auto spacer = std::make_shared<GuiComponent>(mWindow);
 	spacer->setSize(Renderer::getScreenWidth() * 0.005f, 0);
@@ -192,21 +216,12 @@ void GuiSettings::addInputTextRow(const std::string& title, const std::string& s
 	// it needs a local copy for the lambdas
 	std::string localSettingsID = settingsID;
 
-	auto updateVal = [this, font, ed, localSettingsID, password, storeInSettings](const std::string &newVal)
+	auto updateVal = [this, fieldWidth, ed, localSettingsID, password, storeInSettings](const std::string &newVal)
 	{
-		if (!password)
-		{
-			ed->setValue(newVal);
-			ed->setSize(font->sizeText(newVal + "  ").x(), 0);
-
-			mMenu.updateSize();
-		}
-		else
-		{
-			ed->setValue("*********");
-			ed->setSize(font->sizeText("*********  ").x(), 0);
-			mMenu.updateSize();
-		}
+		const auto text = password ? TextEditComponent::maskProtectedValue(newVal) : newVal;
+		ed->setValue(text);
+		ed->setSize(fieldWidth(text), 0);
+		mMenu.updateSize();
 
 		if (storeInSettings)
 			Settings::getInstance()->setString(localSettingsID, newVal);
@@ -215,16 +230,16 @@ void GuiSettings::addInputTextRow(const std::string& title, const std::string& s
 	}; // ok callback (apply new value to ed)
 
 	bool localStoreInSettings = storeInSettings;
-	row.makeAcceptInputHandler([this, title, updateVal, localSettingsID, localStoreInSettings, customEditor]
+	row.makeAcceptInputHandler([this, title, updateVal, localSettingsID, localStoreInSettings, customEditor, password]
 	{
 		std::string data = localStoreInSettings ? Settings::getInstance()->getString(localSettingsID) : SystemConf::getInstance()->get(localSettingsID);
 
 		if (customEditor != nullptr)
 			customEditor(mWindow, title, data, updateVal);
 		else if (Settings::getInstance()->getBool("UseOSK"))
-			mWindow->pushGui(new GuiTextEditPopupKeyboard(mWindow, title, data, updateVal, false));
+			mWindow->pushGui(new GuiTextEditPopupKeyboard(mWindow, title, data, updateVal, false, _("OK"), password));
 		else
-			mWindow->pushGui(new GuiTextEditPopup(mWindow, title, data, updateVal, false));
+			mWindow->pushGui(new GuiTextEditPopup(mWindow, title, data, updateVal, false, _("OK"), password));
 	});
 
 	addRow(row);

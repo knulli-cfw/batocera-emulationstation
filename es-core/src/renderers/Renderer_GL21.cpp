@@ -292,13 +292,22 @@ namespace Renderer
 
 	} // setSwapInterval
 
-	void OpenGL21Renderer::swapBuffers()
+	void OpenGL21Renderer::swapBuffers(bool screenCurtain)
 	{		
 #ifdef WIN32		
 		glFlush();
 		Sleep(0);
 #endif
 
+		if (screenCurtain)
+		{
+			const bool scissorEnabled = glIsEnabled(GL_SCISSOR_TEST);
+			if (scissorEnabled)
+				glDisable(GL_SCISSOR_TEST);
+			glClear(GL_COLOR_BUFFER_BIT);
+			if (scissorEnabled)
+				glEnable(GL_SCISSOR_TEST);
+		}
 		SDL_GL_SwapWindow(getSDLWindow());
 
 #ifdef WIN32		

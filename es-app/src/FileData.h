@@ -174,7 +174,7 @@ public:
 	bool hasContentFiles();
 	std::set<std::string> getContentFiles();
 
-	void setSelectedGame();
+	void setSelectedGame(int index, int count);
 
 	std::pair<int, int> parsePlayersRange();
 

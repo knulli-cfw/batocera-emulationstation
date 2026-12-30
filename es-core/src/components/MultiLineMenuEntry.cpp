@@ -62,6 +62,12 @@ std::string MultiLineMenuEntry::getDescription()
 	return mSubstring->getText();
 }
 
+std::string MultiLineMenuEntry::getAccessibilityText() const
+{
+	const auto& description = mSubstring->getText();
+	return description.empty() ? mText->getText() : mText->getText() + ". " + description;
+}
+
 void MultiLineMenuEntry::setDescription(const std::string& description)
 {
 	mSubstring->setText(description);

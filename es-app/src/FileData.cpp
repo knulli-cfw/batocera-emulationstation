@@ -1785,9 +1785,9 @@ std::string FileData::getCurrentGameSetting(const std::string& settingName)
 	return SystemConf::getInstance()->get("global." + settingName);
 }
 
-void FileData::setSelectedGame()
+void FileData::setSelectedGame(int index, int count)
 {
-	TextToSpeech::getInstance()->say(getName(), false);
+	TextToSpeech::getInstance()->sayListItem(getName(), index, count);
 
 	Scripting::fireEvent("game-selected", getSourceFileData()->getSystem()->getName(), getPath(), getName());
 

@@ -15,6 +15,7 @@ public:
 	virtual void onFileChanged(FileData* file, FileChangeType change);
 
 	virtual void onThemeChanged(const std::shared_ptr<ThemeData>& theme);
+	void onShow() override;
 
 	virtual FileData* getCursor() override;
 	virtual void setCursor(FileData* file) override;
