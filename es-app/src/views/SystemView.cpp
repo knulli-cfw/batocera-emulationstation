@@ -618,7 +618,10 @@ bool SystemView::input(InputConfig* config, Input input)
 {
 	if (mYButton.isShortPressed(config, input))
 	{
-		showQuickSearch();
+		if (SystemData::getSystem("all") != nullptr)
+			showQuickSearch();
+		else
+			selectRandomSystem();
 		return true;
 	}
 
@@ -1070,13 +1073,7 @@ void SystemView::update(int deltaTime)
 	GuiComponent::update(deltaTime);
 
 	if (mYButton.isLongPressed(deltaTime))
-	{
-		bool netPlay = SystemData::isNetplayActivated() && SystemConf::getInstance()->getBool("global.netplay");
-		if (netPlay)
-			selectRandomSystem();
-		else
-			showQuickSearch();
-	}
+		selectRandomSystem();
 
 	updateExtraResidency(ExtraResidencyMode::Navigation);
 }
@@ -1361,16 +1358,14 @@ std::vector<HelpPrompt> SystemView::getHelpPrompts()
 	bool netPlay = SystemData::isNetplayActivated() && SystemConf::getInstance()->getBool("global.netplay");
 
 	if (netPlay)
-	{
 		prompts.push_back(HelpPrompt("x", _("NETPLAY"), [&] { showNetplay(); }));
-		prompts.push_back(HelpPrompt("y", _("SEARCH") + std::string("/") + _("RANDOM"), [&] { showQuickSearch(); })); // QUICK 
-	}
 	else
-	{
 		prompts.push_back(HelpPrompt("x", _("RANDOM")));
-		if (SystemData::getSystem("all") != nullptr)
-			prompts.push_back(HelpPrompt("y", _("SEARCH"), [&] { showQuickSearch(); })); // QUICK 
-	}
+
+	if (SystemData::getSystem("all") != nullptr)
+		prompts.push_back(HelpPrompt("y", _("SEARCH") + std::string("/") + _("RANDOM"), [&] { showQuickSearch(); }));
+	else
+		prompts.push_back(HelpPrompt("y", _("RANDOM"), [&] { selectRandomSystem(); }));
 
 	if (SystemData::IsManufacturerSupported)
 		prompts.push_back(HelpPrompt("b", _("NAVIGATION BAR"), [&] { showNavigationBar(); }));
