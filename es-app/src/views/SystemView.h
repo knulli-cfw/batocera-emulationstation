@@ -25,7 +25,6 @@
 
 class AnimatedImageComponent;
 class SystemData;
-class VideoVlcComponent;
 struct SystemViewData
 {
 	SystemData* object;
