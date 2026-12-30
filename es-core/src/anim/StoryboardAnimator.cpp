@@ -223,7 +223,7 @@ bool StoryboardAnimator::update(int elapsed)
 		}
 	}
 
-	if (_finishedStories.size() == mStoryBoard->animations.size())
+	if (_finishedStories.size() == mAnimations.size())
 	{
 		if (mStoryBoard->repeat == 1)
 		{

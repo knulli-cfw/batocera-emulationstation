@@ -8,7 +8,6 @@
 #include "Window.h"
 #include "Log.h"
 #include "BindingManager.h"
-#include <unordered_set>
 #include <cmath>
 #include "resources/TextureResource.h"
 
@@ -75,6 +74,7 @@ void CarouselComponent::clearEntries()
 	mResidentLogos.clear();
 
 	mWasRendered = false;
+	mLogoStoryboardsRunning = false;
 	mEntries.clear();
 }
 
@@ -173,6 +173,12 @@ bool CarouselComponent::input(InputConfig* config, Input input)
 	return GuiComponent::input(config, input);
 }
 
+void CarouselComponent::startLogoStoryboard(GuiComponent& logo)
+{
+	logo.startStoryboard();
+	mLogoStoryboardsRunning = true;
+}
+
 void CarouselComponent::getActiveRange(int& first, int& last)
 {
 	getLogoRange(mCamOffset, first, last);
@@ -223,32 +229,42 @@ void CarouselComponent::update(int deltaTime)
 		int last;
 		getActiveRange(first, last);
 
-		std::unordered_set<int> updateEntries;
-
-		auto addEntry = [&updateEntries, entryCount](int index)
+		// A short carousel may draw the same logo more than once.
+		const int visible = Math::min(entryCount, last - first + 1);
+		const int start = (first % entryCount + entryCount) % entryCount;
+		auto inRange = [=](int index)
 		{
-			index %= entryCount;
-			if (index < 0)
-				index += entryCount;
-
-			updateEntries.insert(index);
+			return (index + entryCount - start) % entryCount < visible;
+		};
+		auto updateLogo = [this, deltaTime](int index)
+		{
+			const auto& logo = mEntries[index].data.logo;
+			if (logo && logo->isShowing())
+				logo->update(deltaTime);
 		};
 
-		for (int i = first; i <= last; i++)
-			addEntry(i);
+		for (int i = 0; i < visible; ++i)
+			updateLogo((start + i) % entryCount);
 
-		// Keep selected entries involved in activation/deactivation updating.
-		addEntry(mCursor);
+		// A jump can move both ends of a transition outside the camera range.
+		if (mCursor >= 0 && mCursor < entryCount && !inRange(mCursor))
+			updateLogo(mCursor);
+		if (mLastCursor >= 0 && mLastCursor < entryCount && mLastCursor != mCursor && !inRange(mLastCursor))
+			updateLogo(mLastCursor);
 
-		if (mLastCursor >= 0 && mLastCursor < entryCount)
-			addEntry(mLastCursor);
-
-		for (int index : updateEntries)
+		// Finish finite transitions without updating offscreen media.
+		if (mLogoStoryboardsRunning)
 		{
-			const std::shared_ptr<GuiComponent>& comp = mEntries.at(index).data.logo;
+			mLogoStoryboardsRunning = false;
+			for (int i = 0; i < entryCount; ++i)
+			{
+				const auto& logo = mEntries[i].data.logo;
+				if (!logo)
+					continue;
 
-			if (comp != nullptr && comp->isShowing())
-				comp->update(deltaTime);
+				const bool updated = logo->isShowing() && (inRange(i) || i == mCursor || i == mLastCursor);
+				mLogoStoryboardsRunning |= logo->updatePendingStoryboards(deltaTime, updated);
+			}
 		}
 	}
 
@@ -334,7 +350,7 @@ void CarouselComponent::onCursorChanged(const CursorState& state)
 		{
 			if (logo->selectStoryboard("deactivate"))
 			{
-				logo->startStoryboard();
+				startLogoStoryboard(*logo);
 				oldCursorHasStoryboard = true;
 			}
 			else
@@ -351,7 +367,7 @@ void CarouselComponent::onCursorChanged(const CursorState& state)
 		{
 			if (logo->selectStoryboard("activate"))
 			{
-				logo->startStoryboard();
+				startLogoStoryboard(*logo);
 				cursorHasStoryboard = true;
 			}
 			else
@@ -366,7 +382,7 @@ void CarouselComponent::onCursorChanged(const CursorState& state)
 
 		auto logo = mEntries.at(i).data.logo;
 		if (logo && logo->isShowing() && logo->selectStoryboard("scroll"))
-			logo->startStoryboard();
+			startLogoStoryboard(*logo);
 	}
 
 	if (transition_style == "fade" || transition_style == "fade & slide")
@@ -911,12 +927,12 @@ void CarouselComponent::onShow()
 		{
 			if (logo->selectStoryboard("activate"))
 			{
-				logo->startStoryboard();
+				startLogoStoryboard(*logo);
 				cursorStoryboardSet = true;
 			}
 			else if (logo->selectStoryboard())
 			{
-				logo->startStoryboard();
+				startLogoStoryboard(*logo);
 				cursorStoryboardSet = true;
 			}
 			else
@@ -931,7 +947,7 @@ void CarouselComponent::onShow()
 
 		auto logo = mEntries.at(i).data.logo;
 		if (logo && logo->isShowing() && (logo->selectStoryboard("scroll") || logo->selectStoryboard()))
-			logo->startStoryboard();
+			startLogoStoryboard(*logo);
 	}
 }
 

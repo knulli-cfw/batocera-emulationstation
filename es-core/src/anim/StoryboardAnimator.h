@@ -170,6 +170,26 @@ public:
 	void pause();
 
 	bool isRunning() { return !mPaused; }
+
+	bool hasPendingAnimations() const
+	{
+		if (mPaused || mStoryBoard->repeat <= 0)
+			return false;
+
+		// An endless animation should not prevent a transition from finishing.
+		for (const auto* story : _currentStories)
+			if (story->animation->repeat > 0 || story->animation->duration == 0)
+				return true;
+
+		// Delayed animations are not in _currentStories until their start time.
+		for (const auto* animation : mAnimations)
+			if (animation->begin > mCurrentTime &&
+				(animation->repeat > 0 || animation->duration == 0))
+				return true;
+
+		return false;
+	}
+
 	void clearInitialProperties();
 
 	const std::string getName();
