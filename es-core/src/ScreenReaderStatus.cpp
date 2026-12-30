@@ -229,33 +229,39 @@ ScreenReaderStatus::DeviceReading ScreenReaderStatus::deviceReading(ShortcutInpu
 	return DeviceReading::None;
 }
 
-const char* ScreenReaderStatus::batteryAlertChannelsKey(bool high)
+const char* ScreenReaderStatus::batteryAlertChannelsKey(BatteryAlert alert)
 {
-	return high ? "TTSHighBatteryAlertChannels" : "TTSLowBatteryAlertChannels";
+	if (alert == BatteryAlert::Full)
+		return "TTSFullBatteryAlertChannels";
+	return alert == BatteryAlert::High ? "TTSHighBatteryAlertChannels" : "TTSLowBatteryAlertChannels";
 }
 
-const char* ScreenReaderStatus::batteryAlertRumbleKey(bool high)
+const char* ScreenReaderStatus::batteryAlertRumbleKey(BatteryAlert alert)
 {
-	return high ? "TTSHighBatteryRumbleDuration" : "TTSLowBatteryRumbleDuration";
+	if (alert == BatteryAlert::Full)
+		return "TTSFullBatteryRumbleDuration";
+	return alert == BatteryAlert::High ? "TTSHighBatteryRumbleDuration" : "TTSLowBatteryRumbleDuration";
 }
 
-int ScreenReaderStatus::batteryAlertChannels(bool high)
+int ScreenReaderStatus::batteryAlertChannels(BatteryAlert alert)
 {
 	const auto settings = Settings::getInstance();
-	const int configured = settings->getInt(batteryAlertChannelsKey(high));
+	const int configured = settings->getInt(batteryAlertChannelsKey(alert));
 	if (configured >= 0 && configured <= (Popup | Voice | Tone | Vibration))
 		return configured;
+	if (alert == BatteryAlert::Full)
+		return Voice;
 	return (settings->getBool("TTSBatteryAlertVisual") ? Popup : 0) |
 		(settings->getBool("TTSBatteryAlertVoice") ? Voice : 0) |
 		(settings->getBool("TTSBatteryAlertSound") ? Tone : 0) |
 		(settings->getBool("TTSBatteryAlertRumble") ? Vibration : 0);
 }
 
-ScreenReaderStatus::RumbleDuration ScreenReaderStatus::batteryAlertRumble(bool high)
+ScreenReaderStatus::RumbleDuration ScreenReaderStatus::batteryAlertRumble(BatteryAlert alert)
 {
 	const auto settings = Settings::getInstance();
-	int duration = settings->getInt(batteryAlertRumbleKey(high));
-	if (duration < Short || duration > Long)
+	int duration = settings->getInt(batteryAlertRumbleKey(alert));
+	if (alert != BatteryAlert::Full && (duration < Short || duration > Long))
 		duration = settings->getInt("TTSBatteryRumbleDuration");
 	return duration >= Short && duration <= Long ? static_cast<RumbleDuration>(duration) : Medium;
 }
@@ -747,7 +753,7 @@ void ScreenReaderStatus::updateBattery()
 	const auto settings = Settings::getInstance();
 	const bool chargeChanged = mPreviousBattery.hasBattery && battery.powerKnown && mPreviousBattery.powerKnown &&
 		battery.powerConnected != mPreviousBattery.powerConnected;
-	const bool full = battery.powerConnected && (battery.isFull || (battery.levelKnown && battery.level == 100));
+	const bool full = battery.powerConnected && (battery.levelKnown ? battery.level == 100 : battery.isFull);
 	const int threshold = settings->getInt("TTSLowBattery");
 	const bool low = threshold > 0 && battery.levelKnown && !battery.isCharging &&
 		!battery.powerConnected && battery.level <= threshold;
@@ -758,20 +764,24 @@ void ScreenReaderStatus::updateBattery()
 	const bool high = highThreshold > 0 && battery.powerConnected && battery.levelKnown && battery.level >= highThreshold;
 	const bool newlyHigh = high && !mHighAnnounced &&
 		mPreviousBattery.levelKnown && mPreviousBattery.level < highThreshold;
-	const bool newlyFull = full && !mFullAnnounced && (chargeChanged || mPreviousBattery.hasBattery);
+	const bool newlyFull = full && !mFullAnnounced && mPreviousBattery.hasBattery;
 	const bool newlyLow = low && !mLowAnnounced;
 	mPreviousBattery = battery;
 
-	const bool alert = newlyLow || newlyHigh;
-	const int channels = alert ? batteryAlertChannels(newlyHigh) : 0;
+	const auto thresholdAlert = newlyHigh ? BatteryAlert::High : BatteryAlert::Low;
+	const int channels = newlyLow || newlyHigh ? batteryAlertChannels(thresholdAlert) : 0;
+	const int fullChannels = newlyFull && settings->getBool("TTSFullBatteryAlert") ? batteryAlertChannels(BatteryAlert::Full) : 0;
 	const auto level = describeBattery(battery);
 	const auto alertReason = newlyLow ? _("Low battery") : _("Battery charge target reached");
-	if (channels & Popup)
+	const auto fullReason = _("Battery fully charged");
+	if (fullChannels & Popup)
+		mWindow.displayNotificationMessage(fullReason, 4200, false);
+	else if (channels & Popup)
 		mWindow.displayNotificationMessage(alertReason + ". " + level, 4200, false);
 
-	if (channels & Vibration)
+	if ((channels | fullChannels) & Vibration)
 	{
-		const auto duration = batteryAlertRumble(newlyHigh);
+		const auto duration = batteryAlertRumble(fullChannels & Vibration ? BatteryAlert::Full : thresholdAlert);
 		const char* command = duration == Short ? "knulli-rumble 0.15" :
 			duration == Long ? "knulli-rumble 0.65" : "knulli-rumble 0.35";
 		Utils::Platform::ProcessStartInfo rumble(command);
@@ -783,22 +793,22 @@ void ScreenReaderStatus::updateBattery()
 	{
 		auto reader = TextToSpeech::getInstance();
 		std::vector<std::string> parts;
-		const bool chargeAnnouncements = reader->isEnabled() && settings->getBool("TTSChargeAnnouncements");
-		if (chargeChanged && chargeAnnouncements)
+		const bool readerEnabled = reader->isEnabled();
+		if (chargeChanged && readerEnabled && settings->getBool("TTSChargeAnnouncements"))
 		{
 			parts.push_back(battery.powerConnected ? _("Charging started") : _("Charging stopped"));
 			parts.push_back(level);
 		}
-		if (newlyFull && chargeAnnouncements)
-			parts.push_back(_("Battery fully charged"));
-		else if ((channels & Voice) && reader->isEnabled())
+		if ((fullChannels & Voice) && readerEnabled)
+			parts.push_back(fullReason);
+		else if ((channels & Voice) && readerEnabled)
 		{
 			if (parts.empty())
 				parts.push_back(level);
 			parts.push_back(alertReason);
 		}
-		if (channels & Tone)
-			reader->signalBatteryAlert(newlyHigh, Utils::String::join(parts, ". "), mPowerSpeechPending);
+		if ((channels | fullChannels) & Tone)
+			reader->signalBatteryAlert(newlyHigh || (fullChannels & Tone), Utils::String::join(parts, ". "), mPowerSpeechPending);
 		else if (!parts.empty())
 			reader->say(Utils::String::join(parts, ". "), mPowerSpeechPending);
 	}

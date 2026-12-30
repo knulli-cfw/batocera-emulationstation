@@ -4536,10 +4536,14 @@ msgstr "PO ODBLOKOWANIU EKRANU"
 msgid "CHARGING ANNOUNCEMENTS"
 msgstr "KOMUNIKATY O ŁADOWANIU"
 
-msgid "Announce when charging starts, stops or completes."
-msgstr ""
-"Czytaj komunikaty o podłączeniu i odłączeniu zasilania oraz pełnym "
-"naładowaniu."
+msgid "Announce when a charger is connected or disconnected."
+msgstr "Ogłaszaj podłączenie i odłączenie ładowarki."
+
+msgid "FULL CHARGE ALERT"
+msgstr "ALARM PEŁNEGO NAŁADOWANIA"
+
+msgid "ENABLE FULL CHARGE ALERT"
+msgstr "WŁĄCZ ALARM PEŁNEGO NAŁADOWANIA"
 
 msgid "BATTERY STATUS SHORTCUT"
 msgstr "SKRÓT ODCZYTU BATERII"
@@ -4576,7 +4580,7 @@ msgid "Charging stopped"
 msgstr "Zatrzymano ładowanie"
 
 msgid "Battery fully charged"
-msgstr "Bateria naładowana"
+msgstr "Bateria w pełni naładowana"
 
 msgid "Low battery"
 msgstr "Niski poziom baterii"

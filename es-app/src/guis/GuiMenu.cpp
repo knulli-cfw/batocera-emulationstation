@@ -1528,7 +1528,7 @@ void GuiMenu::openSystemSettings()
 			speech->addSwitch(_("READ USAGE HINTS"), "TTSUsageHints", true, nullptr);
 			speech->addSwitch(_("SPEAK VOLUME CHANGES"), "TTSVolumeAnnouncements", true, nullptr);
 			speech->addSwitch(_("SPEAK BRIGHTNESS CHANGES"), "TTSBrightnessAnnouncements", true, nullptr);
-			speech->addSwitch(_("CHARGING ANNOUNCEMENTS"), _("Announce when charging starts, stops or completes."),
+			speech->addSwitch(_("CHARGING ANNOUNCEMENTS"), _("Announce when a charger is connected or disconnected."),
 				"TTSChargeAnnouncements", true, nullptr);
 			speech->addSubMenu(_("DEVICE STATUS SHORTCUTS"), [this, addSpeechOptions]
 			{
@@ -1560,26 +1560,33 @@ void GuiMenu::openSystemSettings()
 			speech->addSubMenu(_("BATTERY ALERTS"), [this, addSpeechOptions]
 			{
 				using Alert = ScreenReaderStatus;
+				using Kind = Alert::BatteryAlert;
 				auto alerts = new GuiSettings(mWindow, _("BATTERY ALERTS"));
-				const auto addAlert = [this, alerts, addSpeechOptions](const std::string& title, bool high)
+				const auto addAlert = [this, alerts, addSpeechOptions](const std::string& title, Kind kind)
 				{
-					alerts->addSubMenu(title, [this, title, high, addSpeechOptions]
+					alerts->addSubMenu(title, [this, title, kind, addSpeechOptions]
 					{
 						auto notification = new GuiSettings(mWindow, title);
-						std::vector<std::pair<std::string, int>> levels = {{_("OFF"), 0}};
-						const int max = high ? 95 : 30;
-						for (int level = high ? 70 : 5; level <= max; level += 5)
-							levels.emplace_back(std::to_string(level) + "%", level);
-						addSpeechOptions(notification, _("BATTERY ALERT THRESHOLD"), high ? "TTSHighBattery" : "TTSLowBattery",
-							levels, high ? 80 : 0);
-
-						const auto addChannel = [this, notification, high](const std::string& label, Alert::BatteryAlertChannel channel)
+						if (kind == Kind::Full)
+							notification->addSwitch(_("ENABLE FULL CHARGE ALERT"), "TTSFullBatteryAlert", true);
+						else
 						{
-							auto toggle = std::make_shared<SwitchComponent>(mWindow, (Alert::batteryAlertChannels(high) & channel) != 0);
-							toggle->setOnChangedCallback([high, channel, control = toggle.get()]
+							const bool high = kind == Kind::High;
+							std::vector<std::pair<std::string, int>> levels = {{_("OFF"), 0}};
+							const int max = high ? 95 : 30;
+							for (int level = high ? 70 : 5; level <= max; level += 5)
+								levels.emplace_back(std::to_string(level) + "%", level);
+							addSpeechOptions(notification, _("BATTERY ALERT THRESHOLD"), high ? "TTSHighBattery" : "TTSLowBattery",
+								levels, high ? 80 : 0);
+						}
+
+						const auto addChannel = [this, notification, kind](const std::string& label, Alert::BatteryAlertChannel channel)
+						{
+							auto toggle = std::make_shared<SwitchComponent>(mWindow, (Alert::batteryAlertChannels(kind) & channel) != 0);
+							toggle->setOnChangedCallback([kind, channel, control = toggle.get()]
 							{
-								const int active = Alert::batteryAlertChannels(high);
-								Settings::getInstance()->setInt(Alert::batteryAlertChannelsKey(high),
+								const int active = Alert::batteryAlertChannels(kind);
+								Settings::getInstance()->setInt(Alert::batteryAlertChannelsKey(kind),
 									control->getState() ? active | channel : active & ~channel);
 							});
 							notification->addWithLabel(label, toggle);
@@ -1588,14 +1595,15 @@ void GuiMenu::openSystemSettings()
 						addChannel(_("SPOKEN MESSAGE"), Alert::Voice);
 						addChannel(_("AUDIBLE SIGNAL"), Alert::Tone);
 						addChannel(_("VIBRATION"), Alert::Vibration);
-						addSpeechOptions(notification, _("VIBRATION LENGTH"), Alert::batteryAlertRumbleKey(high),
+						addSpeechOptions(notification, _("VIBRATION LENGTH"), Alert::batteryAlertRumbleKey(kind),
 							{{_("SHORT VIBRATION"), Alert::Short}, {_("MEDIUM VIBRATION"), Alert::Medium},
-							 {_("LONG VIBRATION"), Alert::Long}}, Alert::batteryAlertRumble(high));
+							 {_("LONG VIBRATION"), Alert::Long}}, Alert::batteryAlertRumble(kind));
 						mWindow->pushGui(notification);
 					});
 				};
-				addAlert(_("LOW BATTERY ALERT"), false);
-				addAlert(_("CHARGE LEVEL ALERT"), true);
+				addAlert(_("LOW BATTERY ALERT"), Kind::Low);
+				addAlert(_("CHARGE LEVEL ALERT"), Kind::High);
+				addAlert(_("FULL CHARGE ALERT"), Kind::Full);
 				mWindow->pushGui(alerts);
 			});
 #endif

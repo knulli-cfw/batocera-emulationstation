@@ -151,6 +151,7 @@ void Settings::setDefaults()
 #ifdef KNULLI
 	mBoolMap["TTSUsageHints"] = true;
 	mBoolMap["TTSChargeAnnouncements"] = true;
+	mBoolMap["TTSFullBatteryAlert"] = true;
 	mBoolMap["TTSBatteryShortcut"] = true;
 	mIntMap["TTSBatteryGesture"] = -1;
 #if defined(_ENABLE_TTS_) && defined(__linux__)
@@ -172,8 +173,10 @@ void Settings::setDefaults()
 	mIntMap["TTSBatteryRumbleDuration"] = ScreenReaderStatus::Medium;
 	mIntMap["TTSLowBatteryAlertChannels"] = -1;
 	mIntMap["TTSHighBatteryAlertChannels"] = -1;
+	mIntMap["TTSFullBatteryAlertChannels"] = ScreenReaderStatus::Voice;
 	mIntMap["TTSLowBatteryRumbleDuration"] = -1;
 	mIntMap["TTSHighBatteryRumbleDuration"] = -1;
+	mIntMap["TTSFullBatteryRumbleDuration"] = ScreenReaderStatus::Medium;
 #endif
 	mIntMap["TTSRate"] = TextToSpeech::DEFAULT_RATE;
 	mIntMap["TTSPitch"] = TextToSpeech::DEFAULT_PITCH;

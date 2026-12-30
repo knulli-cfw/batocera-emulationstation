@@ -37,10 +37,14 @@ public:
 	{
 		Popup = 1, Voice = 2, Tone = 4, Vibration = 8
 	};
-	static const char* batteryAlertChannelsKey(bool high);
-	static const char* batteryAlertRumbleKey(bool high);
-	static int batteryAlertChannels(bool high);
-	static RumbleDuration batteryAlertRumble(bool high);
+	enum class BatteryAlert
+	{
+		Low, High, Full
+	};
+	static const char* batteryAlertChannelsKey(BatteryAlert alert);
+	static const char* batteryAlertRumbleKey(BatteryAlert alert);
+	static int batteryAlertChannels(BatteryAlert alert);
+	static RumbleDuration batteryAlertRumble(BatteryAlert alert);
 	struct StatusShortcut
 	{
 		const char* setting;
