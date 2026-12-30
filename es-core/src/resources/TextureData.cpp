@@ -51,7 +51,7 @@ void TextureData::initFromPath(const std::string& path)
 bool TextureData::initSVGFromMemory(const unsigned char* fileData, size_t length)
 {
 	// Prevent duplicate SVG loads without blocking VRAM cleanup.
-	std::unique_lock<std::mutex> imageLoadLock(mImageLoadMutex);
+	std::lock_guard<std::mutex> imageLoadLock(mImageLoadMutex);
 
 	{
 		std::unique_lock<std::mutex> lock(mMutex);
@@ -226,7 +226,7 @@ bool TextureData::initImage(const unsigned char* fileData, size_t length, int su
 	if (!animation && !fileBacked && (fileData == nullptr || length == 0))
 		return false;
 
-	std::unique_lock<std::mutex> imageLoadLock(mImageLoadMutex);
+	std::lock_guard<std::mutex> imageLoadLock(mImageLoadMutex);
 
 	for (;;)
 	{
@@ -432,8 +432,12 @@ bool TextureData::loadFromPdf(int pageIndex)
 	
 	int dpi = 48;
 
-	if (OPTIMIZEVRAM && !mMaxSize.empty())
-		dpi = (int) Math::clamp(mMaxSize.y() / 6, 32, 300);
+	if (OPTIMIZEVRAM)
+	{
+		std::lock_guard<std::mutex> lock(mMutex);
+		if (!mMaxSize.empty())
+			dpi = (int)Math::clamp(mMaxSize.y() / 6, 32, 300);
+	}
 
 	auto files = PdfHandler->extractPdfImages(mPath, pageIndex, pageIndex, dpi);
 	if (files.size() > 0)
@@ -620,16 +624,17 @@ void TextureData::setMaxSize(const MaxSizeInfo& maxSize)
 {
 	std::unique_lock<std::mutex> lock(mMutex);
 
-	if (mMaxSize.x() == maxSize.x() &&
-		mMaxSize.y() == maxSize.y() &&
-		mMaxSize.externalZoom() == maxSize.externalZoom() &&
-		mMaxSize.isExternalZoomKnown() == maxSize.isExternalZoomKnown())
-	{
-		return;
-	}
+	// Always record the display size: SVG needs it to pick its raster size.
+	// Bitmap usage of mMaxSize stays gated by OptimizeVRAM (initImageFromMemory, loadFromPdf, rasterizeAt).
+	//if (!OPTIMIZEVRAM)
+	//	return;
 
 	if (mPhysicalSize.empty())
-		mMaxSize = maxSize;
+	{
+		// Keep a larger pending request while the source size is unknown.
+		if (mMaxSize.empty() || maxSize.x() > mMaxSize.x() || maxSize.y() > mMaxSize.y() || maxSize.externalZoom() != mMaxSize.externalZoom())
+			mMaxSize = maxSize;
+	}
 	else
 	{
 		auto imageSize = Vector2i((int)Math::round(mPhysicalSize.x()), Math::round(mPhysicalSize.y()));
@@ -685,13 +690,10 @@ bool TextureData::rasterizeAt(float width, float height)
 {
 	std::unique_lock<std::mutex> lock(mMutex);
 
-	// An SVG can receive a resize request before its first pixels are ready.
-	if (!mScalable && mSize.empty())
-		return false;
-
 	int h = (int)Math::round(height);
 	int w = (int)Math::round(width);
 
+	// An SVG can receive a resize request before its first pixels are ready.
 	if (mScalable)
 	{
 		if ((int)Math::round(mScalableMinimumSize.y()) < h && (int)Math::round(mScalableMinimumSize.x()) != w)
@@ -714,6 +716,16 @@ bool TextureData::rasterizeAt(float width, float height)
 	}
 	else if (!mMaxSize.empty() && h < Renderer::getScreenHeight() && w < Renderer::getScreenWidth() && OPTIMIZEVRAM)
 	{
+		// Before the first decode we only know the requested bounds.
+		if (mSize.empty())
+		{
+			if (w <= mMaxSize.x() || h <= mMaxSize.y())
+				return false;
+
+			mMaxSize = MaxSizeInfo(w, h, mMaxSize.externalZoom());
+			return true;
+		}
+
 		if (mSize.y() < h && mSize.x() < w && (int)Math::round(mPhysicalSize.y()) >= h && (int)Math::round(mPhysicalSize.x()) > w)
 		{
 			LOG(LogDebug) << "Requested PNG/JPG image size too small. Reloading image from (" << mSize.x() << ", " << mSize.y() << ") to (" << width << ", " << height << ")";
