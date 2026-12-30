@@ -338,7 +338,7 @@ msgid "PAIR"
 msgstr "EMPAREJAR"
 
 msgid "PLEASE WAIT"
-msgstr "POR FAVOR, ESPERE..."
+msgstr "POR FAVOR, ESPERE…"
 
 msgid "PARIS"
 msgstr "PARIS"
@@ -448,7 +448,7 @@ msgid "MOVE"
 msgstr "MOVER"
 
 msgid "Loading..."
-msgstr "Cargando..."
+msgstr "Cargando…"
 
 msgid "CLOSE"
 msgstr "CERRAR"
@@ -1839,7 +1839,7 @@ msgid "VSYNC"
 msgstr "SINCRONIZACIÓN VERTICAL (VSYNC)"
 
 msgid "FPS LIMIT"
-msgstr ""
+msgstr "LÍMITE DE FPS"
 
 msgid "OVERSCAN"
 msgstr "SOBREESCALADO (OVERSCAN)"
@@ -2104,31 +2104,31 @@ msgid "UPDATER IS ALREADY RUNNING"
 msgstr "ACTUALIZACIÓN EN MARCHA"
 
 msgid "START LOCAL MEDIA UPDATE"
-msgstr ""
+msgstr "INICIAR ACTUALIZACIÓN DESDE MEDIOS LOCALES"
 
 msgid "REALLY UPDATE FROM LOCAL MEDIA?"
-msgstr ""
+msgstr "¿ESTÁS SEGURO DE ACTUALIZAR DESDE MEDIOS LOCALES?"
 
 msgid "SOFTWARE UPDATES VIA TORRENT"
-msgstr ""
+msgstr "ACTUALIZACIONES DE SOFTWARE MEDIANTE TORRENT"
 
 msgid "SHARE UPDATES VIA TORRENT"
-msgstr ""
+msgstr "COMPARTIR ACTUALIZACIONES MEDIANTE TORRENT"
 
 msgid "Torrent update service started"
-msgstr ""
+msgstr "Servicio de actualización por torrent iniciado"
 
 msgid "Torrent update service stopped"
-msgstr ""
+msgstr "Servicio de actualización por torrent detenido"
 
 msgid "START UPDATE FROM TORRENT FILE"
-msgstr ""
+msgstr "INICIAR ACTUALIZACIÓN DESDE ARCHIVO TORRENT"
 
 msgid "REALLY UPDATE FROM TORRENT FILE ?"
-msgstr ""
+msgstr "¿ESTÁS SEGURO DE ACTUALIZAR DESDE ARCHIVO TORRENT?"
 
 msgid "DOWNLOAD STATUS"
-msgstr ""
+msgstr "ESTADO DE DESCARGA"
 
 msgid "YOU ARE NOT CONNECTED TO A NETWORK"
 msgstr "NO ESTÁS CONECTADO A UNA RED"
@@ -2287,19 +2287,19 @@ msgid "ENABLE LED"
 msgstr "ACTIVAR LED"
 
 msgid "LED MODE"
-msgstr ""
+msgstr "MODO DE LED"
 
 msgid "STATIC"
-msgstr ""
+msgstr "ESTÁTICO"
 
 msgid "RAINBOW"
-msgstr ""
+msgstr "MULTICOLOR"
 
 msgid "CHROMA"
-msgstr ""
+msgstr "CROMA"
 
 msgid "PULSE"
-msgstr ""
+msgstr "PULSO"
 
 msgid "LED BRIGHTNESS"
 msgstr "BRILLO DE LOS LEDS"
@@ -2335,12 +2335,15 @@ msgid "ROOT PASSWORD"
 msgstr "CONTRASEÑA ROOT"
 
 msgid "CPU SECURITY MITIGATIONS"
-msgstr ""
+msgstr "MEDIDAS DE MITIGACIÓN DE SEGURIDAD DE CPU"
 
 msgid ""
 "Disabling mitigations may improve performance on some systems at the cost of"
 " reduced protection against certain CPU vulnerabilities."
 msgstr ""
+"Deshabilitar las medidas de mitigación puede mejorar el rendimiento en "
+"algunos sistemas a costa de una menor protección contra ciertas "
+"vulnerabilidades de la CPU."
 
 msgid "LATENCY REDUCTION"
 msgstr "REDUCCIÓN DE LATENCIA"
@@ -2671,10 +2674,10 @@ msgid "SHOW WHEEL ICON"
 msgstr "MOSTRAR ICONO DE VOLANTE"
 
 msgid "SHOW TRACKBALL ICON"
-msgstr ""
+msgstr "MOSTRAR ICONO DE TRACKBALL"
 
 msgid "SHOW SPINNER ICON"
-msgstr ""
+msgstr "MOSTRAR ICONO DE SPINNER"
 
 msgid "SHOW FILENAMES INSTEAD"
 msgstr "MOSTRAR NOMBRES DE ARCHIVOS"
@@ -2959,7 +2962,7 @@ msgid "NO DRIVE SELECTED"
 msgstr "NO HAY UNIDAD SELECCIONADA"
 
 msgid "Ejecting..."
-msgstr "Expulsando..."
+msgstr "Expulsando…"
 
 msgid "HOTKEYS"
 msgstr "TECLAS DE ACCESO RÁPIDO"
@@ -3376,7 +3379,7 @@ msgid "VIEWER PASSWORD"
 msgstr "CONTRASEÑA PARA ESPECTADORES"
 
 msgid "FIND SIMILAR GAMES..."
-msgstr "BUSCAR JUEGOS SIMILARES..."
+msgstr "BUSCAR JUEGOS SIMILARES…"
 
 msgid "DELETE ITEM"
 msgstr "ELIMINAR ELEMENTO"
@@ -3424,7 +3427,7 @@ msgid "FAVORITES"
 msgstr "FAVORITOS"
 
 msgid "ADD TO CUSTOM COLLECTION..."
-msgstr "AÑADIR A COLECCIÓN PERSONALIZADA..."
+msgstr "AÑADIR A COLECCIÓN PERSONALIZADA…"
 
 msgid "DELETE COLLECTION"
 msgstr "ELIMINAR COLECCIÓN"
@@ -3904,10 +3907,10 @@ msgid "STEERING WHEEL"
 msgstr "VOLANTE"
 
 msgid "TRACKBALL"
-msgstr ""
+msgstr "TRACKBALL"
 
 msgid "SPINNER"
-msgstr ""
+msgstr "RULETA"
 
 msgid "HAVING MEDIAS"
 msgstr "TIENE MEDIOS"
@@ -3991,10 +3994,10 @@ msgid "wheel games"
 msgstr "juegos compatibles con volante"
 
 msgid "trackball games"
-msgstr ""
+msgstr "juegos compatibles con trackball"
 
 msgid "spinner games"
-msgstr ""
+msgstr "juegos compatibles con spinner"
 
 msgid "collections"
 msgstr "colecciones"
@@ -4020,7 +4023,7 @@ msgstr[0] "Esta colección contiene %i juego: %s"
 msgstr[1] "Esta colección contiene %i juegos, incluyendo: %s"
 
 msgid "Searching for devices..."
-msgstr "Buscando dispositivos..."
+msgstr "Buscando dispositivos…"
 
 msgid "FORMATTING DEVICE"
 msgstr "FORMATEANDO DISPOSITIVO"
@@ -4035,7 +4038,7 @@ msgid "A DRIVE IS ALREADY BEING FORMATTED."
 msgstr "YA SE ESTÁ FORMATEANDO UNA UNIDAD."
 
 msgid "Checking for latest upgrade script..."
-msgstr ""
+msgstr "Comprobando si hay un script de actualización más reciente..."
 
 msgid "SLOW"
 msgstr "LENTO"
@@ -4053,10 +4056,10 @@ msgid "DISLIKED"
 msgstr "NO ME GUSTÓ"
 
 msgid "Loading system config..."
-msgstr "Cargando configuración del sistema..."
+msgstr "Cargando configuración del sistema…"
 
 msgid "SAVING METADATA. PLEASE WAIT..."
-msgstr "GUARDANDO METADATO. POR FAVOR, ESPERA..."
+msgstr "GUARDANDO METADATO. POR FAVOR, ESPERA…"
 
 msgid "FILENAME, ASCENDING"
 msgstr "NOMBRE DE ARCHIVO, ASCENDENTE"
@@ -4389,7 +4392,7 @@ msgid "(This will also apply on future boots)"
 msgstr "(Esto también se aplicará en futuros arranques)"
 
 msgid "Merge requested... Please wait."
-msgstr "Fusión solicitada...Por favor, espere."
+msgstr "Fusión solicitada… Por favor, espere."
 
 msgid "MERGE FAILED"
 msgstr "FUSIÓN FALLIDA"
@@ -4404,7 +4407,7 @@ msgid "NO, IGNORE FOREVER"
 msgstr "NO, IGNORAR PARA SIEMPRE"
 
 msgid "Adding drive to ignore list..."
-msgstr "Agregando unidad a la lista de ignorados..."
+msgstr "Agregando unidad a la lista de ignorados…"
 
 msgid "YES, MERGE DRIVE"
 msgstr "SÍ, UNIDAD FUSIONADA"
@@ -4419,7 +4422,7 @@ msgid "(ALL EXISTING DATA WILL BE ERASED)"
 msgstr "(TODOS LOS DATOS EXISTENTES SERÁN BORRADOS)"
 
 msgid "Starting format process..."
-msgstr "Iniciando proceso de formato..."
+msgstr "Iniciando proceso de formato…"
 
 msgid "FORMAT FAILED"
 msgstr "FORMATEADO FALLIDO"
@@ -4454,7 +4457,7 @@ msgid "ENABLED"
 msgstr "ACTIVADO"
 
 msgid "WORKING..."
-msgstr "EN CURSO..."
+msgstr "EN CURSO…"
 
 msgid "accept"
 msgstr "aceptar"
@@ -4534,3 +4537,92 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "hace %d segundo"
 msgstr[1] "hace %d segundos"
+
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
+msgid "ENABLE RECOIL"
+msgstr ""
+
+msgid "RECOIL STRENGTH"
+msgstr ""
+
+msgid "RAPID FIRE DELAY"
+msgstr ""
+
+msgid "attract mode"
+msgstr ""
+
+msgid "power save"
+msgstr ""
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
+
+msgid "DEBUG BOOT"
+msgstr ""
+
+msgid "Boot with default settings and no saved overlay. Restart required."
+msgstr ""
+
+msgid "FAILED TO CHANGE DEBUG BOOT SETTING"
+msgstr ""
+
+msgid "RIGHT ANALOG STICK CHANGES VOLUME"
+msgstr "EL STICK ANALÓGICO DERECHO CAMBIA EL VOLUMEN"
+
+msgid "Move the right stick up/down to raise or lower the audio volume."
+msgstr ""
+"Mueva el joystick derecho hacia arriba o hacia abajo para subir o bajar el "
+"volumen del audio."
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr "PROFUNDIDAD DEL DIRECTORIO HASTA EL ÍNDICE"
+
+msgid "UNLIMITED"
+msgstr "ILIMITADO"
+
+msgid "Maximum depth scanned inside each ROM folder, to ignore subfolders with many files."
+msgstr ""
+"Profundidad máxima de escaneo dentro de cada carpeta de ROMs, ignorar "
+"subcarpetas con muchos archivos."
+
+msgid "TEXTURE DISK CACHE"
+msgstr ""
+
+msgid "TEXTURE DISK CACHE SIZE"
+msgstr ""
+
+msgid "VIDEO VOLUME"
+msgstr ""
+
+msgid "ALREADY CONNECTED"
+msgstr "YA CONECTADO"
+
+#, c-format
+msgid "UNABLE TO CONNECT TO '%s'"
+msgstr "NO SE PUEDE CONECTAR A '%s'"
+
+msgid "WI-FI NETWORKS"
+msgstr "REDES WI-FI"
+
+msgid "ADD A WI-FI NETWORK"
+msgstr "AÑADIR UNA RED WI-FI"
+
+msgid "USE"
+msgstr "USO"
+
+msgid "Requests limit exceeded"
+msgstr ""

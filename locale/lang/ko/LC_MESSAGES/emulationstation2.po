@@ -450,7 +450,7 @@ msgid "MOVE"
 msgstr "이동"
 
 msgid "Loading..."
-msgstr "불러오는 중..."
+msgstr "불러오는 중…"
 
 msgid "CLOSE"
 msgstr "닫기"
@@ -2087,25 +2087,25 @@ msgid "REALLY UPDATE FROM LOCAL MEDIA?"
 msgstr "정말 로컬 미디어에서 업데이트인가요?"
 
 msgid "SOFTWARE UPDATES VIA TORRENT"
-msgstr ""
+msgstr "토렌트를 통한 소프트웨어 업데이트"
 
 msgid "SHARE UPDATES VIA TORRENT"
-msgstr ""
+msgstr "토렌트를 통해 업데이트 공유"
 
 msgid "Torrent update service started"
-msgstr ""
+msgstr "토렌트 업데이트 서비스 시작됨"
 
 msgid "Torrent update service stopped"
-msgstr ""
+msgstr "토렌트 업데이트 서비스 중지됨"
 
 msgid "START UPDATE FROM TORRENT FILE"
-msgstr ""
+msgstr "토렌트 파일에서 업데이트 시작"
 
 msgid "REALLY UPDATE FROM TORRENT FILE ?"
-msgstr ""
+msgstr "정말 토렌트 파일로 업데이트 하나요?"
 
 msgid "DOWNLOAD STATUS"
-msgstr ""
+msgstr "다운로드 상태"
 
 msgid "YOU ARE NOT CONNECTED TO A NETWORK"
 msgstr "네트워크에 접속 중이 아닙니다"
@@ -2260,19 +2260,19 @@ msgid "ENABLE LED"
 msgstr "LED 활성화"
 
 msgid "LED MODE"
-msgstr ""
+msgstr "LED 모드"
 
 msgid "STATIC"
-msgstr ""
+msgstr "정적"
 
 msgid "RAINBOW"
-msgstr ""
+msgstr "무지개"
 
 msgid "CHROMA"
-msgstr ""
+msgstr "채도"
 
 msgid "PULSE"
-msgstr ""
+msgstr "파형"
 
 msgid "LED BRIGHTNESS"
 msgstr "LED 밝기"
@@ -2308,12 +2308,14 @@ msgid "ROOT PASSWORD"
 msgstr "관리자 비밀번호"
 
 msgid "CPU SECURITY MITIGATIONS"
-msgstr ""
+msgstr "CPU 보안 완화 조치"
 
 msgid ""
 "Disabling mitigations may improve performance on some systems at the cost of"
 " reduced protection against certain CPU vulnerabilities."
 msgstr ""
+"일부 시스템에서는 완화 조치를 비활성화하면 성능이 향상될 수 있지만, 특정 CPU "
+"취약점에 대한 보호 기능이 저하될 수 있습니다."
 
 msgid "LATENCY REDUCTION"
 msgstr "지연시간 개선"
@@ -2919,7 +2921,7 @@ msgid "NO DRIVE SELECTED"
 msgstr "드라이브가 선택되지 않았"
 
 msgid "Ejecting..."
-msgstr "꺼내는 중..."
+msgstr "꺼내는 중…"
 
 msgid "HOTKEYS"
 msgstr "단축키"
@@ -3336,7 +3338,7 @@ msgid "VIEWER PASSWORD"
 msgstr "관전자 비밀번호"
 
 msgid "FIND SIMILAR GAMES..."
-msgstr "비슷한 게임 찾기..."
+msgstr "비슷한 게임 찾기…"
 
 msgid "DELETE ITEM"
 msgstr "아이템 삭제"
@@ -3364,7 +3366,7 @@ msgid "WRITE"
 msgstr "쓰기"
 
 msgid "PLACE A TAG ON THE WRITER..."
-msgstr "작성자에게 태그를 붙이세요..."
+msgstr "작성자에게 태그를 붙이세요…"
 
 msgid "THE TAG WAS WRITTEN SUCCESSFULLY"
 msgstr "태그가 성공적으로 작성되됨"
@@ -3384,7 +3386,7 @@ msgid "FAVORITES"
 msgstr "즐겨찾기"
 
 msgid "ADD TO CUSTOM COLLECTION..."
-msgstr "커스텀 컬렉션에 추가..."
+msgstr "커스텀 컬렉션에 추가…"
 
 msgid "DELETE COLLECTION"
 msgstr "컬렉션 삭제"
@@ -3964,7 +3966,7 @@ msgid_plural "This collection contains %i games, including: %s"
 msgstr[0] "현재 컬렉션에는 %i 개의 게임이 포함되어 있음: %s"
 
 msgid "Searching for devices..."
-msgstr "장치를 검색 중..."
+msgstr "장치를 검색 중…"
 
 msgid "FORMATTING DEVICE"
 msgstr "포맷 장치"
@@ -3979,7 +3981,7 @@ msgid "A DRIVE IS ALREADY BEING FORMATTED."
 msgstr "드라이브가 이미 포맷되어 있습니다."
 
 msgid "Checking for latest upgrade script..."
-msgstr ""
+msgstr "최신 업그레이드 스크립트를 확인 중..."
 
 #. TRANSLATION: shared
 msgctxt "game_options"
@@ -15164,10 +15166,10 @@ msgid "DISLIKED"
 msgstr "싫어요"
 
 msgid "Loading system config..."
-msgstr "시스템 구성 불러오는 중..."
+msgstr "시스템 구성 불러오는 중…"
 
 msgid "SAVING METADATA. PLEASE WAIT..."
-msgstr "메타데이터를 저장하는 중입니다. 잠시만 기다려 주세요..."
+msgstr "메타데이터를 저장하는 중입니다. 잠시만 기다려 주세요…"
 
 msgid "FILENAME, ASCENDING"
 msgstr "파일명, 오름차순"
@@ -15472,7 +15474,7 @@ msgstr ""
 "목표물을 쏘아 보정"
 
 msgid "Reloaded the games list..."
-msgstr "게임 목록을 다시 불러옴..."
+msgstr "게임 목록을 다시 불러옴…"
 
 msgid "GAME DRIVE DETECTED"
 msgstr "게임 드라이브 감지됨"
@@ -15496,7 +15498,7 @@ msgid "(This will also apply on future boots)"
 msgstr "(이 사항은 향후 출시될 부츠에도 적용됨)"
 
 msgid "Merge requested... Please wait."
-msgstr "병합 요청됨... 잠시 기다려 주세요."
+msgstr "병합 요청됨… 잠시 기다려 주세요."
 
 msgid "MERGE FAILED"
 msgstr "병합 실패"
@@ -15511,7 +15513,7 @@ msgid "NO, IGNORE FOREVER"
 msgstr "아니오, 영원히 무시합니다"
 
 msgid "Adding drive to ignore list..."
-msgstr "무시 목록에 드라이브를 추가하는 중..."
+msgstr "무시 목록에 드라이브를 추가하는 중…"
 
 msgid "YES, MERGE DRIVE"
 msgstr "네, 병합 드라이브"
@@ -15526,7 +15528,7 @@ msgid "(ALL EXISTING DATA WILL BE ERASED)"
 msgstr "(기존 데이터는 모두 삭제됨)"
 
 msgid "Starting format process..."
-msgstr "포맷 프로세스 시작 중..."
+msgstr "포맷 프로세스 시작 중…"
 
 msgid "FORMAT FAILED"
 msgstr "포맷 실패하였음"
@@ -15561,7 +15563,7 @@ msgid "ENABLED"
 msgstr "활성화"
 
 msgid "WORKING..."
-msgstr "작업 중..."
+msgstr "작업 중…"
 
 msgid "accept"
 msgstr "동의"
@@ -15635,3 +15637,90 @@ msgstr[0] "%d 분 전"
 msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d 초 전"
+
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
+msgid "ENABLE RECOIL"
+msgstr ""
+
+msgid "RECOIL STRENGTH"
+msgstr ""
+
+msgid "RAPID FIRE DELAY"
+msgstr ""
+
+msgid "attract mode"
+msgstr ""
+
+msgid "power save"
+msgstr ""
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
+
+msgid "DEBUG BOOT"
+msgstr ""
+
+msgid "Boot with default settings and no saved overlay. Restart required."
+msgstr ""
+
+msgid "FAILED TO CHANGE DEBUG BOOT SETTING"
+msgstr ""
+
+msgid "RIGHT ANALOG STICK CHANGES VOLUME"
+msgstr "오른쪽 아날로그 스틱으로 볼륨 조절"
+
+msgid "Move the right stick up/down to raise or lower the audio volume."
+msgstr "오른쪽 스틱을 위아래로 움직여 오디오 볼륨을 높이거나 낮추세요."
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr "인덱싱할 디렉토리 구조"
+
+msgid "UNLIMITED"
+msgstr "무제한"
+
+msgid "Maximum depth scanned inside each ROM folder, to ignore subfolders with many files."
+msgstr ""
+"각 ROM 폴더 내 최대 정밀 스캔, 이는 파일이 많은 하위 폴더를 무시하기 위함입니"
+"다."
+
+msgid "TEXTURE DISK CACHE"
+msgstr ""
+
+msgid "TEXTURE DISK CACHE SIZE"
+msgstr ""
+
+msgid "VIDEO VOLUME"
+msgstr ""
+
+msgid "ALREADY CONNECTED"
+msgstr "이미 연결됨"
+
+#, c-format
+msgid "UNABLE TO CONNECT TO '%s'"
+msgstr "'%s'에 연결할 수 없음"
+
+msgid "WI-FI NETWORKS"
+msgstr "Wi-Fi 네트워크"
+
+msgid "ADD A WI-FI NETWORK"
+msgstr "Wi-Fi 네트워크 추가"
+
+msgid "USE"
+msgstr "사용"
+
+msgid "Requests limit exceeded"
+msgstr ""

@@ -4372,7 +4372,7 @@ msgid "ENABLED"
 msgstr ""
 
 msgid "WORKING..."
-msgstr "ARBEIDER..."
+msgstr "ARBEIDER…"
 
 msgid "accept"
 msgstr ""
@@ -4452,3 +4452,88 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] ""
 msgstr[1] ""
+
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
+msgid "ENABLE RECOIL"
+msgstr ""
+
+msgid "RECOIL STRENGTH"
+msgstr ""
+
+msgid "RAPID FIRE DELAY"
+msgstr ""
+
+msgid "attract mode"
+msgstr ""
+
+msgid "power save"
+msgstr ""
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
+
+msgid "DEBUG BOOT"
+msgstr ""
+
+msgid "Boot with default settings and no saved overlay. Restart required."
+msgstr ""
+
+msgid "FAILED TO CHANGE DEBUG BOOT SETTING"
+msgstr ""
+
+msgid "RIGHT ANALOG STICK CHANGES VOLUME"
+msgstr ""
+
+msgid "Move the right stick up/down to raise or lower the audio volume."
+msgstr ""
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr ""
+
+msgid "UNLIMITED"
+msgstr ""
+
+msgid "Maximum depth scanned inside each ROM folder, to ignore subfolders with many files."
+msgstr ""
+
+msgid "TEXTURE DISK CACHE"
+msgstr ""
+
+msgid "TEXTURE DISK CACHE SIZE"
+msgstr ""
+
+msgid "VIDEO VOLUME"
+msgstr ""
+
+msgid "ALREADY CONNECTED"
+msgstr ""
+
+#, c-format
+msgid "UNABLE TO CONNECT TO '%s'"
+msgstr ""
+
+msgid "WI-FI NETWORKS"
+msgstr ""
+
+msgid "ADD A WI-FI NETWORK"
+msgstr ""
+
+msgid "USE"
+msgstr ""
+
+msgid "Requests limit exceeded"
+msgstr ""

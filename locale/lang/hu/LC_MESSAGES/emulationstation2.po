@@ -300,7 +300,7 @@ msgid "PACKAGE REMOVED SUCCESSFULLY"
 msgstr "CSOMAG SIKERESEN ELTÁVOLÍTVA"
 
 msgid "SEARCHING RETROACHIEVEMENTS"
-msgstr "RETROACHIEVEMENT KERESÉS"
+msgstr "RETROACHIEVEMENTS KERESÉS"
 
 msgid "SEARCHING NETPLAY GAMES"
 msgstr "NETPLAY JÁTÉKOK KERESÉSE"
@@ -447,7 +447,7 @@ msgid "MOVE"
 msgstr "MOZGAT"
 
 msgid "Loading..."
-msgstr "Betöltés..."
+msgstr "Betöltés…"
 
 msgid "CLOSE"
 msgstr "BEZÁR"
@@ -887,10 +887,10 @@ msgid "VOLUME MUTE"
 msgstr "HANGERŐ NÉMÍTÁS"
 
 msgid "START RECORDING"
-msgstr ""
+msgstr "FELVÉTEL INDÍTÁSA"
 
 msgid "STOP RECORDING"
-msgstr ""
+msgstr "FELVÉTEL MEGÁLLÍTÁSA"
 
 msgid "KEYBOARD TOGGLE"
 msgstr ""
@@ -1044,10 +1044,10 @@ msgid "INPUT MANUALLY"
 msgstr "KÉZI BEVITEL"
 
 msgid "NO WI-FI NETWORKS FOUND"
-msgstr "NINCS WIFI HÁLÓZAT"
+msgstr "NINCS WI-FI HÁLÓZAT"
 
 msgid "SEARCHING WI-FI NETWORKS"
-msgstr "WIFI HÁLÓZAT KERESÉSE"
+msgstr "WI-FI HÁLÓZAT KERESÉSE"
 
 msgid "DISPLAY SETTINGS"
 msgstr "MEGJELENÍTÉSI BEÁLLÍTÁSOK"
@@ -1836,7 +1836,7 @@ msgid "VSYNC"
 msgstr "VSYNC"
 
 msgid "FPS LIMIT"
-msgstr ""
+msgstr "FPS LIMIT"
 
 msgid "OVERSCAN"
 msgstr "OVERSCAN"
@@ -2295,7 +2295,7 @@ msgid "RAINBOW"
 msgstr ""
 
 msgid "CHROMA"
-msgstr ""
+msgstr "CHROMA"
 
 msgid "PULSE"
 msgstr ""
@@ -2668,10 +2668,10 @@ msgid "SHOW WHEEL ICON"
 msgstr "KORMÁNY IKON MEGJELENÍTÉSE"
 
 msgid "SHOW TRACKBALL ICON"
-msgstr ""
+msgstr "A HANYATTEGÉR IKONJÁNAK MEGJELENÍTÉSE"
 
 msgid "SHOW SPINNER ICON"
-msgstr ""
+msgstr "PÖRGETTYŰ IKON MEGJELENÍTÉSE"
 
 msgid "SHOW FILENAMES INSTEAD"
 msgstr "FÁJLNEVEK MEGJELENÍTÉSE A LISTÁKBAN"
@@ -2956,7 +2956,7 @@ msgid "NO DRIVE SELECTED"
 msgstr "NINCS KIVÁLASZTVA MEGHAJTÓ"
 
 msgid "Ejecting..."
-msgstr "Kiadás..."
+msgstr "Kiadás…"
 
 msgid "HOTKEYS"
 msgstr "GYORSBILLENTYŰ"
@@ -3374,7 +3374,7 @@ msgid "VIEWER PASSWORD"
 msgstr "NÉZŐ JELSZAVA"
 
 msgid "FIND SIMILAR GAMES..."
-msgstr "HASONLÓ JÁTÉKOK KERESÉSE..."
+msgstr "HASONLÓ JÁTÉKOK KERESÉSE…"
 
 msgid "DELETE ITEM"
 msgstr "TÉTEL TÖRLÉSE"
@@ -3402,7 +3402,7 @@ msgid "WRITE"
 msgstr "ÍRÁS"
 
 msgid "PLACE A TAG ON THE WRITER..."
-msgstr "HELYEZZE A TAGET AZ ÍRÓRA..."
+msgstr "HELYEZZE A TAGET AZ ÍRÓRA…"
 
 msgid "THE TAG WAS WRITTEN SUCCESSFULLY"
 msgstr "A TAG ÍRÁSA SIKERESEN BEFEJEZŐDÖTT"
@@ -3422,7 +3422,7 @@ msgid "FAVORITES"
 msgstr "KEDVENCEK"
 
 msgid "ADD TO CUSTOM COLLECTION..."
-msgstr "HOZZÁADÁS EGYEDI GYŰJTEMÉNYHEZ..."
+msgstr "HOZZÁADÁS EGYEDI GYŰJTEMÉNYHEZ…"
 
 msgid "DELETE COLLECTION"
 msgstr "GYŰJTEMÉNY TÖRLÉSE"
@@ -3899,10 +3899,10 @@ msgid "STEERING WHEEL"
 msgstr "KORMÁNYOS JÁTÉKOK"
 
 msgid "TRACKBALL"
-msgstr ""
+msgstr "HANYATTEGÉR"
 
 msgid "SPINNER"
-msgstr ""
+msgstr "PÖRGETTYŰ"
 
 msgid "HAVING MEDIAS"
 msgstr "MEGLÉVŐ MÉDIÁK"
@@ -3986,10 +3986,10 @@ msgid "wheel games"
 msgstr "kormányos játékok"
 
 msgid "trackball games"
-msgstr ""
+msgstr "hanyattegér játékok"
 
 msgid "spinner games"
-msgstr ""
+msgstr "pörgettyűs játékok"
 
 msgid "collections"
 msgstr "gyűjtemények"
@@ -4015,7 +4015,7 @@ msgstr[0] "Ez a gyűjtemény tartalmazza %i játék:%s"
 msgstr[1] "Ez a gyűjtemény %i játékokat tartalmaz, többek között:%s"
 
 msgid "Searching for devices..."
-msgstr "Kontrollerek keresése..."
+msgstr "Kontrollerek keresése…"
 
 msgid "FORMATTING DEVICE"
 msgstr "ESZKÖZ FORMÁZÁSA"
@@ -4048,10 +4048,10 @@ msgid "DISLIKED"
 msgstr "NEMKEDVELT"
 
 msgid "Loading system config..."
-msgstr "Rendszer konfiguráció betöltése..."
+msgstr "Rendszer konfiguráció betöltése…"
 
 msgid "SAVING METADATA. PLEASE WAIT..."
-msgstr "METAADATOK MENTÉSE. KÉRLEK VÁRJ..."
+msgstr "METAADATOK MENTÉSE. KÉRLEK VÁRJ…"
 
 msgid "FILENAME, ASCENDING"
 msgstr "FÁJLNÉV, NÖVEKVŐ"
@@ -4361,7 +4361,7 @@ msgstr ""
 "Tűz a kalibrálandó célpontokra"
 
 msgid "Reloaded the games list..."
-msgstr "Újratöltöttem a játékok listáját..."
+msgstr "Újratöltöttem a játékok listáját…"
 
 msgid "GAME DRIVE DETECTED"
 msgstr "JÁTÉKMEGHAJTÓ ÉSZLELVE"
@@ -4385,7 +4385,7 @@ msgid "(This will also apply on future boots)"
 msgstr "(Ez a jövőbeli indításokra is vonatkozik)"
 
 msgid "Merge requested... Please wait."
-msgstr "Egyesítés kérése megtörtént... Kérjük, várjon."
+msgstr "Egyesítés kérése megtörtént… Kérjük, várjon."
 
 msgid "MERGE FAILED"
 msgstr "EGYESÍTÉS SIKERTELEN"
@@ -4400,7 +4400,7 @@ msgid "NO, IGNORE FOREVER"
 msgstr "NEM, ÖRÖKKÉ FIGYELMEN KÍVÜL"
 
 msgid "Adding drive to ignore list..."
-msgstr "Meghajtó hozzáadása a tiltólistához..."
+msgstr "Meghajtó hozzáadása a tiltólistához…"
 
 msgid "YES, MERGE DRIVE"
 msgstr ""
@@ -4415,7 +4415,7 @@ msgid "(ALL EXISTING DATA WILL BE ERASED)"
 msgstr "(MINDEN MEGLÉVŐ ADAT TÖRLŐDIK)"
 
 msgid "Starting format process..."
-msgstr "Formatálási folyamat indítása..."
+msgstr "Formatálási folyamat indítása…"
 
 msgid "FORMAT FAILED"
 msgstr "FORMATÁLÁS SIKERTELEN"
@@ -4450,7 +4450,7 @@ msgid "ENABLED"
 msgstr "ENGEDÉLYEZVE"
 
 msgid "WORKING..."
-msgstr "DOLGOZOM..."
+msgstr "DOLGOZOM…"
 
 msgid "accept"
 msgstr "elfogad"
@@ -4530,3 +4530,88 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d másodperce"
 msgstr[1] "%d másodperce"
+
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
+msgid "ENABLE RECOIL"
+msgstr ""
+
+msgid "RECOIL STRENGTH"
+msgstr ""
+
+msgid "RAPID FIRE DELAY"
+msgstr ""
+
+msgid "attract mode"
+msgstr ""
+
+msgid "power save"
+msgstr ""
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
+
+msgid "DEBUG BOOT"
+msgstr ""
+
+msgid "Boot with default settings and no saved overlay. Restart required."
+msgstr ""
+
+msgid "FAILED TO CHANGE DEBUG BOOT SETTING"
+msgstr ""
+
+msgid "RIGHT ANALOG STICK CHANGES VOLUME"
+msgstr ""
+
+msgid "Move the right stick up/down to raise or lower the audio volume."
+msgstr ""
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr ""
+
+msgid "UNLIMITED"
+msgstr ""
+
+msgid "Maximum depth scanned inside each ROM folder, to ignore subfolders with many files."
+msgstr ""
+
+msgid "TEXTURE DISK CACHE"
+msgstr ""
+
+msgid "TEXTURE DISK CACHE SIZE"
+msgstr ""
+
+msgid "VIDEO VOLUME"
+msgstr ""
+
+msgid "ALREADY CONNECTED"
+msgstr "MÁR CSATLAKOZTATVA"
+
+#, c-format
+msgid "UNABLE TO CONNECT TO '%s'"
+msgstr ""
+
+msgid "WI-FI NETWORKS"
+msgstr ""
+
+msgid "ADD A WI-FI NETWORK"
+msgstr ""
+
+msgid "USE"
+msgstr ""
+
+msgid "Requests limit exceeded"
+msgstr ""

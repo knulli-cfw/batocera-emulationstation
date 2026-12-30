@@ -123,10 +123,10 @@ msgid "enter path to cartridge"
 msgstr "kartuşun yolunu girin"
 
 msgid "Alt BoxArt"
-msgstr "Alt Kutu Sanatı"
+msgstr "Alternatif Kutu Görseli"
 
 msgid "enter path to alt boxart"
-msgstr "alt kutu sanatının yolunu girin"
+msgstr "alternatif kutu görselinin yolunu girin"
 
 msgid "Box backside"
 msgstr "Kutu arkası"
@@ -189,7 +189,7 @@ msgid "this game's arcade system"
 msgstr "bu oyunun oyun makinesi sistemi"
 
 msgid "Players"
-msgstr "Oyuncu"
+msgstr "Oyuncular"
 
 msgid "this game's number of players"
 msgstr "bu oyunun oyuncu sayısı"
@@ -210,7 +210,7 @@ msgid "Kidgame"
 msgstr "Çocuk oyunu"
 
 msgid "enter kidgame"
-msgstr "çocuk oyunu girin"
+msgstr "çocuk oyununu girin"
 
 msgid "Play count"
 msgstr "Oynama sayısı"
@@ -267,7 +267,7 @@ msgid "Screenscraper Game ID"
 msgstr "Screenscraper Oyun ID"
 
 msgid "MultiDisk"
-msgstr ""
+msgstr "Çoklu Disk"
 
 msgid "Extracting"
 msgstr "Çıkartılıyor"
@@ -429,10 +429,10 @@ msgid "SAO PAULO"
 msgstr "SAO PAULO"
 
 msgid "CUSTOM"
-msgstr ""
+msgstr "ÖZEL"
 
 msgid "CUSTOM RELAY SERVER"
-msgstr ""
+msgstr "ÖZEL ARA SUNUCU"
 
 msgid "BACK"
 msgstr "GERİ"
@@ -477,7 +477,7 @@ msgid "VIDEO DRIVER"
 msgstr "VİDEO SÜRÜCÜSÜ"
 
 msgid "BLUETOOTH DEVICE LIST"
-msgstr ""
+msgstr "BLUETOOTH CİHAZ LİSTESİ"
 
 msgid "REMOVE ALL"
 msgstr "HEPSİNİ SİL"
@@ -486,7 +486,7 @@ msgid "NO BLUETOOTH DEVICES FOUND"
 msgstr "BLUETOOTH CİHAZI BULUNAMADI"
 
 msgid " (Connected)"
-msgstr ""
+msgstr " (Bağlandı)"
 
 msgid "REMOVE"
 msgstr "SİL"
@@ -502,28 +502,28 @@ msgid "ARE YOU SURE YOU WANT TO REMOVE '%s' ?"
 msgstr "BUNU SİLMEK İSTEDİĞİNİZE EMİN MİSİNİZ '%s' ?"
 
 msgid "DEVICE OPTIONS"
-msgstr ""
+msgstr "CİHAZ SEÇENEKLERİ"
 
 msgid "DISCONNECT"
-msgstr ""
+msgstr "BAĞLANTIYI KES"
 
 msgid "CONNECT"
-msgstr ""
+msgstr "BAĞLAN"
 
 msgid "FORGET"
-msgstr ""
+msgstr "UNUT"
 
 #, c-format
 msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
-msgstr ""
+msgstr "UNUTMAK İSTEDİĞİNİZDEN EMİN MİSİNİZ '%s' ?"
 
 #, c-format
 msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s' ?"
-msgstr ""
+msgstr "'%s' ile BAĞLANMAK İSTİYOR MUSUN?"
 
 #, c-format
 msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s' ?"
-msgstr ""
+msgstr "'%s' ile BAĞLANTIYI KESMEK İSTİYOR MUSUN?"
 
 msgid "NO MISSING BIOS FILES"
 msgstr "EKSİK BIOS DOSYASI YOK"
@@ -547,7 +547,7 @@ msgid "NO MISSING BIOS"
 msgstr "EKSİK BIOS YOK"
 
 msgid "REALLY UPDATE?"
-msgstr "GÜNCELLE?"
+msgstr "GÜNCELLENSİN Mİ?"
 
 #, c-format
 msgid ""
@@ -742,7 +742,7 @@ msgid "SHOW CONTROLLER BATTERY LEVEL"
 msgstr "KONTROL AYGITI PİL DÜZEYİNİ GÖSTER"
 
 msgid "SHOW GUN NOTIFICATIONS"
-msgstr ""
+msgstr "SİLAH BİLDİRİMLERİNİ GÖSTER"
 
 msgid "DRAW GUN CROSSHAIR"
 msgstr "SİLAH NİŞANGAHINI GÖSTER"
@@ -856,7 +856,7 @@ msgid "RESET"
 msgstr "RESET"
 
 msgid "SAVE STATE"
-msgstr "DURUM KAYIT"
+msgstr "DURUMU KAYDET"
 
 msgid "RESTORE STATE"
 msgstr "DURUMU GERİ YÜKLE"
@@ -877,22 +877,22 @@ msgid "TRANSLATION"
 msgstr "ÇEVİRİ"
 
 msgid "VOLUME DOWN"
-msgstr "SES AZALT"
+msgstr "SESİ AZALT"
 
 msgid "VOLUME UP"
-msgstr "SES YÜKSELT"
+msgstr "SESİ YÜKSELT"
 
 msgid "VOLUME MUTE"
-msgstr "SES SUSTUR"
+msgstr "SESİ KAPAT"
 
 msgid "START RECORDING"
-msgstr ""
+msgstr "KAYDI BAŞLAT"
 
 msgid "STOP RECORDING"
-msgstr ""
+msgstr "KAYDI DURDUR"
 
 msgid "KEYBOARD TOGGLE"
-msgstr ""
+msgstr "KLAVYE AÇ/KAPAT"
 
 msgid "HOTKEY"
 msgstr "HOTKEY"
@@ -907,7 +907,7 @@ msgid "DECLARE A NEW GLOBAL HOTKEY"
 msgstr "YENİ BİR GENEL KISAYOL TUŞU TANIMLA"
 
 msgid "YOU'VE 4 SECONDS TO PRESS EXACTLY 2 TIMES THE GLOBAL HOTKEY"
-msgstr "GENEL KISAYOL TUŞUNA  2 KEZ BASMAK İÇİN 4 SANİYE VAR"
+msgstr "GENEL KISAYOL TUŞUNA 2 KEZ BASMAK İÇİN 4 SANİYE VAR"
 
 msgid "NO GLOBAL HOTKEY DETECTED"
 msgstr "GENEL KISAYOL TUŞU ALGILANMADI"
@@ -958,7 +958,7 @@ msgid "BLUE"
 msgstr "MAVİ"
 
 msgid "BORDER RATIO"
-msgstr ""
+msgstr "KENAR ORANI"
 
 msgid "CAMERA CONTRAST"
 msgstr "KAMERA KONTRASTI"
@@ -1549,19 +1549,19 @@ msgid "SAVE CHANGES?"
 msgstr "DEĞİŞİKLİKLERİ KAYDET?"
 
 msgid "ARE YOU SURE?"
-msgstr "EMİN MİSİN ?"
+msgstr "EMİN MİSİN?"
 
 msgid "fade"
 msgstr "soldur"
 
 msgid "fast fade"
-msgstr ""
+msgstr "hızlı soldur"
 
 msgid "slide"
 msgstr "kaydır"
 
 msgid "fast slide"
-msgstr ""
+msgstr "hızlı kaydır"
 
 msgid "fade & slide"
 msgstr "soldur & kaydır"
@@ -1603,37 +1603,37 @@ msgid "Cpu feature"
 msgstr "Cpu özellikleri"
 
 msgid "Available Memory"
-msgstr ""
+msgstr "Kullanılabilir Bellek"
 
 msgid "Display Resolution"
-msgstr ""
+msgstr "Ekran Çözünürlüğü"
 
 msgid "Display Refresh Rate"
-msgstr ""
+msgstr "Ekran Yenileme Hızı"
 
 msgid "OpenGL Driver Version"
-msgstr ""
+msgstr "OpenGL Sürücüsü"
 
 msgid "Vulkan Driver Name"
-msgstr ""
+msgstr "Vulkan Sürücü Adı"
 
 msgid "Vulkan Driver Version"
-msgstr ""
+msgstr "Vulkan Sürücüsü"
 
 msgid "Data Partition Format"
-msgstr ""
+msgstr "Disk Bölümü Biçimi"
 
 msgid "Data Partition Available Space"
-msgstr ""
+msgstr "Disk Bölümü Boş Alanı"
 
 msgid "Network IP Address"
-msgstr ""
+msgstr "Sunucu IP Adresi"
 
 msgid "UEFI Boot"
-msgstr ""
+msgstr "UEFI Önyükleme"
 
 msgid "Secure Boot"
-msgstr ""
+msgstr "Güvenli Önyükleme"
 
 msgctxt "game_options"
 msgid "SHARP-BILINEAR-SIMPLE"
@@ -1783,7 +1783,7 @@ msgid "BACKGLASS / INFORMATION SCREEN"
 msgstr "ARKA CAM / BİLGİ EKRANI"
 
 msgid "THEME"
-msgstr ""
+msgstr "TEMA"
 
 msgid "VIDEO OUTPUT"
 msgstr "VİDEO ÇIKIŞI"
@@ -1834,7 +1834,7 @@ msgid "VSYNC"
 msgstr "VSYNC"
 
 msgid "FPS LIMIT"
-msgstr ""
+msgstr "FPS SINIRI"
 
 msgid "OVERSCAN"
 msgstr "OVERSCAN"
@@ -2060,7 +2060,7 @@ msgid "OPTIMIZE VIDEO VRAM USAGE"
 msgstr "VRAM KULLANIMINA GÖRE VİDEOLARI OPTİMİZE ET"
 
 msgid "USE FILESYSTEM CACHE"
-msgstr ""
+msgstr "DOSYA SİSTEMİ ÖNBELLEĞİNİ KULLAN"
 
 msgid "REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"
 msgstr ""
@@ -2094,31 +2094,31 @@ msgid "UPDATER IS ALREADY RUNNING"
 msgstr "GÜNCELLEYİCİ ZATEN ÇALIŞIYOR"
 
 msgid "START LOCAL MEDIA UPDATE"
-msgstr ""
+msgstr "YEREL MEDYA GÜNCELLEMESİNİ BAŞLAT"
 
 msgid "REALLY UPDATE FROM LOCAL MEDIA?"
-msgstr ""
+msgstr "GERÇEKTEN YEREL MEDYADAN GÜNCELLENSİN Mİ?"
 
 msgid "SOFTWARE UPDATES VIA TORRENT"
-msgstr ""
+msgstr "TORRENT ÜZERİNDEN YAZILIM GÜNCELLEMELERİ"
 
 msgid "SHARE UPDATES VIA TORRENT"
-msgstr ""
+msgstr "GÜNCELLEMELERİ TORRENT ÜZERİNDEN PAYLAŞ"
 
 msgid "Torrent update service started"
-msgstr ""
+msgstr "Torrent güncelleme hizmeti başlatıldı"
 
 msgid "Torrent update service stopped"
-msgstr ""
+msgstr "Torrent güncelleme hizmeti durduruldu"
 
 msgid "START UPDATE FROM TORRENT FILE"
-msgstr ""
+msgstr "TORRENT DOSYASINDAN GÜNCELLEMEYİ BAŞLAT"
 
 msgid "REALLY UPDATE FROM TORRENT FILE ?"
-msgstr ""
+msgstr "GERÇEKTEN TORRENT DOSYASINDAN GÜNCELLENSİN Mİ?"
 
 msgid "DOWNLOAD STATUS"
-msgstr ""
+msgstr "İNDİRME DURUMU"
 
 msgid "YOU ARE NOT CONNECTED TO A NETWORK"
 msgstr "AĞA BAĞLI DEĞİLSİNİZ"
@@ -2272,28 +2272,28 @@ msgid "CPU CLOCK RATE"
 msgstr ""
 
 msgid "LED HARDWARE"
-msgstr ""
+msgstr "LED DONANIM"
 
 msgid "ENABLE LED"
-msgstr "LEDİ ETKİNLEŞTİR"
+msgstr "LED'İ ETKİNLEŞTİR"
 
 msgid "LED MODE"
-msgstr ""
+msgstr "LED MODU"
 
 msgid "STATIC"
-msgstr ""
+msgstr "STATİK"
 
 msgid "RAINBOW"
-msgstr ""
+msgstr "GÖKKUŞAĞI"
 
 msgid "CHROMA"
-msgstr ""
+msgstr "KROMA"
 
 msgid "PULSE"
-msgstr ""
+msgstr "NABIZ"
 
 msgid "LED BRIGHTNESS"
-msgstr ""
+msgstr "LED PARLAKLIĞI"
 
 msgid "STORAGE"
 msgstr "DEPOLAMA"
@@ -2326,12 +2326,15 @@ msgid "ROOT PASSWORD"
 msgstr "ROOT PAROLASI"
 
 msgid "CPU SECURITY MITIGATIONS"
-msgstr ""
+msgstr "İŞLEMCİ GÜVENLİK ÖNLEMLERİ"
 
 msgid ""
 "Disabling mitigations may improve performance on some systems at the cost of"
 " reduced protection against certain CPU vulnerabilities."
 msgstr ""
+"Güvenlik önlemlerini devre dışı bırakmak, belirli işlemci güvenlik "
+"açıklarına karşı korumanın azalması pahasına bazı sistemlerde performansı "
+"artırabilir."
 
 msgid "LATENCY REDUCTION"
 msgstr "GECİKME AZALTMA"
@@ -2385,7 +2388,7 @@ msgid "ACCOUNTS"
 msgstr "HESAPLAR"
 
 msgid "BIOS SETTINGS"
-msgstr "BİOS AYARLARI"
+msgstr "BIOS AYARLARI"
 
 msgid "SAVESTATES"
 msgstr "KAYITYERLERİ"
@@ -2657,10 +2660,10 @@ msgid "SHOW WHEEL ICON"
 msgstr "TEKERLEK SİMGESİNİ GÖSTER"
 
 msgid "SHOW TRACKBALL ICON"
-msgstr ""
+msgstr "TRACKBALL SİMGESİNİ GÖSTER"
 
 msgid "SHOW SPINNER ICON"
-msgstr ""
+msgstr "SPINNER SİMGESİNİ GÖSTER"
 
 msgid "SHOW FILENAMES INSTEAD"
 msgstr "LİSTEDE DOSYA İSİMLERİNİ GÖSTER"
@@ -2756,7 +2759,7 @@ msgid "LOWER MUSIC WHEN PLAYING VIDEO"
 msgstr "VİDEO OYNATIRKEN MÜZİĞİ KIS"
 
 msgid "PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"
-msgstr "SADECE FAVORİ OYNATMA LİSTENIZDEKİ ŞARKILARI OYNAT"
+msgstr "SADECE FAVORİ ÇALMA LİSTENİZDEKİ ŞARKILARI ÇAL"
 
 msgid "SELECTION OF FAVORITE SONGS"
 msgstr "FAVORİ ŞARKILARDAN SEÇMELER"
@@ -2813,10 +2816,10 @@ msgid "NOW PLAYING"
 msgstr "ŞİMDİ OYNANIYOR"
 
 msgid "REMOVE CURRENT SONG FROM THE FAVORITES PLAYLIST"
-msgstr "MEVCUT ŞARKIYI FAVORİLER OYNATMA LİSTESİNDEN KALDIR"
+msgstr "MEVCUT ŞARKIYI FAVORİLER ÇALMA LİSTESİNDEN KALDIR"
 
 msgid "SAVE CURRENT SONG TO THE FAVORITES PLAYLIST"
-msgstr "MEVCUT ŞARKIYI FAVORİLER OYNATMA LİSTESİNE KAYDET"
+msgstr "MEVCUT ŞARKIYI FAVORİLER ÇALMA LİSTESİNE KAYDET"
 
 msgid "LAUNCH SCREENSAVER"
 msgstr "EKRAN KORUYUCUYU ÇALIŞTIR"
@@ -2993,7 +2996,7 @@ msgid "CREATE CUSTOM COLLECTION"
 msgstr "ÖZEL KOLEKSİYON OLUŞTUR"
 
 msgid "New Collection Name"
-msgstr "Yeni Koleksiyon İsimi"
+msgstr "Yeni Koleksiyon İsmi"
 
 msgid "ENTER NAME"
 msgstr "İSİM GİRİN"
@@ -3152,7 +3155,7 @@ msgid "LAST YEAR"
 msgstr "SON YIL"
 
 msgid "SYSTEMS INCLUDED"
-msgstr "DAHİL EDİLMİŞ SİSTEMLER"
+msgstr "DAHİL OLAN SİSTEMLER"
 
 msgid "SCRAPE NOW"
 msgstr "SCRAPE ÇEK"
@@ -3197,7 +3200,7 @@ msgid "PREFERED REGION"
 msgstr "TERCİH EDİLEN BÖLGE"
 
 msgid "OVERWRITE NAMES"
-msgstr ""
+msgstr "İSİMLERİ ÜZERİNE YAZ"
 
 msgid "OVERWRITE DESCRIPTIONS"
 msgstr "AÇIKLAMAYI ÜZERİNE YAZ"
@@ -3266,8 +3269,9 @@ msgid ""
 "WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS MAY BE FOR DIFFERENT SYSTEMS!\n"
 "CONTINUE ANYWAY?"
 msgstr ""
-"UYARI: SEÇTİĞİNİZ SİSTEMLERDEN BAZILARINDA PLATFORM SETİ BULUNMAMAKTADIR. SONUÇLAR FARKLI SİSTEMLER İÇİN OLABİLİR!\n"
-"YİNE DE DEVAM ET?"
+"UYARI: SEÇTİĞİNİZ SİSTEMLERDEN BAZILARINDA PLATFORM SETİ BULUNMAMAKTADIR. "
+"SONUÇLAR FARKLI SİSTEMLER İÇİN OLABİLİR!\n"
+"YİNE DE DEVAM EDİLSİN Mİ?"
 
 msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "SCRAPING İŞLEMİ DEVAM EDİYOR. İPTAL ETMEK İSTERMİSİN?"
@@ -3365,7 +3369,7 @@ msgid "FIND SIMILAR GAMES..."
 msgstr "BENZER OYUNLARI BUL..."
 
 msgid "DELETE ITEM"
-msgstr "BUNU SİL"
+msgstr "ÖĞEYİ SİL"
 
 msgid "DELETE GAME"
 msgstr "OYUNU SİL"
@@ -3672,7 +3676,7 @@ msgid "UNAVAILABLE CORE"
 msgstr "MEVCUT OLMAYAN ÇEKİRDEK"
 
 msgid "LAN GAMES"
-msgstr "YEREL AĞ OYUNLAR"
+msgstr "YEREL AĞ OYUNLARI"
 
 msgid "ONLINE GAMES"
 msgstr "ÇEVRİMİÇİ OYUNLAR"
@@ -3886,10 +3890,10 @@ msgid "STEERING WHEEL"
 msgstr "DİREKSİYON"
 
 msgid "TRACKBALL"
-msgstr ""
+msgstr "TRACKBALL"
 
 msgid "SPINNER"
-msgstr ""
+msgstr "SPINNER"
 
 msgid "HAVING MEDIAS"
 msgstr "MEDYALARINIZ"
@@ -3973,21 +3977,21 @@ msgid "wheel games"
 msgstr "çark oyunları"
 
 msgid "trackball games"
-msgstr ""
+msgstr "TRACKBALL OYUNLARI"
 
 msgid "spinner games"
-msgstr ""
+msgstr "SPINNER OYUNLARI"
 
 msgid "collections"
 msgstr "koleksiyonlar"
 
 #, c-format
 msgid "Added '%s' to '%s'"
-msgstr "Eklendi '%s' -ye'%s'"
+msgstr "Eklendi '%s' -ye '%s'"
 
 #, c-format
 msgid "Removed '%s' from '%s'"
-msgstr "Kaldırıldı'%s' -den'%s'"
+msgstr "Kaldırıldı '%s' -den '%s'"
 
 msgid "This collection is empty."
 msgstr "Bu koleksiyon boş."
@@ -4017,7 +4021,7 @@ msgid "A DRIVE IS ALREADY BEING FORMATTED."
 msgstr "BİR SÜRÜCÜ ZATEN BİÇİMLENDİRİLMİŞ."
 
 msgid "Checking for latest upgrade script..."
-msgstr ""
+msgstr "En son yükseltme betiği kontrol ediliyor..."
 
 msgid "SLOW"
 msgstr "YAVAŞ"
@@ -4389,7 +4393,7 @@ msgid "Adding drive to ignore list..."
 msgstr "Yoksayılacak sürücü listesine ekleniyor..."
 
 msgid "YES, MERGE DRIVE"
-msgstr ""
+msgstr "EVET, SÜRÜCÜYÜ BİRLEŞTİR"
 
 msgid "NEW DRIVE DETECTED"
 msgstr "YENİ SÜRÜCÜ ALGILANDI"
@@ -4516,3 +4520,92 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d saniye önce"
 msgstr[1] "%d saniye önce"
+
+msgid "ATTRACT MODE"
+msgstr "ÇEKME MODU"
+
+msgid "PRESS ANY BUTTON"
+msgstr "HERHANGİ BİR DÜĞMEYE BASIN"
+
+msgid "ENABLE RECOIL"
+msgstr "GERİ TEPMEYİ ETKİNLEŞTİR"
+
+msgid "RECOIL STRENGTH"
+msgstr "GERİ TEPME GÜCÜ"
+
+msgid "RAPID FIRE DELAY"
+msgstr "SERİ ATIŞ GECİKMESİ"
+
+msgid "attract mode"
+msgstr "çekme modu"
+
+msgid "power save"
+msgstr ""
+
+msgid "GAME DURATION"
+msgstr "OYUN SÜRESİ"
+
+msgid "GAMES PER SYSTEM"
+msgstr "SİSTEM BAŞINA OYUNLAR"
+
+msgid "ALL GAMES"
+msgstr "TÜM OYUNLAR"
+
+msgid "GAMES SOURCE"
+msgstr "OYUN KAYNAĞI"
+
+msgid "DEBUG BOOT"
+msgstr ""
+
+msgid "Boot with default settings and no saved overlay. Restart required."
+msgstr ""
+
+msgid "FAILED TO CHANGE DEBUG BOOT SETTING"
+msgstr ""
+
+msgid "RIGHT ANALOG STICK CHANGES VOLUME"
+msgstr "SAĞ ANALOG ÇUBUĞU SES SEVİYESİNİ DEĞİŞTİRİR"
+
+msgid "Move the right stick up/down to raise or lower the audio volume."
+msgstr ""
+"Ses seviyesini yükseltmek veya alçaltmak için sağ çubuğu yukarı/aşağı "
+"hareket ettirin."
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr "İNDEKSLENECEK DİZİN DERİNLİĞİ"
+
+msgid "UNLIMITED"
+msgstr "SINIRSIZ"
+
+msgid "Maximum depth scanned inside each ROM folder, to ignore subfolders with many files."
+msgstr ""
+"Her ROM klasörünün içinde taranan maksimum derinlik, çok sayıda dosya içeren "
+"alt klasörlerin göz ardı edilmesini sağlar."
+
+msgid "TEXTURE DISK CACHE"
+msgstr ""
+
+msgid "TEXTURE DISK CACHE SIZE"
+msgstr ""
+
+msgid "VIDEO VOLUME"
+msgstr "VİDEO SESİ"
+
+msgid "ALREADY CONNECTED"
+msgstr "ZATEN BAĞLI"
+
+#, c-format
+msgid "UNABLE TO CONNECT TO '%s'"
+msgstr "'%s' AĞINA BAĞLANILAMADI"
+
+msgid "WI-FI NETWORKS"
+msgstr "WİFİ AĞLARI"
+
+msgid "ADD A WI-FI NETWORK"
+msgstr "WİFİ AĞI EKLE"
+
+msgid "USE"
+msgstr "KULLAN"
+
+msgid "Requests limit exceeded"
+msgstr "İstek sınırı aşıldı"

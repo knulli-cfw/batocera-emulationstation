@@ -431,10 +431,10 @@ msgid "SAO PAULO"
 msgstr "聖保羅"
 
 msgid "CUSTOM"
-msgstr ""
+msgstr "自訂"
 
 msgid "CUSTOM RELAY SERVER"
-msgstr ""
+msgstr "自訂中繼伺服器"
 
 msgid "BACK"
 msgstr "返回"
@@ -449,7 +449,7 @@ msgid "MOVE"
 msgstr "移動"
 
 msgid "Loading..."
-msgstr "載入中..."
+msgstr "載入中…"
 
 msgid "CLOSE"
 msgstr "關閉"
@@ -479,7 +479,7 @@ msgid "VIDEO DRIVER"
 msgstr "影像驅動程式"
 
 msgid "BLUETOOTH DEVICE LIST"
-msgstr ""
+msgstr "藍牙裝置列表"
 
 msgid "REMOVE ALL"
 msgstr "移除全部"
@@ -488,7 +488,7 @@ msgid "NO BLUETOOTH DEVICES FOUND"
 msgstr "沒有發現藍牙裝置"
 
 msgid " (Connected)"
-msgstr ""
+msgstr "(已連線)"
 
 msgid "REMOVE"
 msgstr "刪除"
@@ -504,28 +504,28 @@ msgid "ARE YOU SURE YOU WANT TO REMOVE '%s' ?"
 msgstr "您確定要移除「%s」嗎？"
 
 msgid "DEVICE OPTIONS"
-msgstr ""
+msgstr "裝置選項"
 
 msgid "DISCONNECT"
-msgstr ""
+msgstr "斷開連線"
 
 msgid "CONNECT"
-msgstr ""
+msgstr "連線"
 
 msgid "FORGET"
-msgstr ""
+msgstr "忘記"
 
 #, c-format
 msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
-msgstr ""
+msgstr "你確定要忘記「%s」嗎？"
 
 #, c-format
 msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s' ?"
-msgstr ""
+msgstr "你確定要連線「%s」嗎？"
 
 #, c-format
 msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s' ?"
-msgstr ""
+msgstr "你確定要斷開「%s」連線嗎？"
 
 msgid "NO MISSING BIOS FILES"
 msgstr "沒有缺少的 BIOS 檔案"
@@ -534,7 +534,7 @@ msgid "MISSING BIOS CHECK"
 msgstr "缺少的 BIOS"
 
 msgid "Installed systems"
-msgstr ""
+msgstr "已安裝的系統"
 
 msgid "All"
 msgstr "全部"
@@ -543,7 +543,7 @@ msgid "REFRESH"
 msgstr "重新整理"
 
 msgid "refresh"
-msgstr ""
+msgstr "重新整理"
 
 msgid "NO MISSING BIOS"
 msgstr "沒有缺少 BIOS"
@@ -634,11 +634,11 @@ msgstr "目前的佈景主題"
 
 #, c-format
 msgid "%d of %d softcore points"
-msgstr ""
+msgstr "%d 的 %d 軟派點數"
 
 #, c-format
 msgid "%d of %d hardcore points"
-msgstr ""
+msgstr "%d 的 %d 硬派點數"
 
 #, c-format
 msgid "%d%% (%d of %d)"
@@ -669,14 +669,14 @@ msgid "CONTROLLER & BLUETOOTH SETTINGS"
 msgstr "控制器與藍牙設定"
 
 msgid "CONTROLLERS PRIORITY"
-msgstr ""
+msgstr "控制器優先權"
 
 msgid "PLAYER ASSIGNMENTS"
 msgstr "玩家分配"
 
 #, c-format
 msgid "CONTROLLER #%i"
-msgstr ""
+msgstr "控制器 #%i"
 
 #, c-format
 msgid "P%i'S CONTROLLER"
@@ -707,7 +707,7 @@ msgid "BLUETOOTH"
 msgstr "藍牙"
 
 msgid "ENABLE BLUETOOTH"
-msgstr ""
+msgstr "啟用藍牙"
 
 msgid "PAIR BLUETOOTH PADS AUTOMATICALLY"
 msgstr "自動配對藍牙手把"
@@ -733,7 +733,7 @@ msgid "DISPLAY OPTIONS"
 msgstr "顯示設定"
 
 msgid "SHOW CONTROLLER NOTIFICATIONS"
-msgstr ""
+msgstr "顯示控制器通知"
 
 msgid "SHOW CONTROLLER ACTIVITY"
 msgstr "顯示控制器活動狀態"
@@ -958,7 +958,7 @@ msgid "BLUE"
 msgstr "藍色"
 
 msgid "BORDER RATIO"
-msgstr ""
+msgstr "邊框比例"
 
 msgid "CAMERA CONTRAST"
 msgstr "相機對比度"
@@ -1479,10 +1479,10 @@ msgid "THIS GAME HAS NO ACHIEVEMENTS YET"
 msgstr "這個遊戲還沒有成就"
 
 msgid "Achievements (softcore)"
-msgstr ""
+msgstr "達成成就 (軟派)"
 
 msgid "Achievements (hardcore)"
-msgstr ""
+msgstr "達成成就 (硬派)"
 
 #, c-format
 msgid "%d%% complete"
@@ -1555,13 +1555,13 @@ msgid "fade"
 msgstr "淡化"
 
 msgid "fast fade"
-msgstr ""
+msgstr "快速淡化"
 
 msgid "slide"
 msgstr "滑動"
 
 msgid "fast slide"
-msgstr ""
+msgstr "快速滑動"
 
 msgid "fade & slide"
 msgstr "淡出 & 滑動"
@@ -1603,37 +1603,37 @@ msgid "Cpu feature"
 msgstr "CPU 功能"
 
 msgid "Available Memory"
-msgstr ""
+msgstr "可用記憶體"
 
 msgid "Display Resolution"
-msgstr ""
+msgstr "顯示解析度"
 
 msgid "Display Refresh Rate"
-msgstr ""
+msgstr "顯示更新率"
 
 msgid "OpenGL Driver Version"
-msgstr ""
+msgstr "OpenGL 驅動版本"
 
 msgid "Vulkan Driver Name"
-msgstr ""
+msgstr "Vulkan 驅動名稱"
 
 msgid "Vulkan Driver Version"
-msgstr ""
+msgstr "Vulkan 驅動版本"
 
 msgid "Data Partition Format"
-msgstr ""
+msgstr "資料分割區格式"
 
 msgid "Data Partition Available Space"
-msgstr ""
+msgstr "資料分割區可用空間"
 
 msgid "Network IP Address"
-msgstr ""
+msgstr "網路 IP 位址"
 
 msgid "UEFI Boot"
-msgstr ""
+msgstr "UEFI 開機"
 
 msgid "Secure Boot"
-msgstr ""
+msgstr "安全開機"
 
 msgctxt "game_options"
 msgid "SHARP-BILINEAR-SIMPLE"
@@ -1747,43 +1747,43 @@ msgid "SERVICES"
 msgstr "服務"
 
 msgid "DMD"
-msgstr ""
+msgstr "DMD"
 
 msgid "SERVER"
-msgstr ""
+msgstr "伺服器"
 
 msgid "DMDSERVER (for real dmd)"
-msgstr ""
+msgstr "DMD 伺服器 (用於實體DMD)"
 
 msgid "SIMULATOR (for web dmd)"
-msgstr ""
+msgstr "模擬器（用於 Web DMD）"
 
 msgid "dmd server"
-msgstr ""
+msgstr "DMD 伺服器"
 
 msgid "FORMAT"
-msgstr ""
+msgstr "格式"
 
 msgid "dmd matrix size"
-msgstr ""
+msgstr "dmd matrix size"
 
 msgid "DMDSERVER stopped"
-msgstr ""
+msgstr "DMD 伺服器停止"
 
 msgid "DMDSERVER restarted"
-msgstr ""
+msgstr "DMD 伺服器重啟"
 
 msgid "DMDSERVER started"
-msgstr ""
+msgstr "DMD 伺服器啟用"
 
 msgid "MULTISCREENS"
-msgstr ""
+msgstr "多螢幕"
 
 msgid "BACKGLASS / INFORMATION SCREEN"
-msgstr ""
+msgstr "後擋板/資訊螢幕"
 
 msgid "THEME"
-msgstr ""
+msgstr "主題"
 
 msgid "VIDEO OUTPUT"
 msgstr "影像輸出"
@@ -1792,10 +1792,10 @@ msgid "VIDEO MODE"
 msgstr "影像模式"
 
 msgid "Sets the display's resolution."
-msgstr ""
+msgstr "設定顯示解析度"
 
 msgid "ROTATION"
-msgstr ""
+msgstr "旋轉"
 
 msgid "0 DEGREES"
 msgstr "0 度"
@@ -1813,7 +1813,7 @@ msgid "SCREEN ROTATION"
 msgstr "螢幕旋轉"
 
 msgid "DMD SCREEN"
-msgstr ""
+msgstr "DMD螢幕"
 
 msgid "FRONTEND DEVELOPER OPTIONS"
 msgstr "前端開發人員選項"
@@ -1886,7 +1886,7 @@ msgid "CLEAN GAMELISTS & REMOVE UNUSED MEDIA"
 msgstr "清理遊戲清單 & 移除未使用的媒體"
 
 msgid "Remove unused entries, and clean references to missing medias."
-msgstr ""
+msgstr "刪除未使用的條目，並清除遺失媒體的引用"
 
 msgid "Cleaning"
 msgstr "清理中"
@@ -1901,7 +1901,7 @@ msgid "RESET FILE EXTENSIONS"
 msgstr "重設檔案類型"
 
 msgid "Reset customized file extensions filters to default."
-msgstr ""
+msgstr "將自訂檔案副檔名篩選器重設為預設值。"
 
 msgid "REDETECT ALL GAMES' LANG/REGION"
 msgstr "重新偵測遊戲語言/地區"
@@ -1925,7 +1925,7 @@ msgid "FULL SCREEN MENUS"
 msgstr "全螢幕選單"
 
 msgid "FORCE SMALL SCREEN THEMING"
-msgstr ""
+msgstr "強制小螢幕佈景主題"
 
 msgid "DATA MANAGEMENT"
 msgstr "資料管理"
@@ -2003,10 +2003,10 @@ msgid "GUN MOVE TOLERENCE"
 msgstr "光槍移動容忍度"
 
 msgid "ENABLE PS3 CONTROLLER SUPPORT"
-msgstr ""
+msgstr "啟用 PS3 控制器支援"
 
 msgid "Might have negative impact on security."
-msgstr ""
+msgstr "可能會對安全性產生負面影響"
 
 msgid "ENABLE HID JOYSTICK DRIVERS"
 msgstr "啟用 HID 搖桿驅動程式"
@@ -2252,7 +2252,7 @@ msgid "CPU CLOCK RATE"
 msgstr ""
 
 msgid "LED HARDWARE"
-msgstr ""
+msgstr "LED硬體"
 
 msgid "ENABLE LED"
 msgstr ""
@@ -2273,7 +2273,7 @@ msgid "PULSE"
 msgstr ""
 
 msgid "LED BRIGHTNESS"
-msgstr ""
+msgstr "LED亮度"
 
 msgid "STORAGE"
 msgstr "儲存"
@@ -2622,19 +2622,19 @@ msgid "SHOW MANUAL ICON"
 msgstr "在清單中顯示手冊圖示"
 
 msgid "SHOW RETROACHIEVEMENTS ICON"
-msgstr ""
+msgstr "顯示RETROACHIEVEMENTS復古成就圖示"
 
 msgid "SHOW GUN ICON"
-msgstr ""
+msgstr "顯示光槍圖示"
 
 msgid "SHOW WHEEL ICON"
-msgstr ""
+msgstr "顯示方向盤圖示"
 
 msgid "SHOW TRACKBALL ICON"
-msgstr ""
+msgstr "顯示軌跡球圖示"
 
 msgid "SHOW SPINNER ICON"
-msgstr ""
+msgstr "顯示旋轉盤圖示"
 
 msgid "SHOW FILENAMES INSTEAD"
 msgstr "在清單中顯示檔案名稱"
@@ -2688,7 +2688,7 @@ msgid "ICON AND TEXT"
 msgstr "圖示與文字"
 
 msgid "SHOW FOLDERS FIRST"
-msgstr ""
+msgstr "優先顯示資料夾"
 
 msgid "IGNORE LEADING ARTICLES WHEN SORTING"
 msgstr "排序時忽略冠詞"
@@ -2968,10 +2968,10 @@ msgid "New Collection Name"
 msgstr "新的合輯名稱"
 
 msgid "ENTER NAME"
-msgstr ""
+msgstr "輸入姓名"
 
 msgid "CREATE FROM THEME"
-msgstr ""
+msgstr "從主題建立"
 
 msgid "CREATE NEW EDITABLE COLLECTION"
 msgstr "建立新的可編輯合輯"
@@ -3013,10 +3013,10 @@ msgid "START ON GAMELIST"
 msgstr "啟動至遊戲清單"
 
 msgid "GROUP CUSTOM COLLECTIONS"
-msgstr ""
+msgstr "群組化自訂合輯"
 
 msgid "UNTHEMED"
-msgstr ""
+msgstr "無主題"
 
 msgid "SHOW SYSTEM NAME IN COLLECTIONS"
 msgstr "在合輯中顯示遊戲平台名稱"
@@ -3166,16 +3166,16 @@ msgid "MARQUEE"
 msgstr "跑馬燈"
 
 msgid "PREFERED REGION"
-msgstr ""
+msgstr "喜好區域"
 
 msgid "OVERWRITE NAMES"
-msgstr ""
+msgstr "覆蓋名稱"
 
 msgid "OVERWRITE DESCRIPTIONS"
 msgstr "覆寫描述"
 
 msgid "OVERWRITE MEDIAS"
-msgstr ""
+msgstr "覆蓋媒體"
 
 msgid "SCRAPE FOR"
 msgstr "搜刮給"
@@ -3334,7 +3334,7 @@ msgid "VIEWER PASSWORD"
 msgstr "觀眾密碼"
 
 msgid "FIND SIMILAR GAMES..."
-msgstr "尋找相似的遊戲..."
+msgstr "尋找相似的遊戲…"
 
 msgid "DELETE ITEM"
 msgstr "刪除項目"
@@ -3379,7 +3379,7 @@ msgid "FAVORITES"
 msgstr "我的最愛"
 
 msgid "ADD TO CUSTOM COLLECTION..."
-msgstr "新增至自定義合輯..."
+msgstr "新增至自定義合輯…"
 
 msgid "DELETE COLLECTION"
 msgstr "刪除合輯"
@@ -3600,7 +3600,7 @@ msgid "UNLOCK SOUND"
 msgstr "解鎖音效"
 
 msgid "SHOW RETROACHIEVEMENTS ENTRY IN MAIN MENU"
-msgstr "顯示 RETROACHIEVEMENT 項目在主選單"
+msgstr "顯示 RETROACHIEVEMENTS 項目在主選單"
 
 msgid "View your RetroAchievements stats right from the main menu!"
 msgstr "從主選單直接檢視您的 RetroAchievements 狀態！"
@@ -3745,7 +3745,7 @@ msgstr "我的最愛"
 
 #, c-format
 msgid "Back to %s"
-msgstr ""
+msgstr "返回 %s"
 
 msgid "No Entries Found"
 msgstr "沒有找到項目"
@@ -3841,19 +3841,19 @@ msgid "LIGHTGUN"
 msgstr "光線槍"
 
 msgid "STEERING WHEEL"
-msgstr ""
+msgstr "方向盤"
 
 msgid "TRACKBALL"
-msgstr ""
+msgstr "軌跡球"
 
 msgid "SPINNER"
-msgstr ""
+msgstr "旋轉盤"
 
 msgid "HAVING MEDIAS"
-msgstr ""
+msgstr "擁有媒體"
 
 msgid "MISSING MEDIAS"
-msgstr ""
+msgstr "缺少媒體"
 
 msgid "THE EMULATOR EXITED UNEXPECTEDLY"
 msgstr "模擬器未預期的退出了"
@@ -3928,13 +3928,13 @@ msgid "lightgun games"
 msgstr "光線槍遊戲"
 
 msgid "wheel games"
-msgstr ""
+msgstr "方向盤遊戲"
 
 msgid "trackball games"
-msgstr ""
+msgstr "軌跡球遊戲"
 
 msgid "spinner games"
-msgstr ""
+msgstr "旋轉盤遊戲"
 
 msgid "collections"
 msgstr "合輯"
@@ -3959,7 +3959,7 @@ msgid_plural "This collection contains %i games, including: %s"
 msgstr[0] "這個合輯包含 %i 個遊戲：%s"
 
 msgid "Searching for devices..."
-msgstr "搜尋遊戲控制器..."
+msgstr "搜尋遊戲控制器…"
 
 msgid "FORMATTING DEVICE"
 msgstr "格式化裝置"
@@ -3992,10 +3992,10 @@ msgid "DISLIKED"
 msgstr ""
 
 msgid "Loading system config..."
-msgstr "正在載入系統設定..."
+msgstr "正在載入系統設定…"
 
 msgid "SAVING METADATA. PLEASE WAIT..."
-msgstr "保存中繼資料。請稍等..."
+msgstr "保存中繼資料。請稍等…"
 
 msgid "FILENAME, ASCENDING"
 msgstr "遊戲名稱（升序）"
@@ -4389,7 +4389,7 @@ msgid "ENABLED"
 msgstr "啟用"
 
 msgid "WORKING..."
-msgstr "作業中..."
+msgstr "作業中…"
 
 msgid "accept"
 msgstr "確定"
@@ -4463,3 +4463,88 @@ msgstr[0] "%d 分鐘前"
 msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d 幾秒前"
+
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
+msgid "ENABLE RECOIL"
+msgstr ""
+
+msgid "RECOIL STRENGTH"
+msgstr ""
+
+msgid "RAPID FIRE DELAY"
+msgstr ""
+
+msgid "attract mode"
+msgstr ""
+
+msgid "power save"
+msgstr ""
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
+
+msgid "DEBUG BOOT"
+msgstr ""
+
+msgid "Boot with default settings and no saved overlay. Restart required."
+msgstr ""
+
+msgid "FAILED TO CHANGE DEBUG BOOT SETTING"
+msgstr ""
+
+msgid "RIGHT ANALOG STICK CHANGES VOLUME"
+msgstr ""
+
+msgid "Move the right stick up/down to raise or lower the audio volume."
+msgstr ""
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr ""
+
+msgid "UNLIMITED"
+msgstr ""
+
+msgid "Maximum depth scanned inside each ROM folder, to ignore subfolders with many files."
+msgstr ""
+
+msgid "TEXTURE DISK CACHE"
+msgstr ""
+
+msgid "TEXTURE DISK CACHE SIZE"
+msgstr ""
+
+msgid "VIDEO VOLUME"
+msgstr ""
+
+msgid "ALREADY CONNECTED"
+msgstr ""
+
+#, c-format
+msgid "UNABLE TO CONNECT TO '%s'"
+msgstr ""
+
+msgid "WI-FI NETWORKS"
+msgstr ""
+
+msgid "ADD A WI-FI NETWORK"
+msgstr ""
+
+msgid "USE"
+msgstr ""
+
+msgid "Requests limit exceeded"
+msgstr ""

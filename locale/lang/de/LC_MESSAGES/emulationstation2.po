@@ -453,7 +453,7 @@ msgid "MOVE"
 msgstr "BEWEGEN"
 
 msgid "Loading..."
-msgstr "Lade..."
+msgstr "Lade…"
 
 msgid "CLOSE"
 msgstr "SCHLIESSEN"
@@ -1052,10 +1052,10 @@ msgid "INPUT MANUALLY"
 msgstr "MANUELL EINGEBEN"
 
 msgid "NO WI-FI NETWORKS FOUND"
-msgstr "KEINE WIFI-NETZWERKE GEFUNDEN"
+msgstr "KEINE WI-FI-NETZWERKE GEFUNDEN"
 
 msgid "SEARCHING WI-FI NETWORKS"
-msgstr "SUCHE NACH WIFI-NETZWERKEN"
+msgstr "SUCHE NACH WI-FI-NETZWERKEN"
 
 msgid "DISPLAY SETTINGS"
 msgstr "DISPLAY EINSTELLUNGEN"
@@ -2690,10 +2690,10 @@ msgid "SHOW WHEEL ICON"
 msgstr "RAD SYMBOL ANZEIGEN"
 
 msgid "SHOW TRACKBALL ICON"
-msgstr ""
+msgstr "TRACKBALL-SYMBOL ANZEIGEN"
 
 msgid "SHOW SPINNER ICON"
-msgstr ""
+msgstr "SPINNER-SYMBOL ANZEIGEN"
 
 msgid "SHOW FILENAMES INSTEAD"
 msgstr "DATEINAMEN IN LISTEN ANZEIGEN"
@@ -2978,7 +2978,7 @@ msgid "NO DRIVE SELECTED"
 msgstr "KEIN LAUFWERK AUSGEWÄHLT"
 
 msgid "Ejecting..."
-msgstr "Wird ausgeworfen..."
+msgstr "Wird ausgeworfen…"
 
 msgid "HOTKEYS"
 msgstr "HOTKEYS"
@@ -3395,7 +3395,7 @@ msgid "VIEWER PASSWORD"
 msgstr "ZUSCHAUER-PASSWORT"
 
 msgid "FIND SIMILAR GAMES..."
-msgstr "ÄHNLICHE SPIELE FINDEN..."
+msgstr "ÄHNLICHE SPIELE FINDEN…"
 
 msgid "DELETE ITEM"
 msgstr "ITEM LÖSCHEN"
@@ -3423,7 +3423,7 @@ msgid "WRITE"
 msgstr "SCHREIBEN"
 
 msgid "PLACE A TAG ON THE WRITER..."
-msgstr "LEGE EINEN TAG AUF DEN NFC-SCHREIBER..."
+msgstr "LEGE EINEN TAG AUF DEN NFC-SCHREIBER…"
 
 msgid "THE TAG WAS WRITTEN SUCCESSFULLY"
 msgstr "DER TAG WURDE ERFOLGREICH BESCHRIEBEN"
@@ -3443,7 +3443,7 @@ msgid "FAVORITES"
 msgstr "FAVORITEN"
 
 msgid "ADD TO CUSTOM COLLECTION..."
-msgstr "ZU BENUTZERDEF. SAMMLUNG HINZUFÜGEN..."
+msgstr "ZU BENUTZERDEF. SAMMLUNG HINZUFÜGEN…"
 
 msgid "DELETE COLLECTION"
 msgstr "SAMMLUNG LÖSCHEN"
@@ -3920,10 +3920,10 @@ msgid "STEERING WHEEL"
 msgstr "LENKRAD"
 
 msgid "TRACKBALL"
-msgstr ""
+msgstr "TRACKBALL"
 
 msgid "SPINNER"
-msgstr ""
+msgstr "SPINNER"
 
 msgid "HAVING MEDIAS"
 msgstr "VORHANDENE MEDIEN"
@@ -4007,10 +4007,10 @@ msgid "wheel games"
 msgstr "Lenkrad-Spiele"
 
 msgid "trackball games"
-msgstr ""
+msgstr "Trackball-Spiele"
 
 msgid "spinner games"
-msgstr ""
+msgstr "Spinner-Spiele"
 
 msgid "collections"
 msgstr "Sammlungen"
@@ -4036,7 +4036,7 @@ msgstr[0] "Diese Sammlung beinhaltet %i Spiel:/%s"
 msgstr[1] "Diese Sammlung beinhaltet %i Spiele, inklusive: %s"
 
 msgid "Searching for devices..."
-msgstr "Suche nach Geräten..."
+msgstr "Suche nach Geräten…"
 
 msgid "FORMATTING DEVICE"
 msgstr "GERÄT WIRD FORMATIERT"
@@ -4051,7 +4051,7 @@ msgid "A DRIVE IS ALREADY BEING FORMATTED."
 msgstr "EIN LAUFWERK WIRD BEREITS FORMATIERT."
 
 msgid "Checking for latest upgrade script..."
-msgstr "Suche nach dem neuesten Upgrade-Skript..."
+msgstr "Suche nach dem neuesten Upgrade-Skript…"
 
 msgid "SLOW"
 msgstr "LANGSAM"
@@ -4069,10 +4069,10 @@ msgid "DISLIKED"
 msgstr "MOCHTE ICH NICHT"
 
 msgid "Loading system config..."
-msgstr "Lade Systemkonfiguration..."
+msgstr "Lade Systemkonfiguration…"
 
 msgid "SAVING METADATA. PLEASE WAIT..."
-msgstr "METADATEN WERDEN GESPEICHERT. BITTE WARTEN..."
+msgstr "METADATEN WERDEN GESPEICHERT. BITTE WARTEN…"
 
 msgid "FILENAME, ASCENDING"
 msgstr "DATEINAME, AUFSTEIGEND"
@@ -4383,7 +4383,7 @@ msgstr ""
 "Zur Kalibration auf Ziele schießen"
 
 msgid "Reloaded the games list..."
-msgstr "Spieleliste neu geladen..."
+msgstr "Spieleliste neu geladen…"
 
 msgid "GAME DRIVE DETECTED"
 msgstr "SPIELELAUFWERK ERKANNT"
@@ -4407,7 +4407,7 @@ msgid "(This will also apply on future boots)"
 msgstr "(Dies gilt auch für zukünftige Starts)"
 
 msgid "Merge requested... Please wait."
-msgstr "Zusammenführung angefordert... Bitte warten."
+msgstr "Zusammenführung angefordert… Bitte warten."
 
 msgid "MERGE FAILED"
 msgstr "ZUSAMMENFÜHRUNG FEHLGESCHLAGEN"
@@ -4422,7 +4422,7 @@ msgid "NO, IGNORE FOREVER"
 msgstr "NEIN, IMMER IGNORIEREN"
 
 msgid "Adding drive to ignore list..."
-msgstr "Laufwerk wird zur Ignorierliste hinzugefügt..."
+msgstr "Laufwerk wird zur Ignorierliste hinzugefügt…"
 
 msgid "YES, MERGE DRIVE"
 msgstr "JA, LAUFWERK ZUSAMMENFÜHREN"
@@ -4437,7 +4437,7 @@ msgid "(ALL EXISTING DATA WILL BE ERASED)"
 msgstr "(ALLE BESTEHENDEN DATEN WERDEN GELÖSCHT)"
 
 msgid "Starting format process..."
-msgstr "Formatierungsvorgang wird gestartet..."
+msgstr "Formatierungsvorgang wird gestartet…"
 
 msgid "FORMAT FAILED"
 msgstr "FORMATIERUNG FEHLGESCHLAGEN"
@@ -4472,7 +4472,7 @@ msgid "ENABLED"
 msgstr "AKTIVIERT"
 
 msgid "WORKING..."
-msgstr "VERARBEITE..."
+msgstr "VERARBEITE…"
 
 msgid "accept"
 msgstr "akzeptieren"
@@ -4552,3 +4552,92 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d Sekunde her"
 msgstr[1] "%d Sekunden her"
+
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
+msgid "ENABLE RECOIL"
+msgstr ""
+
+msgid "RECOIL STRENGTH"
+msgstr ""
+
+msgid "RAPID FIRE DELAY"
+msgstr ""
+
+msgid "attract mode"
+msgstr ""
+
+msgid "power save"
+msgstr ""
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
+
+msgid "DEBUG BOOT"
+msgstr ""
+
+msgid "Boot with default settings and no saved overlay. Restart required."
+msgstr ""
+
+msgid "FAILED TO CHANGE DEBUG BOOT SETTING"
+msgstr ""
+
+msgid "RIGHT ANALOG STICK CHANGES VOLUME"
+msgstr "RECHTER ANALOGSTICK ÄNDERT DIE LAUTSTÄRKE"
+
+msgid "Move the right stick up/down to raise or lower the audio volume."
+msgstr ""
+"Rechten Analogstick nach oben/unten bewegen, um die Lautstärke zu erhöhen "
+"oder zu verringern."
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr "ZU INDEXIERENDE VERZEICHNISTIEFE"
+
+msgid "UNLIMITED"
+msgstr "UNBEGRENZT"
+
+msgid "Maximum depth scanned inside each ROM folder, to ignore subfolders with many files."
+msgstr ""
+"Maximale Verzeichnistiefe, die in jedem ROM-Ordner durchsucht wird, um "
+"Unterordner mit vielen Dateien zu ignorieren."
+
+msgid "TEXTURE DISK CACHE"
+msgstr ""
+
+msgid "TEXTURE DISK CACHE SIZE"
+msgstr ""
+
+msgid "VIDEO VOLUME"
+msgstr ""
+
+msgid "ALREADY CONNECTED"
+msgstr "BEREITS VERBUNDEN"
+
+#, c-format
+msgid "UNABLE TO CONNECT TO '%s'"
+msgstr "VERBINDUNG ZU '%s' NICHT MÖGLICH"
+
+msgid "WI-FI NETWORKS"
+msgstr "WLAN-NETZWERKE"
+
+msgid "ADD A WI-FI NETWORK"
+msgstr "WLAN-NETZWERK HINZUFÜGEN"
+
+msgid "USE"
+msgstr "VERWENDEN"
+
+msgid "Requests limit exceeded"
+msgstr ""

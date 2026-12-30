@@ -448,7 +448,7 @@ msgid "MOVE"
 msgstr "MOVER"
 
 msgid "Loading..."
-msgstr "Cargando..."
+msgstr "Cargando…"
 
 msgid "CLOSE"
 msgstr "PECHAR"
@@ -1557,13 +1557,13 @@ msgid "fade"
 msgstr "esvaecer"
 
 msgid "fast fade"
-msgstr ""
+msgstr "esvaecer rápido"
 
 msgid "slide"
 msgstr "escorregar"
 
 msgid "fast slide"
-msgstr ""
+msgstr "esvarar rápido"
 
 msgid "fade & slide"
 msgstr "desvanecerse e escorregarse"
@@ -2398,7 +2398,7 @@ msgid "BIOS SETTINGS"
 msgstr "CONFIGURACIÓN DA BIOS"
 
 msgid "SAVESTATES"
-msgstr "PARTIDAS GARDADAS"
+msgstr "GARDAR PROGRESOS"
 
 msgid "AUTO SAVE/LOAD"
 msgstr "AUTO CARGAR/GARDAR"
@@ -2669,10 +2669,10 @@ msgid "SHOW WHEEL ICON"
 msgstr "AMOSAR ICONA DO VOLANTE"
 
 msgid "SHOW TRACKBALL ICON"
-msgstr ""
+msgstr "AMOSAR ICONA DA TRACKBALL"
 
 msgid "SHOW SPINNER ICON"
-msgstr ""
+msgstr "AMOSAR ICONA DO SPINNER"
 
 msgid "SHOW FILENAMES INSTEAD"
 msgstr "AMOSAR OS NOMES DE FICHEIRO"
@@ -2956,7 +2956,7 @@ msgid "NO DRIVE SELECTED"
 msgstr "NINGUNHA UNIDADE SELECCIONADA"
 
 msgid "Ejecting..."
-msgstr "Expulsando..."
+msgstr "Expulsando…"
 
 msgid "HOTKEYS"
 msgstr "TECLAS DE ATALLO"
@@ -3401,7 +3401,7 @@ msgid "WRITE"
 msgstr "ESCRIBIR"
 
 msgid "PLACE A TAG ON THE WRITER..."
-msgstr "COLOCA UNHA ETIQUETA NO LECTOR..."
+msgstr "COLOCA UNHA ETIQUETA NO LECTOR…"
 
 msgid "THE TAG WAS WRITTEN SUCCESSFULLY"
 msgstr "A ETIQUETA FOI ESCRITA CORRECTAMENTE"
@@ -3421,7 +3421,7 @@ msgid "FAVORITES"
 msgstr "FAVORITOS"
 
 msgid "ADD TO CUSTOM COLLECTION..."
-msgstr "ENGADIR A COLECCIÓN PERSONALIZADA..."
+msgstr "ENGADIR A COLECCIÓN PERSONALIZADA…"
 
 msgid "DELETE COLLECTION"
 msgstr "ELIMINAR COLECCIÓN"
@@ -3902,10 +3902,10 @@ msgid "STEERING WHEEL"
 msgstr "VOLANTE"
 
 msgid "TRACKBALL"
-msgstr ""
+msgstr "BÓLA DE SEGUIMENTO"
 
 msgid "SPINNER"
-msgstr ""
+msgstr "SPINNER"
 
 msgid "HAVING MEDIAS"
 msgstr "TEN MEDIOS"
@@ -3989,10 +3989,10 @@ msgid "wheel games"
 msgstr "xogos compatibles co volante"
 
 msgid "trackball games"
-msgstr ""
+msgstr "xogos de bóla de seguimento"
 
 msgid "spinner games"
-msgstr ""
+msgstr "xogos de spinner"
 
 msgid "collections"
 msgstr "coleccións"
@@ -4033,7 +4033,7 @@ msgid "A DRIVE IS ALREADY BEING FORMATTED."
 msgstr "XA SE ESTÁ FORMATANDO UNHA UNIDADE."
 
 msgid "Checking for latest upgrade script..."
-msgstr "Comprobando o último script de actualización..."
+msgstr "Comprobando o último script de actualización…"
 
 msgid "SLOW"
 msgstr "LENTO"
@@ -4054,7 +4054,7 @@ msgid "Loading system config..."
 msgstr "Cargando a configuración do sistema..."
 
 msgid "SAVING METADATA. PLEASE WAIT..."
-msgstr "GARDANDO METADATOS. AGARDA..."
+msgstr "GARDANDO METADATOS. AGARDA…"
 
 msgid "FILENAME, ASCENDING"
 msgstr "NOME DO FICHEIRO, ASCENDENTE"
@@ -4206,7 +4206,7 @@ msgstr "SUR"
 
 msgctxt "joystick"
 msgid "EAST"
-msgstr "ESTE"
+msgstr "LESTE"
 
 msgctxt "joystick"
 msgid "WEST"
@@ -4363,7 +4363,7 @@ msgstr ""
 "Dispara os obxectivos para calibrar"
 
 msgid "Reloaded the games list..."
-msgstr "Lista de xogos recargada..."
+msgstr "Lista de xogos recargada…"
 
 msgid "GAME DRIVE DETECTED"
 msgstr "UNIDADE DE XOGOS DETECTADA"
@@ -4387,7 +4387,7 @@ msgid "(This will also apply on future boots)"
 msgstr "(Isto tamén se aplicará nos vindeiros inicios)"
 
 msgid "Merge requested... Please wait."
-msgstr "Combinación solicitada... Agarda, por favor."
+msgstr "Combinación solicitada… Agarda, por favor."
 
 msgid "MERGE FAILED"
 msgstr "ERRO AO COMBINAR"
@@ -4402,7 +4402,7 @@ msgid "NO, IGNORE FOREVER"
 msgstr "NON, IGNORAR PARA SEMPRE"
 
 msgid "Adding drive to ignore list..."
-msgstr "Engadindo a unidade á lista de ignorados..."
+msgstr "Engadindo a unidade á lista de ignorados…"
 
 msgid "YES, MERGE DRIVE"
 msgstr "SI, COMBINAR UNIDADES"
@@ -4417,7 +4417,7 @@ msgid "(ALL EXISTING DATA WILL BE ERASED)"
 msgstr "(TODOS OS DATOS EXISTENTES SERÁN ELIMINADOS)"
 
 msgid "Starting format process..."
-msgstr "Iniciando proceso de formatado..."
+msgstr "Iniciando proceso de formatado…"
 
 msgid "FORMAT FAILED"
 msgstr "ERRO AO FORMATAR"
@@ -4532,3 +4532,88 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d segundo"
 msgstr[1] "%d segundos"
+
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
+msgid "ENABLE RECOIL"
+msgstr ""
+
+msgid "RECOIL STRENGTH"
+msgstr ""
+
+msgid "RAPID FIRE DELAY"
+msgstr ""
+
+msgid "attract mode"
+msgstr ""
+
+msgid "power save"
+msgstr ""
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
+
+msgid "DEBUG BOOT"
+msgstr ""
+
+msgid "Boot with default settings and no saved overlay. Restart required."
+msgstr ""
+
+msgid "FAILED TO CHANGE DEBUG BOOT SETTING"
+msgstr ""
+
+msgid "RIGHT ANALOG STICK CHANGES VOLUME"
+msgstr "A PANCA ANALÓXICADEREITA CAMBIA O VOLUME"
+
+msgid "Move the right stick up/down to raise or lower the audio volume."
+msgstr "Move a panca dereita cara arriba/abaixo para subir ou baixar o volume."
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr ""
+
+msgid "UNLIMITED"
+msgstr ""
+
+msgid "Maximum depth scanned inside each ROM folder, to ignore subfolders with many files."
+msgstr ""
+
+msgid "TEXTURE DISK CACHE"
+msgstr ""
+
+msgid "TEXTURE DISK CACHE SIZE"
+msgstr ""
+
+msgid "VIDEO VOLUME"
+msgstr ""
+
+msgid "ALREADY CONNECTED"
+msgstr ""
+
+#, c-format
+msgid "UNABLE TO CONNECT TO '%s'"
+msgstr ""
+
+msgid "WI-FI NETWORKS"
+msgstr ""
+
+msgid "ADD A WI-FI NETWORK"
+msgstr ""
+
+msgid "USE"
+msgstr ""
+
+msgid "Requests limit exceeded"
+msgstr ""

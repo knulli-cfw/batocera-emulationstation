@@ -447,7 +447,7 @@ msgid "MOVE"
 msgstr "SYMUD"
 
 msgid "Loading..."
-msgstr "Llwytho..."
+msgstr "Llwytho…"
 
 msgid "CLOSE"
 msgstr "CAU"
@@ -1036,10 +1036,10 @@ msgid "INPUT MANUALLY"
 msgstr ""
 
 msgid "NO WI-FI NETWORKS FOUND"
-msgstr "HEB FFEINDIO RHWYDWEITHIAU WIFI"
+msgstr "HEB FFEINDIO RHWYDWEITHIAU WI-FI"
 
 msgid "SEARCHING WI-FI NETWORKS"
-msgstr "CHWILIO RHWYDWEITHIAU WIFI"
+msgstr "CHWILIO RHWYDWEITHIAU WI-FI"
 
 msgid "DISPLAY SETTINGS"
 msgstr ""
@@ -3321,7 +3321,7 @@ msgid "VIEWER PASSWORD"
 msgstr ""
 
 msgid "FIND SIMILAR GAMES..."
-msgstr "DOD O HYD I GEMAU TEBYG ..."
+msgstr "DOD O HYD I GEMAU TEBYG…"
 
 msgid "DELETE ITEM"
 msgstr ""
@@ -3968,7 +3968,7 @@ msgstr[4] ""
 msgstr[5] ""
 
 msgid "Searching for devices..."
-msgstr "Chwilio am rheolyddion..."
+msgstr "Chwilio am rheolyddion…"
 
 msgid "FORMATTING DEVICE"
 msgstr ""
@@ -4001,7 +4001,7 @@ msgid "DISLIKED"
 msgstr ""
 
 msgid "Loading system config..."
-msgstr "Llwytho system ffurfweddu..."
+msgstr "Llwytho system ffurfweddu…"
 
 msgid "SAVING METADATA. PLEASE WAIT..."
 msgstr ""
@@ -4406,7 +4406,7 @@ msgid "ENABLED"
 msgstr ""
 
 msgid "WORKING..."
-msgstr "YN GWEITHIO..."
+msgstr "YN GWEITHIO…"
 
 msgid "accept"
 msgstr "derbyn"
@@ -4510,3 +4510,88 @@ msgstr[2] "%d eiliadau yn ôl"
 msgstr[3] "%d eiliadau yn ôl"
 msgstr[4] "%d eiliadau yn ôl"
 msgstr[5] "%d eiliadau yn ôl"
+
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
+msgid "ENABLE RECOIL"
+msgstr ""
+
+msgid "RECOIL STRENGTH"
+msgstr ""
+
+msgid "RAPID FIRE DELAY"
+msgstr ""
+
+msgid "attract mode"
+msgstr ""
+
+msgid "power save"
+msgstr ""
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
+
+msgid "DEBUG BOOT"
+msgstr ""
+
+msgid "Boot with default settings and no saved overlay. Restart required."
+msgstr ""
+
+msgid "FAILED TO CHANGE DEBUG BOOT SETTING"
+msgstr ""
+
+msgid "RIGHT ANALOG STICK CHANGES VOLUME"
+msgstr ""
+
+msgid "Move the right stick up/down to raise or lower the audio volume."
+msgstr ""
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr ""
+
+msgid "UNLIMITED"
+msgstr ""
+
+msgid "Maximum depth scanned inside each ROM folder, to ignore subfolders with many files."
+msgstr ""
+
+msgid "TEXTURE DISK CACHE"
+msgstr ""
+
+msgid "TEXTURE DISK CACHE SIZE"
+msgstr ""
+
+msgid "VIDEO VOLUME"
+msgstr ""
+
+msgid "ALREADY CONNECTED"
+msgstr ""
+
+#, c-format
+msgid "UNABLE TO CONNECT TO '%s'"
+msgstr ""
+
+msgid "WI-FI NETWORKS"
+msgstr ""
+
+msgid "ADD A WI-FI NETWORK"
+msgstr ""
+
+msgid "USE"
+msgstr ""
+
+msgid "Requests limit exceeded"
+msgstr ""

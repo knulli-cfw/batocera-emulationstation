@@ -267,7 +267,7 @@ msgid "Screenscraper Game ID"
 msgstr "Screenscraper游戏ID"
 
 msgid "MultiDisk"
-msgstr "多磁盘"
+msgstr "多光盘"
 
 msgid "Extracting"
 msgstr "提取中"
@@ -447,7 +447,7 @@ msgid "MOVE"
 msgstr "移动"
 
 msgid "Loading..."
-msgstr "载入中..."
+msgstr "载入中…"
 
 msgid "CLOSE"
 msgstr "关闭"
@@ -643,7 +643,7 @@ msgid "%d%% (%d of %d)"
 msgstr "%d%%（%d / %d）"
 
 msgid "RETROACHIEVEMENTS"
-msgstr "RetroAchievement"
+msgstr "RetroAchievements"
 
 msgid "Softcore points"
 msgstr "软核分数"
@@ -1041,10 +1041,10 @@ msgid "INPUT MANUALLY"
 msgstr "手动输入"
 
 msgid "NO WI-FI NETWORKS FOUND"
-msgstr "未发现可用的WIFI网络"
+msgstr "未发现可用的WI-FI网络"
 
 msgid "SEARCHING WI-FI NETWORKS"
-msgstr "正在查询WIFI网络"
+msgstr "正在查询WI-FI网络"
 
 msgid "DISPLAY SETTINGS"
 msgstr "显示设置"
@@ -2621,7 +2621,7 @@ msgid "SHOW MANUAL ICON"
 msgstr "显示手册图标"
 
 msgid "SHOW RETROACHIEVEMENTS ICON"
-msgstr "显示RetroAchievement图标"
+msgstr "显示RetroAchievements图标"
 
 msgid "SHOW GUN ICON"
 msgstr "显示光枪图标"
@@ -2630,10 +2630,10 @@ msgid "SHOW WHEEL ICON"
 msgstr "显示方向盘图标"
 
 msgid "SHOW TRACKBALL ICON"
-msgstr ""
+msgstr "显示轨迹球图标"
 
 msgid "SHOW SPINNER ICON"
-msgstr ""
+msgstr "显示微调器图标"
 
 msgid "SHOW FILENAMES INSTEAD"
 msgstr "在列表中显示文件名"
@@ -2916,7 +2916,7 @@ msgid "NO DRIVE SELECTED"
 msgstr "未选择驱动器"
 
 msgid "Ejecting..."
-msgstr "弹出..."
+msgstr "弹出…"
 
 msgid "HOTKEYS"
 msgstr "热键"
@@ -3333,7 +3333,7 @@ msgid "VIEWER PASSWORD"
 msgstr "观众口令"
 
 msgid "FIND SIMILAR GAMES..."
-msgstr "寻找类似游戏..."
+msgstr "寻找类似游戏…"
 
 msgid "DELETE ITEM"
 msgstr "删除项目"
@@ -3361,7 +3361,7 @@ msgid "WRITE"
 msgstr "写入"
 
 msgid "PLACE A TAG ON THE WRITER..."
-msgstr "为作者写入标签..."
+msgstr "为作者写入标签…"
 
 msgid "THE TAG WAS WRITTEN SUCCESSFULLY"
 msgstr "标签写入成功"
@@ -3381,7 +3381,7 @@ msgid "FAVORITES"
 msgstr "收藏"
 
 msgid "ADD TO CUSTOM COLLECTION..."
-msgstr "添加到自定义合辑..."
+msgstr "添加到自定义合辑…"
 
 msgid "DELETE COLLECTION"
 msgstr "删除合辑"
@@ -3608,7 +3608,7 @@ msgid "View your RetroAchievements stats right from the main menu!"
 msgstr "从主菜单查看您的RetroAchievements统计数据！"
 
 msgid "UNABLE TO ACTIVATE RETROACHIEVEMENTS:"
-msgstr "无法激活RetroAchievement:"
+msgstr "无法激活RetroAchievements:"
 
 msgid "ADD COMBINATION KEY"
 msgstr "增加组合键"
@@ -3846,10 +3846,10 @@ msgid "STEERING WHEEL"
 msgstr "方向盘"
 
 msgid "TRACKBALL"
-msgstr ""
+msgstr "轨迹球"
 
 msgid "SPINNER"
-msgstr ""
+msgstr "微调器"
 
 msgid "HAVING MEDIAS"
 msgstr "拥有媒体"
@@ -3933,10 +3933,10 @@ msgid "wheel games"
 msgstr "方向盘游戏"
 
 msgid "trackball games"
-msgstr ""
+msgstr "轨迹球游戏"
 
 msgid "spinner games"
-msgstr ""
+msgstr "微调游戏"
 
 msgid "collections"
 msgstr "合辑"
@@ -3961,7 +3961,7 @@ msgid_plural "This collection contains %i games, including: %s"
 msgstr[0] "此合集包含 %i 个游戏: %s"
 
 msgid "Searching for devices..."
-msgstr "正在搜索设备..."
+msgstr "正在搜索设备…"
 
 msgid "FORMATTING DEVICE"
 msgstr "格式化驱动器"
@@ -3976,7 +3976,7 @@ msgid "A DRIVE IS ALREADY BEING FORMATTED."
 msgstr "已经有一个磁盘正在进行格式化了。"
 
 msgid "Checking for latest upgrade script..."
-msgstr "正在检查最新的升级脚本..."
+msgstr "正在检查最新的升级脚本…"
 
 #. TRANSLATION: mame, shared
 msgctxt "game_options"
@@ -9979,10 +9979,10 @@ msgid "DISLIKED"
 msgstr "不喜欢"
 
 msgid "Loading system config..."
-msgstr "正在载入系统配置..."
+msgstr "正在载入系统配置…"
 
 msgid "SAVING METADATA. PLEASE WAIT..."
-msgstr "保存元数据中, 请稍候..."
+msgstr "保存元数据中, 请稍候…"
 
 msgid "FILENAME, ASCENDING"
 msgstr "文件名（升序）"
@@ -10287,13 +10287,13 @@ msgstr ""
 "对准目标射击以进行校准"
 
 msgid "Reloaded the games list..."
-msgstr "已重新加载游戏列表..."
+msgstr "已重新加载游戏列表…"
 
 msgid "GAME DRIVE DETECTED"
 msgstr "检测到游戏驱动器"
 
 msgid "DEVICE"
-msgstr "驱动器"
+msgstr "设备"
 
 msgid "MODEL"
 msgstr "型号"
@@ -10311,7 +10311,7 @@ msgid "(This will also apply on future boots)"
 msgstr "(这也将适用于未来的启动)"
 
 msgid "Merge requested... Please wait."
-msgstr "合并请求中... 请稍候."
+msgstr "合并请求中… 请稍候."
 
 msgid "MERGE FAILED"
 msgstr "合并失败"
@@ -10326,7 +10326,7 @@ msgid "NO, IGNORE FOREVER"
 msgstr "否, 永远忽略"
 
 msgid "Adding drive to ignore list..."
-msgstr "将驱动器添加到忽略列表中..."
+msgstr "将驱动器添加到忽略列表中…"
 
 msgid "YES, MERGE DRIVE"
 msgstr "是的，合并驱动器"
@@ -10341,7 +10341,7 @@ msgid "(ALL EXISTING DATA WILL BE ERASED)"
 msgstr "(所有现有数据将被清除)"
 
 msgid "Starting format process..."
-msgstr "正在启动格式化进程..."
+msgstr "正在启动格式化进程…"
 
 msgid "FORMAT FAILED"
 msgstr "格式化失败"
@@ -10376,7 +10376,7 @@ msgid "ENABLED"
 msgstr "打开"
 
 msgid "WORKING..."
-msgstr "进行中..."
+msgstr "进行中…"
 
 msgid "accept"
 msgstr "接受"
@@ -10450,3 +10450,88 @@ msgstr[0] "%d 分钟前"
 msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d 秒前"
+
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
+msgid "ENABLE RECOIL"
+msgstr ""
+
+msgid "RECOIL STRENGTH"
+msgstr ""
+
+msgid "RAPID FIRE DELAY"
+msgstr ""
+
+msgid "attract mode"
+msgstr ""
+
+msgid "power save"
+msgstr ""
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
+
+msgid "DEBUG BOOT"
+msgstr ""
+
+msgid "Boot with default settings and no saved overlay. Restart required."
+msgstr ""
+
+msgid "FAILED TO CHANGE DEBUG BOOT SETTING"
+msgstr ""
+
+msgid "RIGHT ANALOG STICK CHANGES VOLUME"
+msgstr "右侧模拟摇杆改变音量"
+
+msgid "Move the right stick up/down to raise or lower the audio volume."
+msgstr "向上/向下移动右侧操纵杆可提高或降低音量."
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr "目录深度至索引"
+
+msgid "UNLIMITED"
+msgstr "无限"
+
+msgid "Maximum depth scanned inside each ROM folder, to ignore subfolders with many files."
+msgstr "在每个ROM文件夹内扫描的最大深度，忽略包含许多文件的子文件夹。"
+
+msgid "TEXTURE DISK CACHE"
+msgstr ""
+
+msgid "TEXTURE DISK CACHE SIZE"
+msgstr ""
+
+msgid "VIDEO VOLUME"
+msgstr ""
+
+msgid "ALREADY CONNECTED"
+msgstr "已连接"
+
+#, c-format
+msgid "UNABLE TO CONNECT TO '%s'"
+msgstr "无法连接到 '%s'"
+
+msgid "WI-FI NETWORKS"
+msgstr "WI-FI网络"
+
+msgid "ADD A WI-FI NETWORK"
+msgstr "添加WI-FI网络"
+
+msgid "USE"
+msgstr "使用"
+
+msgid "Requests limit exceeded"
+msgstr ""

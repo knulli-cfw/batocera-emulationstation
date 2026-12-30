@@ -449,7 +449,7 @@ msgid "MOVE"
 msgstr "FLYTT"
 
 msgid "Loading..."
-msgstr "Laster..."
+msgstr "Laster…"
 
 msgid "CLOSE"
 msgstr "LUKK"
@@ -1557,13 +1557,13 @@ msgid "fade"
 msgstr "falme"
 
 msgid "fast fade"
-msgstr ""
+msgstr "rask falming"
 
 msgid "slide"
 msgstr "lysbilde"
 
 msgid "fast slide"
-msgstr ""
+msgstr "raskt lysbilde"
 
 msgid "fade & slide"
 msgstr "falme & glid"
@@ -2651,10 +2651,10 @@ msgid "SHOW WHEEL ICON"
 msgstr "VIS WHEEL ICON"
 
 msgid "SHOW TRACKBALL ICON"
-msgstr ""
+msgstr "VIS TRACKBALL IKON"
 
 msgid "SHOW SPINNER ICON"
-msgstr ""
+msgstr "VIS SPINNER IKON"
 
 msgid "SHOW FILENAMES INSTEAD"
 msgstr "VIS FILNAVN ISTEDET"
@@ -3356,7 +3356,7 @@ msgid "VIEWER PASSWORD"
 msgstr "SEERPASSORD"
 
 msgid "FIND SIMILAR GAMES..."
-msgstr "FINN LIGNENDE SPILL..."
+msgstr "FINN LIGNENDE SPILL…"
 
 msgid "DELETE ITEM"
 msgstr "SLETT ELEMENT"
@@ -3873,10 +3873,10 @@ msgid "STEERING WHEEL"
 msgstr "RATT"
 
 msgid "TRACKBALL"
-msgstr ""
+msgstr "TRACKBALL"
 
 msgid "SPINNER"
-msgstr ""
+msgstr "SPINNER"
 
 msgid "HAVING MEDIAS"
 msgstr "HAR MEDIA"
@@ -3960,10 +3960,10 @@ msgid "wheel games"
 msgstr "rattspill"
 
 msgid "trackball games"
-msgstr ""
+msgstr "trackball-spill"
 
 msgid "spinner games"
-msgstr ""
+msgstr "spinner-spill"
 
 msgid "collections"
 msgstr "samlinger"
@@ -3989,7 +3989,7 @@ msgstr[0] "Denne samlingen inneholder %i spill, inkludert: %s"
 msgstr[1] "Denne samlingen inneholder %i spill, inkludert: %s"
 
 msgid "Searching for devices..."
-msgstr "Søker etter enheter..."
+msgstr "Søker etter enheter…"
 
 msgid "FORMATTING DEVICE"
 msgstr "FORMATERER ENHET"
@@ -4022,10 +4022,10 @@ msgid "DISLIKED"
 msgstr ""
 
 msgid "Loading system config..."
-msgstr "Laster systemkonfigurasjon..."
+msgstr "Laster systemkonfigurasjon…"
 
 msgid "SAVING METADATA. PLEASE WAIT..."
-msgstr "LAGRER METADATA. VENNLIGST VENT..."
+msgstr "LAGRER METADATA. VENNLIGST VENT…"
 
 msgid "FILENAME, ASCENDING"
 msgstr "FILNAVN, STIGENDE"
@@ -4423,7 +4423,7 @@ msgid "ENABLED"
 msgstr "AKTIVERT"
 
 msgid "WORKING..."
-msgstr "ARBEIDER..."
+msgstr "ARBEIDER…"
 
 msgid "accept"
 msgstr "aksepter"
@@ -4503,3 +4503,88 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d sekund siden"
 msgstr[1] "%d sekunder siden"
+
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
+msgid "ENABLE RECOIL"
+msgstr ""
+
+msgid "RECOIL STRENGTH"
+msgstr ""
+
+msgid "RAPID FIRE DELAY"
+msgstr ""
+
+msgid "attract mode"
+msgstr ""
+
+msgid "power save"
+msgstr ""
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
+
+msgid "DEBUG BOOT"
+msgstr ""
+
+msgid "Boot with default settings and no saved overlay. Restart required."
+msgstr ""
+
+msgid "FAILED TO CHANGE DEBUG BOOT SETTING"
+msgstr ""
+
+msgid "RIGHT ANALOG STICK CHANGES VOLUME"
+msgstr ""
+
+msgid "Move the right stick up/down to raise or lower the audio volume."
+msgstr ""
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr ""
+
+msgid "UNLIMITED"
+msgstr ""
+
+msgid "Maximum depth scanned inside each ROM folder, to ignore subfolders with many files."
+msgstr ""
+
+msgid "TEXTURE DISK CACHE"
+msgstr ""
+
+msgid "TEXTURE DISK CACHE SIZE"
+msgstr ""
+
+msgid "VIDEO VOLUME"
+msgstr ""
+
+msgid "ALREADY CONNECTED"
+msgstr ""
+
+#, c-format
+msgid "UNABLE TO CONNECT TO '%s'"
+msgstr ""
+
+msgid "WI-FI NETWORKS"
+msgstr ""
+
+msgid "ADD A WI-FI NETWORK"
+msgstr ""
+
+msgid "USE"
+msgstr ""
+
+msgid "Requests limit exceeded"
+msgstr ""

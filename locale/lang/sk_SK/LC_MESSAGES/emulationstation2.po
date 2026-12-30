@@ -432,10 +432,10 @@ msgid "SAO PAULO"
 msgstr "SAO PAULO"
 
 msgid "CUSTOM"
-msgstr ""
+msgstr "Vlastné"
 
 msgid "CUSTOM RELAY SERVER"
-msgstr ""
+msgstr "Vlastný relay server"
 
 msgid "BACK"
 msgstr "Späť"
@@ -450,7 +450,7 @@ msgid "MOVE"
 msgstr "Posunúť"
 
 msgid "Loading..."
-msgstr "Načítavam..."
+msgstr "Načítavam…"
 
 msgid "CLOSE"
 msgstr "Zatvoriť"
@@ -480,7 +480,7 @@ msgid "VIDEO DRIVER"
 msgstr "Video ovládač"
 
 msgid "BLUETOOTH DEVICE LIST"
-msgstr ""
+msgstr "Zoznam zariadení Bluetooth"
 
 msgid "REMOVE ALL"
 msgstr "Odstrániť všetko"
@@ -489,7 +489,7 @@ msgid "NO BLUETOOTH DEVICES FOUND"
 msgstr "Nenašli sa bluetooth zariadenia"
 
 msgid " (Connected)"
-msgstr ""
+msgstr " (Pripojené)"
 
 msgid "REMOVE"
 msgstr "Odstrániť"
@@ -505,28 +505,28 @@ msgid "ARE YOU SURE YOU WANT TO REMOVE '%s' ?"
 msgstr "Určite chcete odstrániť '%s' ?"
 
 msgid "DEVICE OPTIONS"
-msgstr ""
+msgstr "Voľby zariadenia"
 
 msgid "DISCONNECT"
-msgstr ""
+msgstr "Odpojiť"
 
 msgid "CONNECT"
-msgstr ""
+msgstr "Pripojiť"
 
 msgid "FORGET"
-msgstr ""
+msgstr "Zabudnúť"
 
 #, c-format
 msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
-msgstr ""
+msgstr "Určite chcete zabudnúť '%s' ?"
 
 #, c-format
 msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s' ?"
-msgstr ""
+msgstr "Určite sa chcete pripojiť ku '%s' ?"
 
 #, c-format
 msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s' ?"
-msgstr ""
+msgstr "Určite sa chcete odpojiť z '%s' ?"
 
 msgid "NO MISSING BIOS FILES"
 msgstr "Žiadne chýbajúce BIOS súbory"
@@ -710,7 +710,7 @@ msgid "BLUETOOTH"
 msgstr "Bluetooth"
 
 msgid "ENABLE BLUETOOTH"
-msgstr ""
+msgstr "Povoliť Bluetooth"
 
 msgid "PAIR BLUETOOTH PADS AUTOMATICALLY"
 msgstr "Spárovať Bluetooth ovládače automaticky"
@@ -736,7 +736,7 @@ msgid "DISPLAY OPTIONS"
 msgstr "Voľby zobrazenia"
 
 msgid "SHOW CONTROLLER NOTIFICATIONS"
-msgstr ""
+msgstr "Zobraziť upozornenia ovládačov"
 
 msgid "SHOW CONTROLLER ACTIVITY"
 msgstr "Zobraziť aktivitu ovládača"
@@ -961,7 +961,7 @@ msgid "BLUE"
 msgstr "modrá"
 
 msgid "BORDER RATIO"
-msgstr ""
+msgstr "Percento okraja"
 
 msgid "CAMERA CONTRAST"
 msgstr "Kontrast fotoaparátu"
@@ -1558,13 +1558,13 @@ msgid "fade"
 msgstr "vytratenie"
 
 msgid "fast fade"
-msgstr ""
+msgstr "rýchle zmiznutie"
 
 msgid "slide"
 msgstr "posun"
 
 msgid "fast slide"
-msgstr ""
+msgstr "rýchle posunutie"
 
 msgid "fade & slide"
 msgstr "vytratenie a posun"
@@ -1606,37 +1606,37 @@ msgid "Cpu feature"
 msgstr "CPU funkcia"
 
 msgid "Available Memory"
-msgstr ""
+msgstr "Dostupná pamäť"
 
 msgid "Display Resolution"
-msgstr ""
+msgstr "Rozlíšenie obrazovky"
 
 msgid "Display Refresh Rate"
-msgstr ""
+msgstr "Obnovovacia frekvencia obrazovky"
 
 msgid "OpenGL Driver Version"
-msgstr ""
+msgstr "Verzia ovládača OpenGL"
 
 msgid "Vulkan Driver Name"
-msgstr ""
+msgstr "Názov ovládača Vulkan"
 
 msgid "Vulkan Driver Version"
-msgstr ""
+msgstr "Verzia ovládača Vulkan"
 
 msgid "Data Partition Format"
-msgstr ""
+msgstr "Formát dátovej partácie"
 
 msgid "Data Partition Available Space"
-msgstr ""
+msgstr "Dostupné miesto dátovej partície"
 
 msgid "Network IP Address"
-msgstr ""
+msgstr "Sieťová IP adresa"
 
 msgid "UEFI Boot"
-msgstr ""
+msgstr "UEFI Boot"
 
 msgid "Secure Boot"
-msgstr ""
+msgstr "Secure Boot"
 
 msgctxt "game_options"
 msgid "SHARP-BILINEAR-SIMPLE"
@@ -1750,43 +1750,43 @@ msgid "SERVICES"
 msgstr "Služby"
 
 msgid "DMD"
-msgstr ""
+msgstr "DMD"
 
 msgid "SERVER"
-msgstr ""
+msgstr "Server"
 
 msgid "DMDSERVER (for real dmd)"
-msgstr ""
+msgstr "DMDSERVER (pre reálne dmd)"
 
 msgid "SIMULATOR (for web dmd)"
-msgstr ""
+msgstr "SIMULATOR (pre webové dmd)"
 
 msgid "dmd server"
-msgstr ""
+msgstr "dmd server"
 
 msgid "FORMAT"
-msgstr ""
+msgstr "Formát"
 
 msgid "dmd matrix size"
-msgstr ""
+msgstr "veľkosť matice dmd"
 
 msgid "DMDSERVER stopped"
-msgstr ""
+msgstr "DMDSERVER zastavený"
 
 msgid "DMDSERVER restarted"
-msgstr ""
+msgstr "DMDSERVER reštartovaný"
 
 msgid "DMDSERVER started"
-msgstr ""
+msgstr "DMDSERVER spustený"
 
 msgid "MULTISCREENS"
-msgstr ""
+msgstr "Viac obrazoviek"
 
 msgid "BACKGLASS / INFORMATION SCREEN"
-msgstr ""
+msgstr "Informačná obrazovka"
 
 msgid "THEME"
-msgstr ""
+msgstr "Téma"
 
 msgid "VIDEO OUTPUT"
 msgstr "Video výstup"
@@ -1795,10 +1795,10 @@ msgid "VIDEO MODE"
 msgstr "Režim videa"
 
 msgid "Sets the display's resolution."
-msgstr ""
+msgstr "Nastaví rozlíšenie obrazovky."
 
 msgid "ROTATION"
-msgstr ""
+msgstr "Otočenie"
 
 msgid "0 DEGREES"
 msgstr "0 stupňov"
@@ -1816,7 +1816,7 @@ msgid "SCREEN ROTATION"
 msgstr "Otočenie obrazovky"
 
 msgid "DMD SCREEN"
-msgstr ""
+msgstr "DMD obrazovka"
 
 msgid "FRONTEND DEVELOPER OPTIONS"
 msgstr "Vývojárske voľby frontendu"
@@ -2014,10 +2014,10 @@ msgid "GUN MOVE TOLERENCE"
 msgstr "Tolerancia pohybu zbrane"
 
 msgid "ENABLE PS3 CONTROLLER SUPPORT"
-msgstr ""
+msgstr "Povoliť podporu ovládača PS3"
 
 msgid "Might have negative impact on security."
-msgstr ""
+msgstr "Môže mať nepriaznivý vplyv na bezpečnosť."
 
 msgid "ENABLE HID JOYSTICK DRIVERS"
 msgstr "Povoliť HID ovládače joysticku"
@@ -2267,7 +2267,7 @@ msgid "CPU CLOCK RATE"
 msgstr ""
 
 msgid "LED HARDWARE"
-msgstr ""
+msgstr "LED hardvér"
 
 msgid "ENABLE LED"
 msgstr "Povoliť LED"
@@ -2288,7 +2288,7 @@ msgid "PULSE"
 msgstr ""
 
 msgid "LED BRIGHTNESS"
-msgstr ""
+msgstr "LED jasnosť"
 
 msgid "STORAGE"
 msgstr "Úložisko"
@@ -2652,10 +2652,10 @@ msgid "SHOW WHEEL ICON"
 msgstr "Zobraziť ikonu volantu"
 
 msgid "SHOW TRACKBALL ICON"
-msgstr ""
+msgstr "Zobraziť ikonu trackballu"
 
 msgid "SHOW SPINNER ICON"
-msgstr ""
+msgstr "Zobraziť ikonu spinnera"
 
 msgid "SHOW FILENAMES INSTEAD"
 msgstr "Zobraziť názvy súborov"
@@ -2940,7 +2940,7 @@ msgid "NO DRIVE SELECTED"
 msgstr "Nevybraný disk"
 
 msgid "Ejecting..."
-msgstr "Vysúvam..."
+msgstr "Vysúvam…"
 
 msgid "HOTKEYS"
 msgstr "Hotkeys"
@@ -3192,7 +3192,7 @@ msgid "PREFERED REGION"
 msgstr "Preferovaný región"
 
 msgid "OVERWRITE NAMES"
-msgstr ""
+msgstr "Prepísať mená"
 
 msgid "OVERWRITE DESCRIPTIONS"
 msgstr "Prepísať popisy"
@@ -3357,7 +3357,7 @@ msgid "VIEWER PASSWORD"
 msgstr "Heslo prezerača"
 
 msgid "FIND SIMILAR GAMES..."
-msgstr "Nájsť podobné hry..."
+msgstr "Nájsť podobné hry…"
 
 msgid "DELETE ITEM"
 msgstr "Vymazať položku"
@@ -3385,7 +3385,7 @@ msgid "WRITE"
 msgstr "Zápis"
 
 msgid "PLACE A TAG ON THE WRITER..."
-msgstr "Umiestniť značku na zapisovač..."
+msgstr "Umiestniť značku na zapisovač…"
 
 msgid "THE TAG WAS WRITTEN SUCCESSFULLY"
 msgstr "Značka bola úspešne zapísaná"
@@ -3405,7 +3405,7 @@ msgid "FAVORITES"
 msgstr "Obľúbené"
 
 msgid "ADD TO CUSTOM COLLECTION..."
-msgstr "Pridať do vlastnej kolekcie..."
+msgstr "Pridať do vlastnej kolekcie…"
 
 msgid "DELETE COLLECTION"
 msgstr "Vymazať kolekciu"
@@ -3880,10 +3880,10 @@ msgid "STEERING WHEEL"
 msgstr "Volant"
 
 msgid "TRACKBALL"
-msgstr ""
+msgstr "Trackball"
 
 msgid "SPINNER"
-msgstr ""
+msgstr "Spinner"
 
 msgid "HAVING MEDIAS"
 msgstr "Majú médiá"
@@ -3967,10 +3967,10 @@ msgid "wheel games"
 msgstr "kolieskové hry"
 
 msgid "trackball games"
-msgstr ""
+msgstr "hry pre trackball"
 
 msgid "spinner games"
-msgstr ""
+msgstr "hry pre spinner"
 
 msgid "collections"
 msgstr "kolekcie"
@@ -3997,7 +3997,7 @@ msgstr[1] "Táto kolekcia obsahuje %i hry, vrátane: %s"
 msgstr[2] "Táto kolekcia obsahuje %i hier, vrátane: %s"
 
 msgid "Searching for devices..."
-msgstr "Hľadám zariadenia..."
+msgstr "Hľadám zariadenia…"
 
 msgid "FORMATTING DEVICE"
 msgstr "Formátujem zariadenie"
@@ -4030,10 +4030,10 @@ msgid "DISLIKED"
 msgstr "Neobľúbené"
 
 msgid "Loading system config..."
-msgstr "Načítavam systémové nastavenie..."
+msgstr "Načítavam systémové nastavenie…"
 
 msgid "SAVING METADATA. PLEASE WAIT..."
-msgstr "Ukladám metadáta, počkajte prosím..."
+msgstr "Ukladám metadáta, počkajte prosím…"
 
 msgid "FILENAME, ASCENDING"
 msgstr "Názov súboru, vzostupne"
@@ -4344,7 +4344,7 @@ msgstr ""
 "Vystreľte na cieľ na kalibráciu"
 
 msgid "Reloaded the games list..."
-msgstr "Znovu načítaný zoznam hier..."
+msgstr "Znovu načítaný zoznam hier…"
 
 msgid "GAME DRIVE DETECTED"
 msgstr "Zistil sa disk s hrou"
@@ -4368,7 +4368,7 @@ msgid "(This will also apply on future boots)"
 msgstr "(Toto sa použije aj pri ďalších spusteniach)"
 
 msgid "Merge requested... Please wait."
-msgstr "Požadované zlúčenie... prosím čakajte."
+msgstr "Požadované zlúčenie… prosím čakajte."
 
 msgid "MERGE FAILED"
 msgstr "Zlúčenie zlyhalo"
@@ -4383,7 +4383,7 @@ msgid "NO, IGNORE FOREVER"
 msgstr "Nie, ignorovať navždy"
 
 msgid "Adding drive to ignore list..."
-msgstr "Pridávam disk do ignore listu..."
+msgstr "Pridávam disk do ignore listu…"
 
 msgid "YES, MERGE DRIVE"
 msgstr "Áno, zlúčiť disk"
@@ -4398,7 +4398,7 @@ msgid "(ALL EXISTING DATA WILL BE ERASED)"
 msgstr "(všetky existujúce dáta budú vymazané)"
 
 msgid "Starting format process..."
-msgstr "Spúšťam proces formátovania..."
+msgstr "Spúšťam proces formátovania…"
 
 msgid "FORMAT FAILED"
 msgstr "Formátovanie zlyhalo"
@@ -4433,7 +4433,7 @@ msgid "ENABLED"
 msgstr "Povolené"
 
 msgid "WORKING..."
-msgstr "Pracujem..."
+msgstr "Pracujem…"
 
 msgid "accept"
 msgstr "prijať"
@@ -4519,3 +4519,88 @@ msgid_plural "%d seconds ago"
 msgstr[0] "Pred %d sekundou"
 msgstr[1] "Pred %d sekundami"
 msgstr[2] "Pred %d sekundami"
+
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
+msgid "ENABLE RECOIL"
+msgstr ""
+
+msgid "RECOIL STRENGTH"
+msgstr ""
+
+msgid "RAPID FIRE DELAY"
+msgstr ""
+
+msgid "attract mode"
+msgstr ""
+
+msgid "power save"
+msgstr ""
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
+
+msgid "DEBUG BOOT"
+msgstr ""
+
+msgid "Boot with default settings and no saved overlay. Restart required."
+msgstr ""
+
+msgid "FAILED TO CHANGE DEBUG BOOT SETTING"
+msgstr ""
+
+msgid "RIGHT ANALOG STICK CHANGES VOLUME"
+msgstr ""
+
+msgid "Move the right stick up/down to raise or lower the audio volume."
+msgstr ""
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr ""
+
+msgid "UNLIMITED"
+msgstr ""
+
+msgid "Maximum depth scanned inside each ROM folder, to ignore subfolders with many files."
+msgstr ""
+
+msgid "TEXTURE DISK CACHE"
+msgstr ""
+
+msgid "TEXTURE DISK CACHE SIZE"
+msgstr ""
+
+msgid "VIDEO VOLUME"
+msgstr ""
+
+msgid "ALREADY CONNECTED"
+msgstr ""
+
+#, c-format
+msgid "UNABLE TO CONNECT TO '%s'"
+msgstr ""
+
+msgid "WI-FI NETWORKS"
+msgstr ""
+
+msgid "ADD A WI-FI NETWORK"
+msgstr ""
+
+msgid "USE"
+msgstr ""
+
+msgid "Requests limit exceeded"
+msgstr ""

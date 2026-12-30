@@ -449,7 +449,7 @@ msgid "MOVE"
 msgstr "VERPLAATS"
 
 msgid "Loading..."
-msgstr "Laden..."
+msgstr "Laden…"
 
 msgid "CLOSE"
 msgstr "SLUITEN"
@@ -2110,25 +2110,25 @@ msgid "REALLY UPDATE FROM LOCAL MEDIA?"
 msgstr "WILT U ECHT UPDATEN VANAF LOKALE MEDIA?"
 
 msgid "SOFTWARE UPDATES VIA TORRENT"
-msgstr ""
+msgstr "Software-updates via torrent"
 
 msgid "SHARE UPDATES VIA TORRENT"
-msgstr ""
+msgstr "Deel updates via torrent"
 
 msgid "Torrent update service started"
-msgstr ""
+msgstr "Torrent update-service gestart"
 
 msgid "Torrent update service stopped"
-msgstr ""
+msgstr "Torrent update-service gestopt"
 
 msgid "START UPDATE FROM TORRENT FILE"
-msgstr ""
+msgstr "Update starten vanaf torrent-bestand"
 
 msgid "REALLY UPDATE FROM TORRENT FILE ?"
-msgstr ""
+msgstr "Wilt u echt vanaf het torrent-bestand bijwerken?"
 
 msgid "DOWNLOAD STATUS"
-msgstr ""
+msgstr "DOWNLOAD STATUS"
 
 msgid "YOU ARE NOT CONNECTED TO A NETWORK"
 msgstr "U BENT NIET VERBONDEN MET EEN NETWERK"
@@ -2290,19 +2290,19 @@ msgid "ENABLE LED"
 msgstr "LED INSCHAKELEN"
 
 msgid "LED MODE"
-msgstr ""
+msgstr "LED MODUS"
 
 msgid "STATIC"
-msgstr ""
+msgstr "STATISCH"
 
 msgid "RAINBOW"
-msgstr ""
+msgstr "REGENBOOG"
 
 msgid "CHROMA"
-msgstr ""
+msgstr "CHROMA"
 
 msgid "PULSE"
-msgstr ""
+msgstr "PULS"
 
 msgid "LED BRIGHTNESS"
 msgstr "LED HELDERHEID"
@@ -2338,12 +2338,15 @@ msgid "ROOT PASSWORD"
 msgstr "ROOT WACHTWOORD"
 
 msgid "CPU SECURITY MITIGATIONS"
-msgstr ""
+msgstr "Beveiligingsmaatregelen voor de CPU"
 
 msgid ""
 "Disabling mitigations may improve performance on some systems at the cost of"
 " reduced protection against certain CPU vulnerabilities."
 msgstr ""
+"Het uitschakelen van mitigaties kan op sommige systemen de prestaties "
+"verbeteren, ten koste van een verminderde bescherming tegen bepaalde CPU-"
+"kwetsbaarheden."
 
 msgid "LATENCY REDUCTION"
 msgstr "LATENCY REDUCTIE"
@@ -2673,10 +2676,10 @@ msgid "SHOW WHEEL ICON"
 msgstr "TOON STUURWIEL ICOON"
 
 msgid "SHOW TRACKBALL ICON"
-msgstr ""
+msgstr "TOON TRACKBALL ICOON"
 
 msgid "SHOW SPINNER ICON"
-msgstr ""
+msgstr "TOON SPINNER ICOON"
 
 msgid "SHOW FILENAMES INSTEAD"
 msgstr "TOON BESTANDSNAMEN IN PLAATS VAN DE TITEL"
@@ -2961,7 +2964,7 @@ msgid "NO DRIVE SELECTED"
 msgstr "GEEN SCHIJF GESELECTEERD"
 
 msgid "Ejecting..."
-msgstr "Uitwerpen..."
+msgstr "Uitwerpen…"
 
 msgid "HOTKEYS"
 msgstr "SNELTOETSEN"
@@ -3378,7 +3381,7 @@ msgid "VIEWER PASSWORD"
 msgstr "TOESCHOUWER WACHTWOORD"
 
 msgid "FIND SIMILAR GAMES..."
-msgstr "VIND SOORTGELIJKE SPELLEN..."
+msgstr "VIND SOORTGELIJKE SPELLEN…"
 
 msgid "DELETE ITEM"
 msgstr "VERWIJDER ITEM"
@@ -3405,7 +3408,7 @@ msgid "WRITE"
 msgstr "SCHRIJF"
 
 msgid "PLACE A TAG ON THE WRITER..."
-msgstr "PLAATS EEN TAG OP DE SCHRIJVER..."
+msgstr "PLAATS EEN TAG OP DE SCHRIJVER…"
 
 msgid "THE TAG WAS WRITTEN SUCCESSFULLY"
 msgstr "DE TAG IS SUCCESVOL GESCHREVEN"
@@ -3425,7 +3428,7 @@ msgid "FAVORITES"
 msgstr "FAVORIETEN"
 
 msgid "ADD TO CUSTOM COLLECTION..."
-msgstr "AAN AANGEPASTE COLLECTIE TOEVOEGEN..."
+msgstr "AAN AANGEPASTE COLLECTIE TOEVOEGEN…"
 
 msgid "DELETE COLLECTION"
 msgstr "VERWIJDER COLLECTIE"
@@ -3902,10 +3905,10 @@ msgid "STEERING WHEEL"
 msgstr "STUURWIEL"
 
 msgid "TRACKBALL"
-msgstr ""
+msgstr "TRACKBALL"
 
 msgid "SPINNER"
-msgstr ""
+msgstr "SPINNER"
 
 msgid "HAVING MEDIAS"
 msgstr "AANWEZIGE MEDIA"
@@ -3989,10 +3992,10 @@ msgid "wheel games"
 msgstr "spellen met stuurwiel"
 
 msgid "trackball games"
-msgstr ""
+msgstr "trackball spellen"
 
 msgid "spinner games"
-msgstr ""
+msgstr "spinner spellen"
 
 msgid "collections"
 msgstr "collecties"
@@ -4018,7 +4021,7 @@ msgstr[0] "Deze collectie heeft %i spel: %s"
 msgstr[1] "Deze collectie heeft %i spellen, inclusief: %s"
 
 msgid "Searching for devices..."
-msgstr "Zoeken naar apparaten..."
+msgstr "Zoeken naar apparaten…"
 
 msgid "FORMATTING DEVICE"
 msgstr "APPARAAT FORMATTEREN"
@@ -4033,7 +4036,7 @@ msgid "A DRIVE IS ALREADY BEING FORMATTED."
 msgstr "ER WORDT AL EEN SCHIJF GEFORMATTEERD."
 
 msgid "Checking for latest upgrade script..."
-msgstr ""
+msgstr "Controleren op het nieuwste upgradescript..."
 
 msgid "SLOW"
 msgstr "LANGZAAM"
@@ -4051,10 +4054,10 @@ msgid "DISLIKED"
 msgstr "VOND NIET LEUK"
 
 msgid "Loading system config..."
-msgstr "Systeemconfiguratie wordt geladen..."
+msgstr "Systeemconfiguratie wordt geladen…"
 
 msgid "SAVING METADATA. PLEASE WAIT..."
-msgstr "METADATA OPSLAAN. EVEN WACHTEN..."
+msgstr "METADATA OPSLAAN. EVEN WACHTEN…"
 
 msgid "FILENAME, ASCENDING"
 msgstr "BESTANDSNAAM, OPLOPEND"
@@ -4363,7 +4366,7 @@ msgstr ""
 "Vuur op doelen om te kalibreren"
 
 msgid "Reloaded the games list..."
-msgstr "De spellijst is opnieuw geladen..."
+msgstr "De spellijst is opnieuw geladen…"
 
 msgid "GAME DRIVE DETECTED"
 msgstr "SPEL SCHIJF GEDETECTEERD"
@@ -4387,7 +4390,7 @@ msgid "(This will also apply on future boots)"
 msgstr "(Dit geldt ook voor toekomstige boots)"
 
 msgid "Merge requested... Please wait."
-msgstr "Samenvoeging aangevraagd... Even geduld alstublieft."
+msgstr "Samenvoeging aangevraagd… Even geduld alstublieft."
 
 msgid "MERGE FAILED"
 msgstr "SAMENVOEGING MISLUKT"
@@ -4402,7 +4405,7 @@ msgid "NO, IGNORE FOREVER"
 msgstr "NEE, NEGEER ALTIJD"
 
 msgid "Adding drive to ignore list..."
-msgstr "Schijf toevoegen aan de negeerlijst..."
+msgstr "Schijf toevoegen aan de negeerlijst…"
 
 msgid "YES, MERGE DRIVE"
 msgstr "JA, DRIVE SAMENVOEGEN"
@@ -4417,7 +4420,7 @@ msgid "(ALL EXISTING DATA WILL BE ERASED)"
 msgstr "(ALLE BESTAANDE DATA ZAL WORDEN VERWIJDERD)"
 
 msgid "Starting format process..."
-msgstr "Het formatteringsproces wordt gestart..."
+msgstr "Het formatteringsproces wordt gestart…"
 
 msgid "FORMAT FAILED"
 msgstr "FORMATTEREN MISLUKT"
@@ -4452,7 +4455,7 @@ msgid "ENABLED"
 msgstr "INGESCHAKELD"
 
 msgid "WORKING..."
-msgstr "BEZIG..."
+msgstr "BEZIG…"
 
 msgid "accept"
 msgstr "accepteer"
@@ -4532,3 +4535,90 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d seconden geleden"
 msgstr[1] "%d secondes geleden"
+
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
+msgid "ENABLE RECOIL"
+msgstr ""
+
+msgid "RECOIL STRENGTH"
+msgstr ""
+
+msgid "RAPID FIRE DELAY"
+msgstr ""
+
+msgid "attract mode"
+msgstr ""
+
+msgid "power save"
+msgstr ""
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
+
+msgid "DEBUG BOOT"
+msgstr ""
+
+msgid "Boot with default settings and no saved overlay. Restart required."
+msgstr ""
+
+msgid "FAILED TO CHANGE DEBUG BOOT SETTING"
+msgstr ""
+
+msgid "RIGHT ANALOG STICK CHANGES VOLUME"
+msgstr "Rechter-analoge stick wijzigt het volume"
+
+msgid "Move the right stick up/down to raise or lower the audio volume."
+msgstr ""
+"Beweeg de rechterstick omhoog of omlaag om het audiovolume te verhogen of te "
+"verlagen."
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr ""
+
+msgid "UNLIMITED"
+msgstr ""
+
+msgid "Maximum depth scanned inside each ROM folder, to ignore subfolders with many files."
+msgstr ""
+
+msgid "TEXTURE DISK CACHE"
+msgstr ""
+
+msgid "TEXTURE DISK CACHE SIZE"
+msgstr ""
+
+msgid "VIDEO VOLUME"
+msgstr ""
+
+msgid "ALREADY CONNECTED"
+msgstr ""
+
+#, c-format
+msgid "UNABLE TO CONNECT TO '%s'"
+msgstr ""
+
+msgid "WI-FI NETWORKS"
+msgstr ""
+
+msgid "ADD A WI-FI NETWORK"
+msgstr ""
+
+msgid "USE"
+msgstr ""
+
+msgid "Requests limit exceeded"
+msgstr ""

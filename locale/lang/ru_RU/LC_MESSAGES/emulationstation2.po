@@ -429,10 +429,10 @@ msgid "SAO PAULO"
 msgstr "САН-ПАУЛУ"
 
 msgid "CUSTOM"
-msgstr ""
+msgstr "ПОЛЬЗОВАТЕЛЬСКИЙ"
 
 msgid "CUSTOM RELAY SERVER"
-msgstr ""
+msgstr "ПОЛЬЗОВАТЕЛЬСКИЙ RELAY-СЕРВЕР"
 
 msgid "BACK"
 msgstr "НАЗАД"
@@ -447,7 +447,7 @@ msgid "MOVE"
 msgstr "ДВИГАТЬ"
 
 msgid "Loading..."
-msgstr "Загрузка..."
+msgstr "Загрузка…"
 
 msgid "CLOSE"
 msgstr "ЗАКРЫТЬ"
@@ -477,7 +477,7 @@ msgid "VIDEO DRIVER"
 msgstr "ВИДЕО ДРАЙВЕР"
 
 msgid "BLUETOOTH DEVICE LIST"
-msgstr ""
+msgstr "СПИСОК BLUETOOTH УСТРОЙСТВ"
 
 msgid "REMOVE ALL"
 msgstr "УДАЛИТЬ ВСЕ"
@@ -486,7 +486,7 @@ msgid "NO BLUETOOTH DEVICES FOUND"
 msgstr "BLUETOOTH УСТРОЙСТВА НЕ НАЙДЕНЫ"
 
 msgid " (Connected)"
-msgstr ""
+msgstr " (Подключено)"
 
 msgid "REMOVE"
 msgstr "УДАЛИТЬ"
@@ -502,28 +502,28 @@ msgid "ARE YOU SURE YOU WANT TO REMOVE '%s' ?"
 msgstr "ВЫ УВЕРЕНЫ, ЧТО ХОТИТЕ УДАЛИТЬ '%s'?"
 
 msgid "DEVICE OPTIONS"
-msgstr ""
+msgstr "ОПЦИИ УСТРОЙСТВА"
 
 msgid "DISCONNECT"
-msgstr ""
+msgstr "ОТКЛЮЧИТЬ"
 
 msgid "CONNECT"
-msgstr ""
+msgstr "ПОДКЛЮЧИТЬ"
 
 msgid "FORGET"
-msgstr ""
+msgstr "ЗАБЫТЬ"
 
 #, c-format
 msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
-msgstr ""
+msgstr "ВЫ УВЕРЕНЫ, ЧТО ХОТИТЕ ЗАБЫТЬ '%s' ?"
 
 #, c-format
 msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s' ?"
-msgstr ""
+msgstr "ВЫ УВЕРЕНЫ, ЧТО ХОТИТЕ ПОДКЛЮЧИТЬ '%s' ?"
 
 #, c-format
 msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s' ?"
-msgstr ""
+msgstr "ВЫ УВЕРЕНЫ, ЧТО ХОТИТЕ ОТКЛЮЧИТЬ '%s' ?"
 
 msgid "NO MISSING BIOS FILES"
 msgstr "НЕТ ОТСУТСТВУЮЩИХ БИОСОВ"
@@ -958,7 +958,7 @@ msgid "BLUE"
 msgstr "СИНИЙ"
 
 msgid "BORDER RATIO"
-msgstr ""
+msgstr "СООТНОШЕНИЕ РАМКИ"
 
 msgid "CAMERA CONTRAST"
 msgstr "КОНТРАСТ КАМЕРЫ"
@@ -1042,10 +1042,10 @@ msgid "INPUT MANUALLY"
 msgstr "ВВОД ВРУЧНУЮ"
 
 msgid "NO WI-FI NETWORKS FOUND"
-msgstr "СЕТЬ WIFI НЕ НАЙДЕНА"
+msgstr "СЕТЬ WI-FI НЕ НАЙДЕНА"
 
 msgid "SEARCHING WI-FI NETWORKS"
-msgstr "ПОИСК WIFI СЕТИ"
+msgstr "ПОИСК WI-FI СЕТИ"
 
 msgid "DISPLAY SETTINGS"
 msgstr "НАСТРОЙКИ ЭКРАНА"
@@ -1555,13 +1555,13 @@ msgid "fade"
 msgstr "затухание"
 
 msgid "fast fade"
-msgstr ""
+msgstr "быстрое затухание"
 
 msgid "slide"
 msgstr "слайд"
 
 msgid "fast slide"
-msgstr ""
+msgstr "быстрое скольжение"
 
 msgid "fade & slide"
 msgstr "затухание и слайд"
@@ -1603,37 +1603,37 @@ msgid "Cpu feature"
 msgstr "Функции CPU"
 
 msgid "Available Memory"
-msgstr ""
+msgstr "Доступная память"
 
 msgid "Display Resolution"
-msgstr ""
+msgstr "Разрешение экрана"
 
 msgid "Display Refresh Rate"
-msgstr ""
+msgstr "Частота обновления экрана"
 
 msgid "OpenGL Driver Version"
-msgstr ""
+msgstr "OpenGL версия драйвера"
 
 msgid "Vulkan Driver Name"
-msgstr ""
+msgstr "Vulkan название драйвера"
 
 msgid "Vulkan Driver Version"
-msgstr ""
+msgstr "Vulkan версия драйвера"
 
 msgid "Data Partition Format"
-msgstr ""
+msgstr "Формат раздела данных"
 
 msgid "Data Partition Available Space"
-msgstr ""
+msgstr "Доступное место раздела данных"
 
 msgid "Network IP Address"
-msgstr ""
+msgstr "Сетевой IP-адрес"
 
 msgid "UEFI Boot"
-msgstr ""
+msgstr "UEFI Boot"
 
 msgid "Secure Boot"
-msgstr ""
+msgstr "Secure Boot"
 
 msgctxt "game_options"
 msgid "SHARP-BILINEAR-SIMPLE"
@@ -2098,25 +2098,25 @@ msgid "REALLY UPDATE FROM LOCAL MEDIA?"
 msgstr "ОБНОВИТЬ ЛОКАЛЬНЫЕ МЕДИА?"
 
 msgid "SOFTWARE UPDATES VIA TORRENT"
-msgstr ""
+msgstr "ОБНОВЛЕНИЕ ПО ЧЕРЕЗ TORRENT"
 
 msgid "SHARE UPDATES VIA TORRENT"
-msgstr ""
+msgstr "РАЗДАВАТЬ ОБНОВЛЕНИЯ ЧЕРЕЗ TORRENT"
 
 msgid "Torrent update service started"
-msgstr ""
+msgstr "Служба Torrent обновлений запущена"
 
 msgid "Torrent update service stopped"
-msgstr ""
+msgstr "Служба Torrent обновлений остановлена"
 
 msgid "START UPDATE FROM TORRENT FILE"
-msgstr ""
+msgstr "НАЧАТЬ ОБНОВЛЕНИЕ ИЗ TORRENT-ФАЙЛА"
 
 msgid "REALLY UPDATE FROM TORRENT FILE ?"
-msgstr ""
+msgstr "ОБНОВИТЬ ИЗ TORRENT-ФАЙЛА?"
 
 msgid "DOWNLOAD STATUS"
-msgstr ""
+msgstr "СОСТОЯНИЕ ЗАГРУЗКИ"
 
 msgid "YOU ARE NOT CONNECTED TO A NETWORK"
 msgstr "ВЫ НЕ ПОДКЛЮЧЕНЫ К СЕТИ"
@@ -2275,19 +2275,19 @@ msgid "ENABLE LED"
 msgstr "ВКЛЮЧИТЬ LED"
 
 msgid "LED MODE"
-msgstr ""
+msgstr "РЕЖИМ LED"
 
 msgid "STATIC"
-msgstr ""
+msgstr "СТАТИЧЕСКИЙ"
 
 msgid "RAINBOW"
-msgstr ""
+msgstr "РАДУГА"
 
 msgid "CHROMA"
-msgstr ""
+msgstr "ХРОМА"
 
 msgid "PULSE"
-msgstr ""
+msgstr "ПУЛЬСАЦИЯ"
 
 msgid "LED BRIGHTNESS"
 msgstr "LED ЯРКОСТЬ"
@@ -2323,12 +2323,14 @@ msgid "ROOT PASSWORD"
 msgstr "ПАРОЛЬ АДМИНИСТРАТОРА"
 
 msgid "CPU SECURITY MITIGATIONS"
-msgstr ""
+msgstr "CPU МЕРЫ ЗАЩИТЫ"
 
 msgid ""
 "Disabling mitigations may improve performance on some systems at the cost of"
 " reduced protection against certain CPU vulnerabilities."
 msgstr ""
+"Отключение мер защиты может повысить производительность на некоторых "
+"системах, но снизит защиту от некоторых уязвимостей CPU."
 
 msgid "LATENCY REDUCTION"
 msgstr "УМЕНЬШЕНИЕ ЗАДЕРЖКИ"
@@ -2654,10 +2656,10 @@ msgid "SHOW WHEEL ICON"
 msgstr "ПОКАЗАТЬ ИКОНКУ РУЛЯ"
 
 msgid "SHOW TRACKBALL ICON"
-msgstr ""
+msgstr "ПОКАЗАТЬ ИКОНКУ ТРЕКБОЛА"
 
 msgid "SHOW SPINNER ICON"
-msgstr ""
+msgstr "ПОКАЗАТЬ ЗНАЧОК СПИННЕРА"
 
 msgid "SHOW FILENAMES INSTEAD"
 msgstr "ПОКАЗАТЬ НАСТОЯЩЕЕ НАЗВАНИЕ ФАЙЛА"
@@ -2942,7 +2944,7 @@ msgid "NO DRIVE SELECTED"
 msgstr "НОСИТЕЛЬ НЕ ВЫБРАН"
 
 msgid "Ejecting..."
-msgstr "Извлечение..."
+msgstr "Извлечение…"
 
 msgid "HOTKEYS"
 msgstr "ГОРЯЧИЕ КЛАВИШИ (HOTKEYS)"
@@ -3359,7 +3361,7 @@ msgid "VIEWER PASSWORD"
 msgstr "ПАРОЛЬ ЗРИТЕЛЯ"
 
 msgid "FIND SIMILAR GAMES..."
-msgstr "НАЙТИ ПОХОЖИЕ ИГРЫ..."
+msgstr "НАЙТИ ПОХОЖИЕ ИГРЫ…"
 
 msgid "DELETE ITEM"
 msgstr "УДАЛИТЬ ОБЪЕКТ"
@@ -3387,7 +3389,7 @@ msgid "WRITE"
 msgstr "ЗАПИСАТЬ"
 
 msgid "PLACE A TAG ON THE WRITER..."
-msgstr "ПРИЛОЖИТЕ МЕТКУ К ЗАПИСЫВАЮЩЕМУ УСТРОЙСТВУ..."
+msgstr "ПРИЛОЖИТЕ МЕТКУ К ЗАПИСЫВАЮЩЕМУ УСТРОЙСТВУ…"
 
 msgid "THE TAG WAS WRITTEN SUCCESSFULLY"
 msgstr "МЕТКА УСПЕШНО ЗАПИСАНА"
@@ -3407,7 +3409,7 @@ msgid "FAVORITES"
 msgstr "ИЗБРАННОЕ"
 
 msgid "ADD TO CUSTOM COLLECTION..."
-msgstr "ДОБАВИТЬ В КОЛЛЕКЦИЮ..."
+msgstr "ДОБАВИТЬ В КОЛЛЕКЦИЮ…"
 
 msgid "DELETE COLLECTION"
 msgstr "УДАЛИТЬ КОЛЛЕКЦИЮ"
@@ -3887,10 +3889,10 @@ msgid "STEERING WHEEL"
 msgstr "РУЛЬ"
 
 msgid "TRACKBALL"
-msgstr ""
+msgstr "ТРЕКБОЛ"
 
 msgid "SPINNER"
-msgstr ""
+msgstr "СПИННЕР"
 
 msgid "HAVING MEDIAS"
 msgstr "ИМЕЮЩИЕ МЕДИА"
@@ -3974,10 +3976,10 @@ msgid "wheel games"
 msgstr "игры с рулём"
 
 msgid "trackball games"
-msgstr ""
+msgstr "трекбол игры"
 
 msgid "spinner games"
-msgstr ""
+msgstr "спиннер игры"
 
 msgid "collections"
 msgstr "коллекции"
@@ -4004,7 +4006,7 @@ msgstr[1] "Коллекция содержит %i игры, включая: %s"
 msgstr[2] "Коллекция содержит %i игр, включая: %s"
 
 msgid "Searching for devices..."
-msgstr "Поиск устройств..."
+msgstr "Поиск устройств…"
 
 msgid "FORMATTING DEVICE"
 msgstr "ФОРМАТИРОВАНИЕ УСТРОЙСТВА"
@@ -4019,7 +4021,7 @@ msgid "A DRIVE IS ALREADY BEING FORMATTED."
 msgstr "ДИСК УЖЕ ОТФОРМАТИРОВАН."
 
 msgid "Checking for latest upgrade script..."
-msgstr ""
+msgstr "Проверка последнего скрипта обновлений…"
 
 msgid "SLOW"
 msgstr "МЕДЛЕННО"
@@ -4037,10 +4039,10 @@ msgid "DISLIKED"
 msgstr "НЕ НРАВИТСЯ"
 
 msgid "Loading system config..."
-msgstr "Загрузка системных настроек..."
+msgstr "Загрузка системных настроек…"
 
 msgid "SAVING METADATA. PLEASE WAIT..."
-msgstr "СОХРАНЕНИЕ МЕТАДАННЫХ. ПОДОЖДИТЕ..."
+msgstr "СОХРАНЕНИЕ МЕТАДАННЫХ. ПОДОЖДИТЕ…"
 
 msgid "FILENAME, ASCENDING"
 msgstr "НАЗВАНИЕ ФАЙЛА, ПО ВОЗРАСТАНИЮ"
@@ -4351,7 +4353,7 @@ msgstr ""
 "Стреляйте по мишеням для калибровки"
 
 msgid "Reloaded the games list..."
-msgstr "Список игр перезагружен..."
+msgstr "Список игр перезагружен…"
 
 msgid "GAME DRIVE DETECTED"
 msgstr "ОБНАРУЖЕН ИГРОВОЙ НОСИТЕЛЬ"
@@ -4375,7 +4377,7 @@ msgid "(This will also apply on future boots)"
 msgstr "(Также будет применяться при будущих загрузках)"
 
 msgid "Merge requested... Please wait."
-msgstr "Объединение... Пожалуйста, подождите."
+msgstr "Объединение… Пожалуйста, подождите."
 
 msgid "MERGE FAILED"
 msgstr "ОБЪЕДИНЕНИЕ НЕ УДАЛОСЬ"
@@ -4390,7 +4392,7 @@ msgid "NO, IGNORE FOREVER"
 msgstr "НЕТ, ИГНОРИРОВАТЬ ВСЕГДА"
 
 msgid "Adding drive to ignore list..."
-msgstr "Добавление носителя в список игнорирования..."
+msgstr "Добавление носителя в список игнорирования…"
 
 msgid "YES, MERGE DRIVE"
 msgstr "ДА, ОБЪЕДИНИТЬ НОСИТЕЛЬ"
@@ -4405,7 +4407,7 @@ msgid "(ALL EXISTING DATA WILL BE ERASED)"
 msgstr "(ВСЕ СУЩЕСТВУЮЩИЕ ДАННЫЕ БУДУТ УДАЛЕНЫ)"
 
 msgid "Starting format process..."
-msgstr "Начинается процесс форматирования..."
+msgstr "Начинается процесс форматирования…"
 
 msgid "FORMAT FAILED"
 msgstr "ФОРМАТИРОВАНИЕ НЕ УДАЛОСЬ"
@@ -4440,7 +4442,7 @@ msgid "ENABLED"
 msgstr "ВКЛЮЧЕНО"
 
 msgid "WORKING..."
-msgstr "ОБРАБОТКА..."
+msgstr "ОБРАБОТКА…"
 
 msgid "accept"
 msgstr "принять"
@@ -4526,3 +4528,90 @@ msgid_plural "%d seconds ago"
 msgstr[0] "%d секунду назад"
 msgstr[1] "%d секунды назад"
 msgstr[2] "%d секунд назад"
+
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
+msgid "ENABLE RECOIL"
+msgstr ""
+
+msgid "RECOIL STRENGTH"
+msgstr ""
+
+msgid "RAPID FIRE DELAY"
+msgstr ""
+
+msgid "attract mode"
+msgstr ""
+
+msgid "power save"
+msgstr ""
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
+
+msgid "DEBUG BOOT"
+msgstr ""
+
+msgid "Boot with default settings and no saved overlay. Restart required."
+msgstr ""
+
+msgid "FAILED TO CHANGE DEBUG BOOT SETTING"
+msgstr ""
+
+msgid "RIGHT ANALOG STICK CHANGES VOLUME"
+msgstr "ПРАВЫЙ СТИК РЕГУЛИРУЕТ ГРОМКОСТЬ"
+
+msgid "Move the right stick up/down to raise or lower the audio volume."
+msgstr "Двигайте правый стик вверх/вниз, чтобы изменить громкость звука."
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr "ГЛУБИНА ПОИСКА В ПАПКАХ"
+
+msgid "UNLIMITED"
+msgstr "БЕЗ ОГРАНИЧЕНИЙ"
+
+msgid "Maximum depth scanned inside each ROM folder, to ignore subfolders with many files."
+msgstr ""
+"Максимальная глубина сканирования вложенных папок с ромами, чтобы "
+"игнорировать подпапки."
+
+msgid "TEXTURE DISK CACHE"
+msgstr ""
+
+msgid "TEXTURE DISK CACHE SIZE"
+msgstr ""
+
+msgid "VIDEO VOLUME"
+msgstr ""
+
+msgid "ALREADY CONNECTED"
+msgstr "УЖЕ ПОДКЛЮЧЕНО"
+
+#, c-format
+msgid "UNABLE TO CONNECT TO '%s'"
+msgstr "НЕ УДАЛОСЬ ПОДКЛЮЧИТЬСЯ К '%s'"
+
+msgid "WI-FI NETWORKS"
+msgstr "WI-FI СЕТИ"
+
+msgid "ADD A WI-FI NETWORK"
+msgstr "ДОБАВИТЬ СЕТЬ WI-FI"
+
+msgid "USE"
+msgstr "ИСПОЛЬЗОВАТЬ"
+
+msgid "Requests limit exceeded"
+msgstr ""

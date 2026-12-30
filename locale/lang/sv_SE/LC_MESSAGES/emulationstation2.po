@@ -267,7 +267,7 @@ msgid "Screenscraper Game ID"
 msgstr "Screenscraper Spel-ID"
 
 msgid "MultiDisk"
-msgstr ""
+msgstr "Flera diskar"
 
 msgid "Extracting"
 msgstr "Packar upp"
@@ -447,7 +447,7 @@ msgid "MOVE"
 msgstr "FLYTTA"
 
 msgid "Loading..."
-msgstr "Laddar..."
+msgstr "Laddar…"
 
 msgid "CLOSE"
 msgstr "STÄNG"
@@ -742,7 +742,7 @@ msgid "SHOW CONTROLLER BATTERY LEVEL"
 msgstr "VISA BATTERINIVÅ FÖR SPELKONTROLL"
 
 msgid "SHOW GUN NOTIFICATIONS"
-msgstr ""
+msgstr "VISA VAPENNOTISER"
 
 msgid "DRAW GUN CROSSHAIR"
 msgstr "DRA PISTOL HÅRKORS"
@@ -805,10 +805,10 @@ msgid "RIGHT SHOULDER"
 msgstr "HÖGER SKULDER"
 
 msgid "LEFT TRIGGER"
-msgstr "VÄNSTER TRIGGER"
+msgstr "VÄNSTER AVTRYCKARE"
 
 msgid "RIGHT TRIGGER"
-msgstr "RÄTT TRIGGER"
+msgstr "HÖGER AVTRYCKARE"
 
 msgid "LEFT STICK PRESS"
 msgstr "TRYCK PÅ VÄNSTER SPAK"
@@ -817,7 +817,7 @@ msgid "RIGHT STICK PRESS"
 msgstr "TRYCK PÅ HÖGER SPAK"
 
 msgid "OVERLAYS"
-msgstr "överläggS"
+msgstr "ÖVERLÄGG"
 
 msgid "BRIGHTNESS CYCLE"
 msgstr "LJUSHETSCYKEL"
@@ -856,10 +856,10 @@ msgid "RESET"
 msgstr "ÅTERSTÄLL"
 
 msgid "SAVE STATE"
-msgstr "RÄDDA STATEN"
+msgstr "SPARA TILLSTÅND"
 
 msgid "RESTORE STATE"
-msgstr "ÅTERSTÄLL STAT"
+msgstr "ÅTERSTÄLL TILLSTÅND"
 
 msgid "REWIND"
 msgstr "TILLBAKASPOLNING"
@@ -886,13 +886,13 @@ msgid "VOLUME MUTE"
 msgstr "VOLYM MUTE"
 
 msgid "START RECORDING"
-msgstr ""
+msgstr "STARTA INSPELNING"
 
 msgid "STOP RECORDING"
-msgstr ""
+msgstr "STOPPA INSPELNING"
 
 msgid "KEYBOARD TOGGLE"
-msgstr ""
+msgstr "VÄXLA TANGENTBORD"
 
 msgid "HOTKEY"
 msgstr "HOTKEY"
@@ -960,7 +960,7 @@ msgid "BLUE"
 msgstr "BLÅ"
 
 msgid "BORDER RATIO"
-msgstr ""
+msgstr "GRÄNSRATIO"
 
 msgid "CAMERA CONTRAST"
 msgstr "KAMERAKONTRAST"
@@ -1557,13 +1557,13 @@ msgid "fade"
 msgstr "tona"
 
 msgid "fast fade"
-msgstr ""
+msgstr "snabb avklingning"
 
 msgid "slide"
 msgstr "glid"
 
 msgid "fast slide"
-msgstr ""
+msgstr "snabb glidning"
 
 msgid "fade & slide"
 msgstr "tona & glid"
@@ -1605,37 +1605,37 @@ msgid "Cpu feature"
 msgstr "CPU-teknologi"
 
 msgid "Available Memory"
-msgstr ""
+msgstr "Tillgängligt minne"
 
 msgid "Display Resolution"
-msgstr ""
+msgstr "Displayupplösning"
 
 msgid "Display Refresh Rate"
-msgstr ""
+msgstr "Displayens uppdateringsfrekvens"
 
 msgid "OpenGL Driver Version"
-msgstr ""
+msgstr "Version av OpenGL-drivrutin"
 
 msgid "Vulkan Driver Name"
-msgstr ""
+msgstr "Namn på Vulkan-drivrutin"
 
 msgid "Vulkan Driver Version"
-msgstr ""
+msgstr "Version av Vulkan-drivrutin"
 
 msgid "Data Partition Format"
-msgstr ""
+msgstr "Datapartionens format"
 
 msgid "Data Partition Available Space"
-msgstr ""
+msgstr "Data Partition Tillgängligt utrymme"
 
 msgid "Network IP Address"
-msgstr ""
+msgstr "IP-adress för nätverk"
 
 msgid "UEFI Boot"
-msgstr ""
+msgstr "UEFI-start"
 
 msgid "Secure Boot"
-msgstr ""
+msgstr "Säker start"
 
 msgctxt "game_options"
 msgid "SHARP-BILINEAR-SIMPLE"
@@ -1836,7 +1836,7 @@ msgid "VSYNC"
 msgstr "VSYNC"
 
 msgid "FPS LIMIT"
-msgstr ""
+msgstr "FPS-GRÄNS"
 
 msgid "OVERSCAN"
 msgstr "OVERSCAN"
@@ -2061,7 +2061,7 @@ msgid "OPTIMIZE VIDEO VRAM USAGE"
 msgstr "OPTIMERA VIDEORS VRAM-ANVÄNDNING"
 
 msgid "USE FILESYSTEM CACHE"
-msgstr ""
+msgstr "ANVÄND FILSYSTEMSCACHEN"
 
 msgid "REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"
 msgstr "OMSTART KRÄVS FÖR ATT VERKSTÄLLA DE NYA INSTÄLLNINGARNA"
@@ -2094,31 +2094,31 @@ msgid "UPDATER IS ALREADY RUNNING"
 msgstr "UPPDATERAREN KÖRS REDAN"
 
 msgid "START LOCAL MEDIA UPDATE"
-msgstr ""
+msgstr "STARTA UPPDATERING FRÅN LOKALT MEDIA"
 
 msgid "REALLY UPDATE FROM LOCAL MEDIA?"
-msgstr ""
+msgstr "VILL DU VERKLIGEN UPPDATERA FRÅN LOKALT MEDIA?"
 
 msgid "SOFTWARE UPDATES VIA TORRENT"
-msgstr ""
+msgstr "PROGRAMUPPDATERINGAR VIA TORRENT"
 
 msgid "SHARE UPDATES VIA TORRENT"
-msgstr ""
+msgstr "DELA UPPDATERINGAR VIA TORRENT"
 
 msgid "Torrent update service started"
-msgstr ""
+msgstr "Torrents uppdateringstjänst har startats"
 
 msgid "Torrent update service stopped"
-msgstr ""
+msgstr "Torrents uppdateringstjänst har stoppats"
 
 msgid "START UPDATE FROM TORRENT FILE"
-msgstr ""
+msgstr "STARTA UPPDATERING FRÅN TORRENTFIL"
 
 msgid "REALLY UPDATE FROM TORRENT FILE ?"
-msgstr ""
+msgstr "VILL DU VERKLIGEN UPPDATERA FRÅN TORRENTFIL?"
 
 msgid "DOWNLOAD STATUS"
-msgstr ""
+msgstr "NEDLADDNINGSSTATUS"
 
 msgid "YOU ARE NOT CONNECTED TO A NETWORK"
 msgstr "DU ÄR INTE ANSLUTEN TILL ETT NÄTVERK"
@@ -2276,19 +2276,19 @@ msgid "ENABLE LED"
 msgstr "LED FÖR AKTIVERING"
 
 msgid "LED MODE"
-msgstr ""
+msgstr "LED-LÄGE"
 
 msgid "STATIC"
-msgstr ""
+msgstr "STATISK"
 
 msgid "RAINBOW"
-msgstr ""
+msgstr "REGNBÅGE"
 
 msgid "CHROMA"
-msgstr ""
+msgstr "CHROMA"
 
 msgid "PULSE"
-msgstr ""
+msgstr "PULSERANDE"
 
 msgid "LED BRIGHTNESS"
 msgstr "LED-LJUSSTYRKA"
@@ -2324,12 +2324,14 @@ msgid "ROOT PASSWORD"
 msgstr "ROTLÖSENORD"
 
 msgid "CPU SECURITY MITIGATIONS"
-msgstr ""
+msgstr "SÄKERHETSÅTGÄRDER FÖR CPU"
 
 msgid ""
 "Disabling mitigations may improve performance on some systems at the cost of"
 " reduced protection against certain CPU vulnerabilities."
 msgstr ""
+"Att inaktivera säkerhetsåtgärder kan förbättra prestandan på vissa system, "
+"men minskar skyddet mot vissa CPU-sårbarheter."
 
 msgid "LATENCY REDUCTION"
 msgstr "LATENSREDUKTION"
@@ -2656,10 +2658,10 @@ msgid "SHOW WHEEL ICON"
 msgstr "VISA HJULIKON"
 
 msgid "SHOW TRACKBALL ICON"
-msgstr ""
+msgstr "VISA IKON FÖR STYRKULA"
 
 msgid "SHOW SPINNER ICON"
-msgstr ""
+msgstr "VISA IKON FÖR SPINNER"
 
 msgid "SHOW FILENAMES INSTEAD"
 msgstr "VISA FILNAMN ISTÄLLET"
@@ -2943,10 +2945,10 @@ msgid "NO DRIVE SELECTED"
 msgstr "INGEN ENHET VALD"
 
 msgid "Ejecting..."
-msgstr "Utskjutning..."
+msgstr "Utskjutning…"
 
 msgid "HOTKEYS"
-msgstr "snabbtangentS"
+msgstr "SNABBTANGENTER"
 
 msgid "KEYS DEFINED BUT JOYSTICK NOT NAMED"
 msgstr "TANGENTER DEFINIERADE MEN JOYSTICK INTE NAMNGIVEN"
@@ -3360,7 +3362,7 @@ msgid "VIEWER PASSWORD"
 msgstr "LÖSENORD FÖR ÅSKÅDARE"
 
 msgid "FIND SIMILAR GAMES..."
-msgstr "HITTA LIKNANDE SPEL..."
+msgstr "HITTA LIKNANDE SPEL…"
 
 msgid "DELETE ITEM"
 msgstr "RADERA OBJEKT"
@@ -3388,7 +3390,7 @@ msgid "WRITE"
 msgstr "SKRIVA"
 
 msgid "PLACE A TAG ON THE WRITER..."
-msgstr "PLACERA EN TAGG PÅ SKRIBENTEN..."
+msgstr "PLACERA EN TAGG PÅ SKRIBENTEN…"
 
 msgid "THE TAG WAS WRITTEN SUCCESSFULLY"
 msgstr "TAGGEN SKREVS FRAMGÅNGSRIKT"
@@ -3408,7 +3410,7 @@ msgid "FAVORITES"
 msgstr "FAVORITER"
 
 msgid "ADD TO CUSTOM COLLECTION..."
-msgstr "LÄGG TILL I ANPASSAD SAMLING..."
+msgstr "LÄGG TILL I ANPASSAD SAMLING…"
 
 msgid "DELETE COLLECTION"
 msgstr "RADERA SAMLING"
@@ -3882,10 +3884,10 @@ msgid "STEERING WHEEL"
 msgstr "RATT"
 
 msgid "TRACKBALL"
-msgstr ""
+msgstr "STYRKULA"
 
 msgid "SPINNER"
-msgstr ""
+msgstr "SPINNER"
 
 msgid "HAVING MEDIAS"
 msgstr "HAR MEDIER"
@@ -3969,10 +3971,10 @@ msgid "wheel games"
 msgstr "rattspel"
 
 msgid "trackball games"
-msgstr ""
+msgstr "spel för styrkula"
 
 msgid "spinner games"
-msgstr ""
+msgstr "spel för spinner"
 
 msgid "collections"
 msgstr "samlingar"
@@ -3998,7 +4000,7 @@ msgstr[0] "Denna samling innehåller %i spel:%s"
 msgstr[1] "Denna samling innehåller %i spel, inklusive:%s"
 
 msgid "Searching for devices..."
-msgstr "Söker efter enheter..."
+msgstr "Söker efter enheter…"
 
 msgid "FORMATTING DEVICE"
 msgstr "FORMATERAR ENHET"
@@ -4013,7 +4015,7 @@ msgid "A DRIVE IS ALREADY BEING FORMATTED."
 msgstr "EN DISK FORMATERAS REDAN."
 
 msgid "Checking for latest upgrade script..."
-msgstr ""
+msgstr "Söker efter det senaste uppgraderingsskriptet…"
 
 msgid "SLOW"
 msgstr "LÅNGSAM"
@@ -4034,7 +4036,7 @@ msgid "Loading system config..."
 msgstr "Laddar systemkonfiguration..."
 
 msgid "SAVING METADATA. PLEASE WAIT..."
-msgstr "SPARA METADATA. VÄNTA..."
+msgstr "SPARA METADATA. VÄNTA…"
 
 msgid "FILENAME, ASCENDING"
 msgstr "FILNAMN, STIGANDE"
@@ -4343,7 +4345,7 @@ msgstr ""
 "Skjut på mål för att kalibera"
 
 msgid "Reloaded the games list..."
-msgstr "Läste om spellistan..."
+msgstr "Läste om spellistan…"
 
 msgid "GAME DRIVE DETECTED"
 msgstr "GAME DRIVE UPPTÄCKT"
@@ -4367,7 +4369,7 @@ msgid "(This will also apply on future boots)"
 msgstr "(Detta kommer även att gälla framtida uppstarter)"
 
 msgid "Merge requested... Please wait."
-msgstr "Sammanslagning begärd... Vänta."
+msgstr "Sammanslagning begärd… Vänta."
 
 msgid "MERGE FAILED"
 msgstr "SAMMANFOGNING MISSLYCKAD"
@@ -4382,10 +4384,10 @@ msgid "NO, IGNORE FOREVER"
 msgstr "NEJ, IGNORERA FÖR ALLTID"
 
 msgid "Adding drive to ignore list..."
-msgstr "Lägger till drive till ignoreringslistan..."
+msgstr "Lägger till drive till ignoreringslistan…"
 
 msgid "YES, MERGE DRIVE"
-msgstr ""
+msgstr "JA, SLÅ SAMMAN ENHETEN"
 
 msgid "NEW DRIVE DETECTED"
 msgstr "NY ENHET UPPTÄCKT"
@@ -4397,7 +4399,7 @@ msgid "(ALL EXISTING DATA WILL BE ERASED)"
 msgstr "(ALLA BEFINTLIGA DATA KOMMER ATT RADERAS)"
 
 msgid "Starting format process..."
-msgstr "Startar formatprocessen..."
+msgstr "Startar formatprocessen…"
 
 msgid "FORMAT FAILED"
 msgstr "FORMAT MISSLYCKAD"
@@ -4432,7 +4434,7 @@ msgid "ENABLED"
 msgstr "AKTIVERAD"
 
 msgid "WORKING..."
-msgstr "ARBETAR..."
+msgstr "ARBETAR…"
 
 msgid "accept"
 msgstr "acceptera"
@@ -4512,3 +4514,91 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d sekund sedan"
 msgstr[1] "%d sekunder sedan"
+
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
+msgid "ENABLE RECOIL"
+msgstr ""
+
+msgid "RECOIL STRENGTH"
+msgstr ""
+
+msgid "RAPID FIRE DELAY"
+msgstr ""
+
+msgid "attract mode"
+msgstr ""
+
+msgid "power save"
+msgstr ""
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
+
+msgid "DEBUG BOOT"
+msgstr ""
+
+msgid "Boot with default settings and no saved overlay. Restart required."
+msgstr ""
+
+msgid "FAILED TO CHANGE DEBUG BOOT SETTING"
+msgstr ""
+
+msgid "RIGHT ANALOG STICK CHANGES VOLUME"
+msgstr "HÖGER ANALOGSPAK ÄNDRAR VOLYMEN"
+
+msgid "Move the right stick up/down to raise or lower the audio volume."
+msgstr ""
+"Flytta den högra spaken uppåt eller nedåt för att höja eller sänka volymen."
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr "KATALOGDJUP FÖR INDEXERING"
+
+msgid "UNLIMITED"
+msgstr "OBEGRÄNSAT"
+
+msgid "Maximum depth scanned inside each ROM folder, to ignore subfolders with many files."
+msgstr ""
+"Största djup som genomsöks i varje ROM-mapp för att ignorera undermappar med "
+"många filer."
+
+msgid "TEXTURE DISK CACHE"
+msgstr ""
+
+msgid "TEXTURE DISK CACHE SIZE"
+msgstr ""
+
+msgid "VIDEO VOLUME"
+msgstr ""
+
+msgid "ALREADY CONNECTED"
+msgstr "REDAN ANSLUTEN"
+
+#, c-format
+msgid "UNABLE TO CONNECT TO '%s'"
+msgstr "KUNDE INTE ANSLUTA TILL '%s'"
+
+msgid "WI-FI NETWORKS"
+msgstr "WI-FI-NÄTVERK"
+
+msgid "ADD A WI-FI NETWORK"
+msgstr "LÄGG TILL ETT WI-FI-NÄTVERK"
+
+msgid "USE"
+msgstr "ANVÄND"
+
+msgid "Requests limit exceeded"
+msgstr ""

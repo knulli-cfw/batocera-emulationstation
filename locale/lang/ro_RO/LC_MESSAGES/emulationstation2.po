@@ -450,7 +450,7 @@ msgid "MOVE"
 msgstr "MUTĂ"
 
 msgid "Loading..."
-msgstr "Se încarcă..."
+msgstr "Se încarcă…"
 
 msgid "CLOSE"
 msgstr "ÎNCHIDE"
@@ -677,7 +677,7 @@ msgstr "ASOCIERI JUCĂTORI"
 
 #, c-format
 msgid "CONTROLLER #%i"
-msgstr "CONTROLER #%i"
+msgstr "CONTROLERUL №%i"
 
 #, c-format
 msgid "P%i'S CONTROLLER"
@@ -962,7 +962,7 @@ msgid "BLUE"
 msgstr "ALBASTRU"
 
 msgid "BORDER RATIO"
-msgstr ""
+msgstr "RAPORT CHENAR"
 
 msgid "CAMERA CONTRAST"
 msgstr "CONTRAST CAMERĂ"
@@ -1559,13 +1559,13 @@ msgid "fade"
 msgstr "atenuează"
 
 msgid "fast fade"
-msgstr ""
+msgstr "atenuează rapid"
 
 msgid "slide"
 msgstr "glisează"
 
 msgid "fast slide"
-msgstr ""
+msgstr "glisează rapid"
 
 msgid "fade & slide"
 msgstr "atenuează și glisează"
@@ -2671,10 +2671,10 @@ msgid "SHOW WHEEL ICON"
 msgstr "ARATĂ PICTOGRAMĂ VOLAN"
 
 msgid "SHOW TRACKBALL ICON"
-msgstr ""
+msgstr "ARATĂ PICROGRAMĂ TRACKBALL"
 
 msgid "SHOW SPINNER ICON"
-msgstr ""
+msgstr "ARATĂ PICROGRAMĂ SPINNER"
 
 msgid "SHOW FILENAMES INSTEAD"
 msgstr "ARATĂ NUMELE DE FIȘIERE ÎN LOC"
@@ -2959,7 +2959,7 @@ msgid "NO DRIVE SELECTED"
 msgstr "NICIO UNITATE SELECTATĂ"
 
 msgid "Ejecting..."
-msgstr "Se scoate..."
+msgstr "Se scoate…"
 
 msgid "HOTKEYS"
 msgstr "SCURTĂTURI"
@@ -3376,7 +3376,7 @@ msgid "VIEWER PASSWORD"
 msgstr "PAROLĂ SPECTATORI"
 
 msgid "FIND SIMILAR GAMES..."
-msgstr "GĂSEȘTE JOCURI SIMILARE..."
+msgstr "GĂSEȘTE JOCURI SIMILARE…"
 
 msgid "DELETE ITEM"
 msgstr "ȘTERGE ELEMENT"
@@ -3404,7 +3404,7 @@ msgid "WRITE"
 msgstr "SCRIE"
 
 msgid "PLACE A TAG ON THE WRITER..."
-msgstr "AȘAZĂ UN TAG PE SCRIITOR..."
+msgstr "AȘAZĂ UN TAG PE SCRIITOR…"
 
 msgid "THE TAG WAS WRITTEN SUCCESSFULLY"
 msgstr "TAG-UL A FOST SCRIS CU SUCCES"
@@ -3424,7 +3424,7 @@ msgid "FAVORITES"
 msgstr "FAVORITE"
 
 msgid "ADD TO CUSTOM COLLECTION..."
-msgstr "ADAUGĂ LA O COLECȚIE PERSONALIZATĂ..."
+msgstr "ADAUGĂ LA O COLECȚIE PERSONALIZATĂ…"
 
 msgid "DELETE COLLECTION"
 msgstr "ȘTERGE COLECȚIA"
@@ -3907,10 +3907,10 @@ msgid "STEERING WHEEL"
 msgstr "VOLAN"
 
 msgid "TRACKBALL"
-msgstr ""
+msgstr "TRACKBALL"
 
 msgid "SPINNER"
-msgstr ""
+msgstr "SPINNER"
 
 msgid "HAVING MEDIAS"
 msgstr "CU FIȘIERE MEDIA"
@@ -3994,10 +3994,10 @@ msgid "wheel games"
 msgstr "jocuri cu volanul"
 
 msgid "trackball games"
-msgstr ""
+msgstr "jocuri cu trackball"
 
 msgid "spinner games"
-msgstr ""
+msgstr "jocuri cu spinner"
 
 msgid "collections"
 msgstr "colecții"
@@ -4024,7 +4024,7 @@ msgstr[1] "Această colecție conține %i jocuri, incluzând: %s"
 msgstr[2] "Această colecție conține %i de jocuri, incluzând: %s"
 
 msgid "Searching for devices..."
-msgstr "Se caută dispozitive..."
+msgstr "Se caută dispozitive…"
 
 msgid "FORMATTING DEVICE"
 msgstr "SE FORMATEAZĂ DISPOZITIVUL"
@@ -4039,7 +4039,7 @@ msgid "A DRIVE IS ALREADY BEING FORMATTED."
 msgstr "O UNITATE ESTE DEJA ÎN CURS DE FORMATARE."
 
 msgid "Checking for latest upgrade script..."
-msgstr "Se verifică pentru cel mai recent script de actualizare..."
+msgstr "Se verifică pentru cel mai recent script de actualizare…"
 
 msgid "SLOW"
 msgstr "LENT"
@@ -4057,10 +4057,10 @@ msgid "DISLIKED"
 msgstr "NEPLĂCUT"
 
 msgid "Loading system config..."
-msgstr "Se încarcă configurația de sistem..."
+msgstr "Se încarcă configurația de sistem…"
 
 msgid "SAVING METADATA. PLEASE WAIT..."
-msgstr "SE SALVEAZĂ METADATELE. TE ROG AȘTEAPTĂ..."
+msgstr "SE SALVEAZĂ METADATELE. TE ROG AȘTEAPTĂ…"
 
 msgid "FILENAME, ASCENDING"
 msgstr "NUMELE DE FIȘIER, CRESCĂTOR"
@@ -4372,7 +4372,7 @@ msgstr ""
 "Trage în ținte pentru a-l calibra"
 
 msgid "Reloaded the games list..."
-msgstr "S-a reîncărcat lista de jocuri..."
+msgstr "S-a reîncărcat lista de jocuri…"
 
 msgid "GAME DRIVE DETECTED"
 msgstr "UNITATE CU JOCURI DETECTATĂ"
@@ -4396,7 +4396,7 @@ msgid "(This will also apply on future boots)"
 msgstr "(Acest lucru va fi aplicat și la pornirile ulterioare)"
 
 msgid "Merge requested... Please wait."
-msgstr "Combinare solicitată... Te rog așteaptă."
+msgstr "Combinare solicitată… Te rog așteaptă."
 
 msgid "MERGE FAILED"
 msgstr "COMBINARE EȘUATĂ"
@@ -4411,7 +4411,7 @@ msgid "NO, IGNORE FOREVER"
 msgstr "NU, IGNORĂ ÎNTOTDEAUNA"
 
 msgid "Adding drive to ignore list..."
-msgstr "Se adaugă unitatea la lista de ignorate..."
+msgstr "Se adaugă unitatea la lista de ignorate…"
 
 msgid "YES, MERGE DRIVE"
 msgstr "DA, COMBINĂ UNITATEA"
@@ -4426,7 +4426,7 @@ msgid "(ALL EXISTING DATA WILL BE ERASED)"
 msgstr "(TOATE DATELE EXISTENTE VOR FI ȘTERSE)"
 
 msgid "Starting format process..."
-msgstr "Se începe procesul de formatare..."
+msgstr "Se începe procesul de formatare…"
 
 msgid "FORMAT FAILED"
 msgstr "FORMATAREA A EȘUAT"
@@ -4461,7 +4461,7 @@ msgid "ENABLED"
 msgstr "ACTIVAT"
 
 msgid "WORKING..."
-msgstr "SE LUCREAZĂ..."
+msgstr "SE LUCREAZĂ…"
 
 msgid "accept"
 msgstr "accept"
@@ -4547,3 +4547,91 @@ msgid_plural "%d seconds ago"
 msgstr[0] "acum %d secundă"
 msgstr[1] "acum %d secunde"
 msgstr[2] "acum %d de secunde"
+
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
+msgid "ENABLE RECOIL"
+msgstr ""
+
+msgid "RECOIL STRENGTH"
+msgstr ""
+
+msgid "RAPID FIRE DELAY"
+msgstr ""
+
+msgid "attract mode"
+msgstr ""
+
+msgid "power save"
+msgstr ""
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
+
+msgid "DEBUG BOOT"
+msgstr ""
+
+msgid "Boot with default settings and no saved overlay. Restart required."
+msgstr ""
+
+msgid "FAILED TO CHANGE DEBUG BOOT SETTING"
+msgstr ""
+
+msgid "RIGHT ANALOG STICK CHANGES VOLUME"
+msgstr "JOYSTICK-UL ANALOGIC DREPT AJUSTEAZĂ VOLUMUL"
+
+msgid "Move the right stick up/down to raise or lower the audio volume."
+msgstr ""
+"Mișcă joystick-ul drept sus/jos pentru a crește sau scădea volumul audio."
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr "ADÂNCIMEA DOSARELOR DE INDEXAT"
+
+msgid "UNLIMITED"
+msgstr "NELIMITATĂ"
+
+msgid "Maximum depth scanned inside each ROM folder, to ignore subfolders with many files."
+msgstr ""
+"Adâncimea maximă de scanat în interiorul fiecărui dosar ROM, pentru a ignora "
+"subdosarele cu multe fișiere."
+
+msgid "TEXTURE DISK CACHE"
+msgstr ""
+
+msgid "TEXTURE DISK CACHE SIZE"
+msgstr ""
+
+msgid "VIDEO VOLUME"
+msgstr ""
+
+msgid "ALREADY CONNECTED"
+msgstr "DEJA CONECTAT"
+
+#, c-format
+msgid "UNABLE TO CONNECT TO '%s'"
+msgstr "NU SE POATE CONECTA LA '%s'"
+
+msgid "WI-FI NETWORKS"
+msgstr "REȚELE WI-FI"
+
+msgid "ADD A WI-FI NETWORK"
+msgstr "ADAUGĂ O REȚEA WI-FI"
+
+msgid "USE"
+msgstr "FOLOSEȘTE"
+
+msgid "Requests limit exceeded"
+msgstr ""

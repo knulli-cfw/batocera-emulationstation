@@ -427,10 +427,10 @@ msgid "SAO PAULO"
 msgstr "SAO PAULO"
 
 msgid "CUSTOM"
-msgstr ""
+msgstr "TÙY CHỈNH"
 
 msgid "CUSTOM RELAY SERVER"
-msgstr ""
+msgstr "TÙY CHỈNH MÁY CHỦ CHUYỂN TIẾP"
 
 msgid "BACK"
 msgstr "TRỞ VỀ"
@@ -445,7 +445,7 @@ msgid "MOVE"
 msgstr "DI CHUYỂN"
 
 msgid "Loading..."
-msgstr "Đang nạp dữ liệu..."
+msgstr "Đang nạp dữ liệu…"
 
 msgid "CLOSE"
 msgstr "ĐÓNG"
@@ -475,7 +475,7 @@ msgid "VIDEO DRIVER"
 msgstr "TRÌNH ĐIỀU KHIỂN VIDEO"
 
 msgid "BLUETOOTH DEVICE LIST"
-msgstr ""
+msgstr "DANH SÁCH THIẾT BỊ BLUETOOTH"
 
 msgid "REMOVE ALL"
 msgstr "XOÁ TẤT CẢ"
@@ -484,7 +484,7 @@ msgid "NO BLUETOOTH DEVICES FOUND"
 msgstr "KHÔNG TÌM THẤY THIẾT BỊ BLUETOOTH"
 
 msgid " (Connected)"
-msgstr ""
+msgstr " (Đã kết nối)"
 
 msgid "REMOVE"
 msgstr "XOÁ"
@@ -500,28 +500,28 @@ msgid "ARE YOU SURE YOU WANT TO REMOVE '%s' ?"
 msgstr "BẠN CÓ CHẮC MUỐN XOÁ '%s' KHÔNG?"
 
 msgid "DEVICE OPTIONS"
-msgstr ""
+msgstr "TÙY CHỌN THIẾT BỊ"
 
 msgid "DISCONNECT"
-msgstr ""
+msgstr "NGẮT KẾT NỐI"
 
 msgid "CONNECT"
-msgstr ""
+msgstr "KẾT NỐI"
 
 msgid "FORGET"
-msgstr ""
+msgstr "QUÊN"
 
 #, c-format
 msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
-msgstr ""
+msgstr "BẠN CÓ CHẮC MUỐN QUÊN '%s' KHÔNG?"
 
 #, c-format
 msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s' ?"
-msgstr ""
+msgstr "BẠN CÓ CHẮC MUỐN KẾT NỐI VỚI '%s' KHÔNG?"
 
 #, c-format
 msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s' ?"
-msgstr ""
+msgstr "BẠN CÓ CHẮC MUỐN NGẮT KẾT NỐI '%s' KHÔNG?"
 
 msgid "NO MISSING BIOS FILES"
 msgstr "THIẾU TẬP TIN BIOS"
@@ -530,7 +530,7 @@ msgid "MISSING BIOS CHECK"
 msgstr "THIẾU KIỂM TRA BIOS"
 
 msgid "Installed systems"
-msgstr ""
+msgstr "Hệ thống đã cài đặt"
 
 msgid "All"
 msgstr "Tất cả"
@@ -539,7 +539,7 @@ msgid "REFRESH"
 msgstr "LÀM TƯƠI"
 
 msgid "refresh"
-msgstr ""
+msgstr "làm mới"
 
 msgid "NO MISSING BIOS"
 msgstr "THIẾU BIOS"
@@ -705,7 +705,7 @@ msgid "BLUETOOTH"
 msgstr "BLUETOOTH"
 
 msgid "ENABLE BLUETOOTH"
-msgstr ""
+msgstr "BẬT BLUETOOTH"
 
 msgid "PAIR BLUETOOTH PADS AUTOMATICALLY"
 msgstr "KẾT NỐI BLUETOOTH PADS TỰ ĐỘNG"
@@ -731,7 +731,7 @@ msgid "DISPLAY OPTIONS"
 msgstr "TÙY CHỌN HIỂN THỊ"
 
 msgid "SHOW CONTROLLER NOTIFICATIONS"
-msgstr ""
+msgstr "HIỂN THỊ THÔNG BÁO BỘ ĐIỀU KHIỂN"
 
 msgid "SHOW CONTROLLER ACTIVITY"
 msgstr "HIỂN THỊ HOẠT ĐỘNG CỦA BỘ ĐIỀU KHIỂN"
@@ -956,7 +956,7 @@ msgid "BLUE"
 msgstr "XANH DƯƠNG"
 
 msgid "BORDER RATIO"
-msgstr ""
+msgstr "TỶ LỆ VIỀN"
 
 msgid "CAMERA CONTRAST"
 msgstr "TƯƠNG PHẢN CAMERA"
@@ -1046,7 +1046,7 @@ msgid "SEARCHING WI-FI NETWORKS"
 msgstr "TÌM KIẾM MẠNG WI-FI"
 
 msgid "DISPLAY SETTINGS"
-msgstr ""
+msgstr "CÀI ĐẶT HIỂN THỊ"
 
 msgid "SYNCHRONIZATION ALREADY RUNNING."
 msgstr ""
@@ -1553,13 +1553,13 @@ msgid "fade"
 msgstr "mờ dần"
 
 msgid "fast fade"
-msgstr ""
+msgstr "mờ nhanh"
 
 msgid "slide"
 msgstr "trượt"
 
 msgid "fast slide"
-msgstr ""
+msgstr "trượt nhanh"
 
 msgid "fade & slide"
 msgstr "mờ dần & trượt"
@@ -1586,7 +1586,7 @@ msgid "Battery"
 msgstr "Pin"
 
 msgid "Model"
-msgstr ""
+msgstr "Thiết bị"
 
 msgid "Cpu model"
 msgstr "Model CPU"
@@ -1601,37 +1601,37 @@ msgid "Cpu feature"
 msgstr "Tính năng CPU"
 
 msgid "Available Memory"
-msgstr ""
+msgstr "Bộ nhớ có thể sử dụng"
 
 msgid "Display Resolution"
-msgstr ""
+msgstr "Độ phân giải màn hình"
 
 msgid "Display Refresh Rate"
-msgstr ""
+msgstr "Display Refresh Rate"
 
 msgid "OpenGL Driver Version"
-msgstr ""
+msgstr "Phiên bản Driver OpenGL"
 
 msgid "Vulkan Driver Name"
-msgstr ""
+msgstr "Tên Driver Vulkan"
 
 msgid "Vulkan Driver Version"
-msgstr ""
+msgstr "Phiên bản Driver Vulkan"
 
 msgid "Data Partition Format"
-msgstr ""
+msgstr "Đinh dạng phân vùng dữ liệu"
 
 msgid "Data Partition Available Space"
-msgstr ""
+msgstr "Bộ nhớ khả dụng của phân vùng dữ liệu"
 
 msgid "Network IP Address"
-msgstr ""
+msgstr "Địa chỉ IP"
 
 msgid "UEFI Boot"
-msgstr ""
+msgstr "UEFI Boot"
 
 msgid "Secure Boot"
-msgstr ""
+msgstr "Secure Boot"
 
 msgctxt "game_options"
 msgid "SHARP-BILINEAR-SIMPLE"
@@ -1745,43 +1745,43 @@ msgid "SERVICES"
 msgstr "DỊCH VỤ"
 
 msgid "DMD"
-msgstr ""
+msgstr "DMD"
 
 msgid "SERVER"
-msgstr ""
+msgstr "MÁY CHỦ"
 
 msgid "DMDSERVER (for real dmd)"
-msgstr ""
+msgstr "MÁY CHỦ DMD (cho dmd thực)"
 
 msgid "SIMULATOR (for web dmd)"
-msgstr ""
+msgstr "GIẢ LẬP (cho dmd web)"
 
 msgid "dmd server"
-msgstr ""
+msgstr "máy chủ dmd"
 
 msgid "FORMAT"
-msgstr ""
+msgstr "ĐỊNH DẠNG"
 
 msgid "dmd matrix size"
-msgstr ""
+msgstr "kích thước ma trận dmd"
 
 msgid "DMDSERVER stopped"
-msgstr ""
+msgstr "DMDSERVER đã dừng"
 
 msgid "DMDSERVER restarted"
-msgstr ""
+msgstr "DMDSERVER đã khởi động lại"
 
 msgid "DMDSERVER started"
-msgstr ""
+msgstr "DMDSERVER đã khởi động"
 
 msgid "MULTISCREENS"
-msgstr ""
+msgstr "ĐA MÀN HÌNH"
 
 msgid "BACKGLASS / INFORMATION SCREEN"
-msgstr ""
+msgstr "THÔNG TIN MÀN HÌNH"
 
 msgid "THEME"
-msgstr ""
+msgstr "GIAO DIỆN"
 
 msgid "VIDEO OUTPUT"
 msgstr "NGÕ RA VIDEO"
@@ -1790,10 +1790,10 @@ msgid "VIDEO MODE"
 msgstr "CHẾ ĐỘ VIDEO"
 
 msgid "Sets the display's resolution."
-msgstr ""
+msgstr "Đặt độ phân giải màn hình."
 
 msgid "ROTATION"
-msgstr ""
+msgstr "XOAY"
 
 msgid "0 DEGREES"
 msgstr "0 ĐỘ"
@@ -1811,7 +1811,7 @@ msgid "SCREEN ROTATION"
 msgstr "XOAY MÀN HÌNH"
 
 msgid "DMD SCREEN"
-msgstr ""
+msgstr "MÀN HÌNH DMD"
 
 msgid "FRONTEND DEVELOPER OPTIONS"
 msgstr "LỰA CHỌN NHÀ PHÁT TRIỂN TRƯỚC"
@@ -1914,19 +1914,19 @@ msgid "CLEAR CACHES"
 msgstr "XÓA BỘ NHỚ TẠM"
 
 msgid "MENU FONT SCALE"
-msgstr ""
+msgstr "MENU TỶ LỆ PHÔNG CHỮ"
 
 msgid "FONT SCALE"
-msgstr ""
+msgstr "TỶ LỆ PHÔNG CHỮ"
 
 msgid "THEME FONT SCALE"
-msgstr ""
+msgstr "GIAO DIỆN TỶ LỆ PHÔNG CHỮ"
 
 msgid "FULL SCREEN MENUS"
-msgstr ""
+msgstr "GIAO DIỆN TOÀN MÀN HÌNH"
 
 msgid "FORCE SMALL SCREEN THEMING"
-msgstr ""
+msgstr "FORCE SMALL SCREEN THEMING"
 
 msgid "DATA MANAGEMENT"
 msgstr "QUẢN LÝ DỮ LIỆU"
@@ -2011,10 +2011,10 @@ msgid "GUN MOVE TOLERENCE"
 msgstr "KHẢ NĂNG DI CHUYỂN SÚNG"
 
 msgid "ENABLE PS3 CONTROLLER SUPPORT"
-msgstr ""
+msgstr "BẬT HỖ TRỢ TAY CẦM PS3"
 
 msgid "Might have negative impact on security."
-msgstr ""
+msgstr "Có thể có tác động tiêu cực đến bảo mật."
 
 msgid "ENABLE HID JOYSTICK DRIVERS"
 msgstr "BẬT TRÌNH ĐIỀU KHIỂN JOYSTICK HID"
@@ -2269,7 +2269,7 @@ msgid "CPU CLOCK RATE"
 msgstr ""
 
 msgid "LED HARDWARE"
-msgstr ""
+msgstr "PHẦN CỨNG LED"
 
 msgid "ENABLE LED"
 msgstr ""
@@ -2290,7 +2290,7 @@ msgid "PULSE"
 msgstr ""
 
 msgid "LED BRIGHTNESS"
-msgstr ""
+msgstr "ĐỘ SÁNG LED"
 
 msgid "STORAGE"
 msgstr "LƯU TRỮ"
@@ -2657,10 +2657,10 @@ msgid "SHOW WHEEL ICON"
 msgstr "HIỂN THỊ BIỂU TƯỢNG BÁNH XE"
 
 msgid "SHOW TRACKBALL ICON"
-msgstr ""
+msgstr "HIỂN THỊ BIỂU TƯỢNG BI LĂN"
 
 msgid "SHOW SPINNER ICON"
-msgstr ""
+msgstr "HIỂN THỊ BIỂU TƯỢNG XOAY"
 
 msgid "SHOW FILENAMES INSTEAD"
 msgstr "HIỂN THỊ TÊN TỆP THAY THẾ"
@@ -3197,7 +3197,7 @@ msgid "PREFERED REGION"
 msgstr "KHU VỰC ƯU TIÊN"
 
 msgid "OVERWRITE NAMES"
-msgstr ""
+msgstr "GHI ĐÈ TÊN"
 
 msgid "OVERWRITE DESCRIPTIONS"
 msgstr "GHI ĐÈ MÔ TẢ"
@@ -3362,7 +3362,7 @@ msgid "VIEWER PASSWORD"
 msgstr "MẬT KHẨU NGƯỜI XEM"
 
 msgid "FIND SIMILAR GAMES..."
-msgstr "TÌM TRÒ CHƠI TƯƠNG TỰ..."
+msgstr "TÌM TRÒ CHƠI TƯƠNG TỰ…"
 
 msgid "DELETE ITEM"
 msgstr "XÓA MỤC"
@@ -3407,7 +3407,7 @@ msgid "FAVORITES"
 msgstr "ƯA THÍCH"
 
 msgid "ADD TO CUSTOM COLLECTION..."
-msgstr "THÊM VÀO BỘ SƯU TẬP TÙY CHỈNH..."
+msgstr "THÊM VÀO BỘ SƯU TẬP TÙY CHỈNH…"
 
 msgid "DELETE COLLECTION"
 msgstr "XOÁ BỘ SƯU TẬP"
@@ -3879,10 +3879,10 @@ msgid "STEERING WHEEL"
 msgstr "VÔ LĂNG"
 
 msgid "TRACKBALL"
-msgstr ""
+msgstr "BI LĂN"
 
 msgid "SPINNER"
-msgstr ""
+msgstr "XOAY"
 
 msgid "HAVING MEDIAS"
 msgstr "CÓ PHƯƠNG TIỆN"
@@ -3966,10 +3966,10 @@ msgid "wheel games"
 msgstr "trò chơi bánh xe"
 
 msgid "trackball games"
-msgstr ""
+msgstr "trò chơi bi lăn"
 
 msgid "spinner games"
-msgstr ""
+msgstr "trò chơi xoay"
 
 msgid "collections"
 msgstr "bộ sưu tập"
@@ -3994,7 +3994,7 @@ msgid_plural "This collection contains %i games, including: %s"
 msgstr[0] "Bộ sưu tập này chứa %i trò chơi, bao gồm: %s"
 
 msgid "Searching for devices..."
-msgstr "Đang tìm thiết bị..."
+msgstr "Đang tìm thiết bị…"
 
 msgid "FORMATTING DEVICE"
 msgstr "ĐANG ĐỊNH DẠNG THIẾT BỊ"
@@ -4027,10 +4027,10 @@ msgid "DISLIKED"
 msgstr ""
 
 msgid "Loading system config..."
-msgstr "Đang tải cấu hình hệ thống..."
+msgstr "Đang tải cấu hình hệ thống…"
 
 msgid "SAVING METADATA. PLEASE WAIT..."
-msgstr "ĐANG LƯU METADATA. VUI LÒNG CHÒ..."
+msgstr "ĐANG LƯU METADATA. VUI LÒNG CHÒ…"
 
 msgid "FILENAME, ASCENDING"
 msgstr "TÊN TỆP, TĂNG DẦN"
@@ -4426,7 +4426,7 @@ msgid "ENABLED"
 msgstr "BẬT"
 
 msgid "WORKING..."
-msgstr "ĐANG LÀM VIỆC..."
+msgstr "ĐANG LÀM VIỆC…"
 
 msgid "accept"
 msgstr "chấp nhận"
@@ -4500,3 +4500,88 @@ msgstr[0] "%d phút trước"
 msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d giây trước"
+
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
+msgid "ENABLE RECOIL"
+msgstr ""
+
+msgid "RECOIL STRENGTH"
+msgstr ""
+
+msgid "RAPID FIRE DELAY"
+msgstr ""
+
+msgid "attract mode"
+msgstr ""
+
+msgid "power save"
+msgstr ""
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
+
+msgid "DEBUG BOOT"
+msgstr ""
+
+msgid "Boot with default settings and no saved overlay. Restart required."
+msgstr ""
+
+msgid "FAILED TO CHANGE DEBUG BOOT SETTING"
+msgstr ""
+
+msgid "RIGHT ANALOG STICK CHANGES VOLUME"
+msgstr ""
+
+msgid "Move the right stick up/down to raise or lower the audio volume."
+msgstr ""
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr ""
+
+msgid "UNLIMITED"
+msgstr ""
+
+msgid "Maximum depth scanned inside each ROM folder, to ignore subfolders with many files."
+msgstr ""
+
+msgid "TEXTURE DISK CACHE"
+msgstr ""
+
+msgid "TEXTURE DISK CACHE SIZE"
+msgstr ""
+
+msgid "VIDEO VOLUME"
+msgstr ""
+
+msgid "ALREADY CONNECTED"
+msgstr ""
+
+#, c-format
+msgid "UNABLE TO CONNECT TO '%s'"
+msgstr ""
+
+msgid "WI-FI NETWORKS"
+msgstr ""
+
+msgid "ADD A WI-FI NETWORK"
+msgstr ""
+
+msgid "USE"
+msgstr ""
+
+msgid "Requests limit exceeded"
+msgstr ""

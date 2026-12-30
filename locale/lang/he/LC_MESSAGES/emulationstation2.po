@@ -447,7 +447,7 @@ msgid "MOVE"
 msgstr ""
 
 msgid "Loading..."
-msgstr "טוען..."
+msgstr "טוען…"
 
 msgid "CLOSE"
 msgstr "סגור"
@@ -3319,7 +3319,7 @@ msgid "VIEWER PASSWORD"
 msgstr ""
 
 msgid "FIND SIMILAR GAMES..."
-msgstr "מציאת משחקים דומים..."
+msgstr "מציאת משחקים דומים…"
 
 msgid "DELETE ITEM"
 msgstr "מחיקת פריט"
@@ -3364,7 +3364,7 @@ msgid "FAVORITES"
 msgstr "מועדפים"
 
 msgid "ADD TO CUSTOM COLLECTION..."
-msgstr "הוסף לאוסף מותאם אישית..."
+msgstr "הוסף לאוסף מותאם אישית…"
 
 msgid "DELETE COLLECTION"
 msgstr "מחיקת אוסף"
@@ -3457,7 +3457,7 @@ msgid "random"
 msgstr "אקראי"
 
 msgid "START SCREENSAVER AFTER"
-msgstr "התחל שומר מסך לאחר..."
+msgstr "התחל שומר מסך לאחר…"
 
 msgid "SCREENSAVER TYPE"
 msgstr "סוג שומר המסך"
@@ -4481,3 +4481,88 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
+
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
+msgid "ENABLE RECOIL"
+msgstr ""
+
+msgid "RECOIL STRENGTH"
+msgstr ""
+
+msgid "RAPID FIRE DELAY"
+msgstr ""
+
+msgid "attract mode"
+msgstr ""
+
+msgid "power save"
+msgstr ""
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
+
+msgid "DEBUG BOOT"
+msgstr ""
+
+msgid "Boot with default settings and no saved overlay. Restart required."
+msgstr ""
+
+msgid "FAILED TO CHANGE DEBUG BOOT SETTING"
+msgstr ""
+
+msgid "RIGHT ANALOG STICK CHANGES VOLUME"
+msgstr ""
+
+msgid "Move the right stick up/down to raise or lower the audio volume."
+msgstr ""
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr ""
+
+msgid "UNLIMITED"
+msgstr ""
+
+msgid "Maximum depth scanned inside each ROM folder, to ignore subfolders with many files."
+msgstr ""
+
+msgid "TEXTURE DISK CACHE"
+msgstr ""
+
+msgid "TEXTURE DISK CACHE SIZE"
+msgstr ""
+
+msgid "VIDEO VOLUME"
+msgstr ""
+
+msgid "ALREADY CONNECTED"
+msgstr ""
+
+#, c-format
+msgid "UNABLE TO CONNECT TO '%s'"
+msgstr ""
+
+msgid "WI-FI NETWORKS"
+msgstr ""
+
+msgid "ADD A WI-FI NETWORK"
+msgstr ""
+
+msgid "USE"
+msgstr ""
+
+msgid "Requests limit exceeded"
+msgstr ""

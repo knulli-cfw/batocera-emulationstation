@@ -447,7 +447,7 @@ msgid "MOVE"
 msgstr "MOVE"
 
 msgid "Loading..."
-msgstr "Loading..."
+msgstr "Loading…"
 
 msgid "CLOSE"
 msgstr "CLOSE"
@@ -3350,7 +3350,7 @@ msgid "VIEWER PASSWORD"
 msgstr "VIEWER PASSWORD"
 
 msgid "FIND SIMILAR GAMES..."
-msgstr "FIND SIMILAR GAMES..."
+msgstr "FIND SIMILAR GAMES…"
 
 msgid "DELETE ITEM"
 msgstr "DELETE ITEM"
@@ -3378,7 +3378,7 @@ msgid "WRITE"
 msgstr "WRITE"
 
 msgid "PLACE A TAG ON THE WRITER..."
-msgstr "PLACE A TAG ON THE WRITER..."
+msgstr "PLACE A TAG ON THE WRITER…"
 
 msgid "THE TAG WAS WRITTEN SUCCESSFULLY"
 msgstr "THE TAG WAS WRITTEN SUCCESSFULLY"
@@ -3398,7 +3398,7 @@ msgid "FAVORITES"
 msgstr "FAVOURITES"
 
 msgid "ADD TO CUSTOM COLLECTION..."
-msgstr "ADD TO CUSTOM COLLECTION..."
+msgstr "ADD TO CUSTOM COLLECTION…"
 
 msgid "DELETE COLLECTION"
 msgstr "DELETE COLLECTION"
@@ -3987,7 +3987,7 @@ msgstr[0] "This collection contains %i game: %s"
 msgstr[1] "This collection contains %i games, including: %s"
 
 msgid "Searching for devices..."
-msgstr "Searching for devices..."
+msgstr "Searching for devices…"
 
 msgid "FORMATTING DEVICE"
 msgstr "FORMATTING DEVICE"
@@ -4020,7 +4020,7 @@ msgid "DISLIKED"
 msgstr ""
 
 msgid "Loading system config..."
-msgstr "Loading system config..."
+msgstr "Loading system config…"
 
 msgid "SAVING METADATA. PLEASE WAIT..."
 msgstr ""
@@ -4187,7 +4187,7 @@ msgstr "START"
 
 msgctxt "joystick"
 msgid "SELECT"
-msgstr "SELEC"
+msgstr "SELECT"
 
 msgctxt "joystick"
 msgid "D-PAD UP"
@@ -4421,7 +4421,7 @@ msgid "ENABLED"
 msgstr "ENABLED"
 
 msgid "WORKING..."
-msgstr "WORKING..."
+msgstr "WORKING…"
 
 msgid "accept"
 msgstr "accept"
@@ -4501,3 +4501,88 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d second ago"
 msgstr[1] "%d seconds ago"
+
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
+msgid "ENABLE RECOIL"
+msgstr ""
+
+msgid "RECOIL STRENGTH"
+msgstr ""
+
+msgid "RAPID FIRE DELAY"
+msgstr ""
+
+msgid "attract mode"
+msgstr ""
+
+msgid "power save"
+msgstr ""
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
+
+msgid "DEBUG BOOT"
+msgstr ""
+
+msgid "Boot with default settings and no saved overlay. Restart required."
+msgstr ""
+
+msgid "FAILED TO CHANGE DEBUG BOOT SETTING"
+msgstr ""
+
+msgid "RIGHT ANALOG STICK CHANGES VOLUME"
+msgstr ""
+
+msgid "Move the right stick up/down to raise or lower the audio volume."
+msgstr ""
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr ""
+
+msgid "UNLIMITED"
+msgstr ""
+
+msgid "Maximum depth scanned inside each ROM folder, to ignore subfolders with many files."
+msgstr ""
+
+msgid "TEXTURE DISK CACHE"
+msgstr ""
+
+msgid "TEXTURE DISK CACHE SIZE"
+msgstr ""
+
+msgid "VIDEO VOLUME"
+msgstr ""
+
+msgid "ALREADY CONNECTED"
+msgstr ""
+
+#, c-format
+msgid "UNABLE TO CONNECT TO '%s'"
+msgstr ""
+
+msgid "WI-FI NETWORKS"
+msgstr ""
+
+msgid "ADD A WI-FI NETWORK"
+msgstr ""
+
+msgid "USE"
+msgstr ""
+
+msgid "Requests limit exceeded"
+msgstr ""

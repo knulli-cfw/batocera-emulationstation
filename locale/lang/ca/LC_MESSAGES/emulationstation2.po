@@ -332,7 +332,7 @@ msgid "PAIR A BLUETOOTH DEVICE"
 msgstr "APARELLAR UN DISPOSITIU BLUETOOTH"
 
 msgid "CANCEL"
-msgstr "CANCEL·LA"
+msgstr "CANCEL·LAR"
 
 msgid "SCANNING BLUETOOTH"
 msgstr "ESCANEJANT BLUETOOTH"
@@ -431,10 +431,10 @@ msgid "SAO PAULO"
 msgstr "SAO PAULO"
 
 msgid "CUSTOM"
-msgstr ""
+msgstr "PERSONALITZAT"
 
 msgid "CUSTOM RELAY SERVER"
-msgstr ""
+msgstr "SERVIDOR DE RETRANSMISSIÓ PERSONALITZAT"
 
 msgid "BACK"
 msgstr "ENRERE"
@@ -449,10 +449,10 @@ msgid "MOVE"
 msgstr "MOURE"
 
 msgid "Loading..."
-msgstr "Carregant..."
+msgstr "Carregant…"
 
 msgid "CLOSE"
-msgstr "TANCA"
+msgstr "TANCAR"
 
 msgid "ZOOM"
 msgstr "ZOOM"
@@ -479,7 +479,7 @@ msgid "VIDEO DRIVER"
 msgstr "CONTROLADOR DE VIDEO"
 
 msgid "BLUETOOTH DEVICE LIST"
-msgstr ""
+msgstr "LLISTA DE DISPOSITIUS BLUETOOTH"
 
 msgid "REMOVE ALL"
 msgstr "DESVINCULAR TOT"
@@ -488,7 +488,7 @@ msgid "NO BLUETOOTH DEVICES FOUND"
 msgstr "NO S’HA TROBAT CAP DISPOSITIU BLUETOOTH"
 
 msgid " (Connected)"
-msgstr ""
+msgstr " (Connectat)"
 
 msgid "REMOVE"
 msgstr "DESINSTAL·LAR"
@@ -504,28 +504,28 @@ msgid "ARE YOU SURE YOU WANT TO REMOVE '%s' ?"
 msgstr "ESTEU SEGURS DE VOLER ELIMINAR ‘%s’?"
 
 msgid "DEVICE OPTIONS"
-msgstr ""
+msgstr "OPCIONS DE DISPOSITIU"
 
 msgid "DISCONNECT"
-msgstr ""
+msgstr "DESCONNECTAR"
 
 msgid "CONNECT"
-msgstr ""
+msgstr "CONNECTAR"
 
 msgid "FORGET"
-msgstr ""
+msgstr "OBLIDAR"
 
 #, c-format
 msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
-msgstr ""
+msgstr "ESTÀS SEGUR DE VOLER OBLIDAR ‘%s’?"
 
 #, c-format
 msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s' ?"
-msgstr ""
+msgstr "ESTÀS SEGUR DE VOLER CONNECTAR ‘%s’?"
 
 #, c-format
 msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s' ?"
-msgstr ""
+msgstr "ESTÀS SEGUR DE VOLER DESCONNECTAR ‘%s’?"
 
 msgid "NO MISSING BIOS FILES"
 msgstr "NO FALTEN ARXIUS DE BIOS"
@@ -710,7 +710,7 @@ msgid "BLUETOOTH"
 msgstr "BLUETOOTH"
 
 msgid "ENABLE BLUETOOTH"
-msgstr ""
+msgstr "ENCENDRE BLUETOOTH"
 
 msgid "PAIR BLUETOOTH PADS AUTOMATICALLY"
 msgstr "ENLLAÇAR COMANDAMENTS BLUETOOTH AUTOMÀTICAMENT"
@@ -736,7 +736,7 @@ msgid "DISPLAY OPTIONS"
 msgstr "OPCIONS DE VISUALITZACIÓ"
 
 msgid "SHOW CONTROLLER NOTIFICATIONS"
-msgstr ""
+msgstr "MOSTRAR NOTIFICACIONS DE COMANDAMENT"
 
 msgid "SHOW CONTROLLER ACTIVITY"
 msgstr "MOSTRAR L'ACTIVITAT DEL COMANDAMENT"
@@ -922,7 +922,7 @@ msgid "BORDER SIZE"
 msgstr "MIDA DEL BORDE"
 
 msgid "AUTO"
-msgstr "AUTO"
+msgstr "AUTOMÀTIC"
 
 msgid "THIN"
 msgstr "FI"
@@ -961,7 +961,7 @@ msgid "BLUE"
 msgstr "BLAU"
 
 msgid "BORDER RATIO"
-msgstr ""
+msgstr "RELACIÓ DE LA VORA"
 
 msgid "CAMERA CONTRAST"
 msgstr "CONTRAST DE CÀMERA"
@@ -1045,13 +1045,13 @@ msgid "INPUT MANUALLY"
 msgstr "TECLEJAR MANUALMENT"
 
 msgid "NO WI-FI NETWORKS FOUND"
-msgstr "NO S’HA TROBAR CAP XARXA WIFI"
+msgstr "NO S’HA TROBAR CAP XARXA WI-FI"
 
 msgid "SEARCHING WI-FI NETWORKS"
-msgstr "BUSCANT XARXES WIFI"
+msgstr "BUSCANT XARXES WI-FI"
 
 msgid "DISPLAY SETTINGS"
-msgstr ""
+msgstr "AJUSTOS DE PANTALLA"
 
 msgid "SYNCHRONIZATION ALREADY RUNNING."
 msgstr ""
@@ -1507,10 +1507,10 @@ msgid "SELECT ACTIONS TO CHANGE"
 msgstr "SELECCIONA LES ACCIONS A CANVIAR"
 
 msgid "SAVE"
-msgstr "DESA"
+msgstr "DESAR"
 
 msgid "DELETE"
-msgstr "ESBORRA"
+msgstr "ESBORRAR"
 
 msgid "PLAYER 1"
 msgstr "JUGADOR 1"
@@ -1558,13 +1558,13 @@ msgid "fade"
 msgstr "esvair"
 
 msgid "fast fade"
-msgstr ""
+msgstr "esvaïment ràpid"
 
 msgid "slide"
 msgstr "lliscar"
 
 msgid "fast slide"
-msgstr ""
+msgstr "lliscat ràpid"
 
 msgid "fade & slide"
 msgstr "esvair i lliscar"
@@ -1606,37 +1606,37 @@ msgid "Cpu feature"
 msgstr "Característica del processador"
 
 msgid "Available Memory"
-msgstr ""
+msgstr "Memòria disponible"
 
 msgid "Display Resolution"
-msgstr ""
+msgstr "Resolució de pantalla"
 
 msgid "Display Refresh Rate"
-msgstr ""
+msgstr "Freqüència de mostratge de pantalla"
 
 msgid "OpenGL Driver Version"
-msgstr ""
+msgstr "Versió de controlador OpenGL"
 
 msgid "Vulkan Driver Name"
-msgstr ""
+msgstr "Nom de controlador Vulkan"
 
 msgid "Vulkan Driver Version"
-msgstr ""
+msgstr "Versió de controlador Vulkan"
 
 msgid "Data Partition Format"
-msgstr ""
+msgstr "Format de partició de dades"
 
 msgid "Data Partition Available Space"
-msgstr ""
+msgstr "Espai lliure a la partició de dades"
 
 msgid "Network IP Address"
-msgstr ""
+msgstr "Adreça IP de xarxa"
 
 msgid "UEFI Boot"
-msgstr ""
+msgstr "Arrencada UEFI"
 
 msgid "Secure Boot"
-msgstr ""
+msgstr "Arrencada segura"
 
 msgctxt "game_options"
 msgid "SHARP-BILINEAR-SIMPLE"
@@ -1708,7 +1708,7 @@ msgid "GAME COLLECTION SETTINGS"
 msgstr "CONFIGURACIÓ DE COL·LECCIONS DE JOCS"
 
 msgid "SOUND SETTINGS"
-msgstr "PARÀMETRES DEL SO"
+msgstr "PARÀMETRES DE SO"
 
 msgid "NETWORK SETTINGS"
 msgstr "PARÀMETRES DE LA XARXA"
@@ -1750,43 +1750,43 @@ msgid "SERVICES"
 msgstr "SERVEIS"
 
 msgid "DMD"
-msgstr ""
+msgstr "DMD"
 
 msgid "SERVER"
-msgstr ""
+msgstr "SERVIDOR"
 
 msgid "DMDSERVER (for real dmd)"
-msgstr ""
+msgstr "DMDSERVER (per a dmd real)"
 
 msgid "SIMULATOR (for web dmd)"
-msgstr ""
+msgstr "SIMULADOR (per a web dmd)"
 
 msgid "dmd server"
-msgstr ""
+msgstr "servidor dmd"
 
 msgid "FORMAT"
-msgstr ""
+msgstr "FORMAT"
 
 msgid "dmd matrix size"
-msgstr ""
+msgstr "tamany matriu dmd"
 
 msgid "DMDSERVER stopped"
-msgstr ""
+msgstr "DMDSERVER parat"
 
 msgid "DMDSERVER restarted"
-msgstr ""
+msgstr "DMDSERVER reiniciat"
 
 msgid "DMDSERVER started"
-msgstr ""
+msgstr "DMDSERVER encès"
 
 msgid "MULTISCREENS"
-msgstr ""
+msgstr "MULTIPLES PANTALLES"
 
 msgid "BACKGLASS / INFORMATION SCREEN"
-msgstr ""
+msgstr "BACKGLASS / PANTALLA D’INFORMACIÓ"
 
 msgid "THEME"
-msgstr ""
+msgstr "TEMA"
 
 msgid "VIDEO OUTPUT"
 msgstr "SORTIDA DE VÍDEO"
@@ -1795,10 +1795,10 @@ msgid "VIDEO MODE"
 msgstr "MODE DE VÍDEO"
 
 msgid "Sets the display's resolution."
-msgstr ""
+msgstr "Estableix la resolució de pantalla."
 
 msgid "ROTATION"
-msgstr ""
+msgstr "ROTACIÓ"
 
 msgid "0 DEGREES"
 msgstr "0 GRAUS"
@@ -1816,7 +1816,7 @@ msgid "SCREEN ROTATION"
 msgstr "ROTACIÓ DE LA PANTALLA"
 
 msgid "DMD SCREEN"
-msgstr ""
+msgstr "PANTALLA DMD"
 
 msgid "FRONTEND DEVELOPER OPTIONS"
 msgstr "OPCIONS DE DESENVOLUPADOR D'INTERFÍCIE"
@@ -1910,7 +1910,7 @@ msgid "RESET FILE EXTENSIONS"
 msgstr "REINICIAR EXTENSIONS D'ARXIU"
 
 msgid "Reset customized file extensions filters to default."
-msgstr ""
+msgstr "Restablir filtres d’extensió d’arxiu per defecte."
 
 msgid "REDETECT ALL GAMES' LANG/REGION"
 msgstr "RE-DETECTAR TOTS ELS IDIOMES/REGIONS DELS JOCS"
@@ -1922,19 +1922,19 @@ msgid "CLEAR CACHES"
 msgstr "NETEJAR MEMÒRIA CAU"
 
 msgid "MENU FONT SCALE"
-msgstr ""
+msgstr "MIDA DE FONT DEL MENÚ"
 
 msgid "FONT SCALE"
-msgstr ""
+msgstr "MIDA DE FONT"
 
 msgid "THEME FONT SCALE"
-msgstr ""
+msgstr "MIDA DE FONT DEL TEMA"
 
 msgid "FULL SCREEN MENUS"
-msgstr ""
+msgstr "MENÚS DE PANTALLA COMPLETA"
 
 msgid "FORCE SMALL SCREEN THEMING"
-msgstr ""
+msgstr "FORÇAR TEMES DE FONT PETITA"
 
 msgid "DATA MANAGEMENT"
 msgstr "ADMINISTRADOR DE DADES"
@@ -2020,10 +2020,10 @@ msgid "GUN MOVE TOLERENCE"
 msgstr "TOLERÀNCIA DE MOVIMENT DE LA PISTOLA"
 
 msgid "ENABLE PS3 CONTROLLER SUPPORT"
-msgstr ""
+msgstr "HABILITAR SUPORT DE COMANDAMENT DE PS3"
 
 msgid "Might have negative impact on security."
-msgstr ""
+msgstr "Podria arribar a ser insegur."
 
 msgid "ENABLE HID JOYSTICK DRIVERS"
 msgstr "HABILITAR CONTROLADORS DE PALANCA HID"
@@ -2058,7 +2058,7 @@ msgid "THREADED LOADING"
 msgstr "CÀRREGA PER FILS"
 
 msgid "ASYNC IMAGE LOADING"
-msgstr "CÀRREGA D'IMATGES ASSÍNCRONA"
+msgstr "CÀRREGA D'IMATGES ASÍNCRONA"
 
 msgid "OPTIMIZE IMAGES VRAM USE"
 msgstr "OPTIMITZAR L'ÚS DE LA VRAM PER IMATGES"
@@ -2185,7 +2185,7 @@ msgid "Do you want to proceed?"
 msgstr "Vol procedir?"
 
 msgid "KODI SETTINGS"
-msgstr "PARÀMETRES DEL KODI"
+msgstr "PARÀMETRES DE KODI"
 
 msgid "ENABLE KODI"
 msgstr "HABILITA EL KODI"
@@ -2279,7 +2279,7 @@ msgid "CPU CLOCK RATE"
 msgstr ""
 
 msgid "LED HARDWARE"
-msgstr ""
+msgstr "LED DE MAQUINARI"
 
 msgid "ENABLE LED"
 msgstr "HABILITAR LED"
@@ -2300,7 +2300,7 @@ msgid "PULSE"
 msgstr "PULSE"
 
 msgid "LED BRIGHTNESS"
-msgstr ""
+msgstr "BRILLANTOR DEL LED"
 
 msgid "STORAGE"
 msgstr "EMMAGATZEMATGE"
@@ -2393,10 +2393,10 @@ msgid "UPDATE GAMELISTS"
 msgstr "ACTUALITZAR GAMELISTS"
 
 msgid "ACCOUNTS"
-msgstr ""
+msgstr "COMPTE"
 
 msgid "BIOS SETTINGS"
-msgstr ""
+msgstr "AJUSTOS DE BIOS"
 
 msgid "SAVESTATES"
 msgstr "ESTATS DESATS"
@@ -2662,19 +2662,19 @@ msgid "SHOW MANUAL ICON"
 msgstr "MOSTRAR ICONA MANUAL"
 
 msgid "SHOW RETROACHIEVEMENTS ICON"
-msgstr ""
+msgstr "MOSTRAR ICONA DE TROFEUS"
 
 msgid "SHOW GUN ICON"
-msgstr ""
+msgstr "MOSTRAR ICONA DE PISTOLA"
 
 msgid "SHOW WHEEL ICON"
-msgstr ""
+msgstr "MOSTRAR ICONA DE VOLANT"
 
 msgid "SHOW TRACKBALL ICON"
-msgstr ""
+msgstr "MOSTRAR ICONA DE TRACKBALL"
 
 msgid "SHOW SPINNER ICON"
-msgstr ""
+msgstr "MOSTRAR ICONA DE SPINNER"
 
 msgid "SHOW FILENAMES INSTEAD"
 msgstr "MOSTRAR NOM D’ARXIU ENLLOC DEL NOM DEL JOC"
@@ -2728,7 +2728,7 @@ msgid "ICON AND TEXT"
 msgstr "ICONA I TEXT"
 
 msgid "SHOW FOLDERS FIRST"
-msgstr ""
+msgstr "MOSTRAR CARPETES PRIMER"
 
 msgid "IGNORE LEADING ARTICLES WHEN SORTING"
 msgstr "IGNORAR ARTICLES DETERMINATS A L'ORDENAR"
@@ -2827,10 +2827,10 @@ msgid "NOW PLAYING"
 msgstr "REPRODUÏNT ARA"
 
 msgid "REMOVE CURRENT SONG FROM THE FAVORITES PLAYLIST"
-msgstr "ESBORRA LA CANÇÓ ACTUAL DE LA LLISTA DE FAVORITS"
+msgstr "ESBORRAR LA CANÇÓ ACTUAL DE LA LLISTA DE FAVORITS"
 
 msgid "SAVE CURRENT SONG TO THE FAVORITES PLAYLIST"
-msgstr "DESA LA CANÇÓ ACTUAL A LA LLISTA DE FAVORITS"
+msgstr "DESAR LA CANÇÓ ACTUAL A LA LLISTA DE FAVORITS"
 
 msgid "LAUNCH SCREENSAVER"
 msgstr "INICIAR ESTALVI DE PANTALLA"
@@ -2916,10 +2916,10 @@ msgid "INTERNAL RESOLUTION"
 msgstr "RESOLUCIÓ INTERNA"
 
 msgid "EDIT PADTOKEY PROFILE"
-msgstr "EDITAR PERFIL PAD-A-TECLA"
+msgstr "EDITAR PERFIL COMANDAMENT-A-TECLA"
 
 msgid "CREATE PADTOKEY PROFILE"
-msgstr "CREAR PERFIL PAD-A-TECLA"
+msgstr "CREAR PERFIL COMANDAMENT-A-TECLA"
 
 msgid "LAUNCH THIS GAME AT STARTUP"
 msgstr "INICIAR AQUEST JOC EN INICIAR EL SISTEMA"
@@ -3210,7 +3210,7 @@ msgid "PREFERED REGION"
 msgstr "REGIÓ PREFERENT"
 
 msgid "OVERWRITE NAMES"
-msgstr ""
+msgstr "SOBRESCRIURE NOMS"
 
 msgid "OVERWRITE DESCRIPTIONS"
 msgstr "SOBREESCRIURE DESCRIPCIONS"
@@ -3243,7 +3243,7 @@ msgid "MANUAL"
 msgstr "MANUAL"
 
 msgid "PADTOKEY SETTINGS"
-msgstr "AJUSTOS PAD-A-TECLA"
+msgstr "AJUSTOS COMANDAMENT-A-TECLA"
 
 msgid "MANUAL SCRAPE"
 msgstr "OBTENCIÓ MANUAL D’INFORMACIÓ DE JOCS"
@@ -3252,7 +3252,7 @@ msgid "INCLUDED SCRAPERS"
 msgstr "SERVIDORS D’INFORMACIÓ DE JOCS"
 
 msgid "SCREENSCRAPER"
-msgstr "OBTENIR INFORMACIÓ DE JOCS"
+msgstr "SCREENSCRAPER"
 
 msgid "USERNAME"
 msgstr "USUARI"
@@ -3290,7 +3290,7 @@ msgid "FAVORITE SONGS"
 msgstr "CANÇONS FAVORITES"
 
 msgid "EDIT METADATA"
-msgstr "EDITA LES METADADES"
+msgstr "EDICIÓ DE METADADES"
 
 msgid "TAGS"
 msgstr "ETIQUETES"
@@ -3424,7 +3424,7 @@ msgid "FAVORITES"
 msgstr "FAVORITS"
 
 msgid "ADD TO CUSTOM COLLECTION..."
-msgstr "AFEGIR A COL·LECCIÓ PERSONALITZADA …"
+msgstr "AFEGIR A COL·LECCIÓ PERSONALITZADA…"
 
 msgid "DELETE COLLECTION"
 msgstr "ELIMINAR COL·LECCIÓ"
@@ -3800,7 +3800,7 @@ msgstr "FAVORIT"
 
 #, c-format
 msgid "Back to %s"
-msgstr ""
+msgstr "Tornar a %s"
 
 msgid "No Entries Found"
 msgstr "No s'ha trobat cap entrada"
@@ -3902,16 +3902,16 @@ msgid "STEERING WHEEL"
 msgstr "VOLANT"
 
 msgid "TRACKBALL"
-msgstr ""
+msgstr "TRACKBALL"
 
 msgid "SPINNER"
-msgstr ""
+msgstr "SPINNER"
 
 msgid "HAVING MEDIAS"
-msgstr ""
+msgstr "TENEN IMATGES/VIDEOS"
 
 msgid "MISSING MEDIAS"
-msgstr ""
+msgstr "NO TENEN IMATGES/VIDEOS"
 
 msgid "THE EMULATOR EXITED UNEXPECTEDLY"
 msgstr "LA EMULACIÓ S'HA INTERROMPUT DE MANERA INESPERADA"
@@ -3944,7 +3944,7 @@ msgid "RETRY"
 msgstr "TORNA-HO A INTENTAR"
 
 msgid "SKIP"
-msgstr "OMET"
+msgstr "OMETRE"
 
 msgid "Downloading"
 msgstr "Descarregant"
@@ -3983,17 +3983,17 @@ msgid "vertical arcade"
 msgstr "arcade vertical"
 
 msgid "lightgun games"
-msgstr "jocs de pistola lightgun"
+msgstr "jocs de pistola de llum"
 
 # Maybe Wheel is like "roulette"?
 msgid "wheel games"
 msgstr "jocs de conducció"
 
 msgid "trackball games"
-msgstr ""
+msgstr "jocs de trackball"
 
 msgid "spinner games"
-msgstr ""
+msgstr "jocs de spinner"
 
 msgid "collections"
 msgstr "col·leccions"
@@ -4052,7 +4052,7 @@ msgid "DISLIKED"
 msgstr "NO AGRADAT"
 
 msgid "Loading system config..."
-msgstr "Carregant configuració de sistema..."
+msgstr "Carregant configuració de sistema…"
 
 msgid "SAVING METADATA. PLEASE WAIT..."
 msgstr "DESANT METADADES. SI US PLAU, ESPERA…"
@@ -4192,10 +4192,10 @@ msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
 msgstr "PREMEU UN BOTÓ DEL VOSTRE DISPOSITIU PER CONFIGURAR-LO."
 
 msgid "PRESS ESC TO CANCEL."
-msgstr ""
+msgstr "PRESSIONA ESC PER CANCEL·LAR."
 
 msgid "PRESS ESC OR A HOTKEY TO CANCEL."
-msgstr ""
+msgstr "PITJA ESC O UNA DREÇERA PER A CANCEL·LAR."
 
 msgctxt "joystick"
 msgid "NORTH"
@@ -4507,8 +4507,8 @@ msgstr "%d seg"
 #, c-format
 msgid "%d year ago"
 msgid_plural "%d years ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "fa %d any"
+msgstr[1] "fa %d anys"
 
 #, c-format
 msgid "%d day ago"
@@ -4533,3 +4533,90 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "fa %d segon"
 msgstr[1] "fa %d segons"
+
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
+msgid "ENABLE RECOIL"
+msgstr ""
+
+msgid "RECOIL STRENGTH"
+msgstr ""
+
+msgid "RAPID FIRE DELAY"
+msgstr ""
+
+msgid "attract mode"
+msgstr ""
+
+msgid "power save"
+msgstr ""
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
+
+msgid "DEBUG BOOT"
+msgstr ""
+
+msgid "Boot with default settings and no saved overlay. Restart required."
+msgstr ""
+
+msgid "FAILED TO CHANGE DEBUG BOOT SETTING"
+msgstr ""
+
+msgid "RIGHT ANALOG STICK CHANGES VOLUME"
+msgstr "LA PALANCA ANALÒGICA DRETA AJUSTA EL VOLUM"
+
+msgid "Move the right stick up/down to raise or lower the audio volume."
+msgstr "Mou la palanca dreta amunt/avall per apujar o abaixar el volum."
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr "PROFUNDITAT DE CARPETES A INDEXAR"
+
+msgid "UNLIMITED"
+msgstr "IL·LIMITAT"
+
+msgid "Maximum depth scanned inside each ROM folder, to ignore subfolders with many files."
+msgstr ""
+"Profunditat màxima a escanejar dins de cada carpeta de ROM, per ignorar les "
+"subcarpetes amb molts arxius."
+
+msgid "TEXTURE DISK CACHE"
+msgstr ""
+
+msgid "TEXTURE DISK CACHE SIZE"
+msgstr ""
+
+msgid "VIDEO VOLUME"
+msgstr ""
+
+msgid "ALREADY CONNECTED"
+msgstr "JA CONNECTAT"
+
+#, c-format
+msgid "UNABLE TO CONNECT TO '%s'"
+msgstr "NO S’HA POGUT CONNECTAR AMB ‘%s’"
+
+msgid "WI-FI NETWORKS"
+msgstr "XARXES WI-FI"
+
+msgid "ADD A WI-FI NETWORK"
+msgstr "AFEGIR UNA XARXA WI-FI"
+
+msgid "USE"
+msgstr "USAR"
+
+msgid "Requests limit exceeded"
+msgstr ""

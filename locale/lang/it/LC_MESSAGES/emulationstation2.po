@@ -447,7 +447,7 @@ msgid "MOVE"
 msgstr "SPOSTA"
 
 msgid "Loading..."
-msgstr "Caricamento..."
+msgstr "Caricamento…"
 
 msgid "CLOSE"
 msgstr "CHIUDI"
@@ -1042,10 +1042,10 @@ msgid "INPUT MANUALLY"
 msgstr "INSERISCI MANUALMENTE"
 
 msgid "NO WI-FI NETWORKS FOUND"
-msgstr "NESSUNA RETE WIFI TROVATA"
+msgstr "NESSUNA RETE WI-FI TROVATA"
 
 msgid "SEARCHING WI-FI NETWORKS"
-msgstr "RICERCA RETI WIFI"
+msgstr "RICERCA RETI WI-FI"
 
 msgid "DISPLAY SETTINGS"
 msgstr "IMPOSTAZIONI SCHERMO"
@@ -2657,10 +2657,10 @@ msgid "SHOW WHEEL ICON"
 msgstr "MOSTRA ICONA MANUBRIO"
 
 msgid "SHOW TRACKBALL ICON"
-msgstr ""
+msgstr "MOSTRA ICONA TRACKBALL"
 
 msgid "SHOW SPINNER ICON"
-msgstr ""
+msgstr "MOSTRA ICONA SPINNER"
 
 msgid "SHOW FILENAMES INSTEAD"
 msgstr "VISUALIZZA NOME FILE NELLE LISTE"
@@ -2944,7 +2944,7 @@ msgid "NO DRIVE SELECTED"
 msgstr "NESSUN DRIVE SELEZIONATO"
 
 msgid "Ejecting..."
-msgstr "Espulsione..."
+msgstr "Espulsione…"
 
 msgid "HOTKEYS"
 msgstr "HOTKEYS"
@@ -3361,7 +3361,7 @@ msgid "VIEWER PASSWORD"
 msgstr "PASSWORD SPETTATORE"
 
 msgid "FIND SIMILAR GAMES..."
-msgstr "CERCA GIOCHI SIMILI..."
+msgstr "CERCA GIOCHI SIMILI…"
 
 msgid "DELETE ITEM"
 msgstr "ELIMINA ELEMENTO"
@@ -3882,10 +3882,10 @@ msgid "STEERING WHEEL"
 msgstr "VOLANTE"
 
 msgid "TRACKBALL"
-msgstr ""
+msgstr "TRACKBALL"
 
 msgid "SPINNER"
-msgstr ""
+msgstr "SPINNER"
 
 msgid "HAVING MEDIAS"
 msgstr "MEDIAS PRESENTI"
@@ -3969,10 +3969,10 @@ msgid "wheel games"
 msgstr "giochi con volante"
 
 msgid "trackball games"
-msgstr ""
+msgstr "giochi trackball"
 
 msgid "spinner games"
-msgstr ""
+msgstr "giochi spinner"
 
 msgid "collections"
 msgstr "collezione"
@@ -3998,7 +3998,7 @@ msgstr[0] "Questa collezione contiene %i gioco: %s"
 msgstr[1] "Questa collezione contiene %i giochi, incluso: %s"
 
 msgid "Searching for devices..."
-msgstr "Ricerca controller..."
+msgstr "Ricerca controller…"
 
 msgid "FORMATTING DEVICE"
 msgstr "FORMATTAZIONE DRIVE"
@@ -4013,7 +4013,7 @@ msgid "A DRIVE IS ALREADY BEING FORMATTED."
 msgstr "IL DRIVE È GIÀ STATO FORMATTATO"
 
 msgid "Checking for latest upgrade script..."
-msgstr "Ricerca dell'ultimo script di upgrade..."
+msgstr "Ricerca dell'ultimo script di upgrade…"
 
 msgid "SLOW"
 msgstr "LENTO"
@@ -4031,10 +4031,10 @@ msgid "DISLIKED"
 msgstr "DISPIACIUTO"
 
 msgid "Loading system config..."
-msgstr "Caricamento configurazione di sistema..."
+msgstr "Caricamento configurazione di sistema…"
 
 msgid "SAVING METADATA. PLEASE WAIT..."
-msgstr "SALVATAGGIO METADATA, ASPETTA..."
+msgstr "SALVATAGGIO METADATA, ASPETTA…"
 
 msgid "FILENAME, ASCENDING"
 msgstr "NOME FILE, ASCENDENTE"
@@ -4344,7 +4344,7 @@ msgstr ""
 "Spara sui bersagli per calibrare"
 
 msgid "Reloaded the games list..."
-msgstr "Ricarica la lista dei giochi..."
+msgstr "Ricarica la lista dei giochi…"
 
 msgid "GAME DRIVE DETECTED"
 msgstr "DISCO GIOCO RILEVATO"
@@ -4368,7 +4368,7 @@ msgid "(This will also apply on future boots)"
 msgstr "(Questo verra' applicato anche ai prossimi riavvii)"
 
 msgid "Merge requested... Please wait."
-msgstr "Unione richiesta... Aspetta per favore."
+msgstr "Unione richiesta… Aspetta per favore."
 
 msgid "MERGE FAILED"
 msgstr "UNIONE FALLITA"
@@ -4383,7 +4383,7 @@ msgid "NO, IGNORE FOREVER"
 msgstr "NO< IGNORA PER SEMPRE"
 
 msgid "Adding drive to ignore list..."
-msgstr "Aggiungi drive alla lista da ignorare..."
+msgstr "Aggiungi drive alla lista da ignorare…"
 
 msgid "YES, MERGE DRIVE"
 msgstr "SI, UNISCI DRIVE"
@@ -4398,7 +4398,7 @@ msgid "(ALL EXISTING DATA WILL BE ERASED)"
 msgstr "(TUTTI I DATI ESISTENTI VERRANNO RIMOSSI)"
 
 msgid "Starting format process..."
-msgstr "Inizio processo di formattazione..."
+msgstr "Inizio processo di formattazione…"
 
 msgid "FORMAT FAILED"
 msgstr "FORMATTAZIONE FALLITA"
@@ -4433,7 +4433,7 @@ msgid "ENABLED"
 msgstr "ATTIVATO"
 
 msgid "WORKING..."
-msgstr "ATTENDERE..."
+msgstr "ATTENDERE…"
 
 msgid "accept"
 msgstr "accetta"
@@ -4513,3 +4513,91 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d secondo fa"
 msgstr[1] "%d secondi fa"
+
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
+msgid "ENABLE RECOIL"
+msgstr ""
+
+msgid "RECOIL STRENGTH"
+msgstr ""
+
+msgid "RAPID FIRE DELAY"
+msgstr ""
+
+msgid "attract mode"
+msgstr ""
+
+msgid "power save"
+msgstr ""
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
+
+msgid "DEBUG BOOT"
+msgstr ""
+
+msgid "Boot with default settings and no saved overlay. Restart required."
+msgstr ""
+
+msgid "FAILED TO CHANGE DEBUG BOOT SETTING"
+msgstr ""
+
+msgid "RIGHT ANALOG STICK CHANGES VOLUME"
+msgstr "ANALOGICO DESTRO CAMBIA IL VOLUME"
+
+msgid "Move the right stick up/down to raise or lower the audio volume."
+msgstr ""
+"Muovi l'analogico destri su/giu per aumentare o ridurre il volume audio."
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr "LIVELLO DIRECTORY DA INDICIZZARE"
+
+msgid "UNLIMITED"
+msgstr "ILLIMITATO"
+
+msgid "Maximum depth scanned inside each ROM folder, to ignore subfolders with many files."
+msgstr ""
+"Massimo livello scansionato dentro ogni cartella ROM, per ignorare i "
+"subfolders con molti files."
+
+msgid "TEXTURE DISK CACHE"
+msgstr ""
+
+msgid "TEXTURE DISK CACHE SIZE"
+msgstr ""
+
+msgid "VIDEO VOLUME"
+msgstr ""
+
+msgid "ALREADY CONNECTED"
+msgstr "GIA' CONNESSO"
+
+#, c-format
+msgid "UNABLE TO CONNECT TO '%s'"
+msgstr "NON RIESCO A CONNETERMI CON '%s'"
+
+msgid "WI-FI NETWORKS"
+msgstr "RETI WI-FI"
+
+msgid "ADD A WI-FI NETWORK"
+msgstr "AGGIUNGI UNA RETE WI-FI"
+
+msgid "USE"
+msgstr "USA"
+
+msgid "Requests limit exceeded"
+msgstr ""

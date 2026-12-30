@@ -430,10 +430,10 @@ msgid "SAO PAULO"
 msgstr "SAO PAULO"
 
 msgid "CUSTOM"
-msgstr ""
+msgstr "KUSTOM"
 
 msgid "CUSTOM RELAY SERVER"
-msgstr ""
+msgstr "KUSTOM SERVER RELAY"
 
 msgid "BACK"
 msgstr "KEMBALI"
@@ -448,7 +448,7 @@ msgid "MOVE"
 msgstr "PINDAH"
 
 msgid "Loading..."
-msgstr "Memuat..."
+msgstr "Memuat…"
 
 msgid "CLOSE"
 msgstr "TUTUP"
@@ -478,7 +478,7 @@ msgid "VIDEO DRIVER"
 msgstr "DRIVER VIDIO"
 
 msgid "BLUETOOTH DEVICE LIST"
-msgstr ""
+msgstr "DAFTAR PERANGKAT BLUETOOTH"
 
 msgid "REMOVE ALL"
 msgstr "HAPUS SEMUA"
@@ -487,7 +487,7 @@ msgid "NO BLUETOOTH DEVICES FOUND"
 msgstr "TIDAK DITEMUKAN PERANGKAT BLUETOOTH"
 
 msgid " (Connected)"
-msgstr ""
+msgstr " (Terhubung)"
 
 msgid "REMOVE"
 msgstr "HAPUS"
@@ -503,28 +503,28 @@ msgid "ARE YOU SURE YOU WANT TO REMOVE '%s' ?"
 msgstr "'%s' ANDA YAKIN INGIN MENGHAPUS?"
 
 msgid "DEVICE OPTIONS"
-msgstr ""
+msgstr "OPSI PERANGKAT"
 
 msgid "DISCONNECT"
-msgstr ""
+msgstr "PUTUSKAN"
 
 msgid "CONNECT"
-msgstr ""
+msgstr "SAMBUNGKAN"
 
 msgid "FORGET"
-msgstr ""
+msgstr "LUPAKAN"
 
 #, c-format
 msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
-msgstr ""
+msgstr "ANDA YAKIN INGIN MELUPAKAN '%s' ?"
 
 #, c-format
 msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s' ?"
-msgstr ""
+msgstr "ANDA YAKIN INGIN MENYAMBUNGKAN KE '%s' ?"
 
 #, c-format
 msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s' ?"
-msgstr ""
+msgstr "ANDA YAKIN INGIN MEMUTUS SAMBUNGAN '%s' ?"
 
 msgid "NO MISSING BIOS FILES"
 msgstr "TIDAK ADA FILE BIOS YANG HILANG"
@@ -533,7 +533,7 @@ msgid "MISSING BIOS CHECK"
 msgstr "PERIKSA BIOS HILANG"
 
 msgid "Installed systems"
-msgstr ""
+msgstr "Sistem diinstall"
 
 msgid "All"
 msgstr "SEMUA"
@@ -542,7 +542,7 @@ msgid "REFRESH"
 msgstr "SEGARKAN"
 
 msgid "refresh"
-msgstr ""
+msgstr "segarkan"
 
 msgid "NO MISSING BIOS"
 msgstr "TIDAK ADA BIOS YANG HILANG"
@@ -633,11 +633,11 @@ msgstr "TEMA SAAT INI"
 
 #, c-format
 msgid "%d of %d softcore points"
-msgstr ""
+msgstr "%d dari %d poin softcore"
 
 #, c-format
 msgid "%d of %d hardcore points"
-msgstr ""
+msgstr "%d dari %d poin hardcore"
 
 #, c-format
 msgid "%d%% (%d of %d)"
@@ -668,14 +668,14 @@ msgid "CONTROLLER & BLUETOOTH SETTINGS"
 msgstr "PENGATURAN CONTROLLER & BLUETOOTH"
 
 msgid "CONTROLLERS PRIORITY"
-msgstr ""
+msgstr "PRIORITAS KONTROLER"
 
 msgid "PLAYER ASSIGNMENTS"
 msgstr "TUGAS PEMAIN"
 
 #, c-format
 msgid "CONTROLLER #%i"
-msgstr ""
+msgstr "KONTROLER #%i"
 
 #, c-format
 msgid "P%i'S CONTROLLER"
@@ -709,7 +709,7 @@ msgid "BLUETOOTH"
 msgstr "BLUETOOTH"
 
 msgid "ENABLE BLUETOOTH"
-msgstr ""
+msgstr "NYALAKAN BLUETOOTH"
 
 msgid "PAIR BLUETOOTH PADS AUTOMATICALLY"
 msgstr "PASANGKAN PAD BLUETOOTH SECARA OTOMATIS"
@@ -735,7 +735,7 @@ msgid "DISPLAY OPTIONS"
 msgstr "TAMPILAN PILIHAN"
 
 msgid "SHOW CONTROLLER NOTIFICATIONS"
-msgstr ""
+msgstr "TAMPILKAN NOTIFIKASI KONTROLER"
 
 msgid "SHOW CONTROLLER ACTIVITY"
 msgstr "TAMPILKAN AKTIVITAS KONTROLER"
@@ -960,7 +960,7 @@ msgid "BLUE"
 msgstr "BIRU"
 
 msgid "BORDER RATIO"
-msgstr ""
+msgstr "RASIO TEPI"
 
 msgid "CAMERA CONTRAST"
 msgstr "KONTRAS KAMERA"
@@ -1050,7 +1050,7 @@ msgid "SEARCHING WI-FI NETWORKS"
 msgstr "MENCARI JARINGAN WI-FI"
 
 msgid "DISPLAY SETTINGS"
-msgstr ""
+msgstr "PENGATURAN LAYAR"
 
 msgid "SYNCHRONIZATION ALREADY RUNNING."
 msgstr ""
@@ -1481,10 +1481,10 @@ msgid "THIS GAME HAS NO ACHIEVEMENTS YET"
 msgstr "GAME INI BELUM MEMILIKI PRESTASI"
 
 msgid "Achievements (softcore)"
-msgstr ""
+msgstr "Capaian (softcore)"
 
 msgid "Achievements (hardcore)"
-msgstr ""
+msgstr "Capaian (hardcore)"
 
 #, c-format
 msgid "%d%% complete"
@@ -1557,13 +1557,13 @@ msgid "fade"
 msgstr "fade"
 
 msgid "fast fade"
-msgstr ""
+msgstr "memudar cepat"
 
 msgid "slide"
 msgstr "slide"
 
 msgid "fast slide"
-msgstr ""
+msgstr "geser cepat"
 
 msgid "fade & slide"
 msgstr "fade & slide"
@@ -1605,37 +1605,37 @@ msgid "Cpu feature"
 msgstr "Fitur CPU"
 
 msgid "Available Memory"
-msgstr ""
+msgstr "Memori Tersedia"
 
 msgid "Display Resolution"
-msgstr ""
+msgstr "Resolusi Layar"
 
 msgid "Display Refresh Rate"
-msgstr ""
+msgstr "Refresh Rate Layar"
 
 msgid "OpenGL Driver Version"
-msgstr ""
+msgstr "Versi Driver OpenGL"
 
 msgid "Vulkan Driver Name"
-msgstr ""
+msgstr "Nama Driver Vulkan"
 
 msgid "Vulkan Driver Version"
-msgstr ""
+msgstr "Versi Driver Vulkan"
 
 msgid "Data Partition Format"
-msgstr ""
+msgstr "Format Partisi Data"
 
 msgid "Data Partition Available Space"
-msgstr ""
+msgstr "Ruang Partisi Data Tersedia"
 
 msgid "Network IP Address"
-msgstr ""
+msgstr "Alamat IP Jaringan"
 
 msgid "UEFI Boot"
-msgstr ""
+msgstr "Boot UEFI"
 
 msgid "Secure Boot"
-msgstr ""
+msgstr "Secure Boot"
 
 msgctxt "game_options"
 msgid "SHARP-BILINEAR-SIMPLE"
@@ -1746,46 +1746,46 @@ msgid "ENTER THE CODE NOW TO UNLOCK"
 msgstr "MASUKKAN KODE UNTUK MEMBUKA"
 
 msgid "SERVICES"
-msgstr ""
+msgstr "LAYANAN"
 
 msgid "DMD"
-msgstr ""
+msgstr "DMD"
 
 msgid "SERVER"
-msgstr ""
+msgstr "SERVER"
 
 msgid "DMDSERVER (for real dmd)"
-msgstr ""
+msgstr "DMDSERVER (untuk dmd asli)"
 
 msgid "SIMULATOR (for web dmd)"
-msgstr ""
+msgstr "SIMULATOR (untuk dmd web)"
 
 msgid "dmd server"
-msgstr ""
+msgstr "server dmd"
 
 msgid "FORMAT"
-msgstr ""
+msgstr "FORMAT"
 
 msgid "dmd matrix size"
-msgstr ""
+msgstr "ukuran matrix dmd"
 
 msgid "DMDSERVER stopped"
-msgstr ""
+msgstr "DMDSERVER terhenti"
 
 msgid "DMDSERVER restarted"
-msgstr ""
+msgstr "DMDSERVER dimulai ulang"
 
 msgid "DMDSERVER started"
-msgstr ""
+msgstr "DMDSERVER dimulai"
 
 msgid "MULTISCREENS"
-msgstr ""
+msgstr "MULTILAYAR"
 
 msgid "BACKGLASS / INFORMATION SCREEN"
-msgstr ""
+msgstr "BACKGLASS / LAYAR INFO"
 
 msgid "THEME"
-msgstr ""
+msgstr "TEMA"
 
 msgid "VIDEO OUTPUT"
 msgstr "KELUARAN VIDEO"
@@ -1794,10 +1794,10 @@ msgid "VIDEO MODE"
 msgstr "MODE VIDEO"
 
 msgid "Sets the display's resolution."
-msgstr ""
+msgstr "Atur resolusi layer."
 
 msgid "ROTATION"
-msgstr ""
+msgstr "ROTASI"
 
 msgid "0 DEGREES"
 msgstr "0 DERAJAT"
@@ -1815,7 +1815,7 @@ msgid "SCREEN ROTATION"
 msgstr "ROTASI LAYAR"
 
 msgid "DMD SCREEN"
-msgstr ""
+msgstr "LAYAR DMD"
 
 msgid "FRONTEND DEVELOPER OPTIONS"
 msgstr "OPSI PENGEMBANG DEPAN"
@@ -1888,13 +1888,13 @@ msgid "CLEAN GAMELISTS & REMOVE UNUSED MEDIA"
 msgstr "BERSIHKAN LIST GAME dan HAPUS MEDIA YANG TIDAK DIGUNAKAN"
 
 msgid "Remove unused entries, and clean references to missing medias."
-msgstr ""
+msgstr "Buang entri tidak terpakai, dan hapus referensi ke media yang hilang."
 
 msgid "Cleaning"
 msgstr "Membersihkan"
 
 msgid "RESET GAMELISTS USAGE DATA"
-msgstr ""
+msgstr "ATUR ULANG PENGGUNAAN DATA DAFTAR GAME"
 
 msgid "Reset values of GameTime, PlayCount and LastPlayed metadata."
 msgstr ""
@@ -1905,7 +1905,7 @@ msgid "RESET FILE EXTENSIONS"
 msgstr "RESET EKSTENSI FILE"
 
 msgid "Reset customized file extensions filters to default."
-msgstr ""
+msgstr "Atur ulang perubahan filter ekstensi file ke semula."
 
 msgid "REDETECT ALL GAMES' LANG/REGION"
 msgstr "DETECT SEMUA BAHASA GAME/REGION"
@@ -1917,19 +1917,19 @@ msgid "CLEAR CACHES"
 msgstr "HAPUS CACHE"
 
 msgid "MENU FONT SCALE"
-msgstr ""
+msgstr "SKALA FONT MENU"
 
 msgid "FONT SCALE"
-msgstr ""
+msgstr "SKALA FONT"
 
 msgid "THEME FONT SCALE"
-msgstr ""
+msgstr "SKALA TEMA FONT"
 
 msgid "FULL SCREEN MENUS"
-msgstr ""
+msgstr "MENU LAYAR PENUH"
 
 msgid "FORCE SMALL SCREEN THEMING"
-msgstr ""
+msgstr "PAKSA TEMA KE LAYAR KECIL"
 
 msgid "DATA MANAGEMENT"
 msgstr "MANAJEMEN DATA"
@@ -2015,10 +2015,10 @@ msgid "GUN MOVE TOLERENCE"
 msgstr "TOLERANSI GUN MOVE"
 
 msgid "ENABLE PS3 CONTROLLER SUPPORT"
-msgstr ""
+msgstr "NYALAKAN SUPPORT KONTROLER PS3"
 
 msgid "Might have negative impact on security."
-msgstr ""
+msgstr "Berisiko keamanan."
 
 msgid "ENABLE HID JOYSTICK DRIVERS"
 msgstr "AKTIFKAN DRIVER JOYSTICK HID"
@@ -2190,7 +2190,7 @@ msgid "HARDWARE"
 msgstr "HARDWARE"
 
 msgid "Sets the display's resolution for emulationstation."
-msgstr ""
+msgstr "Atur resolusi layar emulationstation."
 
 msgid "AUDIO OUTPUT"
 msgstr "KELUARAN AUDIO"
@@ -2272,7 +2272,7 @@ msgid "CPU CLOCK RATE"
 msgstr ""
 
 msgid "LED HARDWARE"
-msgstr ""
+msgstr "PERANGKAT LED"
 
 msgid "ENABLE LED"
 msgstr "AKTIFKAN LED"
@@ -2293,7 +2293,7 @@ msgid "PULSE"
 msgstr "DENYUT (PULSE)"
 
 msgid "LED BRIGHTNESS"
-msgstr ""
+msgstr "KECERAHAN LED"
 
 msgid "STORAGE"
 msgstr "PENYIMPANAN"
@@ -2385,10 +2385,10 @@ msgid "UPDATE GAMELISTS"
 msgstr "PERBARUI LIST GAME"
 
 msgid "ACCOUNTS"
-msgstr ""
+msgstr "AKUN"
 
 msgid "BIOS SETTINGS"
-msgstr ""
+msgstr "PENGATURAN BIOS"
 
 msgid "SAVESTATES"
 msgstr "SIMPAN STATUS"
@@ -2496,7 +2496,7 @@ msgid "SHADER SET"
 msgstr "SET SHADER"
 
 msgid "VIDEO FILTER"
-msgstr ""
+msgstr "FILTER VIDEO"
 
 msgid "DECORATIONS"
 msgstr "DEKORASI"
@@ -2649,19 +2649,19 @@ msgid "SHOW MANUAL ICON"
 msgstr "TAMPILKAN IKON SECARA MANUAL"
 
 msgid "SHOW RETROACHIEVEMENTS ICON"
-msgstr ""
+msgstr "TAMPILKAN IKON RETROACHIEVEMENTS"
 
 msgid "SHOW GUN ICON"
-msgstr ""
+msgstr "TAMPILKAN IKON GUN"
 
 msgid "SHOW WHEEL ICON"
-msgstr ""
+msgstr "TAMPILKAN IKON WHEEL"
 
 msgid "SHOW TRACKBALL ICON"
-msgstr ""
+msgstr "TAMPILKAN IKON TRACKBALL"
 
 msgid "SHOW SPINNER ICON"
-msgstr ""
+msgstr "TAMPILKAN IKON SPINNER"
 
 msgid "SHOW FILENAMES INSTEAD"
 msgstr "TAMPILKAN NAMA FILE SEHARUSNYA"
@@ -2715,7 +2715,7 @@ msgid "ICON AND TEXT"
 msgstr "IKON DAN TEKS"
 
 msgid "SHOW FOLDERS FIRST"
-msgstr ""
+msgstr "TAMPILKAN FOLDER DULU"
 
 msgid "IGNORE LEADING ARTICLES WHEN SORTING"
 msgstr "ABAIKAN ARTIKEL TERKEMUKA SAAT MENYORTIR"
@@ -2826,10 +2826,10 @@ msgid "VIEW USER MANUAL"
 msgstr "LIHAT PANDUAN PENGGUNA"
 
 msgid "DISABLE PLANE MODE"
-msgstr ""
+msgstr "MATIKAN MODE PESAWAT"
 
 msgid "ENABLE PLANE MODE"
-msgstr ""
+msgstr "NYALAKAN MODE PESAWAT"
 
 msgid "RESTART SYSTEM"
 msgstr "MUAT ULANG SISTEM"
@@ -2944,7 +2944,7 @@ msgid "NO DRIVE SELECTED"
 msgstr "TIDAK ADA DRIVE YANG DIPILIH"
 
 msgid "Ejecting..."
-msgstr "Mengeluarkan..."
+msgstr "Mengeluarkan…"
 
 msgid "HOTKEYS"
 msgstr "TOMBOL PINTAS"
@@ -2995,10 +2995,10 @@ msgid "New Collection Name"
 msgstr "Nama Koleksi Baru"
 
 msgid "ENTER NAME"
-msgstr ""
+msgstr "MASUKKAN NAMA"
 
 msgid "CREATE FROM THEME"
-msgstr ""
+msgstr "BUAT DARI TEMA"
 
 msgid "CREATE NEW EDITABLE COLLECTION"
 msgstr "BUAT KOLEKSI BARU YANG DAPAT DIEDIT"
@@ -3040,10 +3040,10 @@ msgid "START ON GAMELIST"
 msgstr "MULAI DI DAFTAR GAME"
 
 msgid "GROUP CUSTOM COLLECTIONS"
-msgstr ""
+msgstr "KOLEKSI KUSTOM GRUP"
 
 msgid "UNTHEMED"
-msgstr ""
+msgstr "TANPA TEMA"
 
 msgid "SHOW SYSTEM NAME IN COLLECTIONS"
 msgstr "TAMPILKAN NAMA SISTEM DALAM KOLEKSI"
@@ -3193,16 +3193,16 @@ msgid "MARQUEE"
 msgstr "MARQUEE"
 
 msgid "PREFERED REGION"
-msgstr ""
+msgstr "WILAYAH PILIHAN"
 
 msgid "OVERWRITE NAMES"
-msgstr ""
+msgstr "TIMPA NAMA"
 
 msgid "OVERWRITE DESCRIPTIONS"
-msgstr ""
+msgstr "TIMPA DESKRIPSI"
 
 msgid "OVERWRITE MEDIAS"
-msgstr ""
+msgstr "TIMPA MEDIA"
 
 msgid "SCRAPE FOR"
 msgstr "SCRAPE UNTUK"
@@ -3361,7 +3361,7 @@ msgid "VIEWER PASSWORD"
 msgstr "PASSWOR PENONTON"
 
 msgid "FIND SIMILAR GAMES..."
-msgstr "TEMUKAN GAME SERUPA..."
+msgstr "TEMUKAN GAME SERUPA…"
 
 msgid "DELETE ITEM"
 msgstr "HAPUS ITEM"
@@ -3389,7 +3389,7 @@ msgid "WRITE"
 msgstr "TULIS"
 
 msgid "PLACE A TAG ON THE WRITER..."
-msgstr "TEMPATKAN LABEL PADA ALAT PENULIS..."
+msgstr "TEMPATKAN LABEL PADA ALAT PENULIS…"
 
 msgid "THE TAG WAS WRITTEN SUCCESSFULLY"
 msgstr "LABEL BERHASIL DITULIS"
@@ -3409,7 +3409,7 @@ msgid "FAVORITES"
 msgstr "FAVORIT"
 
 msgid "ADD TO CUSTOM COLLECTION..."
-msgstr "TAMBAHKAN KE KOLEKSI KUSTOM..."
+msgstr "TAMBAHKAN KE KOLEKSI KUSTOM…"
 
 msgid "DELETE COLLECTION"
 msgstr "HAPUS KOLEKSI"
@@ -3777,7 +3777,7 @@ msgstr "FAVORIT"
 
 #, c-format
 msgid "Back to %s"
-msgstr ""
+msgstr "Kembali ke %s"
 
 msgid "No Entries Found"
 msgstr "Entri Tidak Ditemukan"
@@ -3829,7 +3829,7 @@ msgid "Loading gamelists"
 msgstr "Memuat listgame"
 
 msgid "INVALID CONTENT"
-msgstr ""
+msgstr "KONTEN TIDAK VALID"
 
 msgid ""
 "A valid account is required. Please register an account on "
@@ -3875,19 +3875,19 @@ msgid "LIGHTGUN"
 msgstr "SENJATA RINGAN"
 
 msgid "STEERING WHEEL"
-msgstr ""
+msgstr "RODA SETIR"
 
 msgid "TRACKBALL"
-msgstr ""
+msgstr "TRACKBALL"
 
 msgid "SPINNER"
-msgstr ""
+msgstr "SPINNER"
 
 msgid "HAVING MEDIAS"
-msgstr ""
+msgstr "PUNYA MEDIA"
 
 msgid "MISSING MEDIAS"
-msgstr ""
+msgstr "TANPA MEDIA"
 
 msgid "THE EMULATOR EXITED UNEXPECTEDLY"
 msgstr "EMULATOR KELUAR SECARA TIBA-TIBA"
@@ -3962,13 +3962,13 @@ msgid "lightgun games"
 msgstr "permainan bersenjata ringan"
 
 msgid "wheel games"
-msgstr ""
+msgstr "permainan wheel"
 
 msgid "trackball games"
-msgstr ""
+msgstr "permainan trackball"
 
 msgid "spinner games"
-msgstr ""
+msgstr "permainan spinner"
 
 msgid "collections"
 msgstr "koleksi"
@@ -3995,7 +3995,7 @@ msgstr[0] ""
 "Gamenya %i adalah :%s"
 
 msgid "Searching for devices..."
-msgstr "Mencari perangkat..."
+msgstr "Mencari perangkat…"
 
 msgid "FORMATTING DEVICE"
 msgstr "FORMAT PERANGKAT"
@@ -4010,7 +4010,7 @@ msgid "A DRIVE IS ALREADY BEING FORMATTED."
 msgstr "DRIVE SUDAH DIFORMAT."
 
 msgid "Checking for latest upgrade script..."
-msgstr "Memeriksa skrip peningkatan terbaru..."
+msgstr "Memeriksa skrip peningkatan terbaru…"
 
 msgid "SLOW"
 msgstr "LAMBAT"
@@ -4028,10 +4028,10 @@ msgid "DISLIKED"
 msgstr "TIDAK DISUKAI"
 
 msgid "Loading system config..."
-msgstr "Memuat konfigurasi sistem..."
+msgstr "Memuat konfigurasi sistem…"
 
 msgid "SAVING METADATA. PLEASE WAIT..."
-msgstr "MENYIMPAN METADATA, TUNGGU..."
+msgstr "MENYIMPAN METADATA, TUNGGU…"
 
 msgid "FILENAME, ASCENDING"
 msgstr "NAMA FILE, URUT KE ATAS"
@@ -4167,10 +4167,10 @@ msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
 msgstr "TAHAN TOMBOL DI PERANGKATMU UNTUK KONFIGURASI"
 
 msgid "PRESS ESC TO CANCEL."
-msgstr ""
+msgstr "TEKAN ESC UNTUK BATAL."
 
 msgid "PRESS ESC OR A HOTKEY TO CANCEL."
-msgstr ""
+msgstr "TEKAN ESC ATAU HOTKEY UNTUK BATAL."
 
 msgctxt "joystick"
 msgid "NORTH"
@@ -4338,7 +4338,7 @@ msgstr ""
 "Sesuaikan Target untuk Melakukan Kalibrasi"
 
 msgid "Reloaded the games list..."
-msgstr "Memuat ulang daftar game..."
+msgstr "Memuat ulang daftar game…"
 
 msgid "GAME DRIVE DETECTED"
 msgstr "DRIVE GAME TERDETEKSI"
@@ -4362,7 +4362,7 @@ msgid "(This will also apply on future boots)"
 msgstr "(Ini juga akan diterapkan pada proses booting mendatang)"
 
 msgid "Merge requested... Please wait."
-msgstr "Penggabungan diminta... Mohon tunggu."
+msgstr "Penggabungan diminta… Mohon tunggu."
 
 msgid "MERGE FAILED"
 msgstr "PENGGABUNGAN GAGAL"
@@ -4377,7 +4377,7 @@ msgid "NO, IGNORE FOREVER"
 msgstr "TIDAK, ABAIKAN SELAMANYA"
 
 msgid "Adding drive to ignore list..."
-msgstr "Menambahkan drive ke daftar abaikan..."
+msgstr "Menambahkan drive ke daftar abaikan…"
 
 msgid "YES, MERGE DRIVE"
 msgstr "YA, GABUNGKAN PENYIMPANAN (DRIVE)"
@@ -4392,7 +4392,7 @@ msgid "(ALL EXISTING DATA WILL BE ERASED)"
 msgstr "(SEMUA DATA YANG ADA AKAN DIHAPUS)"
 
 msgid "Starting format process..."
-msgstr "Memulai proses format..."
+msgstr "Memulai proses format…"
 
 msgid "FORMAT FAILED"
 msgstr "FORMAT GAGAL"
@@ -4427,7 +4427,7 @@ msgid "ENABLED"
 msgstr "AKTIFKAN"
 
 msgid "WORKING..."
-msgstr "MEMPROSES..."
+msgstr "MEMPROSES…"
 
 msgid "accept"
 msgstr "terima"
@@ -4480,7 +4480,7 @@ msgstr "%d detik"
 #, c-format
 msgid "%d year ago"
 msgid_plural "%d years ago"
-msgstr[0] ""
+msgstr[0] "%d tahun lalu"
 
 #, c-format
 msgid "%d day ago"
@@ -4501,3 +4501,90 @@ msgstr[0] "%d menit lalu"
 msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d detik lalu"
+
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
+msgid "ENABLE RECOIL"
+msgstr ""
+
+msgid "RECOIL STRENGTH"
+msgstr ""
+
+msgid "RAPID FIRE DELAY"
+msgstr ""
+
+msgid "attract mode"
+msgstr ""
+
+msgid "power save"
+msgstr ""
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
+
+msgid "DEBUG BOOT"
+msgstr ""
+
+msgid "Boot with default settings and no saved overlay. Restart required."
+msgstr ""
+
+msgid "FAILED TO CHANGE DEBUG BOOT SETTING"
+msgstr ""
+
+msgid "RIGHT ANALOG STICK CHANGES VOLUME"
+msgstr "STIK ANALOG KANAN UNTUK MENGUBAH VOLUME"
+
+msgid "Move the right stick up/down to raise or lower the audio volume."
+msgstr ""
+"Gerakkan stik kanan ke atas/bawah untuk menaikkan atau menurunkan volume "
+"audio."
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr ""
+
+msgid "UNLIMITED"
+msgstr ""
+
+msgid "Maximum depth scanned inside each ROM folder, to ignore subfolders with many files."
+msgstr ""
+
+msgid "TEXTURE DISK CACHE"
+msgstr ""
+
+msgid "TEXTURE DISK CACHE SIZE"
+msgstr ""
+
+msgid "VIDEO VOLUME"
+msgstr ""
+
+msgid "ALREADY CONNECTED"
+msgstr ""
+
+#, c-format
+msgid "UNABLE TO CONNECT TO '%s'"
+msgstr ""
+
+msgid "WI-FI NETWORKS"
+msgstr ""
+
+msgid "ADD A WI-FI NETWORK"
+msgstr ""
+
+msgid "USE"
+msgstr ""
+
+msgid "Requests limit exceeded"
+msgstr ""
