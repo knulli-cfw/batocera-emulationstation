@@ -2339,6 +2339,21 @@ void ThemeData::parseElement(const pugi::xml_node& root, const std::map<std::str
 				// Child properties of shaders are to be added dynamically. They can't be described here as they are used for uniforms arguments, except "path"
 				type = (name == "path") ? PATH : STRING;
 			}
+			else if (name == "groupTemplate" && std::string(root.name()) == "imagegrid")
+			{
+				if (!overwrite && element.has(name))
+					continue;
+
+				element.children.emplace_back("groupTemplate", std::move(ThemeElement()));
+				std::pair<std::string, ThemeElement>& item = element.children.back();
+				item.second.extra = 99;
+
+				auto elemTypeIt = sElementMap.find("control");
+				if (elemTypeIt != sElementMap.cend())
+					parseElement(node, elemTypeIt->second, item.second, view, overwrite);
+
+				continue;
+			}
 			else if (name == "itemTemplate" && sSupportedItemTemplate.find(root.name()) != sSupportedItemTemplate.cend())
 			{
 				if (!overwrite && element.getProperties().find(name) != element.getProperties().cend())
