@@ -16,6 +16,7 @@
 class TextureDataManager;
 class TextureData;
 class TextureResource;
+class AnimatedImage;
 
 enum class MemoryUsageType { Allocated, VRAM, RAM, Estimated };
 enum class TextureLoadMode { STANDARD, NOLOAD, MOVETOTOPONLY, LOADNOMOVETOTOP, BLOCKING };
@@ -93,7 +94,7 @@ public:
 	size_t	getTotalMemoryUsage(MemoryUsageType type = MemoryUsageType::Allocated);
 
 	// Load a texture, freeing resources as necessary to make space
-	void load(std::shared_ptr<TextureData> tex, bool block = false, bool prioritize = true);
+	void load(std::shared_ptr<TextureData> tex, bool block = false, bool prioritize = true, AnimatedImage* animation = nullptr);
 
 	// Call from the UI thread before unloading or restoring resources.
 	void suspend();

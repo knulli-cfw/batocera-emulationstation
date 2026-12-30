@@ -73,8 +73,6 @@ if(WIN32 AND CUSTOM_LIBDIR)
 	  ${CUSTOM_LIBDIR}/rapidjson
 	  ${CUSTOM_LIBDIR}/freetype
 	  ${CUSTOM_LIBDIR}/freetype/${CUSTOM_PLATFORM}
-	  ${CUSTOM_LIBDIR}/freeimage
-	  ${CUSTOM_LIBDIR}/freeimage/${CUSTOM_PLATFORM}
 	  ${CUSTOM_LIBDIR}/SDL2_mixer
 	  ${CUSTOM_LIBDIR}/SDL2_mixer/${CUSTOM_PLATFORM}
 	  ${CUSTOM_LIBDIR}/SDL2
@@ -171,7 +169,6 @@ else()
     find_package(OpenGLES REQUIRED)
 endif()
 find_package(Freetype REQUIRED)
-find_package(FreeImage REQUIRED)
 # batocera / background musics
 find_package(SDL2MIXER REQUIRED)
 # batocera / customisations
@@ -309,7 +306,6 @@ endif()
 #add include directories
 set(COMMON_INCLUDE_DIRS
     ${FREETYPE_INCLUDE_DIRS}
-    ${FreeImage_INCLUDE_DIRS}
     ${FRIBIDI_INCLUDE_DIRS}
     # batocera / background musics
     ${SDLMIXER_INCLUDE_DIR}
@@ -392,7 +388,6 @@ endif()
 
 set(COMMON_LIBRARIES
     ${FREETYPE_LIBRARIES}
-    ${FreeImage_LIBRARIES}
     ${FRIBIDI_LIBRARIES}
     ${SDL2_LIBRARY}
     # batocera / background musics

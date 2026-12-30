@@ -192,7 +192,7 @@ void TextureDataManager::cleanupVRAM()
 	}
 }
 
-void TextureDataManager::load(std::shared_ptr<TextureData> tex, bool block, bool prioritize)
+void TextureDataManager::load(std::shared_ptr<TextureData> tex, bool block, bool prioritize, AnimatedImage* animation)
 {
 	std::unique_lock<std::recursive_mutex> lock(mMutex);
 	if (mSuspended)
@@ -213,7 +213,9 @@ void TextureDataManager::load(std::shared_ptr<TextureData> tex, bool block, bool
 		block = true;
 	}
 
-	if (!block)
+	if (animation)
+		tex->initAnimatedFrame(*animation);
+	else if (!block)
 		mLoader->load(tex, prioritize);
 	else if (!tex->isLoaded())
 		tex->load();

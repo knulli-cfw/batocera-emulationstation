@@ -1,14 +1,14 @@
 #pragma once
 
 #include <cstdint>
-#include <memory>
+#include "ImageIO.h"
 #include <string>
 
 namespace TextureDiskCache
 {
 	struct Image
 	{
-		std::unique_ptr<unsigned char[]> pixels;
+		ImagePixels pixels;
 		uint32_t width = 0, height = 0;
 		uint32_t originalWidth = 0, originalHeight = 0;
 	};

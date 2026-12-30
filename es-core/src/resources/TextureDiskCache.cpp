@@ -25,7 +25,7 @@
 
 namespace
 {
-	constexpr uint32_t Magic = 0x32585445;
+	constexpr uint32_t Magic = 0x33585445; // ETX3 stores the top scanline first.
 	constexpr uint32_t MaxBytes = 64 * 1024 * 1024;
 	constexpr int CompressionAcceleration = 8;
 
@@ -476,7 +476,7 @@ namespace TextureDiskCache
 				return false;
 			}
 
-			std::unique_ptr<unsigned char[]> pixels(new (std::nothrow) unsigned char[h.raw]);
+			auto pixels = allocateImagePixels(h.raw);
 
 			if (!pixels)
 				return false;
