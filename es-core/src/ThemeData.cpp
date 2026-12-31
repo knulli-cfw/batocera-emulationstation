@@ -1074,6 +1074,8 @@ bool ThemeData::parseSubset(const pugi::xml_node& node)
 				subSetDisplayNameAttr = byVarName;
 		}
 
+		std::string subTabAttr = node.attribute("tab").as_string();
+
 		bool add = true;
 
 		for (const Subset& sb : mSubsets) {
@@ -1091,7 +1093,7 @@ bool ThemeData::parseSubset(const pugi::xml_node& node)
 			if (!appliesToAttr.empty())
 				subSet.appliesTo = Utils::String::splitAny(appliesToAttr, ", ", true);
 				*/
-			mSubsets.emplace_back(subsetAttr, nameAttr, displayNameAttr, subSetDisplayNameAttr);
+			mSubsets.emplace_back(subsetAttr, nameAttr, displayNameAttr, subSetDisplayNameAttr, subTabAttr);
 
 			std::string appliesToAttr = resolvePlaceholders(node.attribute("appliesTo").as_string());
 			if (!appliesToAttr.empty())
@@ -1768,6 +1770,7 @@ void ThemeData::parseSubsetElement(const pugi::xml_node& root)
 	const std::string name = root.attribute("name").as_string();
 	const std::string displayName = resolvePlaceholders(root.attribute("displayName").as_string());
 	const std::string appliesTo = root.attribute("appliesTo").as_string();
+	const std::string tab = root.attribute("tab").as_string();
 
 	for (pugi::xml_node source = root.child("include"); source; source = source.next_sibling("include"))
 	{
@@ -1787,6 +1790,12 @@ void ThemeData::parseSubsetElement(const pugi::xml_node& root)
 		{
 			node.remove_attribute("subSetDisplayName");
 			node.append_attribute("subSetDisplayName") = displayName.c_str();
+		}
+
+		if (!tab.empty())
+		{
+			node.remove_attribute("tab");
+			node.append_attribute("tab") = tab.c_str();
 		}
 
 		parseInclude(node);		
@@ -1994,7 +2003,7 @@ bool ThemeData::parseRegion(const pugi::xml_node& node)
 	}
 
 	if (add)
-		mSubsets.emplace_back("region", nameAttr, nameAttr, "region");
+		mSubsets.emplace_back("region", nameAttr, nameAttr, "region", "");
 
 	const char* delim = " \t\r\n,";
 	
