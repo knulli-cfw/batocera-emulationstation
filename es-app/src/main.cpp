@@ -663,6 +663,9 @@ int main(int argc, char* argv[])
 	// Initialize audio before the first theme video can start playing.
 	AudioManager::getInstance()->init();
 
+	if (errorMsg == NULL)
+		ViewController::get()->preload();
+
 	// Initialize input
 	InputManager::getInstance()->init();
 	SDL_StopTextInput();

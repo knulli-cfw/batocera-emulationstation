@@ -46,7 +46,6 @@ private:
         void openDeveloperSettings();
         void openDeviceSettings();
         void openClockSettings();
-        void openFormatDriveSettings();
         void exitKidMode();
 
 #ifdef BATOCERA

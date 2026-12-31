@@ -76,6 +76,7 @@ set(ES_HEADERS
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiUnmountDriveSettings.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiSoundSettings.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiUpdatesSettings.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiDeveloperSettings.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiMenu.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiThemeConfiguration.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiUISettings.h
@@ -217,6 +218,7 @@ set(ES_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiUnmountDriveSettings.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiSoundSettings.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiUpdatesSettings.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiDeveloperSettings.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiMenu.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiThemeConfiguration.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiUISettings.cpp

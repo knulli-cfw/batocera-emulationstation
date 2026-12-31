@@ -44,6 +44,7 @@ public:
 	// the current gamelist view (as it may change to be detailed).
 	void reloadGameListView(IGameListView* gamelist);
 	inline void reloadGameListView(SystemData* system) { reloadGameListView(getGameListView(system).get()); }
+	void preload();
 	void reloadSystemListViewTheme(SystemData* system);
 
 	void reloadAll(Window* window = nullptr, bool reloadTheme = true); // Reload everything with a theme.  Used when the "ThemeSet" setting changes.

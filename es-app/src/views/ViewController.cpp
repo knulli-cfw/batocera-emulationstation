@@ -1215,6 +1215,40 @@ void ViewController::render(const Transform4x4f& parentTrans)
 	}
 }
 
+void ViewController::preload()
+{
+	bool preloadUI = Settings::getInstance()->getBool("PreloadUI");
+	if (!preloadUI)
+		return;
+
+	mWindow->renderSplashScreen(_("Preloading UI"), 0);
+	getSystemListView();
+
+	int i = 1;
+	int max = SystemData::sSystemVector.size() + 1;
+	bool splash = preloadUI && Settings::getInstance()->getBool("SplashScreen") && Settings::getInstance()->getBool("SplashScreenProgress");
+
+	for(auto it = SystemData::sSystemVector.cbegin(); it != SystemData::sSystemVector.cend(); it++)
+	{
+		if ((*it)->isGroupChildSystem() || !(*it)->isVisible())
+		{
+			i++;
+			continue;
+		}
+
+		if (splash)
+		{
+			i++;
+
+			if ((i % 4) == 0)
+				mWindow->renderSplashScreen(_("Preloading UI"), (float)i / (float)max);
+		}
+
+		(*it)->resetFilters();
+		getGameListView(*it);
+	}
+}
+
 void ViewController::reloadSystemListViewTheme(SystemData* system)
 {
 	if (mSystemListView == nullptr)
@@ -1313,9 +1347,13 @@ void ViewController::reloadAll(Window* window, bool reloadTheme)
 		system = getSelectedSystem();
 
 	// Save navigation before releasing the views.
+	const bool preloadUI = Settings::getInstance()->getBool("PreloadUI");
+	std::vector<SystemData*> viewsToRestore;
 	std::set<SystemData*> systemsToReload;
 	for (const auto& entry : mGameListViews)
 	{
+		if (preloadUI)
+			viewsToRestore.push_back(entry.first);
 		systemsToReload.insert(entry.first);
 
 		if (auto simple = dynamic_cast<ISimpleGameListView*>(entry.second.get()))
@@ -1368,8 +1406,26 @@ void ViewController::reloadAll(Window* window, bool reloadTheme)
 			pool.wait();
 	}
 
-	// Rebuilding restores the saved navigation.
-	if (mState.viewing == GAME_LIST)
+	// getGameListView restores the saved folder and cursor for each rebuilt view.
+	if (preloadUI)
+	{
+		int lastTime = SDL_GetTicks() - 50;
+		size_t index = 0;
+		for (auto sys : viewsToRestore)
+		{
+			if (sys->isVisible() && !sys->isGroupChildSystem())
+				getGameListView(sys);
+
+			++index;
+			int now = SDL_GetTicks();
+			if (window && now - lastTime >= 20)
+			{
+				lastTime = now;
+				window->renderSplashScreen(_("Loading gamelists"), (float)index / (float)viewsToRestore.size());
+			}
+		}
+	}
+	else if (mState.viewing == GAME_LIST)
 	{
 		if (window)
 			window->renderSplashScreen(_("Loading gamelists"), 0.0f);
