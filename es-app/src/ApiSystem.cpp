@@ -387,7 +387,11 @@ std::pair<std::string, int> ApiSystem::installSystem(BusyComponent* ui, std::str
 	while (fgets(line, 1024, pipe))
 	{
 		strtok(line, "\n");
-		if (flog != NULL) fprintf(flog, "%s\n", line);
+		if (flog != NULL)
+		{
+			fprintf(flog, "%s\n", line);
+			fflush(flog);
+		}
 		ui->setText(std::string(line));
 	}
 
