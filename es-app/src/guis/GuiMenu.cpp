@@ -17,9 +17,7 @@
 #include "guis/GuiMsgBox.h"
 #include "guis/GuiScraperStart.h"
 #include "guis/GuiHashStart.h"
-#include "guis/GuiThemeInstaller.h"
-#include "guis/GuiBezelInstaller.h"
-#include "guis/GuiBatoceraStore.h"
+#include "guis/GuiUpdatesSettings.h"
 #include "guis/GuiSettings.h"
 #include "guis/GuiRetroAchievements.h"
 #include "guis/GuiGamelistOptions.h"
@@ -30,7 +28,6 @@
 #include "guis/knulli/GuiDeviceSettings.h"
 #include "guis/knulli/GuiClockSettings.h"
 #include "guis/knulli/ThreadedDiskCheck.h"
-#include "guis/knulli/CapabilityCheck.h"
 #include "views/UIModeController.h"
 #include "views/ViewController.h"
 #include "CollectionSystemManager.h"
@@ -48,10 +45,9 @@
 #include "InputManager.h"
 #include "AudioManager.h"
 #include "FavoriteMusicManager.h"
-#include "guis/GuiFavoriteMusicSelector.h"
+#include "guis/GuiSoundSettings.h"
 
 #include <LibretroRatio.h>
-#include "guis/GuiUpdate.h"
 #include "guis/GuiInstallStart.h"
 #include "guis/GuiTextEditPopupKeyboard.h"
 #include "guis/GuiBackupStart.h"
@@ -979,175 +975,9 @@ void GuiMenu::openDeveloperSettings()
 	mWindow->pushGui(s);
 }
 
-void GuiMenu::openUpdatesSettings(bool selectTorrentService)
+void GuiMenu::openUpdatesSettings()
 {
-	GuiSettings *updateGui = new GuiSettings(mWindow, _("UPDATES & DOWNLOADS").c_str());
-
-	updateGui->addGroup(_("DOWNLOADS"));
-
-	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::BATOCERASTORE))
-	{
-		updateGui->addEntry(_("CONTENT DOWNLOADER"), true, [this]
-		{
-			if (!checkNetwork())
-				return;
-
-			mWindow->pushGui(new GuiBatoceraStore(mWindow));
-		});
-	}
-
-	// Themes installer/browser
-	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::THEMESDOWNLOADER))
-	{
-		updateGui->addEntry(_("THEMES"), true, [this]
-		{
-			if (!checkNetwork())
-				return;
-
-			mWindow->pushGui(new GuiThemeInstaller(mWindow));
-		});
-	}
-
-	// integration with theBezelProject
-	if (CapabilityCheck::hasCapability(CapabilityCheck::BEZEL_PROJECT_CAPABILITY) && ApiSystem::getInstance()->isScriptingSupported(ApiSystem::DECORATIONS) && ApiSystem::getInstance()->isScriptingSupported(ApiSystem::THEBEZELPROJECT))
-	{
-		updateGui->addEntry(_("THE BEZEL PROJECT"), true, [this]
-		{
-			if (!checkNetwork())
-				return;
-
-			mWindow->pushGui(new GuiBezelInstaller(mWindow));
-		});
-	}
-
-	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::UPGRADE))
-	{
-		updateGui->addGroup(_("SOFTWARE UPDATES"));
-
-		// Enable updates
-		updateGui->addSwitch(_("CHECK FOR UPDATES"), "updates.enabled", false);
-
-		auto updatesTypeList = std::make_shared<OptionListComponent<std::string> >(mWindow, _("UPDATE TYPE"), false);
-
-#if BATOCERA
-#define BETA_NAME "butterfly"
-#else
-#define BETA_NAME "beta"
-#endif
-
-		std::string updatesType = SystemConf::getInstance()->get("updates.type");
-
-#if WIN32
-		if (updatesType == "unstable")
-			updatesTypeList->add("unstable", "unstable", updatesType == "unstable");
-		else
-#endif
-#if KNULLI
-			if (updatesType.empty() || (updatesType != "alpha" && updatesType != "development"))
-				updatesType = "stable";
-#else
-			if (updatesType.empty() || updatesType != BETA_NAME)
-				updatesType = "stable";
-#endif
-		updatesTypeList->add("stable", "stable", updatesType == "stable");
-#if KNULLI
-		updatesTypeList->add("alpha", "alpha", updatesType == "alpha");
-		updatesTypeList->add("development", "development", updatesType == "development");
-#else
-		updatesTypeList->add(BETA_NAME, BETA_NAME, updatesType == BETA_NAME);
-#endif
-		updateGui->addWithLabel(_("UPDATE TYPE"), updatesTypeList);
-		updatesTypeList->setSelectedChangedCallback([](std::string name)
-		{
-			if (SystemConf::getInstance()->set("updates.type", name))
-				SystemConf::getInstance()->saveSystemConf();
-		});
-
-		// Start update
-		updateGui->addEntry(GuiUpdate::state == GuiUpdateState::State::UPDATE_READY ? _("APPLY UPDATE") : _("START UPDATE"), true, [this]
-		{
-			if (GuiUpdate::state == GuiUpdateState::State::UPDATE_READY)
-				Utils::Platform::quitES(Utils::Platform::QuitMode::RESTART);
-			else if (GuiUpdate::state == GuiUpdateState::State::UPDATER_RUNNING)
-				mWindow->pushGui(new GuiMsgBox(mWindow, _("UPDATER IS ALREADY RUNNING")));
-			else
-			{
-				if (!checkNetwork())
-					return;
-
-				mWindow->pushGui(new GuiUpdate(mWindow));
-			}
-		});
-
-		// Start manual update
-		if (ApiSystem::getInstance()->canLocalUpdate())
-		  {
-		    updateGui->addEntry(_("START LOCAL MEDIA UPDATE"), false, [this]
-		    {
-		      mWindow->pushGui(new GuiMsgBox(mWindow, _("REALLY UPDATE FROM LOCAL MEDIA?"),
-						     _("YES"), [this] { new ThreadedUpdater(mWindow, "LOCAL"); }, 
-						     _("NO"), nullptr));
-		    });
-		  }
-	}
-
-	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::UPGRADEVIATORRENT))
-	{
-	  updateGui->addGroup(_("SOFTWARE UPDATES VIA TORRENT"));
-
-	  // server
-	  bool service_torrent_status = false;
-	  auto services = ApiSystem::getInstance()->getServices();
-	  for(unsigned int i = 0; i < services.size(); i++) {
-	    if(services[i].enabled && services[i].name == "batocera_torrent") {
-	      service_torrent_status = true;
-	    }
-	  }
-	  auto server_switch = std::make_shared<SwitchComponent>(mWindow);
-	  server_switch->setState(service_torrent_status);
-
-	  updateGui->addWithLabel(_("SHARE UPDATES VIA TORRENT"), server_switch, selectTorrentService);
-
-	  server_switch->setOnChangedCallback([this, updateGui, service_torrent_status, server_switch]()
-	  {
-	    bool service_torrent_btn_enabled = server_switch->getState();
-	    if (service_torrent_btn_enabled != service_torrent_status)
-	      {
-		if(service_torrent_btn_enabled) {
-		  ApiSystem::getInstance()->enableService("batocera_torrent", true);
-		  mWindow->displayNotificationMessage(_U("\uF011  ") + _("Torrent update service started"));
-		} else {
-		  ApiSystem::getInstance()->enableService("batocera_torrent", false);
-		  mWindow->displayNotificationMessage(_U("\uF011  ") + _("Torrent update service stopped"));
-		}
-
-		delete updateGui;
-		openUpdatesSettings(true);
-	      }
-	  });
-
-	  // menu in case the service is up
-	  if(service_torrent_status) {
-	    std::string torrent_status = ApiSystem::getInstance()->torrentStatus();
-
-	    if (ApiSystem::getInstance()->torrentIsReadyForUpdate())
-	      {
-		//updateGui->addEntry(_("START UPDATE FROM TORRENT FILE"), false, [this]
-		updateGui->addWithLabel(_("START UPDATE FROM TORRENT FILE"),
-					std::make_shared<TextComponent>(mWindow, torrent_status, ThemeData::getMenuTheme()->Text.font, ThemeData::getMenuTheme()->Text.color),
-					false, [this]		
-		{
-		  mWindow->pushGui(new GuiMsgBox(mWindow, _("REALLY UPDATE FROM TORRENT FILE ?"),
-						 _("YES"), [this] { new ThreadedUpdater(mWindow, "TORRENT"); }, 
-						 _("NO"), nullptr));
-		});
-	      } else {
-	        updateGui->addWithLabel(_("DOWNLOAD STATUS"), std::make_shared<TextComponent>(mWindow, torrent_status, ThemeData::getMenuTheme()->Text.font, ThemeData::getMenuTheme()->Text.color));
-	    }
-	  }
-	}
-
-	mWindow->pushGui(updateGui);
+	mWindow->pushGui(new GuiUpdatesSettings(mWindow));
 }
 
 bool GuiMenu::checkNetwork()
@@ -2348,135 +2178,9 @@ void GuiMenu::openUISettings()
 	mWindow->pushGui(new GuiUISettings(mWindow, this));
 }
 
-void GuiMenu::openSoundSettings(int selectDefault)
+void GuiMenu::openSoundSettings()
 {
-	auto s = new GuiSettings(mWindow, _("SOUND SETTINGS").c_str());
-
-	if (VolumeControl::getInstance()->isAvailable())
-	{
-		s->addGroup(_("VOLUME"));
-
-		// volume
-		auto volume = std::make_shared<SliderComponent>(mWindow, 0.f, 100.f, 1.f, "%");
-		volume->setValue((float)VolumeControl::getInstance()->getVolume());
-		volume->setOnValueChanged([](const float &newVal) { VolumeControl::getInstance()->setVolume((int)Math::round(newVal)); });
-		s->addWithLabel(_("SYSTEM VOLUME"), volume);
-		s->addSaveFunc([this, volume]
-		{
-			VolumeControl::getInstance()->setVolume((int)Math::round(volume->getValue()));
-#if !WIN32
-			SystemConf::getInstance()->set("audio.volume", std::to_string((int)round(volume->getValue())));
-#endif
-		});
-
-		// Video Volume
-		if (Settings::getInstance()->getBool("VideoAudio"))
-		{
-			auto videoVolume = std::make_shared<SliderComponent>(mWindow, 0.f, 100.f, 1.f, "%");
-			videoVolume->setValue(Settings::getInstance()->getInt("VideoVolume"));
-			videoVolume->setOnValueChanged([](const float& newVal) { Settings::getInstance()->setInt("VideoVolume", (int)round(newVal)); });
-			s->addWithLabel(_("VIDEO VOLUME"), videoVolume);
-		}
-
-		if (Settings::getInstance()->getBool("audio.bgmusic"))
-		{
-			// Music Volume
-			auto musicVolume = std::make_shared<SliderComponent>(mWindow, 0.f, 100.f, 1.f, "%");
-			musicVolume->setValue(Settings::getInstance()->getInt("MusicVolume"));
-			musicVolume->setOnValueChanged([](const float& newVal) { Settings::getInstance()->setInt("MusicVolume", (int)round(newVal)); });
-			s->addWithLabel(_("MUSIC VOLUME"), musicVolume);
-		}
-
-		s->addSwitch(_("SHOW OVERLAY WHEN VOLUME CHANGES"), "VolumePopup", true);
-	}
-
-	s->addGroup(_("SOUNDS"));
-
-	s->addSwitch(_("ENABLE NAVIGATION SOUNDS"), "EnableSounds", true, []
-		{
-			if (Settings::getInstance()->getBool("EnableSounds") && PowerSaver::getMode() == PowerSaver::INSTANT)
-			{
-				Settings::getInstance()->setPowerSaverMode("default");
-				PowerSaver::init();
-			}
-		});
-
-	auto videoSwitch = s->addSwitch(_("ENABLE VIDEO PREVIEW AUDIO"), "VideoAudio", true, nullptr, selectDefault == 1);
-	// Finish the input event before closing the menu and saving its controls.
-	auto refresh = [this, s](int focus)
-	{
-		mWindow->postToUiThread([this, s, focus]
-		{
-			if (mWindow->peekGui() != s)
-				return;
-			s->close();
-			openSoundSettings(focus);
-		}, s);
-	};
-	videoSwitch->setOnChangedCallback([refresh] { refresh(1); });
-
-	s->addGroup(_("MUSIC"));
-
-	auto musicSwitch = s->addSwitch(_("FRONTEND MUSIC"), "audio.bgmusic", true, []
-	{
-		if (Settings::getInstance()->getBool("audio.bgmusic"))
-			AudioManager::getInstance()->playRandomMusic();
-		else
-			AudioManager::getInstance()->stopMusic();
-	}, selectDefault == 2);
-
-	musicSwitch->setOnChangedCallback([refresh] { refresh(2); });
-
-	if (Settings::getInstance()->getBool("audio.bgmusic"))
-	{
-		s->addSwitch(_("DISPLAY SONG TITLES"), "audio.display_titles", true);
-
-		// how long to display the song titles?
-		auto titles_time = std::make_shared<SliderComponent>(mWindow, 2.f, 120.f, 2.f, "s");
-		titles_time->setValue(Settings::getInstance()->getInt("audio.display_titles_time"));
-		s->addWithLabel(_("SONG TITLE DISPLAY DURATION"), titles_time);
-		s->addSaveFunc([titles_time] {
-			Settings::getInstance()->setInt("audio.display_titles_time", (int)Math::round(titles_time->getValue()));
-			});
-
-		s->addSwitch(_("ONLY PLAY SYSTEM-SPECIFIC MUSIC FOLDER"), "audio.persystem", true, [] { AudioManager::getInstance()->changePlaylist(ViewController::get()->getState().getSystem()->getTheme(), true); });
-		s->addSwitch(_("PLAY SYSTEM-SPECIFIC MUSIC"), "audio.thememusics", true, [] { AudioManager::getInstance()->changePlaylist(ViewController::get()->getState().getSystem()->getTheme(), true); });
-		s->addSwitch(_("LOWER MUSIC WHEN PLAYING VIDEO"), "VideoLowersMusic", true);
-
-
-		auto favoriteSwitch = std::make_shared<SwitchComponent>(mWindow);
-		std::string favoritesFile = FavoriteMusicManager::getFavoriteMusicFilePath();
-		bool hasFavorites = false;
-		if (Utils::FileSystem::exists(favoritesFile))
-		{
-			auto favorites = FavoriteMusicManager::loadFavoriteSongs(favoritesFile);
-			hasFavorites = !favorites.empty();
-		}
-		bool shouldUseFavorites = Settings::getInstance()->getBool("audio.useFavoriteMusic") && hasFavorites;
-		if (Settings::getInstance()->getBool("audio.useFavoriteMusic") && !hasFavorites)
-		{
-			Settings::getInstance()->setBool("audio.useFavoriteMusic", false);
-			Settings::getInstance()->saveFile();
-		}
-		favoriteSwitch->setState(shouldUseFavorites);
-		s->addWithDescription(_("PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"), "", favoriteSwitch, nullptr);
-		s->addSaveFunc([favoriteSwitch, hasFavorites]()
-			{
-				bool useFavorite = favoriteSwitch->getState();
-				if (useFavorite && !hasFavorites)
-				{
-					useFavorite = false;
-				}
-				if (Settings::getInstance()->setBool("audio.useFavoriteMusic", useFavorite))
-					AudioManager::getInstance()->playRandomMusic(useFavorite);
-			});
-
-		s->addEntry(_("SELECTION OF FAVORITE SONGS"), true, [this] {
-			GuiFavoriteMusicSelector::openSelectFavoriteSongs(mWindow, false, true);
-			});
-	}
-
-	mWindow->pushGui(s);
+	mWindow->pushGui(new GuiSoundSettings(mWindow));
 }
 
 void GuiMenu::openNetworkSettings()

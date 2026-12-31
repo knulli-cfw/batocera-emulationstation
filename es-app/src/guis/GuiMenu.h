@@ -31,9 +31,9 @@ private:
         void openCollectionSystemSettings();
         void openConfigInput(); 
         void openScraperSettings();
-        void openSoundSettings(int selectDefault = 0);
+        void openSoundSettings();
         void openUISettings();
-        void openUpdatesSettings(bool selectTorrentService = false);
+        void openUpdatesSettings();
         
         void openSystemSettings();
         void openGamesSettings();       
