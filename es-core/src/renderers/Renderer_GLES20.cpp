@@ -77,9 +77,9 @@ namespace Renderer
 
 	static std::map<std::string, ShaderProgram*> _customShaders;
 
-	static ShaderProgram* getShaderProgram(const char* shaderFile)
+	static ShaderProgram* getShaderProgram(const std::string& shaderFile)
 	{
-		if (shaderFile == nullptr || strlen(shaderFile) == 0)
+		if (shaderFile.empty())
 			return nullptr;
 
 		auto it = _customShaders.find(shaderFile);
@@ -168,7 +168,7 @@ namespace Renderer
 
 				std::string full = Utils::FileSystem::resolveRelativePath(relative, path, true);
 
-				ShaderProgram* customShader = getShaderProgram(full.c_str());
+				ShaderProgram* customShader = getShaderProgram(full);
 				if (customShader != nullptr)
 					ret->push_back(customShader);
 			}
@@ -186,7 +186,7 @@ namespace Renderer
 		}
 		else
 		{
-			ShaderProgram* customShader = getShaderProgram(fullPath.c_str());
+			ShaderProgram* customShader = getShaderProgram(fullPath);
 			if (customShader != nullptr)
 				ret->push_back(customShader);
 		}
@@ -935,7 +935,7 @@ namespace Renderer
 
 				if (_vertices->customShader != nullptr && !_vertices->customShader->path.empty())
 				{
-					ShaderProgram* customShader = getShaderProgram(_vertices->customShader->path.c_str());
+					ShaderProgram* customShader = getShaderProgram(_vertices->customShader->path);
 					if (customShader != nullptr)
 						shader = customShader;
 				}
@@ -1161,7 +1161,7 @@ namespace Renderer
 
 	bool GLES20Renderer::shaderSupportsCornerSize(const std::string& shader)
 	{
-		ShaderProgram* customShader = getShaderProgram(shader.c_str());
+		ShaderProgram* customShader = getShaderProgram(shader);
 		if (customShader == nullptr)
 			customShader = &shaderProgramColorTexture;
 			

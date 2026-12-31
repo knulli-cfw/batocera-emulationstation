@@ -353,7 +353,7 @@ private:
 	class ThemeView
 	{
 	public:
-		ThemeView() { isCustomView = false; extraTransitionSpeed = -1.0f; }
+		ThemeView() { visible = true; isCustomView = false; extraTransitionSpeed = -1.0f; }
 
 		std::map<std::string, ThemeElement> elements;
 		std::vector<std::string> orderedKeys;
@@ -370,6 +370,7 @@ private:
 		std::string displayName;
 
 		bool isCustomView;
+		bool visible;
 	};
 
 public:

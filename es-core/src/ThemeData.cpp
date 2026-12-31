@@ -1899,6 +1899,9 @@ void ThemeData::parseView(const pugi::xml_node& root, ThemeView& view, bool over
 	if (root.attribute("extraTransitionDirection"))
 		view.extraTransitionDirection = root.attribute("extraTransitionDirection").as_string();
 
+	if (root.attribute("visible") && std::string(root.attribute("visible").as_string()) == "false")
+		view.visible = false;
+
 	for (pugi::xml_node node : getChildNodes(root))
 	{
 		if (!node.attribute("name"))
@@ -2928,6 +2931,9 @@ std::vector<std::pair<std::string, std::string>> ThemeData::getViewsOfTheme()
 	for (auto it = mViews.cbegin(); it != mViews.cend(); ++it)
 	{
 		if (it->first == "menu" || it->first == "system" || it->first == "screen" || it->first == "splash")
+			continue;
+
+		if (!it->second.visible)
 			continue;
 
 		ret.emplace_back(it->first, it->second.displayName.empty() ? it->first : it->second.displayName);
