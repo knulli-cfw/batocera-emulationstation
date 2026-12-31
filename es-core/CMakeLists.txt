@@ -84,6 +84,8 @@ set(CORE_HEADERS
 	${CMAKE_CURRENT_SOURCE_DIR}/src/components/FFmpegDecoder.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/components/FFmpegAudio.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/components/FFmpegThumbnail.h
+	${CMAKE_CURRENT_SOURCE_DIR}/src/components/LevelInfoComponent.h
+	${CMAKE_CURRENT_SOURCE_DIR}/src/components/BrightnessInfoComponent.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/components/VolumeInfoComponent.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/components/MultiLineMenuEntry.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/components/ScrollbarComponent.h	
@@ -231,6 +233,8 @@ set(CORE_SOURCES
 	${CMAKE_CURRENT_SOURCE_DIR}/src/components/FFmpegAudio.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/components/FFmpegDecoder.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/components/FFmpegThumbnail.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/src/components/LevelInfoComponent.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/src/components/BrightnessInfoComponent.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/components/VolumeInfoComponent.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/components/ScrollbarComponent.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/components/MultiLineMenuEntry.cpp

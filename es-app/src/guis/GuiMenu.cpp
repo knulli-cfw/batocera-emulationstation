@@ -1765,6 +1765,8 @@ void GuiMenu::openSystemSettings()
 	    }
 	    s->addWithLabel(_("BRIGHTNESS") + lnstr, brightnessComponent);
 	  }
+
+	  s->addSwitch(_("SHOW OVERLAY WHEN BRIGHTNESS CHANGES"), "BrightnessPopup", true);
 	}
 
 #ifdef BATOCERA

@@ -27,6 +27,7 @@ class ThemeData;
 class TextComponent;
 class ControllerActivityComponent;
 class VolumeInfoComponent;
+class BrightnessInfoComponent;
 class BatteryIndicatorComponent;
 class Splash;
 class IBindable;
@@ -171,6 +172,7 @@ private:
 	std::shared_ptr<TextComponent>	mClock;
 	std::shared_ptr<ControllerActivityComponent>	mControllerActivity;
 	std::shared_ptr<VolumeInfoComponent> mVolumeInfo;
+	std::shared_ptr<BrightnessInfoComponent> mBrightnessInfo;
 	std::shared_ptr<BatteryIndicatorComponent>	mBatteryIndicator;	
 
 	float mNotificationOffsetY = 0.02f;
