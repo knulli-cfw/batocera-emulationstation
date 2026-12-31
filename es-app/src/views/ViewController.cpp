@@ -1104,6 +1104,9 @@ bool ViewController::input(InputConfig* config, Input input)
 	    Settings::getInstance()->saveFile();
 	  }
 
+	if (config->getDeviceId() == DEVICE_KEYBOARD && input.value && input.id == SDLK_F9)
+		Settings::getInstance()->setBool("DrawFramerate", !Settings::getInstance()->getBool("DrawFramerate"));
+
 	// open menu
 	if(config->isMappedTo("start", input) && input.value != 0)
 	{
