@@ -47,7 +47,6 @@ private:
         void openCollectionSystemSettings();
         void openConfigInput(); 
         void openScraperSettings();
-        void openScreensaverOptions();  
         void openSoundSettings(int selectDefault = 0);
         void openUISettings();
         void openUpdatesSettings(bool selectTorrentService = false);
@@ -100,8 +99,6 @@ private:
 
 	bool checkNetwork();
 
-	static void saveSubsetSettings();
-	static void loadSubsetSettings(const std::string themeName);
 
 public:
 	static std::vector<DecorationSetInfo> getDecorationsSets(SystemData* system = nullptr);
