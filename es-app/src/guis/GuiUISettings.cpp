@@ -205,6 +205,7 @@ void GuiUISettings::addIconOptions()
 	addOptionList(_("SHOW REGION FLAG"), { { _("NO"), "auto" },{ _("BEFORE NAME"), "1" },{ _("AFTER NAME"), "2" } }, "ShowFlags", true, reloadAll);
 	addSwitch(_("SHOW SAVESTATE ICON"), "ShowSaveStates", true, reloadAll);
 	addSwitch(_("SHOW MANUAL ICON"), "ShowManualIcon", true, reloadAll);
+	addSwitch(_("SHOW MULTIPLE VERSIONS ICON"), "ShowVersionsIcon", true, reloadAll);
 	addSwitch(_("SHOW RETROACHIEVEMENTS ICON"), "ShowCheevosIcon", true, reloadAll);
 #ifndef KNULLI
 	addSwitch(_("SHOW GUN ICON"), "ShowGunIconOnGames", true, reloadAll);

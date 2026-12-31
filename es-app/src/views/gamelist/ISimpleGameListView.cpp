@@ -432,6 +432,10 @@ void ISimpleGameListView::showSelectedGameOptions()
 	if (cursor == nullptr)
 		return;
 
+	// Parent / clone group : the options are those of the default version
+	if (cursor->hasVersions())
+		cursor = cursor->getDefaultVersion();
+
 	Sound::getFromTheme(mTheme, getName(), "menuOpen")->play();
 	mWindow->pushGui(new GuiGameOptions(mWindow, cursor));
 }
@@ -450,6 +454,21 @@ void ISimpleGameListView::showSelectedGameSaveSnapshots()
 	FileData* cursor = getCursor();
 	if (cursor == nullptr || cursor->getType() != GAME)
 		return;
+
+	// Parent / clone group : save states of the default version, or of the version chosen in the list
+	if (cursor->hasVersions())
+	{
+		if (cursor->askVersionAtLaunch())
+		{
+			Sound::getFromTheme(mTheme, getName(), "menuOpen")->play();
+			LaunchGameOptions options;
+			options.forceShowSaveState = true;
+			ViewController::get()->launch(cursor, options);
+			return;
+		}
+
+		cursor = cursor->getDefaultVersion();
+	}
 
 	if (SaveStateRepository::isEnabled(cursor))
 	{
@@ -493,23 +512,27 @@ void ISimpleGameListView::launchSelectedGame()
 	{
 		if (cursor->getType() == GAME)
 		{
-			if (SaveStateRepository::isEnabled(cursor) &&
-				(cursor->getCurrentGameSetting("savestates") == "1" || (cursor->getCurrentGameSetting("savestates") == "2" && cursor->getSourceFileData()->getSystem()->getSaveStateRepository()->hasSaveStates(cursor))))
+			bool selectVersion = cursor->hasVersions() && cursor->askVersionAtLaunch();
+			FileData* game = selectVersion ? cursor : cursor->getDefaultVersion();
+
+			if (!selectVersion && SaveStateRepository::isEnabled(game) &&
+				(game->getCurrentGameSetting("savestates") == "1" || (game->getCurrentGameSetting("savestates") == "2" && game->getSourceFileData()->getSystem()->getSaveStateRepository()->hasSaveStates(game))))
 			{
-				mWindow->pushGui(new GuiSaveState(mWindow, cursor, [this, cursor](SaveState* state)
+				mWindow->pushGui(new GuiSaveState(mWindow, game, [this, game](SaveState* state)
 				{
 					Sound::getFromTheme(getTheme(), getName(), "launch")->play();
 
 					LaunchGameOptions options;
 					options.saveStateInfo = state;
-					ViewController::get()->launch(cursor, options);
+					options.versionSelected = true;
+					ViewController::get()->launch(game, options);
 				}
 				));
 			}
 			else
 			{
 				Sound::getFromTheme(getTheme(), getName(), "launch")->play();
-				launch(cursor);
+				launch(game);
 			}
 		}
 		else if (cursor->getType() == FOLDER)
