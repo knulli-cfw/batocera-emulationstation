@@ -69,6 +69,11 @@ set(ES_HEADERS
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiGameOptions.h    
 	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiGamelistOptions.h    
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiGeneralScreensaverOptions.h 
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiDmdSettings.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiMultiScreensSettings.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiNetworkSettings.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiFormatDriveSettings.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiUnmountDriveSettings.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiMenu.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiThemeConfiguration.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiUISettings.h
@@ -203,6 +208,11 @@ set(ES_SOURCES
 	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiGameOptions.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiGamelistOptions.cpp    
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiGeneralScreensaverOptions.cpp    
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiDmdSettings.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiMultiScreensSettings.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiNetworkSettings.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiFormatDriveSettings.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiUnmountDriveSettings.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiMenu.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiThemeConfiguration.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiUISettings.cpp

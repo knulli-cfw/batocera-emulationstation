@@ -37,11 +37,7 @@ private:
         
         void openSystemSettings();
         void openGamesSettings();       
-        void openNetworkSettings(bool selectWifiEnable = false);        
-#if !WIN32
-        void openWifiNetworks(int cursorIndex = 0);
-        void openWifiNetwork(const std::string& slot, const std::function<void()>& onClose);
-#endif
+        void openNetworkSettings();
         void openQuitMenu();
         void openSystemInformations();
         void openServicesSettings();
@@ -61,7 +57,6 @@ private:
         void openEmulatorSettings();
         void openSystemEmulatorSettings(SystemData* system);
 
-        static void openWifiSettings(Window* win, std::string title, std::string data, const std::function<void(std::string)>& onsave);
 
         MenuComponent mMenu;
         std::shared_ptr<TextComponent> mVersion;
