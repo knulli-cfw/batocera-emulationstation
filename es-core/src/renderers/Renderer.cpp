@@ -232,7 +232,23 @@ namespace Renderer
 			}
 		}
 
-		if((sdlWindow = SDL_CreateWindow("EmulationStation", sdlWindowPosition.x(), sdlWindowPosition.y(), windowWidth, windowHeight, windowFlags)) == nullptr)
+		auto createWindow = [&]() {
+			return SDL_CreateWindow("EmulationStation", sdlWindowPosition.x(), sdlWindowPosition.y(), windowWidth, windowHeight, windowFlags);
+		};
+		sdlWindow = createWindow();
+#ifdef USE_OPENGL_21
+		const int samples = Settings::getInstance()->getInt("AntiAliasing");
+		if (!sdlWindow && (samples == 2 || samples == 4))
+		{
+			LOG(LogWarning) << "MSAA window creation failed, retrying without MSAA: " << SDL_GetError();
+			SDL_GL_SetAttribute(SDL_GL_MULTISAMPLEBUFFERS, 0);
+			SDL_GL_SetAttribute(SDL_GL_MULTISAMPLESAMPLES, 0);
+			sdlWindow = createWindow();
+			if (sdlWindow)
+				Settings::getInstance()->setInt("AntiAliasing", 0);
+		}
+#endif
+		if (!sdlWindow)
 		{
 			LOG(LogError) << "Error creating SDL window!\n\t" << SDL_GetError();
 			return false;
