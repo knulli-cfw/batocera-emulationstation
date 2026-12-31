@@ -35,7 +35,11 @@ void main(void)
 #if __VERSION__ >= 130
 #define COMPAT_VARYING in
 #define COMPAT_TEXTURE texture
+#ifdef GL_ES
+out mediump vec4 FragColor;
+#else
 out vec4 FragColor;
+#endif
 #else
 #define COMPAT_VARYING varying
 #define FragColor gl_FragColor
@@ -58,7 +62,7 @@ COMPAT_VARYING   vec2      v_tex;
 
 uniform   sampler2D u_tex;
 uniform   COMPAT_PRECISION vec2      resolution;
-uniform   COMPAT_PRECISION vec2      textureSize;
+uniform   COMPAT_PRECISION vec2      TextureSize;
 uniform   COMPAT_PRECISION vec2      outputSize;
 
 uniform   COMPAT_PRECISION float      blur;
@@ -85,7 +89,7 @@ void main(void)
 		offset = 6.0;
 	}
 	
-	vec2 step = 1.0 / textureSize;
+	vec2 step = 1.0 / TextureSize;
 	
 	vec2 decal = vec2(-offset / outputSize.x, -offset / outputSize.y);	
 
@@ -106,7 +110,7 @@ void main(void)
 		vec2 offset = vec2(cos(float(i) * 3.14159 * 2.0 / float(numSamples)), sin(float(i) * 3.14159 * 2.0 / float(numSamples)));		
 		for (int b = 1; b < numSamples; b++) {	    
 			vec4 sampled = sampleTexture(u_tex, v_padtex + (offset * float(b) * step) + decal);	
-			if (sampled.a > 0) {
+			if (sampled.a > 0.0) {
 				blurColor += sampled;
 			}
 			total++;

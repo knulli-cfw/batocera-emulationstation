@@ -37,7 +37,11 @@ void main(void)
 #if __VERSION__ >= 130
 #define COMPAT_VARYING in
 #define COMPAT_TEXTURE texture
+#ifdef GL_ES
+out mediump vec4 FragColor;
+#else
 out vec4 FragColor;
+#endif
 #else
 #define COMPAT_VARYING varying
 #define FragColor gl_FragColor
@@ -61,7 +65,7 @@ COMPAT_VARYING   vec2      v_pos;
 
 uniform   sampler2D u_tex;
 uniform   vec2      resolution;
-uniform   vec2      textureSize;
+uniform   vec2      TextureSize;
 uniform   vec2      outputSize;
 uniform   vec2      outputOffset;
 
@@ -127,7 +131,7 @@ void main(void)
     // Apply bilinear filtering
 	if (bilinearFiltering)
 	{
-		vec2 texelSize = 1.0 / textureSize;
+		vec2 texelSize = 1.0 / TextureSize;
 		vec2 uv = v_padtex;
 
 		vec2 f = fract(uv);
