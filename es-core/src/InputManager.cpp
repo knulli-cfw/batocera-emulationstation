@@ -1294,7 +1294,19 @@ std::map<int, InputConfig*> InputManager::computePlayersConfigs()
 	}
 	
 	// Sort available configs by device path
-    std::sort(availableConfigured.begin(), availableConfigured.end(), [](InputConfig * a, InputConfig * b) -> bool { return a->getSortDevicePath() < b->getSortDevicePath(); });
+	// Two joysticks belonging to the same physical board can end up with the same path, so fall
+	// back on the device index to keep a deterministic order across reboots, otherwise std::sort
+	// would swap the players randomly.
+	std::sort(availableConfigured.begin(), availableConfigured.end(), [](InputConfig* a, InputConfig* b) -> bool
+	{
+		std::string pathA = a->getSortDevicePath();
+		std::string pathB = b->getSortDevicePath();
+
+		if (pathA != pathB)
+			return pathA < pathB;
+
+		return a->getDeviceIndex() < b->getDeviceIndex();
+	});
 
 	// Find internal controls
 	InputConfig * internalController = nullptr;
@@ -1343,11 +1355,11 @@ std::map<int, InputConfig*> InputManager::computePlayersConfigs()
 	// Log controller assignments
 	for (int player = 0; player < MAX_PLAYERS; player++)
 	{
-		if (playerJoysticks[player] == nullptr) {
-			LOG(LogInfo) << "computePlayersConfigs : Player " << player << " => none";
-		} else {
-			LOG(LogInfo) << "computePlayersConfigs : Player " << player << " => " << playerJoysticks[player]->getDevicePath();
-		}
+		auto it = playerJoysticks.find(player);
+		if (it == playerJoysticks.cend() || it->second == nullptr)
+			continue;
+
+		LOG(LogInfo) << "computePlayersConfigs : Player " << player << " => " << it->second->getDevicePath();
 	}
 return playerJoysticks;
 }
