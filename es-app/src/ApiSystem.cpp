@@ -1,3 +1,4 @@
+#include "SystemData.h"
 #include "ApiSystem.h"
 #include "Settings.h"
 #include "Log.h"
@@ -3354,4 +3355,101 @@ bool ApiSystem::nfc_is_available() {
 bool ApiSystem::nfc_write(const std::string& game) {
   std::string cmd = "batocera-nfc --write \"" + game + "\"";
   return executeScript(cmd);
+}
+
+std::vector<DecorationSetInfo> ApiSystem::getDecorationsSets(SystemData* system)
+{
+	return system ? getDecorationsSets(system->getName()) : std::vector<DecorationSetInfo>();
+}
+
+std::vector<DecorationSetInfo> ApiSystem::getDecorationsSets(const std::string& systemName)
+{
+	std::vector<DecorationSetInfo> sets;
+
+	const int width = Renderer::getScreenWidth();
+	const int height = Renderer::getScreenHeight();
+
+	int divisor = width;
+	int remainder = height;
+	while (remainder != 0)
+	{
+		int next = divisor % remainder;
+		divisor = remainder;
+		remainder = next;
+	}
+
+	std::string resolution;
+	std::string aspectRatio;
+	if (width > 0 && height > 0)
+	{
+		resolution = std::to_string(width) + "x" + std::to_string(height);
+		aspectRatio = std::to_string(width / divisor) + "_" + std::to_string(height / divisor);
+	}
+
+	std::vector<std::string> paths =
+	{
+#if WIN32
+		Paths::getUserEmulationStationPath() + "/decorations", // for win32 testings
+#endif
+		Paths::getUserDecorationsPath(),
+		Paths::getDecorationsPath()
+	};
+
+	Utils::FileSystem::stringList dirContent;
+	std::string folder;
+
+	for (auto path : paths)
+	{
+		if (!Utils::FileSystem::isDirectory(path))
+			continue;
+
+		dirContent = Utils::FileSystem::getDirContent(path);
+		for (Utils::FileSystem::stringList::const_iterator it = dirContent.cbegin(); it != dirContent.cend(); ++it)
+		{
+			if (Utils::FileSystem::isDirectory(*it))
+			{
+				folder = *it;
+
+				DecorationSetInfo info;
+				info.name = folder.substr(path.size() + 1);
+				info.path = folder;
+
+				std::vector<std::string> candidates;
+
+				const std::string systemImage = folder + "/systems/" + systemName;
+				const std::string defaultImage = folder + "/default";
+
+				if (!resolution.empty())
+				{
+					candidates.push_back(systemImage + "-" + resolution + ".png");
+					candidates.push_back(systemImage + "-" + aspectRatio + ".png");
+					candidates.push_back(defaultImage + "-" + resolution + ".png");
+					candidates.push_back(defaultImage + "-" + aspectRatio + ".png");
+				}
+
+				candidates.push_back(systemImage + ".png");
+				candidates.push_back(defaultImage + ".png");
+
+				for (const auto& candidate : candidates)
+				{
+					if (Utils::FileSystem::exists(candidate))
+					{
+						info.imageUrl = candidate;
+						break;
+					}
+				}
+
+				sets.push_back(info);
+			}
+		}
+	}
+
+	struct { bool operator()(DecorationSetInfo& a, DecorationSetInfo& b) const { return a.name < b.name; } } compareByName;
+	struct { bool operator()(DecorationSetInfo& a, DecorationSetInfo& b) const { return a.name == b.name; } } nameEquals;
+
+	// sort and remove duplicates
+	std::sort(sets.begin(), sets.end(), compareByName);
+	sets.erase(std::unique(sets.begin(), sets.end(), nameEquals), sets.end());
+
+	return sets;
 }

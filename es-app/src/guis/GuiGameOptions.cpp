@@ -1,3 +1,4 @@
+#include "guis/GuiGamesSettings.h"
 #include "GuiGameOptions.h"
 #include "guis/GuiGamelistFilter.h"
 #include "scrapers/Scraper.h"
@@ -12,14 +13,12 @@
 #include "SystemData.h"
 #include "Gamelist.h"
 #include "LocaleES.h"
-#include "guis/GuiMenu.h"
 #include "guis/GuiMsgBox.h"
 #include "guis/GuiLoading.h"
 #include "guis/GuiTextEditPopup.h"
 #include "guis/GuiTextEditPopupKeyboard.h"
 #include "scrapers/ThreadedScraper.h"
 #include "ThreadedHasher.h"
-#include "guis/GuiMenu.h"
 #include "ApiSystem.h"
 #include "ZaparooSupport.h"
 #include "guis/GuiImageViewer.h"
@@ -496,7 +495,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiComponent(wi
 			{
 				mMenu.addEntry(_("EDIT PADTOKEY PROFILE"), false, [this, game]
 				{ 
-					GuiMenu::editKeyboardMappings(mWindow, game, true); 
+					GuiGamesSettings::editKeyboardMappings(mWindow, game, true); 
 					close();
 				});
 			}
@@ -504,7 +503,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiComponent(wi
 			{
 				mMenu.addEntry(_("CREATE PADTOKEY PROFILE"), false, [this, game]
 				{ 
-					GuiMenu::editKeyboardMappings(mWindow, game, true);
+					GuiGamesSettings::editKeyboardMappings(mWindow, game, true);
 					close();
 				});
 			}
@@ -522,7 +521,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiComponent(wi
 					mHasAdvancedGameOptions = true;
 					mMenu.addEntry(_("ADVANCED GAME OPTIONS"), false, [this, game]
 					{
-						GuiMenu::popGameConfigurationGui(mWindow, game);
+						GuiGamesSettings::popGameConfigurationGui(mWindow, game);
 						close();
 					});
 				}
@@ -538,7 +537,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiComponent(wi
 	{
 		mMenu.addEntry(_("VIEW PAD TO KEYBOARD INFORMATION"), false, [this, game]
 		{ 
-			GuiMenu::editKeyboardMappings(mWindow, game, false);
+			GuiGamesSettings::editKeyboardMappings(mWindow, game, false);
 			close();
 		});
 	}
@@ -661,7 +660,7 @@ bool GuiGameOptions::input(InputConfig* config, Input input)
 
 	if (mHasAdvancedGameOptions && config->isMappedTo("x", input) && input.value)
 	{
-		GuiMenu::popGameConfigurationGui(mWindow, mGame);
+		GuiGamesSettings::popGameConfigurationGui(mWindow, mGame);
 		close();
 		return true;
 	}
@@ -685,7 +684,7 @@ std::vector<HelpPrompt> GuiGameOptions::getHelpPrompts()
 	{
 		prompts.push_back(HelpPrompt("x", _("ADVANCED GAME OPTIONS"), [&] 
 		{
-			GuiMenu::popGameConfigurationGui(mWindow, mGame);
+			GuiGamesSettings::popGameConfigurationGui(mWindow, mGame);
 			close();
 		}));
 	}

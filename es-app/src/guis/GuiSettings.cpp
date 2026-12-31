@@ -1,3 +1,4 @@
+#include "LibretroRatio.h"
 #include "guis/GuiSettings.h"
 
 #include "views/ViewController.h"
@@ -455,4 +456,62 @@ bool GuiSettings::onMouseClick(int button, bool pressed, int x, int y)
 	}
 
 	return (button == 1);
+}
+
+std::shared_ptr<OptionListComponent<std::string>> GuiSettings::createRatioOptionList(Window *window, std::string configname)
+{
+	auto ratio_choice = std::make_shared<OptionListComponent<std::string> >(window, _("GAME ASPECT RATIO"), false);
+	std::string currentRatio = SystemConf::getInstance()->get(configname + ".ratio");
+	if (currentRatio.empty())
+		currentRatio = std::string("auto");
+
+	std::map<std::string, std::string> *ratioMap = LibretroRatio::getInstance()->getRatio();
+	for (auto ratio = ratioMap->begin(); ratio != ratioMap->end(); ratio++)
+		ratio_choice->add(_(ratio->first.c_str()), ratio->second, currentRatio == ratio->second);
+
+	if (!ratio_choice->hasSelection())
+		ratio_choice->selectFirstItem();
+
+	return ratio_choice;
+}
+
+std::shared_ptr<OptionListComponent<std::string>> GuiSettings::createVideoResolutionModeOptionList(Window *window, std::string configname, std::string configoptname, const std::string output)
+{
+	auto videoResolutionMode_choice = std::make_shared<OptionListComponent<std::string> >(window, _("VIDEO MODE"), false);
+
+	std::string currentVideoMode = SystemConf::getInstance()->get(configname + "." + configoptname);
+	if (currentVideoMode.empty())
+		currentVideoMode = std::string("auto");
+	
+	auto fillModes = [currentVideoMode](OptionListComponent<std::string>* list, const std::vector<std::string>& videoResolutionModeMap)
+	{
+		list->add(_("AUTO"), "auto", currentVideoMode == "auto");
+		for (auto videoMode = videoResolutionModeMap.begin(); videoMode != videoResolutionModeMap.end(); videoMode++)
+		{
+			std::vector<std::string> tokens = Utils::String::split(*videoMode, ':');
+			if (tokens.empty())
+				continue;
+
+			// concatenat the ending words
+			std::string vname;
+			for (unsigned int i = 1; i < tokens.size(); i++) 
+			{
+				if (i > 1) 
+					vname += ":";
+
+				vname += tokens.at(i);
+			}
+
+			list->add(_(vname.c_str()), tokens.at(0), currentVideoMode == tokens.at(0));
+		}
+	};
+
+	// Listing the modes is slow, so the current one stands in until they arrive.
+	fillModes(videoResolutionMode_choice.get(), {});
+	if (currentVideoMode != "auto")
+		videoResolutionMode_choice->add(currentVideoMode, currentVideoMode, true);
+
+	videoResolutionMode_choice->populateAsync<std::vector<std::string>>([output] { return ApiSystem::getInstance()->getVideoModes(output); }, fillModes);
+
+	return videoResolutionMode_choice;
 }

@@ -29,6 +29,9 @@ public:
 		bool tabbedUI = false);
 	GuiSettings(Window* window, const std::string& title, bool tabbedUI);
 
+	static std::shared_ptr<OptionListComponent<std::string>> createRatioOptionList(Window *window, std::string configname);
+	static std::shared_ptr<OptionListComponent<std::string>> createVideoResolutionModeOptionList(Window *window, std::string configname, std::string configoptname = "videomode", const std::string output = "");
+
 	virtual ~GuiSettings(); // just calls save();
 
 	void save();

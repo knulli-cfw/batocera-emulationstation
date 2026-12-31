@@ -407,9 +407,7 @@ void GuiThemeConfiguration::addSystemIconOptions()
 	addSystemBoolOption(_("SHOW SAVESTATE ICON"), "ShowSaveStates", settings->getBool("ShowSaveStates"));
 	addSystemBoolOption(_("SHOW MANUAL ICON"), "ShowManualIcon", settings->getBool("ShowManualIcon"));
 	addSystemBoolOption(_("SHOW RETROACHIEVEMENTS ICON"), "ShowCheevosIcon", settings->getBool("ShowCheevosIcon"));
-#ifndef KNULLI
 	addSystemBoolOption(_("SHOW GUN ICON"), "ShowGunIconOnGames", settings->getBool("ShowGunIconOnGames"));
-#endif
 	addSystemBoolOption(_("SHOW WHEEL ICON"), "ShowWheelIconOnGames", settings->getBool("ShowWheelIconOnGames"));
 	addSystemBoolOption(_("SHOW TRACKBALL ICON"), "ShowTrackballIconOnGames", settings->getBool("ShowTrackballIconOnGames"));
 	addSystemBoolOption(_("SHOW SPINNER ICON"), "ShowSpinnerIconOnGames", settings->getBool("ShowSpinnerIconOnGames"));

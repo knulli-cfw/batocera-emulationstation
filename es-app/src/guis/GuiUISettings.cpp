@@ -207,9 +207,7 @@ void GuiUISettings::addIconOptions()
 	addSwitch(_("SHOW MANUAL ICON"), "ShowManualIcon", true, reloadAll);
 	addSwitch(_("SHOW MULTIPLE VERSIONS ICON"), "ShowVersionsIcon", true, reloadAll);
 	addSwitch(_("SHOW RETROACHIEVEMENTS ICON"), "ShowCheevosIcon", true, reloadAll);
-#ifndef KNULLI
 	addSwitch(_("SHOW GUN ICON"), "ShowGunIconOnGames", true, reloadAll);
-#endif
 	addSwitch(_("SHOW WHEEL ICON"), "ShowWheelIconOnGames", true, reloadAll);
 	addSwitch(_("SHOW TRACKBALL ICON"), "ShowTrackballIconOnGames", true, reloadAll);
 	addSwitch(_("SHOW SPINNER ICON"), "ShowSpinnerIconOnGames", true, reloadAll);

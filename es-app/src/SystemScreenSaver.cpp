@@ -892,7 +892,6 @@ GameScreenSaverBase::~GameScreenSaverBase()
 	}
 }
 
-#include "guis/GuiMenu.h"
 #include <rapidjson/document.h>
 #include <rapidjson/error/en.h>
 #include <rapidjson/filereadstream.h>
@@ -971,7 +970,7 @@ void GameScreenSaverBase::setGame(FileData* game)
 
 		if (bezelPath.empty() && decos == "systems")
 		{
-			auto sets = GuiMenu::getDecorationsSets(game->getSystem());
+			auto sets = ApiSystem::getInstance()->getDecorationsSets(game->getSystem());
 			int setId = Randomizer::random(sets.size()); // (int)(((float)rand() / float(RAND_MAX)) * (float)sets.size());
 			std::string bezel = SystemConf::getInstance()->get("global.bezel");
 
