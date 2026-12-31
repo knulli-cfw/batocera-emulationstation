@@ -655,7 +655,6 @@ bool ApiSystem::enableWifi(std::string ssid, std::string key)
 }
 #endif
 
-#if !WIN32
 bool ApiSystem::configureWifi()
 {
 	return executeScript("knulli-wifi configure");
@@ -667,7 +666,6 @@ bool ApiSystem::connectWifi(const std::string& ssid)
 
 	return executeScript("knulli-wifi connect '" + escapedSSID + "'");
 }
-#endif
 
 bool ApiSystem::disableWifi()
 {

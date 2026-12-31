@@ -40,17 +40,8 @@ private:
         void openNetworkSettings();
         void openQuitMenu();
         void openSystemInformations();
-        void openServicesSettings();
-        void openMultiScreensSettings();
-        void openDmdSettings();
-        void openDeveloperSettings();
         void openDeviceSettings();
-        void openClockSettings();
         void exitKidMode();
-
-#ifdef BATOCERA
-        void openUnmountDriveSettings();
-#endif
 
         // windows
         void openEmulatorSettings();
