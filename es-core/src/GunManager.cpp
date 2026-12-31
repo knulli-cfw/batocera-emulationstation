@@ -514,11 +514,11 @@ void GunManager::updateGuns(Window* window)
 			bGunborder = false;
 
 			if (val_gunborder != NULL && strncmp(val_gunborder, "1", 1) == 0)
-			  bGunborder = true;
+				bGunborder = true;
 
 			action = udev_device_get_action(dev);
 
-			if (val_gun != NULL && strncmp(val_gun, "1", 1) == 0)
+			if (action != NULL && val_gun != NULL && strncmp(val_gun, "1", 1) == 0)
 			{
 				if (strncmp(action, "add", 3) == 0)
 				{
