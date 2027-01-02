@@ -69,7 +69,7 @@ GuiControllersSettings::GuiControllersSettings(Window* wnd, int autoSel) : GuiSe
 				"NOT ITS PHYSICAL LABEL. IF YOU DO NOT HAVE A SPECIAL BUTTON FOR HOTKEY, "
 				"USE THE SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY "
 				"HOLDING ANY BUTTON. PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."),
-			_("OK"), [window, this] { window->pushGui(new GuiDetectDevice(window, false, [window, this] { Window* parent = window; setSave(false); delete this; openControllersSettings(parent); })); },
+			_("OK"), [window, this] { window->pushGui(new GuiDetectDevice(window, false, [window, this] { Window* parent = window; save(); setSave(false); delete this; openControllersSettings(parent); })); },
 			_("CANCEL"), nullptr,
 			GuiMsgBoxIcon::ICON_INFORMATION));
 	});
@@ -122,6 +122,7 @@ GuiControllersSettings::GuiControllersSettings(Window* wnd, int autoSel) : GuiSe
 				else
 					ApiSystem::getInstance()->disableBluetooth();
 
+				save();
 				Window* parent = window;
 				delete this;
 				openControllersSettings(parent, 2);
@@ -169,17 +170,70 @@ GuiControllersSettings::GuiControllersSettings(Window* wnd, int autoSel) : GuiSe
 
 #ifdef KNULLI
 
-	addGroup(_("CONTROLLER ASSIGNMENT"));
+	addGroup(controllers_group_label);
 
-	// ALWAYS ASSIGN INTERNAL HANDHELD CONTROLS TO PLAYER 1 EVEN IF A CONTROLLER IS CONNECTED
-	bool alwaysHandheldEnabled = SystemConf::getInstance()->getBool("system.input.p1_handheld");
-	auto alwaysHandheld = std::make_shared<SwitchComponent>(mWindow);
-	alwaysHandheld->setState(alwaysHandheldEnabled);
-	addWithDescription(_("HANDHELD AS PLAYER 1"), _("Always use the built-in handheld controls for player 1, even if additional controllers are connected."), alwaysHandheld);
+	using PlayerList = OptionListComponent<int>;
+	using PlayerRows = std::vector<std::shared_ptr<PlayerList>>;
+	auto players = std::make_shared<PlayerRows>();
+	players->reserve(MAX_PLAYERS);
+	std::vector<int> selected;
+	auto choices = InputManager::getInstance()->getControllerChoices(selected);
 
-	addSaveFunc([alwaysHandheld]
+	for (int player = 0; player < MAX_PLAYERS; ++player)
 	{
-		SystemConf::getInstance()->setBool("system.input.p1_handheld", alwaysHandheld->getState());
+		auto label = Utils::String::format(gettext_playerid.c_str(), player + 1);
+		auto list = std::make_shared<PlayerList>(mWindow, label, false);
+		list->add(_("AUTOMATIC"), ControllerChoice::Automatic, selected[player] == ControllerChoice::Automatic);
+
+		for (int i = 0; i < static_cast<int>(choices.size()); ++i)
+		{
+			const auto& pad = choices[i];
+			std::string name = pad.isInternal() ? pad.name :
+				"#" + std::to_string(pad.index) + " " + pad.name;
+			list->add(name, i, selected[player] == i, false);
+		}
+
+		if (selected[player] == ControllerChoice::Disconnected)
+		{
+			const auto saved = ControllerChoice::load(player);
+			list->add(saved.name + " (" + _("NOT CONNECTED") + ")", ControllerChoice::Disconnected, true);
+		}
+
+		players->push_back(list);
+		addWithLabel(label, list);
+	}
+
+	// Moving a controller to another player releases its previous slot.
+	std::weak_ptr<PlayerRows> rows = players;
+	for (int player = 0; player < MAX_PLAYERS; ++player)
+	{
+		players->at(player)->setSelectedChangedCallback([rows, player](const int& choice)
+		{
+			auto players = rows.lock();
+			if (!players || choice < 0)
+				return;
+
+			for (int other = 0; other < MAX_PLAYERS; ++other)
+				if (other != player && players->at(other)->getSelected() == choice)
+					players->at(other)->selectFirstItem();
+		});
+	}
+
+	addSaveFunc([players, choices = std::move(choices)]
+	{
+		for (int player = 0; player < MAX_PLAYERS; ++player)
+		{
+			const auto& row = players->at(player);
+			const int choice = row->getSelected();
+			if (!row->changed() || choice == ControllerChoice::Disconnected)
+				continue;
+
+			if (choice == ControllerChoice::Automatic)
+				ControllerChoice().save(player);
+			else
+				choices.at(choice).save(player);
+		}
+		InputManager::getInstance()->computeLastKnownPlayersDeviceIndexes();
 	});
 
 #endif
@@ -197,6 +251,7 @@ GuiControllersSettings::GuiControllersSettings(Window* wnd, int autoSel) : GuiSe
 	{
 		if (Settings::getInstance()->setBool("ShowControllerActivity", activity->getState()))
 		{
+			save();
 			Window* parent = window;
 			delete this;
 			openControllersSettings(parent, 1);

@@ -4,6 +4,8 @@
 
 #include <SDL_joystick.h>
 #include <map>
+#include <string>
+#include <vector>
 #include <pugixml/src/pugixml.hpp>
 #include <utils/Delegate.h>
 
@@ -14,6 +16,23 @@ class Window;
 class GunManager;
 
 union SDL_Event;
+
+// Keep value snapshots in the menu, since hotplug can invalidate InputConfig pointers.
+struct ControllerChoice
+{
+	static constexpr int Automatic = -1;
+	static constexpr int Disconnected = -2;
+
+	std::string name = "DEFAULT";
+	std::string guid;
+	std::string path;
+	int index = -1;
+
+	bool isInternal() const { return path == "@internal"; }
+	bool automatic() const { return (name.empty() || name == "DEFAULT") && path.empty() && guid.empty(); }
+	static ControllerChoice load(int player);
+	void save(int player) const;
+};
 
 struct PlayerDeviceInfo
 {
@@ -47,6 +66,7 @@ public:
 	int getNumConfiguredDevices();
 
 	std::vector<InputConfig*> getInputConfigs();
+	std::vector<ControllerChoice> getControllerChoices(std::vector<int>& selected);
 
 	bool parseEvent(const SDL_Event& ev, Window* window);
 
@@ -95,6 +115,7 @@ private:
 	std::map<SDL_JoystickID, std::vector<int>> mPrevAxisValues;
 	std::map<int, PlayerDeviceInfo> m_lastKnownPlayersDeviceIndexes;
 	std::map<int, InputConfig*> computePlayersConfigs();
+	std::vector<InputConfig*> sortedControllers();
 
 	bool initialized() const;
 	bool loadInputConfig(InputConfig* config); // returns true if successfully loaded, false if not (or didn't exist)

@@ -11,7 +11,6 @@
 #include <iostream>
 #include <assert.h>
 #include "Settings.h"
-#include "SystemConf.h"
 #include <algorithm>
 #include <mutex>
 #include "utils/StringUtil.h"
@@ -1271,86 +1270,140 @@ void InputManager::computeLastKnownPlayersDeviceIndexes()
 	}
 }
 
+ControllerChoice ControllerChoice::load(int player)
+{
+	auto settings = Settings::getInstance();
+	const auto key = "INPUT P" + std::to_string(player + 1);
+	return { settings->getString(key + "NAME"), settings->getString(key + "GUID"), settings->getString(key + "PATH") };
+}
+
+void ControllerChoice::save(int player) const
+{
+	auto settings = Settings::getInstance();
+	const auto key = "INPUT P" + std::to_string(player + 1);
+	settings->setString(key + "NAME", name);
+	settings->setString(key + "GUID", guid);
+	settings->setString(key + "PATH", path);
+}
+
+// Caller holds mJoysticksLock. Automatic slots prefer external controllers.
+std::vector<InputConfig*> InputManager::sortedControllers()
+{
+	std::vector<InputConfig*> devices;
+	for (auto& entry : mInputConfigs)
+		if (entry.second && entry.second->isConfigured())
+			devices.push_back(entry.second);
+
+	std::sort(devices.begin(), devices.end(), [](InputConfig* a, InputConfig* b)
+	{
+		if (a->isInternal() != b->isInternal())
+			return !a->isInternal();
+
+		const auto pathA = a->getSortDevicePath();
+		const auto pathB = b->getSortDevicePath();
+		return pathA != pathB ? pathA < pathB : a->getDeviceIndex() < b->getDeviceIndex();
+	});
+	return devices;
+}
+
+static std::vector<ControllerChoice> controllerChoices(const std::vector<InputConfig*>& devices)
+{
+	std::vector<ControllerChoice> choices;
+	choices.reserve(devices.size());
+	std::map<std::string, int> pathCounts;
+	for (auto device : devices)
+	{
+		auto path = device->getSortDevicePath();
+		++pathCounts[path];
+		if (device->isInternal())
+			choices.push_back({ device->getDeviceName(), "", "@internal", device->getDeviceIndex() });
+		else
+			choices.push_back({ device->getDeviceName(), device->getDeviceGUIDString(), path, device->getDeviceIndex() });
+	}
+
+	// Distinguish interfaces that share a USB parent.
+	for (size_t i = 0; i < choices.size(); ++i)
+		if (!choices[i].isInternal() && pathCounts.at(choices[i].path) > 1)
+			choices[i].path = devices[i]->getDevicePath();
+
+	return choices;
+}
+
+static std::vector<int> matchControllers(const std::vector<ControllerChoice>& devices, int slots, bool fill)
+{
+	std::vector<int> selected(slots, ControllerChoice::Automatic);
+	std::vector<bool> used(devices.size());
+	std::vector<ControllerChoice> saved;
+	saved.reserve(slots);
+	for (int player = 0; player < slots; ++player)
+	{
+		saved.push_back(ControllerChoice::load(player));
+		if (!saved.back().automatic())
+			selected[player] = ControllerChoice::Disconnected;
+	}
+
+	// Reserve exact matches before falling back to a moved controller's GUID and name.
+	for (int pass = 0; pass < 2; ++pass)
+	{
+		for (int player = 0; player < slots; ++player)
+		{
+			const auto& pref = saved[player];
+			if (selected[player] != ControllerChoice::Disconnected)
+				continue;
+
+			for (size_t i = 0; i < devices.size(); ++i)
+			{
+				const auto& pad = devices[i];
+				if (used[i] || pref.isInternal() != pad.isInternal())
+					continue;
+				if (!pad.isInternal() && (pref.name != pad.name || pref.guid != pad.guid))
+					continue;
+				if (pass == 0 && (pref.path.empty() || pref.path != pad.path))
+					continue;
+
+				selected[player] = static_cast<int>(i);
+				used[i] = true;
+				break;
+			}
+		}
+	}
+
+	if (fill)
+	{
+		size_t next = 0;
+		for (auto& slot : selected)
+		{
+			if (slot >= 0)
+				continue;
+			while (next < devices.size() && used[next])
+				++next;
+			if (next < devices.size())
+				slot = static_cast<int>(next++);
+		}
+	}
+	return selected;
+}
+
+std::vector<ControllerChoice> InputManager::getControllerChoices(std::vector<int>& selected)
+{
+	std::unique_lock<std::mutex> lock(mJoysticksLock);
+	auto choices = controllerChoices(sortedControllers());
+	selected = matchControllers(choices, MAX_PLAYERS, false);
+	return choices;
+}
+
 std::map<int, InputConfig*> InputManager::computePlayersConfigs()
 {
 	std::unique_lock<std::mutex> lock(mJoysticksLock);
-
-	// 1. Recuperer les configurated
-	std::vector<InputConfig *> availableConfigured;
-	for (auto conf : mInputConfigs)
-		if (conf.second != nullptr && conf.second->isConfigured())
-			availableConfigured.push_back(conf.second);
-
-	// Initialize player controller assignments
+	auto devices = sortedControllers();
 	std::map<int, InputConfig*> playerJoysticks;
 
-	int nextAvailablePlayer = 0;
-
-	// If there's only one controller, assign it to player 1 and return
-	if (availableConfigured.size() == 1) {
-		playerJoysticks[0] = availableConfigured[0];
-		LOG(LogInfo) << "computePlayersConfigs : Player " << 0 << " => " << playerJoysticks[0]->getDevicePath();
-		return playerJoysticks;
-	}
-	
-	// Sort available configs by device path
-	// Two joysticks belonging to the same physical board can end up with the same path, so fall
-	// back on the device index to keep a deterministic order across reboots, otherwise std::sort
-	// would swap the players randomly.
-	std::sort(availableConfigured.begin(), availableConfigured.end(), [](InputConfig* a, InputConfig* b) -> bool
-	{
-		std::string pathA = a->getSortDevicePath();
-		std::string pathB = b->getSortDevicePath();
-
-		if (pathA != pathB)
-			return pathA < pathB;
-
-		return a->getDeviceIndex() < b->getDeviceIndex();
-	});
-
-	// Find internal controls
-	InputConfig * internalController = nullptr;
-	for (auto controller = availableConfigured.begin(); controller != availableConfigured.end(); ++controller)
-	{
-		// Skip non-internal controls, we are looking for internal controls
-		if (!(*controller)->isInternal()) {
-			continue;
-		}
-		// Found internal controls, remove them from the list of available controllers
-		internalController = *controller;
-		availableConfigured.erase(controller);
-		break;
-	}
-	// Assign internal controls to player 1 if needed
-	if (internalController != nullptr) {
-		// Check if we have to force internal controls for player 1
-		const bool handheldAlwaysP1 = SystemConf::getInstance()->getBool("system.input.p1_handheld");
-		if (handheldAlwaysP1 && playerJoysticks.find(0) == playerJoysticks.cend()) {
-			// Assign internal controller to player 1
-			playerJoysticks[0] = internalController;
-			nextAvailablePlayer++;
-		} else {
-			// Put the internal controller back but move it to the end of the list
-			availableConfigured.push_back(internalController);
-		}
-	} else {
-		LOG(LogError) << "No internal controls found!";
-	}
-
-	// Assign configured controllers to players in order of connection time
-	// (If internal controls aren't assigned to player 1, they will be the last to be assigned)
-	for (int player = nextAvailablePlayer; player < MAX_PLAYERS; player++)
-	{
-		if (playerJoysticks.find(player) != playerJoysticks.cend())
-			continue;
-
-		for (auto controller = availableConfigured.begin(); controller != availableConfigured.end(); ++controller)
-		{
-			playerJoysticks[player] = *controller;
-			availableConfigured.erase(controller);
-			break;
-		}
-	}
+	// Keep player numbers contiguous when a higher slot has a saved preference.
+	const int slots = std::min<int>(MAX_PLAYERS, devices.size());
+	auto selected = matchControllers(controllerChoices(devices), slots, true);
+	for (int player = 0; player < slots; ++player)
+		if (selected[player] >= 0)
+			playerJoysticks[player] = devices[selected[player]];
 
 	// Log controller assignments
 	for (int player = 0; player < MAX_PLAYERS; player++)
@@ -1361,7 +1414,7 @@ std::map<int, InputConfig*> InputManager::computePlayersConfigs()
 
 		LOG(LogInfo) << "computePlayersConfigs : Player " << player << " => " << it->second->getDevicePath();
 	}
-return playerJoysticks;
+	return playerJoysticks;
 }
 
 std::string InputManager::configureEmulators() {
