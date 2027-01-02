@@ -29,7 +29,6 @@ struct SystemViewData
 {
 	SystemData* object;
 	std::vector<GuiComponent*> backgroundExtras;
-	bool extrasLoaded = false;
 };
 
 class SystemView : public GuiComponent, public IWatcherNotify
@@ -79,18 +78,18 @@ protected:
 	SystemData* getSelected();
 
 private:
+	void moveToRandomSystem();
 	void	 loadExtras(SystemData* system);
-	void	 ensureExtras(int index);
+	void	 ensureTexture(GuiComponent* extra, TextureLoadMode mode = TextureLoadMode::LOADNOMOVETOTOP);
+	void	 preloadExtraNeighbours(int cursor);
 
 	void	 updateExtraTextBinding();
 	void	 showQuickSearch();
-	void	 selectRandomSystem();
 
 	void	 setExtraRequired(SystemViewData& data, bool required);
 
 	void	 activateExtras(int cursor, bool activate = true);	
 	void	 updateExtras(const std::function<void(GuiComponent*)>& func);
-	void	 collectExtraUpdateEntries(std::unordered_set<int>& entries);
 	void	 clearEntries();
 
 	int		 moveCursorFast(bool forward = true);

@@ -30,7 +30,6 @@
 #include "components/CarouselComponent.h"
 #include "watchers/NetworkStateWatcher.h"
 #include <cmath>
-#include "utils/Randomizer.h"
 
 SystemView::SystemView(Window* window) : GuiComponent(window),
 	mViewNeedsReload(true),
@@ -131,22 +130,6 @@ void SystemView::reloadTheme(SystemData* system)
 	loadExtras(system);	
 }
 
-void SystemView::ensureExtras(int index)
-{
-	if (index < 0 || index >= static_cast<int>(mEntries.size()))
-		return;
-
-	if (mEntries[index].extrasLoaded)
-		return;
-
-	auto system = mEntries[index].object;
-
-	loadExtras(system);
-
-	for (auto extra : mEntries[index].backgroundExtras)
-		BindingManager::updateBindings(extra, system);
-}
-
 void SystemView::loadExtras(SystemData* system)
 {
 	auto it = std::find_if(mEntries.begin(), mEntries.end(), [system](const SystemViewData& ss) { return ss.object == system; });
@@ -161,7 +144,6 @@ void SystemView::loadExtras(SystemData* system)
 
 	// make background extras
 	auto extras = ThemeData::makeExtras(system->getTheme(), "system", mWindow);
-
 	for (auto extra : extras)
 	{
 		if (extra->isKindOf<VideoComponent>())
@@ -206,14 +188,10 @@ void SystemView::loadExtras(SystemData* system)
 		SystemViewData data;
 		data.object = system;
 		data.backgroundExtras = extras;
-		data.extrasLoaded = true;
 		mEntries.push_back(data);
 	}
 	else
-	{
 		it->backgroundExtras = extras;
-		it->extrasLoaded = true;
-	}
 
 	SystemRandomPlaylist::resetCache();
 }
@@ -224,7 +202,7 @@ void SystemView::populate()
 	TextureLoader::paused = true;
 
 	clearEntries();
-	
+
 	for (auto system : SystemData::sSystemVector)
 	{
 		const std::shared_ptr<ThemeData>& theme = system->getTheme();
@@ -236,11 +214,16 @@ void SystemView::populate()
 
 		if (system->isVisible())
 		{
-			SystemViewData entry;
-			entry.object = system;
-			mEntries.push_back(std::move(entry));
+			mCarousel.add(system->getName(), system, true);
+			loadExtras(system);
 
-			mCarousel.add(system->getName(), system, false);
+			auto carousel = mCarousel.asCarousel();
+			if (carousel)
+			{
+				auto logo = carousel->getLogo(mCarousel.size() - 1);
+				if (logo)
+					ensureTexture(logo.get(), TextureLoadMode::STANDARD);
+			}
 		}
 	}
 
@@ -266,6 +249,16 @@ void SystemView::populate()
 
 		return;
 	}
+
+	auto grid = mCarousel.asGrid();
+	if (grid)
+		grid->preloadTiles();
+}
+
+void SystemView::moveToRandomSystem()
+{
+	if (auto system = SystemData::getRandomSystem(getSelected()))
+		mCarousel.setCursor(system);
 }
 
 void SystemView::goToSystem(SystemData* system, bool animate)
@@ -393,20 +386,6 @@ SystemData* SystemView::getSelected()
 	//return dynamic_cast<SystemData*>(mCarousel.getActiveObject());
 }
 
-void SystemView::selectRandomSystem()
-{
-	const int count = static_cast<int>(mEntries.size());
-	if (count < 2)
-		return;
-
-	const int current = mCarousel.getCursorIndex();
-	int target = Randomizer::random(count - 1);
-	if (target >= current)
-		++target;
-
-	mCarousel.setCursor(mEntries[target].object);
-}
-
 bool SystemView::input(InputConfig* config, Input input)
 {
 	if (mYButton.isShortPressed(config, input))
@@ -414,7 +393,7 @@ bool SystemView::input(InputConfig* config, Input input)
 		if (SystemData::getSystem("all") != nullptr)
 			showQuickSearch();
 		else
-			selectRandomSystem();
+			moveToRandomSystem();
 		return true;
 	}
 
@@ -535,7 +514,7 @@ bool SystemView::input(InputConfig* config, Input input)
 
 		if (config->isMappedTo("x", input))
 		{
-			selectRandomSystem();
+			moveToRandomSystem();
 			return true;
 		}
 
@@ -642,36 +621,6 @@ void SystemView::showNavigationBar(const std::string& title, const std::function
 	mWindow->pushGui(gs);
 }
 
-void SystemView::collectExtraUpdateEntries(std::unordered_set<int>& entries)
-{
-	entries.clear();
-
-	if (mEntries.empty())
-		return;
-
-	const int entryCount = (int)mEntries.size();
-
-	auto addEntry = [&entries, entryCount](int index)
-	{
-		index %= entryCount;
-		if (index < 0)
-			index += entryCount;
-
-		entries.insert(index);
-	};
-
-	// Update extras for the selected system and active transitions.
-	const int cursor = mCarousel.getCursorIndex();
-	if (cursor >= 0 && cursor < entryCount)
-		addEntry(cursor);
-
-	addEntry((int)mExtrasCamOffset);
-	addEntry((int)(mExtrasCamOffset + 0.99999f));
-
-	if (mExtrasFadeOldCursor >= 0 && mExtrasFadeOldCursor < entryCount)
-		addEntry(mExtrasFadeOldCursor);
-}
-
 void SystemView::OnWatcherChanged(IWatcher* component)
 {
 	if (dynamic_cast<NetworkStateWatcher*>(component) != nullptr)
@@ -690,24 +639,40 @@ void SystemView::update(int deltaTime)
 	for (auto sb : mStaticBackgrounds)
 		sb->update(deltaTime);
 
-	if (!mEntries.empty())
+	// Keep the selected system and both sides of a slide or fade updating.
+	const int count = (int)mEntries.size();
+	if (count > 0)
 	{
-		std::unordered_set<int> updateEntries;
-		collectExtraUpdateEntries(updateEntries);
-
-		for (int index : updateEntries)
+		auto wrap = [count](int index)
 		{
-			ensureExtras(index);
+			index %= count;
+			return index < 0 ? index + count : index;
+		};
 
+		const int first = wrap((int)mExtrasCamOffset);
+		const int last = wrap((int)(mExtrasCamOffset + 0.99999f));
+		const int cursor = mCarousel.getCursorIndex();
+
+		auto updateExtrasAt = [this, deltaTime](int index)
+		{
 			for (auto extra : mEntries[index].backgroundExtras)
 				extra->update(deltaTime);
-		}
+		};
+
+		updateExtrasAt(first);
+		if (last != first)
+			updateExtrasAt(last);
+		if (cursor >= 0 && cursor < count && cursor != first && cursor != last)
+			updateExtrasAt(cursor);
+		if (mExtrasFadeOldCursor >= 0 && mExtrasFadeOldCursor < count &&
+			mExtrasFadeOldCursor != first && mExtrasFadeOldCursor != last && mExtrasFadeOldCursor != cursor)
+			updateExtrasAt(mExtrasFadeOldCursor);
 	}
 
 	GuiComponent::update(deltaTime);
 
 	if (mYButton.isLongPressed(deltaTime))
-		selectRandomSystem();
+		moveToRandomSystem();
 }
 
 void SystemView::updateExtraTextBinding()
@@ -719,8 +684,6 @@ void SystemView::updateExtraTextBinding()
 	auto system = getSelected();
 	if (system == nullptr)
 		return;
-
-	ensureExtras(mCursor);
 
 	for (auto extra : mEntries[mCursor].backgroundExtras)
 		BindingManager::updateBindings(extra, system);
@@ -922,9 +885,6 @@ void SystemView::onCursorChanged(const CursorState& state)
 		activateExtras(mCursor);
 	}
 
-	stopAnimation(0);
-	mWindow->normalizeNextUpdate();
-
 	setAnimation(anim, 0, [this, mCursor, lockExtraChanges]
 		{
 			if (!lockExtraChanges)
@@ -993,7 +953,7 @@ std::vector<HelpPrompt> SystemView::getHelpPrompts()
 	if (SystemData::getSystem("all") != nullptr)
 		prompts.push_back(HelpPrompt("y", _("SEARCH") + std::string("/") + _("RANDOM"), [&] { showQuickSearch(); }));
 	else
-		prompts.push_back(HelpPrompt("y", _("RANDOM"), [&] { selectRandomSystem(); }));
+		prompts.push_back(HelpPrompt("y", _("RANDOM"), [&] { moveToRandomSystem(); }));
 
 	if (SystemData::IsManufacturerSupported && !mCarousel.hasGroups())
 		prompts.push_back(HelpPrompt("b", _("NAVIGATION BAR"), [&] { showNavigationBar(); }));
@@ -1162,6 +1122,63 @@ void SystemView::setExtraRequired(SystemViewData& data, bool required)
 
 		if (texture != nullptr)
 			texture->setRequired(required, image);
+	}
+}
+
+void SystemView::ensureTexture(GuiComponent* extra, TextureLoadMode mode)
+{
+	if (extra == nullptr)
+		return;
+
+	ImageComponent* image = dynamic_cast<ImageComponent*>(extra);
+	if (image != nullptr)
+	{
+		auto tex = image->getTexture();
+		if (tex == nullptr || tex->isLoaded())
+			return;
+
+		tex->reload(mode);
+	}
+
+	for (auto child : extra->enumerateExtraChildrens())
+	{
+		image = dynamic_cast<ImageComponent*>(child);
+		if (image != nullptr)
+		{
+			auto tex = image->getTexture();
+			if (tex == nullptr)
+				return;
+
+			tex->reload(mode);
+		}
+	}
+}
+
+void SystemView::preloadExtraNeighbours(int cursor)
+{
+	// Make sure near textures are in at top position & will be released last if VRAM is required
+	int distances[] = { -2, 2, -1, 1, 0 };
+
+	for (int dx = 0; dx < 5; dx++)
+	{
+		int i = cursor + distances[dx];
+		int index = i % (int)mEntries.size();
+		if (index < 0)
+			index += (int)mEntries.size();
+
+		TextureLoadMode loadMode = abs(distances[dx]) <= 1 ? TextureLoadMode::STANDARD : TextureLoadMode::LOADNOMOVETOTOP;
+
+		auto carousel = mCarousel.asCarousel();
+		if (carousel)
+		{
+			auto logo = carousel->getLogo(index);
+			if (logo)
+				ensureTexture(logo.get(), loadMode);
+		}
+
+		SystemViewData& entry = mEntries.at(index);
+		for (auto extra : entry.backgroundExtras)
+			ensureTexture(extra, loadMode);
 	}
 }
 
@@ -1471,10 +1488,6 @@ void SystemView::onShow()
 
 void SystemView::onHide()
 {
-	finishAnimation(0);
-	cancelAnimation(1);
-	cancelAnimation(2);
-
 	GuiComponent::onHide();
 
 	mCarousel.onHide();
@@ -1524,10 +1537,11 @@ void SystemView::activateExtras(int cursor, bool activate)
 	if (cursor < 0 || cursor >= mEntries.size())
 		return;
 
-	if (activate)
-		ensureExtras(cursor);
 
 	bool show = activate && isShowing() && !mScreensaverActive && !mDisable;
+
+	if (show)
+		preloadExtraNeighbours(cursor);
 
 	SystemViewData& data = mEntries.at(cursor);
 	for (unsigned int j = 0; j < data.backgroundExtras.size(); j++)
@@ -1536,6 +1550,7 @@ void SystemView::activateExtras(int cursor, bool activate)
 
 		if (show && activate)
 		{
+			ensureTexture(extra, TextureLoadMode::STANDARD);
 			extra->onShow();
 		}
 		else
@@ -1543,6 +1558,7 @@ void SystemView::activateExtras(int cursor, bool activate)
 	}
 
 	setExtraRequired(data, activate);
+
 }
 
 SystemData* SystemView::getActiveSystem()
@@ -1624,7 +1640,7 @@ bool SystemView::onAction(const std::string& action)
 
 	if (action == "random")
 	{
-		selectRandomSystem();
+		moveToRandomSystem();
 		return true;
 	}
 
