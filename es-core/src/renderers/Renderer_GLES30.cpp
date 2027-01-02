@@ -87,6 +87,10 @@ namespace Renderer
 	// Reused across every upload so the hot path never touches the allocator.
 	static std::vector<GpuVertex> packedScratch;
 
+	// PBO uploads caused flicker on first video playback on the low end devices.
+	// Profiling showed negligible improvement in sustained frame times.
+	// #define ENABLE_GLES3_PBO
+#ifdef ENABLE_GLES3_PBO
 	struct PixelUploadSlot
 	{
 		GLuint buffer = 0;
@@ -96,6 +100,7 @@ namespace Renderer
 
 	static std::array<PixelUploadSlot, 3> pixelUploadSlots;
 	static const size_t PIXEL_UPLOAD_THRESHOLD = 256 * 1024;
+#endif
 
 	enum class QuadBatchShader
 	{
@@ -689,6 +694,7 @@ namespace Renderer
 
 	} // setupVertexBuffer
 
+#ifdef ENABLE_GLES3_PBO
 	static void setupPixelUploadBuffers()
 	{
 		GLuint buffers[3] = {};
@@ -794,6 +800,7 @@ namespace Renderer
 		++performanceCounters.pboUploads;
 		return true;
 	}
+#endif
 
 	static inline void packVertex(GpuVertex& packed, const Vertex& vertex)
 	{
@@ -1415,7 +1422,9 @@ namespace Renderer
 
 		setupDefaultShaders();
 		setupVertexBuffer();
+#ifdef ENABLE_GLES3_PBO
 		setupPixelUploadBuffers();
+#endif
 		resetStateCaches();
 
 		GLES30_CALL(glClearColor(0.0f, 0.0f, 0.0f, 1.0f));
@@ -1507,7 +1516,9 @@ namespace Renderer
 		shaderProgramColorNoTexture.deleteProgram();
 		shaderProgramAlpha.deleteProgram();
 
+#ifdef ENABLE_GLES3_PBO
 		destroyPixelUploadBuffers();
+#endif
 
 		if (quadIndexBuffer != 0)
 		{
@@ -1712,6 +1723,7 @@ namespace Renderer
 
 		bool uploaded = false;
 		bool largeUploadCandidate = false;
+#ifdef ENABLE_GLES3_PBO
 		if (_type == Texture::RGBA && _data != nullptr && _width > 0 && _height > 0 && _x == 0 && _y == 0 &&
 			_width == allocationWidth && _height == allocationHeight &&
 			static_cast<size_t>(_width) <= std::numeric_limits<size_t>::max() / 4 / static_cast<size_t>(_height))
@@ -1720,6 +1732,7 @@ namespace Renderer
 			largeUploadCandidate = dataSize >= PIXEL_UPLOAD_THRESHOLD;
 			uploaded = uploadTextureWithPixelBuffer(type, _x, _y, _width, _height, _data, dataSize);
 		}
+#endif
 
 		if (!uploaded)
 		{
