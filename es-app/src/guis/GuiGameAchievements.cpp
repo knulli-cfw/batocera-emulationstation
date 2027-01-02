@@ -10,13 +10,11 @@
 #include "LocaleES.h"
 #include "GuiLoading.h"
 
-#include "components/MultiLineMenuEntry.h"
+#include "components/MediaListEntry.h"
 #include "GuiGameAchievements.h"
 #include "views/ViewController.h"
 
 #define WINDOW_WIDTH (float)Math::min(Renderer::getScreenHeight() * 1.125f, Renderer::getScreenWidth() * 0.90f)
-#define IMAGESIZE (Renderer::getScreenHeight() * (48.0 / 720.0))
-#define IMAGESPACER (Renderer::getScreenHeight() * (10.0 / 720.0))
 
 void GuiGameAchievements::show(Window* window, int gameId)
 {
@@ -35,76 +33,6 @@ void GuiGameAchievements::show(Window* window, int gameId)
 			window->pushGui(new GuiGameAchievements(window, ra));
 	}));
 }
-
-
-class GameAchievementEntry : public ComponentGrid
-{
-public:
-	GameAchievementEntry(Window* window, Achievement& ra) :
-		ComponentGrid(window, Vector2i(3, 4))
-	{
-		mGameInfo = ra;
-
-		auto theme = ThemeData::getMenuTheme();
-
-		mImage = std::make_shared<WebImageComponent>(mWindow);
-
-		setEntry(mImage, Vector2i(0, 0), false, false, Vector2i(1, 4));
-				
-		std::string desc = mGameInfo.Description;
-		desc += _U(" - ") + _("Points") + ": " + mGameInfo.Points;
-
-		if (!mGameInfo.DateEarnedHardcore.empty())
-			desc += _U("  \uf091  ") + _("Unlocked on") + ": " + mGameInfo.DateEarnedHardcore + _U(" - ") + _("HARDCORE MODE");
-		else if (!mGameInfo.DateEarned.empty())
-			desc += _U("  \uf091  ") + _("Unlocked on") + ": " + mGameInfo.DateEarned;			
-
-		mText = std::make_shared<TextComponent>(mWindow, mGameInfo.Title, theme->Text.font, theme->Text.color);
-		mText->setVerticalAlignment(ALIGN_TOP);
-
-		mSubstring = std::make_shared<TextComponent>(mWindow, desc, theme->TextSmall.font, theme->Text.color);
-		mSubstring->setOpacity(192);
-
-		setEntry(mText, Vector2i(2, 1), false, true);
-		setEntry(mSubstring, Vector2i(2, 2), false, true);
-
-		int height = Math::max(IMAGESIZE + IMAGESPACER, mText->getSize().y() + mSubstring->getSize().y());
-
-		float hTxt = mText->getSize().y() / height;
-		float hSub = mSubstring->getSize().y() / height;
-		float topPadding = Math::max(0.0f, (height - mText->getSize().y() - mSubstring->getSize().y()) / height / 2.0f);
-
-		setRowHeightPerc(0, topPadding);
-		setRowHeightPerc(1, hTxt);
-		setRowHeightPerc(2, hSub);
-		setRowHeightPerc(3, Math::max(0.0f, 1.0f - topPadding - hTxt - hSub));
-
-		setColWidthPerc(0, (height - IMAGESPACER) / WINDOW_WIDTH);
-		setColWidthPerc(1, IMAGESPACER / WINDOW_WIDTH);
-	
-		mImage->setMaxSize(height - IMAGESPACER, height - IMAGESPACER);
-		mImage->setImage(mGameInfo.getBadgeUrl());
-
-		if (mGameInfo.DateEarnedHardcore.empty() && mGameInfo.DateEarned.empty())
-			mImage->setOpacity(120);
-
-		setSize(0, height);
-	}
-
-	virtual void setColor(unsigned int color)
-	{
-		mText->setColor(color);
-		mSubstring->setColor(color);
-	}
-
-private:
-	std::shared_ptr<TextComponent> mText;
-	std::shared_ptr<TextComponent> mSubstring;
-
-	std::shared_ptr<WebImageComponent> mImage;
-
-	Achievement mGameInfo;
-};
 
 
 GuiGameAchievements::GuiGameAchievements(Window* window, GameInfoAndUserProgress ra) : 
@@ -136,55 +64,23 @@ GuiGameAchievements::GuiGameAchievements(Window* window, GameInfoAndUserProgress
 	int totalPoints = 0;
 	int userPoints = 0;
 
-	for (auto game : ra.Achievements)
+	for (auto& achievement : ra.Achievements)
 	{
-		if (!game.DateEarned.empty() || !game.DateEarnedHardcore.empty())
-			userPoints += Utils::String::toInteger(game.Points);
+		MediaListEntry::Item item;
+		item.title = achievement.Title;
+		item.image = achievement.getBadgeUrl();
 
-		totalPoints += Utils::String::toInteger(game.Points);
-	}
+		std::string description = achievement.Description + _U(" - ") + _("Points") + ": " + achievement.Points;
+		if (!achievement.DateEarnedHardcore.empty())
+			description += _U("  \uf091  ") + _("Unlocked on") + ": " + achievement.DateEarnedHardcore + _U(" - ") + _("HARDCORE MODE");
+		else if (!achievement.DateEarned.empty())
+			description += _U("  \uf091  ") + _("Unlocked on") + ": " + achievement.DateEarned;
+		else
+			item.opacity.leading = 120;
 
-	if (ra.Achievements.size() == 0)
-		setSubTitle(_("THIS GAME HAS NO ACHIEVEMENTS YET"));
-	else
-	{
-		auto theme = ThemeData::getMenuTheme();
-
-		auto labels = _("Achievements (softcore)") + "\n" + _("Achievements (hardcore)") + "\n" + _("Points");
-		mLabels = std::make_shared<TextComponent>(mWindow, labels, theme->TextSmall.font, theme->TextSmall.color, ALIGN_LEFT);
-		mLabels->setVerticalAlignment(ALIGN_TOP);
-		mLabels->setLineSpacing(1.1);
-
-		auto values = std::to_string(ra.NumAwardedToUser) + "/" + std::to_string(ra.NumAchievements);
-		values += "\n" + std::to_string(ra.NumAwardedToUserHardcore) + "/" + std::to_string(ra.NumAchievements);
-		values += "\n" + std::to_string(userPoints) + "/" + std::to_string(totalPoints);
-		mValues = std::make_shared<TextComponent>(mWindow, values, theme->TextSmall.font, theme->TextSmall.color, ALIGN_RIGHT);
-		mValues->setVerticalAlignment(ALIGN_TOP);
-		mValues->setLineSpacing(1.1);
-
-		setSubTitle("\r\n\r\n"); // empty lines, the stats and the progress bar are drawn there
-	}
-
-	auto image = std::make_shared<WebImageComponent>(mWindow);
-	image->setImage(ra.getImageUrl());
-	setTitleImage(image);
-
-	if (ra.Achievements.size() > 0)
-	{
-		int percent = Math::round(ra.NumAwardedToUser * 100.0f / ra.Achievements.size());
-
-		char trstring[256];
-		snprintf(trstring, 256, _("%d%% complete").c_str(), percent);
-		mProgress = std::make_shared<RetroAchievementProgress>(mWindow, ra.NumAwardedToUser, ra.NumAwardedToUserHardcore, ra.Achievements.size(), Utils::String::trim(trstring));
-	}
-
-	for (auto game : ra.Achievements)
-	{
+		item.details.push_back(description);
 		ComponentListRow row;
-
-		auto itstring = std::make_shared<GameAchievementEntry>(mWindow, game);
-		row.addElement(itstring, true);
-
+		row.addElement(std::make_shared<MediaListEntry>(mWindow, WINDOW_WIDTH, item), true);
 		addRow(row);
 	}
 

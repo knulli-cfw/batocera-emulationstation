@@ -1186,6 +1186,35 @@ bool ApiSystem::isThemeInstalled(const std::string& themeName, const std::string
 extern std::string jsonString(const rapidjson::Value& val, const std::string& name);
 extern int jsonInt(const rapidjson::Value& val, const std::string& name);
 
+// Catalogs can supply a relative screenshot path or a full image URL.
+static std::string themeScreenshotUrl(const std::string& catalog, const std::string& screenshot)
+{
+	if (screenshot.empty())
+		return {};
+
+	auto base = curl_url();
+	if (!base)
+		return {};
+
+	std::string result;
+	char* url = nullptr;
+	// Knulli's catalog references screenshots hosted by Batocera.
+	const char* baseUrl = catalog == "https://updates.knulli.org/themes.json" && Utils::String::startsWith(screenshot, "themes/")
+		? "https://updates.batocera.org/"
+		: catalog.c_str();
+
+	if (curl_url_set(base, CURLUPART_URL, baseUrl, 0) == CURLUE_OK &&
+		curl_url_set(base, CURLUPART_URL, screenshot.c_str(), CURLU_URLENCODE) == CURLUE_OK &&
+		curl_url_get(base, CURLUPART_URL, &url, 0) == CURLUE_OK)
+	{
+		if (Utils::String::startsWith(url, "https://") || Utils::String::startsWith(url, "http://"))
+			result = url;
+		curl_free(url);
+	}
+	curl_url_cleanup(base);
+	return result;
+}
+
 std::vector<BatoceraTheme> ApiSystem::getBatoceraThemesList()
 {
 	LOG(LogDebug) << "ApiSystem::getBatoceraThemesList";
@@ -1216,9 +1245,7 @@ std::vector<BatoceraTheme> ApiSystem::getBatoceraThemesList()
 			bt.size = jsonInt(item, "size");
 			bt.isInstalled = isThemeInstalled(bt.name, bt.url);
 
-			auto screenShot = jsonString(item, "screenshot");
-			if (!screenShot.empty())
-				bt.image = Utils::FileSystem::getParent(url) + "/" + screenShot;
+			bt.image = themeScreenshotUrl(url, jsonString(item, "screenshot"));
 
 			res.push_back(bt);
 		}

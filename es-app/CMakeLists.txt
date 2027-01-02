@@ -61,6 +61,7 @@ set(ES_HEADERS
     ${CMAKE_CURRENT_SOURCE_DIR}/src/QuickResume.h
 
     # GuiComponents    
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/components/MediaListEntry.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/components/ScraperSearchComponent.h    
 
     # Guis    
@@ -204,6 +205,7 @@ set(ES_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/QuickResume.cpp
 
     # GuiComponents    
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/components/MediaListEntry.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/components/ScraperSearchComponent.cpp	
 
     # Guis    

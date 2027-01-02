@@ -8,24 +8,6 @@
 template<typename T>
 class OptionListComponent;
 
-class GuiBatoceraBezelEntry : public ComponentGrid
-{
-public:
-	GuiBatoceraBezelEntry(Window* window, BatoceraBezel& entry);
-
-	bool isInstallPending() { return mIsPending; }
-	BatoceraBezel& getEntry() { return mEntry; }
-	virtual void setColor(unsigned int color);
-
-private:
-	std::shared_ptr<TextComponent>  mImage;
-	std::shared_ptr<TextComponent>  mText;
-	std::shared_ptr<TextComponent>  mSubstring;
-
-	BatoceraBezel mEntry;
-	bool mIsPending;
-};
-
 class GuiBezelInstaller : public GuiComponent, IContentInstalledNotify
 {
 public:
